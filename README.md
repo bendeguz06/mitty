@@ -1,6 +1,18 @@
-# Mitty lab
+# Mitty
 
-Create a local agent lab around a mathematics or physics problem sheet. Requires Python 3.10+ and, for text-based PDFs, Poppler's `pdftotext`. Markdown, text, and LaTeX inputs use the Python standard library alone.
+Mitty is an automated theorem proving (ATP) agent for mathematics and physics. Its first task is to turn a problem from a sheet into a faithful Lean statement.
+
+## Intended interface
+
+A student gives **Mitty** a sheet and a request such as “Formalize exercise 2.” Mitty uses the default lab and returns the extracted problem, its proposed Lean statement, and any assumptions that need clarification.
+
+The **lab** is an internal, reusable configuration. It specifies which agents participate, their roles, providers and models, the proving profiles available to them, and their compute limits. Selecting a different lab is an optional setting.
+
+A **run** is one attempt at a task. It ties the sheet and selected exercise to a snapshot of the lab configuration, intermediate outputs, verification status, time, and cost. Running the same exercise with two labs lets you measure, for example, whether adding an independent reviewer improves the formalization.
+
+## Current prototype CLI
+
+The prototype exposes the lab controls directly and stores one sheet per lab database. The commands below exercise that implementation. Requires Python 3.10+ and, for text-based PDFs, Poppler's `pdftotext`. Markdown, text, and LaTeX inputs use the Python standard library alone.
 
 ```sh
 python3 mitty.py init examples/sheet.md
