@@ -31,7 +31,7 @@ def proposition(value):
     return " ".join(tokens)
 
 
-def replay(cert, policy):
+def replay(cert, policy, on_check=None):
     goal = proposition(cert["goal"])
     hypotheses = cert["hypotheses"]
     steps = cert["steps"]
@@ -62,20 +62,34 @@ def replay(cert, policy):
             target = goal if final else claim
             source = f"theorem certificate {' '.join(context)} : {target} := by\n"
             source += "\n".join(lines) + f"\n  exact s{number}\n"
-            proc = subprocess.run(["lean", "+" + TOOLCHAIN, "--stdin"], input=source,
-                                  text=True, capture_output=True, timeout=15)
+            snapshot = {"checkpoint": number, "source": source}
+            if on_check:
+                on_check({**snapshot, "status": "checking"})
+            try:
+                proc = subprocess.run(["lean", "+" + TOOLCHAIN, "--stdin"], input=source,
+                                      text=True, capture_output=True, timeout=15)
+            except (OSError, subprocess.TimeoutExpired) as exc:
+                if on_check:
+                    on_check({**snapshot, "status": "checker-unavailable", "diagnostic": str(exc)})
+                return {**snapshot, "steps": report, "status": "checker-unavailable", "diagnostic": str(exc)}
+            if on_check:
+                on_check({**snapshot, "status": "rejected" if proc.returncode else "kernel-checked"})
             if proc.returncode:
-                return {"status": "rejected", "steps": report, "checkpoint": number,
+                return {"status": "rejected", "steps": report, **snapshot,
                         "diagnostic": (proc.stdout + proc.stderr)[:1600]}
-    return {"status": "kernel-checked", "steps": report}
+    return {"status": "kernel-checked", "steps": report, **snapshot}
 
 
-def inspect_traces(body, policy):
+def inspect_traces(body, policy, on_check=None):
     records = []
     for raw in re.findall(r"^```mitty-trace\s*\n(.*?)^```", body, re.M | re.S):
         try:
             cert = json.loads(raw)
-            records.append({"part": cert["part"], **replay(cert, policy)})
+            part = cert["part"]
+            def notify(checkpoint):
+                on_check({"part": part, **checkpoint})
+            result = replay(cert, policy, notify if on_check else None)
+            records.append({"part": part, "hypotheses": cert["hypotheses"], **result})
         except (OSError, subprocess.TimeoutExpired) as exc:
             records.append({"status": "checker-unavailable", "reason": str(exc)})
         except (KeyError, TypeError, ValueError) as exc:

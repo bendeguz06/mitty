@@ -1,3 +1,7 @@
 *.lab
 *.lab-journal
 __pycache__/
+.venv/
+build/
+dist/
+*.egg-info/
