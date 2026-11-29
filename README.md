@@ -28,4 +28,10 @@ The commands above create `mitty.lab` in the current directory. To use a differe
 
 Set the API key for each configured provider in the environment before invoking `run`: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `DEEPSEEK_API_KEY`. Choose model IDs available to your account. Only `run` sends the extracted sheet and earlier outputs to the selected providers. It prints a run ID and saves each result with status, elapsed time, and reported token usage. A failed or truncated response is labeled and the remaining agents continue.
 
-This first implementation produces candidate Lean statements, reviews, and suggested library matches. Lean elaboration and the equivalent-formulation index are specified in [SPEC.md](SPEC.md) for subsequent implementation. PDF imports use the text layer and require a transcription for essential figures.
+This first implementation produces candidate Lean statements, reviews, and suggested library matches. General sheet-statement elaboration and the equivalent-formulation index are specified in [SPEC.md](SPEC.md) for subsequent implementation. PDF imports use the text layer and require a transcription for essential figures.
+
+## Inspecting Lean proof actions
+
+Agents can submit a propositional certificate with named hypotheses, steps, and a goal. The lab checks supported proof applications with the local Lean executable. Install the toolchain named in `lean-toolchain` using elan. Run `python3 mitty.py run --checks checkpoint` to check each complete certificate once, or use `--checks each` to replay after each proposed step. Read the recorded actions with `python3 mitty.py trace RUN_ID`. Each certificate checks a goal supplied by the agent. Full Mathlib or Physlib replay and automatic alignment to the original exercise remain future work. The checker processes certificates after an agent responds; its reports are available to subsequent agents.
+
+[Mitty policy](POLICY.md) defines the evidence required for proof claims and the experiment for reducing token use.
