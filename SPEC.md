@@ -4,6 +4,69 @@ Mitty is an automated theorem proving (ATP) agent. Its core task is to translate
 
 The research question is how much time and computation Mitty needs to deliver a correct, worked solution. A strategy that finds proofs quickly but formalizes the wrong question has failed the exercise.
 
+## Logical steps and proof search
+
+All proving agents work against the same frozen Lean goal. Define their shared inference vocabulary before assigning agent roles. The first supported fragment is classical, many-sorted first-order logic with equality. Each recorded inference identifies its rule, parent steps, local context, substitutions, and conclusion. The final proof must replay against the original Lean target.
+
+| Rule family | Permitted step |
+| --- | --- |
+| Assumption, truth, conversion | Use a hypothesis in scope, introduce `True`, or change a term to a definitionally equal one. |
+| Implication | Introduce `P → Q` by deriving `Q` under a temporary assumption `P`. Eliminate it by modus ponens: given `h : P → Q` and `p : P`, the Lean term `h p` proves `Q`. |
+| Conjunction and disjunction | To prove a conjunction, prove both components; either component can then be projected. To prove a disjunction, prove either alternative. To use it by cases, derive the same conclusion in both branches. |
+| Biconditional | Prove both directions to introduce `P ↔ Q`. Use either direction to transport a proof. |
+| Negation and contradiction | Interpret `¬P` as `P → False`. A contradiction closes a branch. Classical refutation of `G` discharges the assumption `¬G` after deriving `False`. |
+| Quantifiers | Prove a universal claim for an arbitrary fresh variable, or instantiate it with a well-typed term. Introduce an existential with a witness and its proof. Eliminate it using a fresh witness whose identity cannot escape into the conclusion. |
+| Equality | Use reflexivity, symmetry, transitivity, congruence, and substitution of equals. Log the position and direction of each rewrite. |
+| Binary resolution | From clauses `C ∨ L` and `D ∨ ¬K`, infer `(C ∨ D)σ` when `σ` unifies the atoms `L` and `K`. Rename parent variables apart first and respect their sorts. The empty clause represents contradiction. |
+| Factoring | Within one clause, unify two literals of the same polarity, apply the substitution to the entire clause, and merge the duplicates. |
+| Equality in clause search | For equality-heavy goals, add ordered superposition (replace a unifiable subterm using an equality), equality resolution, and equality factoring. Record term order, selected literals, positions, and substitutions so the step can be checked. |
+
+Named patterns such as modus tollens and chaining implications can expand into these steps. Induction, extensionality, and arithmetic normalization can enter through Lean recursors, library lemmas, or tactics that produce checked proofs. [Lean logical connectives](https://lean-lang.org/doc/reference/latest/Basic-Propositions/Logical-Connectives/) · [Lean superposition prover design](https://lean-lang.org/papers/tactic.pdf)
+
+### Resolution as the first proof-search hypothesis
+
+The leading hypothesis is that indexed resolution will help when a proof needs to combine several quantified premises. Once the planner identifies a first-order subgoal, select relevant premises, add the negated goal, and convert to clauses. Track the Lean origin of every clause and justify preprocessing, including fresh witnesses introduced during Skolemization. Use a literal index to find possible resolution partners and unification to test them. This index serves a different query from the equivalent-formulation index, which retrieves alternative statements of the whole target.
+
+For example, suppose the premises are `∀ x, P x → Q x` and `P a`, and the goal is `Q a`. The clauses are `¬P(x) ∨ Q(x)`, `P(a)`, and the negated goal `¬Q(a)`. Resolve the first two with `x := a` to obtain `Q(a)`. Resolving with the third gives the empty clause. In Lean the same argument has the direct proof term `h a hp`, where `h` and `hp` are the two premises. Use this case to check reconstruction and to measure the overhead of clause search on an easy goal.
+
+Start with cheap direct application, then try bounded resolution where appropriate. Preserve a checked route back from any refutation to the original goal. For the proof-search experiment, give direct Lean search and resolution the same frozen targets, premises, hardware, and budgets. Compare verified solves, elapsed time through replay, and CPU per verified solve including failures. Break out implication chains, equality-heavy goals, and arithmetic or induction controls. Use the results to decide which goals should invoke resolution. The 20-exercise text-to-statement milestone below can be evaluated independently.
+
+## First milestone — from problem text to a Lean statement
+
+Given free-form text about a problem, identify exactly what the author asks and express it as a well-typed Lean 4 proposition. The deliverable is the statement paired with its interpretation in ordinary mathematical language. A second deliverable is a searchable index linking each target to equivalent formulations in the pinned libraries. General proof search begins in a later milestone.
+
+1. **Extract the task.** Keep the source passage for each requested conclusion. Distinguish supplied facts, definitions, and notation from what must be shown or found. Resolve references such as “this map” from the surrounding text. Preserve shared assumptions and the order of dependent subparts.
+2. **Recover the mathematical structure.** Identify the objects, their types and domains, the order of quantifiers, hypotheses, and conclusion. Preserve distinctions such as existence versus uniqueness and strict versus weak bounds. For “find” questions, record the requested unknown and the condition a proposed answer must satisfy. For example, “find all roots” calls for a characterization in both directions.
+3. **Build the Lean target.** Choose library representations that match the source and name the imports they require. Construct the proposition from the source using the required library types and definitions. Freeze this target before searching for equivalent theorem statements. Record method constraints such as “by induction” alongside the target for the later solver.
+4. **Validate the translation.** Elaborate the complete proposition in the pinned environment. Render the elaborated binders, hypotheses, and conclusion back into mathematical language and compare them with the source. Successful elaboration establishes well-typedness. Fidelity requires a separate check against what the exercise actually asks.
+5. **Handle incomplete inputs.** If a missing domain or referent changes the meaning, report the unresolved detail and ask a focused question. If the text contains no identifiable task, report that outcome. Keep any unambiguous subparts.
+
+**Example.** “Let `f` map the real numbers to themselves. Show that if `f` is injective and `f (f x) = f x` for every real `x`, then `f` fixes every real number.” The source gives injectivity and idempotence as hypotheses. The requested conclusion is that every point is fixed. The proposed Lean artifact is a named proposition whose body contains the complete statement.
+
+```lean
+import Mathlib
+
+def injectiveIdempotentFixesPoints : Prop :=
+  ∀ f : ℝ → ℝ, Function.Injective f →
+    (∀ x : ℝ, f (f x) = f x) → ∀ x : ℝ, f x = x
+```
+
+**Acceptance.** Starting from text alone, return the source span, extracted task, imports, Lean proposition, and elaboration status for each part. Evaluate against reviewed examples that include paraphrases, irrelevant context, and small changes in meaning. In the example above, replacing “every” in the conclusion with “at least one” must change the final universal quantifier to an existential one. Accept equivalent Lean expressions. Count type correctness, semantic fidelity, and correct handling of ambiguity separately.
+
+### Index of equivalent formulations
+
+Indexing equivalent formulations is a core part of the first milestone. Given a frozen target, Mitty should find the same mathematical claim expressed in different notation and let a later exercise reuse the verified correspondence. Index Mathlib and Physlib declarations by qualified name, elaborated type, structural features (binders, hypotheses, conclusion, and head symbols), and library revision. Preserve the original declaration alongside its search representation.
+
+Query the index with the frozen target and return ranked candidates. For each candidate, record the substitution, any required side conditions, and the evidence for the match. Accept a definitional match after Lean checks it under the source assumptions. For a reformulation, require a checked correspondence that maps the hypotheses and conclusions in both directions under the stated interpretation. Review the correspondence for mathematical meaning: two independently provable closed propositions can have a trivial proof of logical equivalence. A ranking score or such a proof alone cannot establish that they express the same exercise.
+
+Store verified links against both target and declaration so either can be used for lookup. Keep one-way implications as related lemmas. A bound on speed, for instance, helps with a maximum-speed problem but omits attainment. If retrieval finds no verified equivalent, retain the target and record that outcome. Recheck links when the target or library revision changes.
+
+### First experiment — 20 exercises from course sheets
+
+Select 20 exercises from the student's actual mathematics and physics sheets and record their source locations. Before running Mitty, manually write and review a reference Lean statement for each part. Annotate known equivalent declarations where available and include examples with plausible partial matches. Add paired variants that change one mathematical requirement, such as “every” to “some,” and score those variants separately from the original 20. Keep the references and annotations out of the search index.
+
+Give Mitty only the source text and its shared sheet context. Score elaboration and semantic fidelity separately. For targets with known equivalents, report how often a reviewed equivalent appears among the first five results. Inspect newly discovered matches and count false equivalences, including missing side conditions. Report elapsed time and total CPU per faithful statement, including failed attempts, plus index build cost and per-query latency. Use the same frozen targets to compare retrieval methods so a translation change cannot masquerade as a retrieval gain.
+
 ## What the student receives
 
 Accept a PDF, image, pasted text, or LaTeX sheet, including German and English prompts. Preserve numbering, diagrams, definitions, and shared hypotheses across subparts. Respect instructions such as “derive from Newton's law,” “prove by induction,” or “give the result to three significant figures.”

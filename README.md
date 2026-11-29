@@ -1,0 +1,19 @@
+# Mitty lab
+
+Create a local agent lab around a mathematics or physics problem sheet. Requires Python 3.10+ and, for text-based PDFs, Poppler's `pdftotext`. Markdown, text, and LaTeX inputs use the Python standard library alone.
+
+```sh
+python3 mitty.py init examples/sheet.md
+python3 mitty.py add-agent Ada --role formalizer --provider openai --model gpt-4.1
+python3 mitty.py add-agent Emmy --role reviewer --provider anthropic --model claude-sonnet-4-6
+python3 mitty.py add-agent Sofia --role retriever --provider deepseek --model deepseek-flash
+python3 mitty.py show
+python3 mitty.py run
+python3 mitty.py results RUN_ID
+```
+
+The commands above create `mitty.lab` in the current directory. To use a different sheet, supply `--lab NAME.lab` before each subcommand and pass the sheet path to `init`. Each lab stores a snapshot of the extracted sheet text, its agents, and their run history. Agents run in registration order. Each receives the original sheet and the preceding agents' labeled outputs for that run. Use a built-in role or describe a custom purpose with `--role`.
+
+Set the API key for each configured provider in the environment before invoking `run`: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `DEEPSEEK_API_KEY`. Choose model IDs available to your account. Only `run` sends the extracted sheet and earlier outputs to the selected providers. It prints a run ID and saves each result with status, elapsed time, and reported token usage. A failed or truncated response is labeled and the remaining agents continue.
+
+This first implementation produces candidate Lean statements, reviews, and suggested library matches. Lean elaboration and the equivalent-formulation index are specified in [SPEC.md](SPEC.md) for subsequent implementation. PDF imports use the text layer and require a transcription for essential figures.
