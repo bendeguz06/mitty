@@ -1,6 +1,6 @@
-# Mitty — a mathematical physics problem-solving agent
+# Mitty — an automated theorem proving agent for mathematics and physics
 
-Give Mitty a physics or mathematics problem sheet from an ETH Zürich bachelor's course. It reads the sheet, works through each exercise, and returns numbered solutions in the sheet's notation. It chooses the model or proof method, carries out calculations, and uses its automated theorem prover to formalize the theorems and check derivations in Lean 4 with Mathlib and Physlib. The student can ask how a step follows, correct an assumption, or ask for another method.
+Mitty is an automated theorem proving (ATP) agent. Its core task is to translate exercises into faithful Lean 4 goals, discover proofs, and verify them. Its input is a physics or mathematics problem sheet from an ETH Zürich bachelor's course. It reads the sheet, works through each exercise, and returns numbered solutions in the sheet's notation. It chooses the model or proof method, carries out calculations, and uses Mathlib and Physlib to formalize theorems and check derivations. The student can ask how a step follows, correct an assumption, or ask for another method.
 
 The research question is how much time and computation Mitty needs to deliver a correct, worked solution. A strategy that finds proofs quickly but formalizes the wrong question has failed the exercise.
 
@@ -28,6 +28,17 @@ For each part, return the requested answer and enough intermediate reasoning to 
 
 **Worked physics target.** For the block, conservation gives `m v² / 2 + k x² / 2 = k A² / 2`. Positive mass and stiffness give the bound `|v| ≤ |A| √(k/m)`. To establish a *maximum*, Mitty must also show that the motion reaches equilibrium. For release from rest, `x(t) = A cos(√(k/m) t)` reaches zero at the first quarter-period. Thus the maximum speed is `0.10 × √(50/2) = 0.50 m/s`. The answer should distinguish the ideal-spring assumption, the bound, and its attainment. Physlib supplies oscillator definitions and energy results that the prover can reuse. [Physlib harmonic oscillator](https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/HarmonicOscillator/Basic.lean)
 
+## Goal-level proving profiles
+
+Maintain one agent on the main branch. Each proof goal carries a profile that controls premise retrieval and tactic selection. The planner, local hypotheses, accepted intermediate lemmas, verifier, and resource accounting are shared across profiles.
+
+| Profile | When and how to use it |
+| --- | --- |
+| `mathlib` | Retrieve Mathlib definitions and lemmas for mathematical goals, including algebraic or analytic steps inside a physics derivation. |
+| `physlib` | Retrieve from Physlib and Mathlib when a step needs a physical model, its governing equations, or a theorem about that model. Record the modeling assumptions with the goal. |
+
+By default, select the profile for each goal from its statement and context. In the spring exercise, the agent can use the Physlib profile to establish energy conservation and pass that equality to a Mathlib arithmetic goal. A user can force either profile with `--profile mathlib` or `--profile physlib`. Record the chosen profile for every attempt. For a controlled comparison of premise retrieval, hold the Lean target, imports, tactics, seeds, and total budget fixed and vary only the libraries searched. Report verified solves, elapsed time, and CPU cost for each profile. Use short-lived Git branches for individual experiments.
+
 ## Lean environment and proof acceptance
 
 Use one Lake project with a pinned Physlib revision, its compatible Mathlib revision, and a matching Lean toolchain. Commit the resolved manifest. Make both libraries available from the first release and import the modules each problem needs. Physlib incorporates PhysLean, formerly HepLean, and Lean-QuantumInfo. [Physlib project history](https://github.com/leanprover-community/physlib#citing-the-project) · [Physlib dependency configuration](https://github.com/leanprover-community/physlib/blob/master/lakefile.toml) · [Mathlib](https://github.com/leanprover-community/mathlib4)
@@ -54,4 +65,4 @@ mitty replay solutions/
 mitty bench sheets-pilot --strategies baseline,ranked
 ```
 
-The first release is ready when a student can submit ordinary physics and mathematics sheets, receive worked answers without preparing Lean inputs, and replay the formalized theorems from a clean checkout. Demonstrate a multipart sheet where a later part uses an earlier result, a request to explain one step, and a correction that changes a downstream answer. Test that the checker rejects an admitted proof and that an exhausted proof budget yields a clearly identified open claim. Deliver paired baseline and experimental results with their run configurations, including failures.
+The first release is ready when a student can submit ordinary physics and mathematics sheets, receive worked answers without preparing Lean inputs, and replay the formalized theorems from a clean checkout. Demonstrate a multipart sheet where a later part uses an earlier result, a request to explain one step, and a correction that changes a downstream answer. Demonstrate automatic profile selection across two steps of a physics derivation and replay both results. Repeat a fixed target under each forced profile and inspect its recorded costs. Test that the checker rejects an admitted proof and that an exhausted proof budget yields a clearly identified open claim. Deliver paired baseline and experimental results with their run configurations, including failures.
