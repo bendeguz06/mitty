@@ -10,6 +10,8 @@ Set the selected providers' API keys in the server environment before launch. Th
 
 ## Repository layout
 
+The [Analysis I and II pilot](formalizations/analysis/PILOT.md) pairs the German script with the checked Lean edition. From a fresh checkout, run `python3 formalizations/analysis/init_lab.py` to create its local Mitty lab.
+
 | Path | Purpose |
 | --- | --- |
 | `mitty/cli.py` | User commands and the installed `mitty` entry point |
