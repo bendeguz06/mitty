@@ -138,5 +138,5 @@ to ORCHESTRATOR.md as the operational source of truth.
   under 400 MB.
 
 ## Out of scope
-Web dashboard, provider abstraction, Docker image, separate template repo,
+Provider abstraction, Docker image, separate template repo,
 changing the orchestrator's methodology, re-running any mathematics.

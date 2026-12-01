@@ -22,17 +22,12 @@ def dispatch():
     add.add_argument("--provider", required=True, choices=PROVIDERS)
     add.add_argument("--model", required=True)
     add.add_argument("--role", required=True, help="formalizer, reviewer, retriever, or a custom purpose")
-    web = commands.add_parser("web", help="open the local prompt interface")
-    web.add_argument("--port", type=int, default=8765)
     commands.add_parser("show")
     commands.add_parser("run").add_argument("--checks", choices=["checkpoint", "each"], default="checkpoint")
     commands.add_parser("trace").add_argument("run_id")
     results = commands.add_parser("results")
     results.add_argument("run_id")
     args = parser.parse_args()
-    if args.command == "web":
-        from .web import serve
-        return serve(args.lab, args.port)
     if args.command == "init":
         return create_lab(args.lab, args.sheet)
     with closing(sqlite3.connect(args.lab.resolve().as_uri() + "?mode=rw", uri=True)) as db:

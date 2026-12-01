@@ -1,8 +1,8 @@
-# Running the lab: install options, cost, permissions, website
+# Running the lab: install options, cost and permissions
 
 Everything here used to live in the README. It is the operational detail
 behind the three-step quickstart: how else you can install, what a run costs,
-how to make long runs smoother, how the website is built, and one note about
+how to make long runs smoother, and one note about
 the repository's history. The methodology itself is in
 [`METHODOLOGY.md`](METHODOLOGY.md) and the exact operating prompt is
 [`ORCHESTRATOR.md`](../ORCHESTRATOR.md).
@@ -107,24 +107,6 @@ mode. The Claude Code docs describe how to pre-approve a project's own
 commands (the lab's Python, `tools/`, `scripts/`, `git add` and `git commit`)
 and the maths sites the lit-checker reads; that is your call and is not
 shipped in this repo.
-
-## Website
-
-Live at https://trbf.github.io/kogaion/. [`site/`](../site/) is a static
-Next.js site (white, black, pixels) that presents the scoreboard, the
-pipeline, and the install and run instructions. It is built from
-`site/data/ledger.json`, which `scripts/ledger.py status` writes next to
-`STATUS.md`, so the site is always in sync with the ledger. The GitHub Actions
-workflow in [`.github/workflows/pages.yml`](../.github/workflows/pages.yml)
-rebuilds and publishes it to GitHub Pages on every push to `main`.
-
-```bash
-cd site && npm install && npm run build   # static export in site/out
-```
-
-On a fork: enable Pages with source "GitHub Actions" in the repository
-settings, and set `NEXT_PUBLIC_BASE_PATH` in the workflow to
-`/<your-repo-name>`.
 
 ## Repo history note
 

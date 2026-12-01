@@ -24,7 +24,7 @@ Ask before running anything with `sudo`.
 
 ## 2. Get the lab
 
-Clone only what the lab needs (no website, no CI):
+Clone only what the lab needs (excluding CI):
 
 ```bash
 git clone --filter=blob:none --sparse https://github.com/TRBF/kogaion ~/kogaion

@@ -2,7 +2,7 @@
 # kogaion one-line installer.
 #   curl -fsSL https://raw.githubusercontent.com/TRBF/kogaion/main/install.sh | bash
 #   curl -fsSL https://raw.githubusercontent.com/TRBF/kogaion/main/install.sh | bash -s -- --lean --gap
-# Clones only what the lab needs (no website, no CI, no planning docs), builds the core
+# Clones only what the lab needs (excluding CI), builds the core
 # tools, and prints what to do next. Re-running inside an existing install just updates it.
 # Options: --dir <path> (default ~/kogaion), --lean, --gap, --all, --no-setup
 # Windows: use install.ps1 (runs this inside WSL2).
@@ -47,7 +47,7 @@ if [ -d "$DIR/.git" ]; then
 else
   say "Cloning kogaion into $DIR (lab files only)"
   git clone --filter=blob:none --sparse "$REPO" "$DIR"
-  git -C "$DIR" sparse-checkout set .claude plugin scripts tests tools lean problems discovery docs
+  git -C "$DIR" sparse-checkout set .claude plugin scripts tests tools lean problems discovery docs mitty formalizations examples skills
 fi
 
 if [ "$RUN_SETUP" = 1 ]; then

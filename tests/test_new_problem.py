@@ -10,7 +10,6 @@ def run(args, root):
 
 def test_scaffold_and_refuse_overwrite(tmp_path):
     (tmp_path / "ORCHESTRATOR.md").write_text("x")
-    (tmp_path / "site").mkdir()  # a full checkout has the website; export must land here, not in the real repo
     r = run(["toy-sum-of-two-squares", "--title", "Toy", "--source", "user, 2026-11-30",
              "--statement", "Every prime p = 1 mod 4 is a sum of two squares.", "--N", "1", "--T", "0.9"], tmp_path)
     assert r.returncode == 0, r.stderr
@@ -22,10 +21,6 @@ def test_scaffold_and_refuse_overwrite(tmp_path):
     assert rec["slug"] == "toy-sum-of-two-squares"
     assert rec["status"] == "CANDIDATE" and rec["N"] == 1 and rec["T"] == 0.9
     assert (tmp_path / "STATUS.md").exists()
-    assert (tmp_path / "site" / "data" / "ledger.json").exists(), "site export must follow --root"
-    real = ROOT / "site" / "data" / "ledger.json"  # absent in a sparse install
-    if real.exists():
-        assert "toy-sum-of-two-squares" not in real.read_text(), "must not touch the real site data"
     r2 = run(["toy-sum-of-two-squares", "--title", "Toy", "--source", "s", "--statement", "x"], tmp_path)
     assert r2.returncode == 2 and "exists" in r2.stderr
 
