@@ -1,0 +1,36 @@
+name: Record install stats
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # daily, 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: traffic
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record clones and views
+        env:
+          # GitHub's traffic API refuses the default Actions token (403). TRAFFIC_TOKEN must be a
+          # fine-grained PAT for this repo with "Administration: read-only".
+          GITHUB_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          echo "TRAFFIC_TOKEN length: ${#GITHUB_TOKEN}"
+          if [ -z "$GITHUB_TOKEN" ]; then echo "::error::secret TRAFFIC_TOKEN is empty or missing"; exit 1; fi
+          python3 scripts/record_traffic.py
+      - name: Commit
+        run: |
+          git config user.name "kogaion-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data/installs.json
+          git diff --cached --quiet && echo "no change" || git commit -m "stats: record clones and views"
+          git push
