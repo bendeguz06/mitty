@@ -9,5 +9,8 @@
       "source": "./plugin",
       "description": "Solve maths on your own machine: an autonomous research lab that finds open problems, attacks them, and verifies adversarially."
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Mitty CLI and Claude Code research workflows derived from Kogaion."
+  }
 }

@@ -1,5 +1,8 @@
 {
   "name": "mitty",
   "version": "0.1.0",
-  "description": "Lean-first research in Claude Code. Use /mitty:hunt or /mitty:attack from the Mitty checkout."
+  "description": "Lean-first research in Claude Code. Use /mitty:hunt or /mitty:attack from the Mitty checkout.",
+  "author": {
+    "name": "TRBF (Kogaion) and Mitty contributors"
+  }
 }
