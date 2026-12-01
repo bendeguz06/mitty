@@ -1,6 +1,6 @@
 ---
 name: Something broke
-about: Install, setup, a skill, or the site
+about: Install, setup, a skill, or the research CLI
 title: "[bug] "
 labels: bug
 ---

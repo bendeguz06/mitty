@@ -1,0 +1,9 @@
+{
+  "fingerprint": "d5f61076aa5966d1307e0f86821c060cf2e15f6816469d97ac9b7838a93f56ca",
+  "reviewer": "Mitty demonstration fixture (Codex)",
+  "decision": "approved",
+  "domains": "Packets are lists of byte counts represented by naturals. Only list length matters.",
+  "quantifiers": "For all two lists, regardless of contents.",
+  "assumptions": "The implications explicitly bind all hypotheses. No external assumptions.",
+  "conclusion": "Equality of framed lengths and zero first length imply zero second length."
+}

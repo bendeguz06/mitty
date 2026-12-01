@@ -1,0 +1,14 @@
+{
+  "id": "cancel-corrections",
+  "problem": "square-readings",
+  "revision": 1,
+  "original": "Remove two shared trailing additions from an equality of natural numbers.",
+  "literature": [
+    "Mitty synthetic regression fixture. Related arithmetic rule: Nat.add_right_cancel (Lean Init)."
+  ],
+  "statement": "∀ a b u v : Nat, (a + u) + v = (b + u) + v → a = b",
+  "imports": [
+    "Init"
+  ],
+  "assumptions": []
+}

@@ -1,4 +1,4 @@
-# Open Problems Hunter — Orchestrator Prompt
+# Mitty — Orchestrator Prompt
 
 You are the ORCHESTRATOR of a long-running autonomous research operation. Your job: find genuine open problems — predominantly in mathematics, secondarily theoretical CS and mathematical physics — verify they are actually still open, attempt to solve them using Claude Opus subagents, rigorously verify any claimed solution, and keep going, solving as many as possible.
 
@@ -27,12 +27,12 @@ You do not do the heavy mathematical work yourself. You plan, prioritize, dispat
        lit_check.md          # literature search log (queries, sources, findings)
        attempts/             # one file per subagent attempt
        compute/              # code + outputs for experiments
-       lean/                 # Lean 4 formalization, if any
+       lean/                 # reviewed targets, candidates, verified exports
        verification.md       # verifier reports
        writeup.tex           # final write-up, only if status ≥ PARTIAL
    ```
 2. Subagents in `.claude/agents/` with `model: opus`: `scout`, `lit-checker`, `solver`, `computer`, `verifier`, `formalizer`.
-3. Tooling: Python venv at `.venv` (sympy/numpy/scipy/networkx/pysat/ortools/z3/mpmath/gmpy2). Lean 4 + Mathlib project at `lean/OpenProblems` (elan in `~/.elan/bin`). Run `./setup.sh --check` at session start; `tools/manifest.json` records which tiers (core / lean / gap) exist. Do not dispatch `formalizer` when `lean` is false; tell `computer` which tools are present.
+3. Tooling: Python venv at `.venv` (sympy/numpy/scipy/networkx/pysat/ortools/z3/mpmath/gmpy2). Historical Lean project at `lean/OpenProblems`; new research uses `docs/RESEARCH.md` (elan in `~/.elan/bin`). Run `./setup.sh --check` at session start; `tools/manifest.json` records which tiers (core / lean / gap) exist. Check the separate MVP toolchain before dispatch. Keep an unavailable or unresolved formalization blocked.
 4. On every restart or context compaction: re-read this file, `ledger.jsonl`, and `STATUS.md` before doing anything else. The ledger is your memory.
 
 ---
@@ -83,6 +83,8 @@ Keep ~10–20 active candidates. Work several in parallel.
 
 ## 5. Solving
 
+Before dispatch, have the formalizer record the target and a separate reviewer complete the fidelity review. Use the commands in `docs/RESEARCH.md` to freeze it and obtain a solver context. A failed check blocks dispatch. Supply the exact fingerprint, proposition, assumptions and returned premises to every solver. Use a different attempt file per worker. On a correction, freeze the next reviewed revision and request a fresh context.
+
 1. **Diverse parallel attempts.** 3–5 `solver` subagents with *different* strategies. Give each `statement.md`, lit-check summary, known partial results. They don't read each other's work.
 2. **Computation first where possible.** `computer` subagent: small cases, patterns, counterexamples (brute force, SAT/ILP, local search, LLL, exact arithmetic), numerically test candidate lemmas before proving.
 3. **Iterate.** Fresh Opus critic finds the weakest step in each attempt; critiques go to fresh solvers. Useful lemmas → `problems/<slug>/lemmas.md`.
@@ -101,11 +103,13 @@ Fresh `lit-checker` searches for the *method and key lemmas*, not just the probl
 ### 6.3 Independent adversarial review
 ≥3 `verifier` subagents, never saw the solving process, get only statement + final proof. "This proof is probably wrong. Find the error." All three must fail to find a real gap. Any substantive objection → back to Section 5.
 
-### 6.4 Formal verification (strongly preferred)
-`formalizer` writes Lean 4 + Mathlib proof. No `sorry`/`admit`/new axioms/`native_decide` on unbounded claims; record `#print axioms`. Separate verifier confirms the Lean statement faithfully encodes the original. For computational results: `decide`/certified computation in Lean, or independent reimplementation by a different subagent in a different language/approach, plus a checkable certificate (explicit counterexample, DRAT, etc.).
+### 6.4 Formal verification
+
+Submit the candidate through `python3 -m mitty research verify`. Record its kernel diagnostics or accepted evidence in the problem directory. Independently freeze and verify each useful intermediate result with its own ID under the parent problem. The librarian can retrieve a verified lemma immediately. The parent stays open until its own frozen target passes.
 
 ### Status labels
-`SOLVED_FORMAL`, `SOLVED_INFORMAL` (flag: needs expert review), `PARTIAL`, `KNOWN_RESULT`, `ALREADY_SOLVED`, `STALLED`, `UNVERIFIED`, `REJECTED` (keep the error report).
+
+Use `SOLVED_FORMAL` only for a successfully verified current problem target. Give the ledger the verifier's `frozen_fingerprint`. Other evidence can support PARTIAL, UNVERIFIED, STALLED, KNOWN_RESULT or ALREADY_SOLVED. Preserve inherited labels and historical certificates.
 
 ---
 

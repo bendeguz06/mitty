@@ -1,0 +1,14 @@
+{
+  "id": "empty-payload",
+  "problem": "empty-payload",
+  "revision": 1,
+  "original": "Two packets add four header bytes and seven trailer bytes. If their framed lengths agree and the first payload is empty, the second has length zero.",
+  "literature": [
+    "Mitty synthetic regression fixture. Related arithmetic rule: Nat.add_right_cancel (Lean Init)."
+  ],
+  "statement": "∀ a b : List Nat, (a.length + 4) + 7 = (b.length + 4) + 7 → a.length = 0 → b.length = 0",
+  "imports": [
+    "Init"
+  ],
+  "assumptions": []
+}

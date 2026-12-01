@@ -1,0 +1,9 @@
+{
+  "fingerprint": "5301307e5e5264e644ad15e3328b69d53cdf198ea8e4bc5b0861b6e72db5172f",
+  "reviewer": "Mitty demonstration fixture (Codex)",
+  "decision": "approved",
+  "domains": "Both readings and corrections are natural numbers.",
+  "quantifiers": "Universal over both readings and both corrections.",
+  "assumptions": "The implications explicitly bind all hypotheses. No external assumptions.",
+  "conclusion": "An equality after both corrections yields equality before them."
+}

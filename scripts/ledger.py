@@ -10,7 +10,11 @@ Usage:
   ledger.py readme                    # rewrite the scoreboard block in README.md
 """
 import json, sys, os, datetime
+from pathlib import Path
+import sqlite3
+from contextlib import closing
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 LEDGER = os.path.join(ROOT, 'ledger.jsonl')
 STATUS = os.path.join(ROOT, 'STATUS.md')
 ORDER = ['SOLVED_FORMAL','SOLVED_INFORMAL','PARTIAL','UNVERIFIED','IN_PROGRESS','OPEN','CANDIDATE',
@@ -35,9 +39,37 @@ def load():
                     cur[k]=v
             cur['history']=hist
             recs[slug]=cur
+    for cur in recs.values():
+        if cur.get('status') == 'SOLVED_FORMAL' and cur.get('frozen_fingerprint'):
+            try:
+                checked_target(cur['slug'], cur['frozen_fingerprint'], solved=True)
+            except (ValueError, sqlite3.Error):
+                cur['status'] = 'UNVERIFIED'
     return recs
 
+
+def checked_target(slug, fingerprint, solved):
+    """The CLI and ledger share a single authoritative local proof store."""
+    from mitty.research import current, declaration
+    path = Path(ROOT) / '.mitty/research.sqlite3'
+    if not isinstance(fingerprint, str) or not path.is_file():
+        raise ValueError("A current frozen target and its research store are required")
+    with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        fp, record = current(db, slug, fingerprint)
+        if record['id'] != record['problem']:
+            raise ValueError("An intermediate lemma cannot promote its parent")
+        if solved:
+            declaration(db, fp)
+
 def upsert(obj):
+    status = obj.get('status')
+    if status is not None and status not in ORDER + ['LITCHECK', 'POLICY']:
+        raise ValueError("Unknown ledger status")
+    if status == 'SOLVED_INFORMAL':
+        raise ValueError("New solved claims require Lean verification")
+    if 'frozen_fingerprint' in obj or status in ('SOLVED_FORMAL', 'IN_PROGRESS'):
+        checked_target(obj['slug'], obj.get('frozen_fingerprint'), solved=status != 'IN_PROGRESS')
     obj['t']=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     with open(LEDGER,'a') as f: f.write(json.dumps(obj,ensure_ascii=False)+'\n')
 

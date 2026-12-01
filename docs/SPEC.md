@@ -1,5 +1,7 @@
 # Mitty — an automated theorem proving agent for mathematics and physics
 
+This document records the earlier sheet-lab design. [ROADMAP.md](ROADMAP.md) governs current research milestones.
+
 Mitty is an automated theorem proving (ATP) agent. Its core task is to translate exercises into faithful Lean 4 goals, discover proofs, and verify them. Its input is a physics or mathematics problem sheet from an ETH Zürich bachelor's course. It reads the sheet, works through each exercise, and returns numbered solutions in the sheet's notation. It chooses the model or proof method, carries out calculations, and uses Mathlib and Physlib to formalize theorems and check derivations. The student can ask how a step follows, correct an assumption, or ask for another method.
 
 The research question is how much time and computation Mitty needs to deliver a correct, worked solution. A strategy that finds proofs quickly but formalizes the wrong question has failed the exercise.

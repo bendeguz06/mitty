@@ -75,7 +75,7 @@ def main():
     if [k for k in ["venv", "cadical", "kissat", "drat_trim", "nauty"] if not m[k]]:
         print("core tier incomplete: run ./setup.sh")
     if not m["lean"]:
-        print("lean tier absent: ./setup.sh --lean   (formalizer agent will be skipped)")
+        print("historical OpenProblems tier absent: ./setup.sh --lean; for the Mitty research checker see docs/RESEARCH.md")
     if not m["gap"]:
         print("gap tier absent:  ./setup.sh --gap    (group-theory computations limited)")
 

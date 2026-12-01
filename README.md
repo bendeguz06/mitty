@@ -1,6 +1,6 @@
 # Mitty
 
-Mitty runs Lean-first research from the command line and Claude Code. Start with [the verified research workflow](docs/RESEARCH.md), [the architecture](docs/ARCHITECTURE.md) and [the roadmap](docs/ROADMAP.md). The original Kogaion ledger and Claude Code research tools are included under the upstream MIT license.
+Mitty runs Lean-first research from the command line and Claude Code. Start with [the verified research workflow](docs/RESEARCH.md), [the architecture](docs/ARCHITECTURE.md) and [the roadmap](docs/ROADMAP.md). The original Kogaion ledger and Claude Code research tools are included under the [upstream MIT license](LICENSE).
 
 ## Repository layout
 
@@ -16,7 +16,7 @@ The [Analysis I and II pilot](formalizations/analysis/PILOT.md) pairs the German
 | `tests/` | Offline regression tests for the lab workflow |
 | `docs/` | Research specification and Mitty policy |
 
-Run from a checkout with `python3 -m mitty`. To install the `mitty` command, run `python3 -m pip install -e .` in a virtual environment. Run the tests from the repository root with `python3 -m unittest discover -s tests`.
+Run from a checkout with `python3 -m mitty`. To install the `mitty` command, run `python3 -m pip install -e .` in a virtual environment. Run the full suite from the repository root with `python3 -m pytest tests -q`. Provide the pinned Mathlib packages to include its integration test.
 
 ## Current prototype CLI
 

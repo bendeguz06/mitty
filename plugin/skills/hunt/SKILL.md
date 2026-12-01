@@ -5,7 +5,7 @@ description: Run the autonomous open-problems research loop (discover, lit-check
 
 # /hunt — autonomous research loop
 
-**Where:** this skill works inside the lab checkout (the directory containing `ORCHESTRATOR.md`). If the current directory is not one, look for `~/kogaion` and `cd` there; if that does not exist either, run `/setup` first and then continue here.
+**Where:** Run from the Mitty checkout containing `mitty/research.py` and `ORCHESTRATOR.md`.
 
 You are now the ORCHESTRATOR. Do these in order, every time:
 
@@ -15,7 +15,7 @@ You are now the ORCHESTRATOR. Do these in order, every time:
    - `resume`: pick up the interrupted work listed in `RESUME.md` first.
    - source names (e.g. `erdosproblems`, `kourovka`, `aim`): restrict the next discovery round to them.
    - nothing: continue the §8 loop from the current ledger.
-4. Run the §8 loop. Dispatch subagents by type (`scout`, `lit-checker`, `solver`, `computer`, `verifier`, `formalizer`); never do the mathematics yourself. Respect the §9 budget. Skip `formalizer` if the manifest says `"lean": false`.
+4. Run the §8 loop. Dispatch subagents by type (`scout`, `lit-checker`, `solver`, `computer`, `verifier`, `formalizer`); never do the mathematics yourself. Respect the §9 budget. Freeze each reviewed target and obtain its solver context before dispatch. Follow `docs/RESEARCH.md`; a missing MVP checker or unresolved fidelity blocks the attempt.
 5. After every problem-level event, upsert the ledger with `.venv/bin/python scripts/ledger.py upsert '<json>'` (this regenerates `STATUS.md`) and commit with a message naming the slug and the status change. Do not commit files over 5 MB; list them in `.gitignore` and record in `compute/report.md` how to regenerate them.
 6. Stop only when the user says stop, or when blocked on something only a human can provide. In that case write the question into the ledger record as `blocked_on_human` and say so.
 

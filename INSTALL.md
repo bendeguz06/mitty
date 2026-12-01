@@ -1,15 +1,4 @@
-# Installing kogaion with a coding agent
-
-This file is written for an AI coding agent (Claude Code today; others later).
-A human can follow it too. If you are the agent: do the steps in order, run
-the verification at the end, and report exactly what is and is not installed.
-Do not skip a step silently; if one fails, say which and why.
-
-## 0. Where
-
-Default install directory: `~/kogaion`. If the user named another directory,
-use that. If it already contains a `.git`, update it (`git pull --ff-only`)
-instead of cloning.
+# Installing Mitty from this checkout
 
 ## 1. Prerequisites (check, then install what is missing)
 
@@ -22,17 +11,9 @@ instead of cloning.
 
 Ask before running anything with `sudo`.
 
-## 2. Get the lab
+## 2. Prepare the research checker
 
-Clone only what the lab needs (excluding CI):
-
-```bash
-git clone --filter=blob:none --sparse https://github.com/TRBF/kogaion ~/kogaion
-cd ~/kogaion
-git sparse-checkout set .claude plugin scripts tests tools lean problems discovery docs
-```
-
-A plain `git clone https://github.com/TRBF/kogaion` also works and checks out everything.
+Start in the Mitty checkout containing `mitty/research.py`. Install elan if needed, then run `elan toolchain install leanprover/lean4:v4.24.0`. Use [the research instructions](docs/RESEARCH.md) to prepare Mathlib or run the offline demo. The checkout already supplies the Claude Code skills.
 
 ## 3. Build the tools
 
@@ -73,7 +54,7 @@ all tests pass.
 ## 5. Tell the user how to start
 
 ```
-cd ~/kogaion
+cd <mitty-checkout>
 claude            # or your coding agent, started inside the folder
 /hunt                                  # find and attack open problems on its own
 /attack "<a conjecture, URL, or arXiv id>"   # bring one problem

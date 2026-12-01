@@ -10,12 +10,14 @@ from pathlib import Path
 from .lab import create_lab
 from .providers import PROVIDERS
 from .runner import run
+from . import research_cli
 
 
 def dispatch():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lab", type=Path, default=Path("mitty.lab"), help="local lab database")
     commands = parser.add_subparsers(dest="command", required=True)
+    research_cli.configure(commands)
     commands.add_parser("init").add_argument("sheet", type=Path)
     add = commands.add_parser("add-agent")
     add.add_argument("name")
@@ -28,6 +30,8 @@ def dispatch():
     results = commands.add_parser("results")
     results.add_argument("run_id")
     args = parser.parse_args()
+    if args.command == "research":
+        return research_cli.run(args)
     if args.command == "init":
         return create_lab(args.lab, args.sheet)
     with closing(sqlite3.connect(args.lab.resolve().as_uri() + "?mode=rw", uri=True)) as db:

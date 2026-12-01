@@ -1,6 +1,6 @@
-# kogaion installer for Windows. Runs the lab inside WSL2 (Ubuntu), which is where the
+# Mitty installer for Windows. Runs the lab inside WSL2 (Ubuntu), which is where the
 # solvers, Lean and GAP build. Run in PowerShell:
-#   irm https://raw.githubusercontent.com/TRBF/kogaion/main/install.ps1 | iex
+#   .\install.ps1
 # Re-run after a reboot if WSL had to be installed first.
 $ErrorActionPreference = "Stop"
 
@@ -21,12 +21,12 @@ if (-not $distros) {
   exit 0
 }
 
-Say "Installing kogaion inside WSL ($($distros[0]))"
-& wsl.exe -e bash -lc "curl -fsSL https://raw.githubusercontent.com/TRBF/kogaion/main/install.sh | bash"
+Say "Installing Mitty inside WSL ($($distros[0]))"
+& wsl.exe --cd "$PSScriptRoot" --exec bash ./install.sh
 if ($LASTEXITCODE -ne 0) { Say "The Linux installer reported an error (see above)."; exit $LASTEXITCODE }
 
 Say "Done. To use the lab:"
 Write-Host "  wsl                         # open the Linux shell"
-Write-Host "  cd ~/kogaion"
+Write-Host "  cd ~/mitty"
 Write-Host "  claude                      # then /hunt, or /attack ""<your conjecture>"""
 Write-Host "  (no claude yet?  npm install -g @anthropic-ai/claude-code   inside WSL)"

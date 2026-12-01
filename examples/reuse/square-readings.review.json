@@ -1,0 +1,9 @@
+{
+  "fingerprint": "0612f86f42261532b454d583783daf6bca18886e5c0c6bc4c32c57fa027cda40",
+  "reviewer": "Mitty demonstration fixture (Codex)",
+  "decision": "approved",
+  "domains": "All inputs and both correction values are natural numbers.",
+  "quantifiers": "Universal over a, b, u and v.",
+  "assumptions": "The implications explicitly bind all hypotheses. No external assumptions.",
+  "conclusion": "Equal corrected squares imply equality of the original natural inputs."
+}

@@ -1,0 +1,318 @@
+{
+  "parent": {
+    "formalization": "elaborated and frozen",
+    "review": {
+      "fingerprint": "0612f86f42261532b454d583783daf6bca18886e5c0c6bc4c32c57fa027cda40",
+      "reviewer": "Mitty demonstration fixture (Codex)",
+      "decision": "approved",
+      "domains": "All inputs and both correction values are natural numbers.",
+      "quantifiers": "Universal over a, b, u and v.",
+      "assumptions": "The implications explicitly bind all hypotheses. No external assumptions.",
+      "conclusion": "Equal corrected squares imply equality of the original natural inputs."
+    },
+    "target": {
+      "id": "square-readings",
+      "problem": "square-readings",
+      "revision": 1,
+      "original": "For two natural inputs, equal squared readings after the same two additive corrections imply equal inputs.",
+      "literature": [
+        "Mitty synthetic regression fixture. Related arithmetic rule: Nat.add_right_cancel (Lean Init)."
+      ],
+      "statement": "∀ a b u v : Nat, (a*a + u) + v = (b*b + u) + v → a = b",
+      "imports": [
+        "Init"
+      ],
+      "assumptions": []
+    },
+    "fingerprint": "0612f86f42261532b454d583783daf6bca18886e5c0c6bc4c32c57fa027cda40",
+    "status": "unsolved",
+    "evidence": null
+  },
+  "intermediate": {
+    "formalization": "elaborated and frozen",
+    "review": {
+      "fingerprint": "5301307e5e5264e644ad15e3328b69d53cdf198ea8e4bc5b0861b6e72db5172f",
+      "reviewer": "Mitty demonstration fixture (Codex)",
+      "decision": "approved",
+      "domains": "Both readings and corrections are natural numbers.",
+      "quantifiers": "Universal over both readings and both corrections.",
+      "assumptions": "The implications explicitly bind all hypotheses. No external assumptions.",
+      "conclusion": "An equality after both corrections yields equality before them."
+    },
+    "target": {
+      "id": "cancel-corrections",
+      "problem": "square-readings",
+      "revision": 1,
+      "original": "Remove two shared trailing additions from an equality of natural numbers.",
+      "literature": [
+        "Mitty synthetic regression fixture. Related arithmetic rule: Nat.add_right_cancel (Lean Init)."
+      ],
+      "statement": "∀ a b u v : Nat, (a + u) + v = (b + u) + v → a = b",
+      "imports": [
+        "Init"
+      ],
+      "assumptions": []
+    },
+    "fingerprint": "5301307e5e5264e644ad15e3328b69d53cdf198ea8e4bc5b0861b6e72db5172f",
+    "status": "verified",
+    "evidence": {
+      "axioms": [
+        "propext"
+      ],
+      "dependencies": [
+        "Add",
+        "Add.add",
+        "Add.mk",
+        "Eq",
+        "Eq.mp",
+        "Eq.mpr",
+        "Eq.ndrec",
+        "Eq.propIntro",
+        "Eq.rec",
+        "Eq.refl",
+        "Eq.symm",
+        "Eq.trans",
+        "HAdd",
+        "HAdd.hAdd",
+        "HAdd.mk",
+        "Iff",
+        "Iff.intro",
+        "Nat",
+        "Nat.add",
+        "Nat.add.match_1",
+        "Nat.add_comm",
+        "Nat.add_left_cancel",
+        "Nat.add_right_cancel",
+        "Nat.below",
+        "Nat.brecOn",
+        "Nat.casesOn",
+        "Nat.noConfusion",
+        "Nat.noConfusionType",
+        "Nat.rec",
+        "Nat.recAux",
+        "Nat.succ",
+        "Nat.succ.inj",
+        "Nat.succ.injEq",
+        "Nat.succ_add",
+        "Nat.zero",
+        "Nat.zero_add",
+        "OfNat",
+        "OfNat.mk",
+        "OfNat.ofNat",
+        "PProd",
+        "PProd.mk",
+        "PUnit",
+        "PUnit.unit",
+        "Target_5301307e5e5264e644ad15e3328b69d53cdf198ea8e4bc5b0861b6e72db5172f.goal",
+        "True",
+        "True.intro",
+        "Unit",
+        "Unit.unit",
+        "_private.Init.Data.Nat.Basic.0.Nat.add_comm.match_1_1",
+        "_private.Init.Data.Nat.Basic.0.Nat.succ_add.match_1_1",
+        "_private.Init.Data.Nat.Basic.0.Nat.zero_add.match_1_1",
+        "congr",
+        "congrArg",
+        "id",
+        "iff_of_true",
+        "iff_true_intro",
+        "imp_self",
+        "imp_self._simp_1",
+        "implies_congr",
+        "instAddNat",
+        "instHAdd",
+        "instOfNatNat",
+        "of_eq_true",
+        "outParam",
+        "propext",
+        "rfl",
+        "trivial"
+      ],
+      "direct": [
+        "Eq",
+        "HAdd.hAdd",
+        "Nat",
+        "Nat.add_right_cancel",
+        "instAddNat",
+        "instHAdd"
+      ],
+      "fingerprint": "5301307e5e5264e644ad15e3328b69d53cdf198ea8e4bc5b0861b6e72db5172f",
+      "name": "Mitty_5301307e5e5264e644ad15e3328b69d53cdf198ea8e4bc5b0861b6e72db5172f.result",
+      "module": "Mitty_5301307e5e5264e644ad15e3328b69d53cdf198ea8e4bc5b0861b6e72db5172f",
+      "source": "Mitty",
+      "problem": "square-readings",
+      "target": "cancel-corrections",
+      "revision": 1,
+      "environment": {
+        "toolchain": "leanprover/lean4:v4.24.0",
+        "manifest_sha256": "b8815989717f43939e3d7cfb3199f95ba980641fa1ceec1475a3b17b92ee4157",
+        "axioms_allowed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "status": "verified locally",
+      "statement_hash": "dad80c538c820096bb5b87ab7b3e5906f38229f113a6ee2b2eca09fa546a90c9",
+      "offer": "dd03e486971a37eeae8d398967cf50e1f37175f374ff252e65770e006fbc70ec",
+      "offered": [],
+      "used_offers": [],
+      "used_premises": []
+    }
+  },
+  "independent_problem": {
+    "formalization": "elaborated and frozen",
+    "review": {
+      "fingerprint": "d5f61076aa5966d1307e0f86821c060cf2e15f6816469d97ac9b7838a93f56ca",
+      "reviewer": "Mitty demonstration fixture (Codex)",
+      "decision": "approved",
+      "domains": "Packets are lists of byte counts represented by naturals. Only list length matters.",
+      "quantifiers": "For all two lists, regardless of contents.",
+      "assumptions": "The implications explicitly bind all hypotheses. No external assumptions.",
+      "conclusion": "Equality of framed lengths and zero first length imply zero second length."
+    },
+    "target": {
+      "id": "empty-payload",
+      "problem": "empty-payload",
+      "revision": 1,
+      "original": "Two packets add four header bytes and seven trailer bytes. If their framed lengths agree and the first payload is empty, the second has length zero.",
+      "literature": [
+        "Mitty synthetic regression fixture. Related arithmetic rule: Nat.add_right_cancel (Lean Init)."
+      ],
+      "statement": "∀ a b : List Nat, (a.length + 4) + 7 = (b.length + 4) + 7 → a.length = 0 → b.length = 0",
+      "imports": [
+        "Init"
+      ],
+      "assumptions": []
+    },
+    "fingerprint": "d5f61076aa5966d1307e0f86821c060cf2e15f6816469d97ac9b7838a93f56ca",
+    "status": "verified",
+    "evidence": {
+      "axioms": [
+        "propext"
+      ],
+      "dependencies": [
+        "Add",
+        "Add.add",
+        "Add.mk",
+        "Eq",
+        "Eq.mp",
+        "Eq.mpr",
+        "Eq.ndrec",
+        "Eq.propIntro",
+        "Eq.rec",
+        "Eq.refl",
+        "Eq.symm",
+        "Eq.trans",
+        "HAdd",
+        "HAdd.hAdd",
+        "HAdd.mk",
+        "Iff",
+        "Iff.intro",
+        "List",
+        "List.below",
+        "List.brecOn",
+        "List.casesOn",
+        "List.cons",
+        "List.length",
+        "List.length.match_1",
+        "List.nil",
+        "List.rec",
+        "Mitty_5301307e5e5264e644ad15e3328b69d53cdf198ea8e4bc5b0861b6e72db5172f.result",
+        "Nat",
+        "Nat.add",
+        "Nat.add.match_1",
+        "Nat.add_comm",
+        "Nat.add_left_cancel",
+        "Nat.add_right_cancel",
+        "Nat.below",
+        "Nat.brecOn",
+        "Nat.casesOn",
+        "Nat.noConfusion",
+        "Nat.noConfusionType",
+        "Nat.rec",
+        "Nat.recAux",
+        "Nat.succ",
+        "Nat.succ.inj",
+        "Nat.succ.injEq",
+        "Nat.succ_add",
+        "Nat.zero",
+        "Nat.zero_add",
+        "OfNat",
+        "OfNat.mk",
+        "OfNat.ofNat",
+        "PProd",
+        "PProd.mk",
+        "PUnit",
+        "PUnit.unit",
+        "Target_5301307e5e5264e644ad15e3328b69d53cdf198ea8e4bc5b0861b6e72db5172f.goal",
+        "Target_d5f61076aa5966d1307e0f86821c060cf2e15f6816469d97ac9b7838a93f56ca.goal",
+        "True",
+        "True.intro",
+        "Unit",
+        "Unit.unit",
+        "_private.Init.Data.Nat.Basic.0.Nat.add_comm.match_1_1",
+        "_private.Init.Data.Nat.Basic.0.Nat.succ_add.match_1_1",
+        "_private.Init.Data.Nat.Basic.0.Nat.zero_add.match_1_1",
+        "congr",
+        "congrArg",
+        "id",
+        "iff_of_true",
+        "iff_true_intro",
+        "imp_self",
+        "imp_self._simp_1",
+        "implies_congr",
+        "instAddNat",
+        "instHAdd",
+        "instOfNatNat",
+        "of_eq_true",
+        "outParam",
+        "propext",
+        "rfl",
+        "trivial"
+      ],
+      "direct": [
+        "Eq",
+        "Eq.symm",
+        "Eq.trans",
+        "HAdd.hAdd",
+        "List",
+        "List.length",
+        "Mitty_5301307e5e5264e644ad15e3328b69d53cdf198ea8e4bc5b0861b6e72db5172f.result",
+        "Nat",
+        "OfNat.ofNat",
+        "instAddNat",
+        "instHAdd",
+        "instOfNatNat"
+      ],
+      "fingerprint": "d5f61076aa5966d1307e0f86821c060cf2e15f6816469d97ac9b7838a93f56ca",
+      "name": "Mitty_d5f61076aa5966d1307e0f86821c060cf2e15f6816469d97ac9b7838a93f56ca.result",
+      "module": "Mitty_d5f61076aa5966d1307e0f86821c060cf2e15f6816469d97ac9b7838a93f56ca",
+      "source": "Mitty",
+      "problem": "empty-payload",
+      "target": "empty-payload",
+      "revision": 1,
+      "environment": {
+        "toolchain": "leanprover/lean4:v4.24.0",
+        "manifest_sha256": "b8815989717f43939e3d7cfb3199f95ba980641fa1ceec1475a3b17b92ee4157",
+        "axioms_allowed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "status": "verified locally",
+      "statement_hash": "fe1a0223cd6c1ea4835ef5646a1b58d92ff3911640eabdf86992b13d80031873",
+      "offer": "a2664d3ae0c22a963a789c8ae1318c760896de30c49498560467aedcab4230b5",
+      "offered": [
+        "Mitty_5301307e5e5264e644ad15e3328b69d53cdf198ea8e4bc5b0861b6e72db5172f.result"
+      ],
+      "used_offers": [
+        "Mitty_5301307e5e5264e644ad15e3328b69d53cdf198ea8e4bc5b0861b6e72db5172f.result"
+      ],
+      "used_premises": [
+        "5301307e5e5264e644ad15e3328b69d53cdf198ea8e4bc5b0861b6e72db5172f"
+      ]
+    }
+  }
+}
