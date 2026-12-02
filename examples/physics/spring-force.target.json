@@ -1,0 +1,10 @@
+{
+  "id": "spring-force",
+  "problem": "spring-force",
+  "revision": 1,
+  "original": "In the one-dimensional ideal harmonic oscillator, show that the restoring force at displacement x is the negative spring constant times x.",
+  "literature": ["PhysLean.ClassicalMechanics.HarmonicOscillator.Basic, section E.1"],
+  "statement": "∀ (S : ClassicalMechanics.HarmonicOscillator) (x : Space 1), S.force x = -S.k • x",
+  "imports": ["PhysLean.ClassicalMechanics.HarmonicOscillator.Basic"],
+  "assumptions": []
+}

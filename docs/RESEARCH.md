@@ -1,9 +1,9 @@
 # Running a verified research session
 
-From the root of this branch, use Python 3.10+ and elan with `lean` on PATH. The research commands and demo use Python's standard library. The inherited Kogaion compute environment additionally expects Python 3.12+.
+From the root of this checkout, use Python 3.10+ and elan with `lean` on PATH. The research commands and demo use Python's standard library. The inherited Kogaion compute environment additionally expects Python 3.12+.
 
 ```sh
-elan toolchain install leanprover/lean4:v4.24.0
+elan toolchain install "$(cat lean-toolchain)"
 python3 scripts/demo_reuse.py .mitty/demo
 ```
 
@@ -32,11 +32,11 @@ python3 -m mitty research export FINGERPRINT problems/SLUG/lean
 
 The default store is `.mitty/research.sqlite3` relative to the checkout. Use `research --store PATH` for a separate experiment. Back up this database to preserve all reviews, versions and retrieval receipts. The first accepted proof for each frozen record is authoritative. Identical retries reuse it. A transaction rechecks the active revision before publication. State written by a verifier and its local database are trusted local artifacts.
 
-## Pinned Mathlib
+## Pinned libraries
 
-From `formalizations/analysis`, run `lake exe cache get Mathlib.Data.Nat.Basic` to prepare that module, or build the imports needed by your target. From the repository root the CLI finds that project's package directory automatically. Set `MITTY_PACKAGES` to an existing matching Lake packages directory to reuse a build. It checks each Git revision against the bundled copy of the pilot manifest before using its compiled files. Use trusted compiler binaries, built packages and reviewed imports. Solver submissions only supply a bounded proof script. The MVP does not isolate hostile local processes with write access to the machine.
+Follow the [environment setup](COMPATIBILITY.md) to build the modules for a target. The research CLI searches the actual import closure for Mathlib and PhysLean theorems, checks allowed axioms, and returns each hit's source library and pinned revision. Use the [spring-force example](../README.md#verify-a-physics-result) to reproduce a physics proof. Local declarations are ranked together with imported hits. The context limit is 1–16 results.
 
-Retrieval ranks local records by statement and shared tokens. It also searches theorem names in the imported Mathlib environment, checks their axiom closures and returns their types and import information. The limit is 1–16 results. A search result alone cannot mark a target solved. The current proof format supports introductions, named term applications using `exact` and `apply`, constructors, assumption, reflexivity and decidable goals. Arbitrary tactic programs, embeddings, external publication, physics environments and alternative solver backends remain deferred.
+The current proof format supports introductions, named term applications using `exact` and `apply`, constructors, assumption, reflexivity and decidable goals. Arbitrary tactic programs, embeddings, external publication and alternative solver backends remain deferred.
 
 ## MVP verification record
 

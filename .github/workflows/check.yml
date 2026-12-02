@@ -23,9 +23,13 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
-      - name: Prepare Mathlib search fixture
-        working-directory: formalizations/analysis
-        run: lake exe cache get Mathlib.Data.Nat.Basic
+      - name: Build pinned math and physics fixtures
+        working-directory: mitty/environment
+        run: |
+          lake exe cache get
+          lake build PhysLean.ClassicalMechanics.HarmonicOscillator.Basic
+      - name: Check Lean compatibility
+        run: python -m mitty research doctor
       - name: Ledger lint
         run: python scripts/lint_ledger.py
       - name: Tests

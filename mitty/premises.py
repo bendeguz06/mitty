@@ -12,7 +12,7 @@ def tokens(text):
     return set(re.findall(r"[a-z0-9]+|[=≤≥<>+*∧∨→]", text.lower()))
 
 
-def mathlib(record, query, limit):
+def imported_theorems(record, query, limit):
     paths = paths_for(record["imports"])
     if not paths:
         return []
@@ -28,7 +28,7 @@ run_cmd liftTermElabM do
     unless (getOriginalConstKind? env name matches some .thm) do continue
     let some idx := env.getModuleIdxFor? name | continue
     let mod := env.allImportedModuleNames[idx.toNat]!
-    unless mod.getRoot == `Mathlib do continue
+    unless [`Mathlib, `PhysLean].contains mod.getRoot do continue
     let label := name.toString.toLower
     let score := (words.filter fun w => (label.splitOn w).length > 1).length
     if score > 0 then hits := hits.push (score, name, mod)
@@ -48,10 +48,12 @@ run_cmd liftTermElabM do
 """.replace("WORDS", json.dumps(words)).replace("LIMIT", str(limit))
     with tempfile.TemporaryDirectory() as tmp:
         results = json.loads(kernel.lean(Path(tmp), "Search", source, paths))
-    revision = next(p["rev"] for p in json.loads(kernel.LOCK.read_text())["packages"] if p["name"] == "mathlib")
+    pins = kernel.pinned_packages()
     for hit in results:
-        hit.update(source="Mathlib", revision=revision, status="pinned imported theorem",
-                   environment=kernel.environment())
+        physics = hit["module"].split(".")[0] == "PhysLean"
+        hit.update(source="Physlib" if physics else "Mathlib",
+                   revision=pins["PhysLean" if physics else "mathlib"],
+                   status="pinned imported theorem", environment=kernel.environment(record["imports"]))
     return results
 
 
@@ -67,6 +69,8 @@ def context(db, target, fingerprint, query="", limit=8):
         if row["fingerprint"] == fp:
             continue
         other = json.loads(row["record"])
+        if kernel.physics_imports(other["imports"]) and not kernel.physics_imports(record["imports"]):
+            continue
         statement = proposition(other)
         score = len(terms & tokens(statement + " " + other["original"]))
         if score:
@@ -74,7 +78,7 @@ def context(db, target, fingerprint, query="", limit=8):
                           "statement": statement, "problem": other["problem"], "source": "Mitty",
                           "score": score, "status": "verified locally"})
     # Give an exact statement match priority; break equal scores deterministically.
-    results = local + mathlib(record, query or goal, limit)
+    results = local + imported_theorems(record, query or goal, limit)
     normalized = " ".join(goal.split())
     results.sort(key=lambda r: (" ".join(r["statement"].split()) != normalized, -r["score"], r["name"]))
     offered = results[:limit]

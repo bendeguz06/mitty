@@ -4,7 +4,7 @@ import re
 import subprocess
 from pathlib import Path
 
-TOOLCHAIN = Path(__file__).with_name("lean-toolchain").read_text().strip()
+TOOLCHAIN = (Path(__file__).with_name("environment") / "lean-toolchain").read_text().strip()
 PROMPT = """
 When proposing logical steps, append one fenced mitty-trace JSON object per goal,
 using this example format:

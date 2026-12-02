@@ -66,7 +66,7 @@ def agent_response(agent, sheet, previous, on_text=None):
     key = os.environ.get(key_name)
     if not key:
         raise ValueError(f"Set {key_name} to run this agent.")
-    system = system_prompt(agent["role"])
+    system = system_prompt(agent["role"], sheet.get("profile", "auto"))
     context = json.dumps({"sheet": sheet, "previous_agents": previous}, ensure_ascii=False)
     messages = [{"role": "user", "content": context}]
     payload = {"model": agent["model"], "messages": messages}

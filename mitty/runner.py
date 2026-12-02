@@ -8,12 +8,13 @@ from .lean import inspect_traces
 from .providers import agent_response
 
 
-def run(db, policy="checkpoint", emit=None):
+def run(db, policy="checkpoint", emit=None, profile="auto"):
     db.execute("CREATE TABLE IF NOT EXISTS traces(run TEXT, agent INTEGER, policy TEXT, records TEXT, PRIMARY KEY(run,agent))")
     agents = db.execute("SELECT * FROM agents ORDER BY id").fetchall()
     if not agents:
         raise ValueError("Add at least one agent before running the lab.")
     sheet = dict(db.execute("SELECT * FROM sheet").fetchone())
+    sheet["profile"] = profile
     previous = []
     run_id = uuid.uuid4().hex
     print(f"Run {run_id}", flush=True)

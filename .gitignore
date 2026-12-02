@@ -53,3 +53,5 @@ problems/kamatchi-arumugam-distance-antimagic/compute/n10/*.txt.xz
 problems/kamatchi-arumugam-distance-antimagic/compute/trees/*.txt.xz
 
 .mitty/
+
+/mitty/environment/.lake/

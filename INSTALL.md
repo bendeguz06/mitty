@@ -13,7 +13,7 @@ Ask before running anything with `sudo`.
 
 ## 2. Prepare the research checker
 
-Start in the Mitty checkout containing `mitty/research.py`. Install elan if needed, then run `elan toolchain install leanprover/lean4:v4.24.0`. Use [the research instructions](docs/RESEARCH.md) to prepare Mathlib or run the offline demo. The checkout already supplies the Claude Code skills.
+Start in the Mitty checkout containing `mitty/research.py`. Install elan if needed, then run `elan toolchain install "$(cat lean-toolchain)"`. Use [the research instructions](docs/RESEARCH.md) to prepare Mathlib and the physics library or run the offline demo. The checkout already supplies the Claude Code skills.
 
 ## 3. Build the tools
 
@@ -37,7 +37,7 @@ Platform notes:
   Linux steps inside it; everything builds there.
 
 Optional tiers, only if the user wants them (they are large and slow):
-- `./setup.sh --lean` — Lean 4 + Mathlib (~8 GB). Needed for machine-checked proofs.
+- `./setup.sh --lean` — Build the historical Kogaion Lean project under `lean/OpenProblems` (~8 GB). The Mitty research checker uses the environment in section 2.
 - `./setup.sh --gap` — GAP 4.16 (~1.7 GB). Needed for group-theory computations.
 
 ## 4. Verify

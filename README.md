@@ -1,51 +1,67 @@
 # Mitty
 
-Mitty runs Lean-first research from the command line and Claude Code. Start with [the verified research workflow](docs/RESEARCH.md), [the architecture](docs/ARCHITECTURE.md) and [the roadmap](docs/ROADMAP.md). The original Kogaion ledger and Claude Code research tools are included under the [upstream MIT license](LICENSE).
+Mitty is a research project on logic-first AI agents for symbolic reasoning. It builds on [Kogaion](https://github.com/TRBF/kogaion) for problem discovery, literature review and adversarial checking. Mitty adds a Lean workflow for mathematical and physical claims. A reviewer checks the translation of the original question, a solver proposes a proof, and Lean checks it against the reviewed statement.
 
-## Repository layout
+## Follow a problem through the system
 
-The [Analysis I and II pilot](formalizations/analysis/PILOT.md) pairs the German script with the checked Lean edition. From a fresh checkout, run `python3 formalizations/analysis/init_lab.py` to create its local Mitty lab.
+| Stage | Where it happens | What it produces |
+| --- | --- | --- |
+| Discover or submit | `/hunt` and `/attack` in Claude Code, `ORCHESTRATOR.md`, `plugin/` | A problem directory with the statement, literature and attempts |
+| Review and freeze | `mitty research fingerprint` and `freeze` | A reviewed Lean target tied to its assumptions, imports and environment |
+| Retrieve and verify | `mitty research context` and `verify` | Ranked local or library premises, a kernel-checked theorem and its axiom and dependency records |
+| Reuse and report | `mitty research export`, `problems/`, `ledger.jsonl` | Replayable Lean source, per-problem evidence and a research history |
 
-| Path | Purpose |
-| --- | --- |
-| `mitty/cli.py` | User commands and the installed `mitty` entry point |
-| `mitty/lab.py`, `mitty/runner.py` | Sheet intake, SQLite labs, agent execution, and run history |
-| `mitty/agents.py`, `mitty/providers.py` | Agent roles and calls to OpenAI, Anthropic, and DeepSeek |
-| `mitty/lean.py` | Certificate parsing and replay with the packaged Lean toolchain pin |
-| `examples/` | A starter problem sheet |
-| `tests/` | Offline regression tests for the lab workflow |
-| `docs/` | Research specification and Mitty policy |
+The Python CLI runs locally. Claude Code provides the discovery and solver workflows. From the root of this checkout, start `claude` and use `/attack "your conjecture"` for one problem or `/hunt` to search for one. The deterministic examples below run without a model account.
 
-Run from a checkout with `python3 -m mitty`. To install the `mitty` command, run `python3 -m pip install -e .` in a virtual environment. Run the full suite from the repository root with `python3 -m pytest tests -q`. Provide the pinned Mathlib packages to include its integration test.
+## Run the first proof
 
-## Current prototype CLI
-
-The prototype exposes the lab controls directly and stores one sheet per lab database. The commands below exercise that implementation. Requires Python 3.10+ and, for text-based PDFs, Poppler's `pdftotext`. Markdown, text, and LaTeX inputs use the Python standard library alone.
+Install Python 3.10+ and [elan](https://github.com/leanprover/elan), then run from the repository root. The inherited Kogaion scientific tools require Python 3.12+.
 
 ```sh
-python3 -m mitty init examples/sheet.md
-python3 -m mitty add-agent Ada --role formalizer --provider openai --model gpt-4.1
-python3 -m mitty add-agent Emmy --role reviewer --provider anthropic --model claude-sonnet-4-6
-python3 -m mitty add-agent Sofia --role retriever --provider deepseek --model deepseek-flash
-python3 -m mitty show
-python3 -m mitty run
-python3 -m mitty results RUN_ID
+elan toolchain install "$(cat lean-toolchain)"
+python3 scripts/demo_reuse.py .mitty/demo
+python3 -m mitty research --store .mitty/demo/research.sqlite3 show empty-payload
 ```
 
-The commands above create `mitty.lab` in the current directory. To use a different sheet, supply `--lab NAME.lab` before each subcommand and pass the sheet path to `init`. Each lab stores a snapshot of the extracted sheet text, its agents, and their run history. Agents run in registration order. Each receives the original sheet and the preceding agents' labeled outputs for that run. Use a built-in role or describe a custom purpose with `--role`.
+The first worker proves a cancellation lemma. The second retrieves it and uses it to prove a statement about packet lengths. The demo writes the proof dependencies to `.mitty/demo/evidence.json` and exports Lean source under `.mitty/demo/lean/`.
 
-Set the API key for each configured provider in the environment before invoking `run`: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `DEEPSEEK_API_KEY`. Choose model IDs available to your account. Only `run` sends the extracted sheet and earlier outputs to the selected providers. It prints a run ID and saves each result with status, elapsed time, and reported token usage. A failed or truncated response is labeled and the remaining agents continue.
+## Verify a physics result
 
-This first implementation produces candidate Lean statements, reviews, and suggested library matches. General sheet-statement elaboration and the equivalent-formulation index are specified in [SPEC.md](docs/SPEC.md) for subsequent implementation. PDF imports use the text layer and require a transcription for essential figures.
+This example asks whether an ideal one-dimensional spring exerts a restoring force proportional to displacement. The reviewed target quantifies over the oscillator model, which supplies positive mass and stiffness. The selected Physlib release calls its modules `PhysLean`.
 
-## Inspecting Lean proof actions
+```sh
+(cd mitty/environment && lake exe cache get && lake build PhysLean.ClassicalMechanics.HarmonicOscillator.Basic)
+python3 -m mitty research doctor
+fp=$(python3 -m mitty research freeze examples/physics/spring-force.target.json examples/physics/spring-force.review.json)
+python3 -m mitty research context spring-force "$fp" --query 'HarmonicOscillator force_eq_linear' --limit 1 > .mitty/spring-context.json
+```
 
-Agents can submit a propositional certificate with named hypotheses, steps, and a goal. The lab checks supported proof applications with the local Lean executable. Install the toolchain named in `lean-toolchain` using elan. Run `python3 -m mitty run --checks checkpoint` to check each complete certificate once, or use `--checks each` to replay after each proposed step. Read the recorded actions with `python3 -m mitty trace RUN_ID`. Each certificate checks a goal supplied by the agent. Full Mathlib or Physlib replay and automatic alignment to the original exercise remain future work. The checker processes certificates after an agent responds; its reports are available to subsequent agents.
+Use `jq` to submit the theorem returned by that search as a one-step proof. The verifier checks the proof, records its actual dependencies and exports the declaration for replay.
 
-[Mitty policy](docs/POLICY.md) defines the evidence required for proof claims and the experiment for reducing token use.
+```sh
+jq '{fingerprint, offer, premises: [], steps: ["exact " + .premises[0].name]}' .mitty/spring-context.json > .mitty/spring-candidate.json
+python3 -m mitty research verify spring-force .mitty/spring-candidate.json
+python3 -m mitty research export "$fp" .mitty/spring-lean
+```
+
+The expected direct dependency is `ClassicalMechanics.HarmonicOscillator.force_eq_linear`. You can supply a different reviewed target and import the modules it needs. See [running a research session](docs/RESEARCH.md) and [upgrading Lean and the libraries together](docs/COMPATIBILITY.md).
+
+## Run a problem sheet with a model
+
+The sheet CLI stores one sheet, its agents and their outputs in a local SQLite lab. Choose a fresh lab path and set `OPENAI_MODEL` to a model available to your account. The `run` command uses `OPENAI_API_KEY`. Markdown, text and LaTeX work directly. Text-based PDFs require Poppler's `pdftotext`.
+
+```sh
+python3 -m mitty --lab exercises.lab init examples/sheet.md
+python3 -m mitty --lab exercises.lab add-agent Ada --role formalizer --provider openai --model "$OPENAI_MODEL"
+python3 -m mitty --lab exercises.lab show
+python3 -m mitty --lab exercises.lab run --profile physlib
+```
+
+The sheet profile guides the agent's drafts. Choose `auto` for per-goal guidance, `mathlib` for mathematical reasoning or `physlib` for physical models and assumptions. Research verification uses the imports in the reviewed target. Use `results RUN_ID` to read a sheet run and `trace RUN_ID` to inspect its propositional proof checks.
 
 ## Historical research scoreboard
 
+The entries below come from the inherited Kogaion ledger. Each problem directory contains the evidence for its recorded status. Kogaion's code and research tooling are distributed under the [MIT license](LICENSE).
 <!-- scoreboard:start -->
 | status | problem | result | verification |
 |---|---|---|---|

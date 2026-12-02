@@ -2,7 +2,7 @@
 
 ## Repository audit
 
-Local Mitty main at `ebb561bbd0e4ef9219eee357bd5bb76c0293eec8` contains the packaged sheet CLI, provider adapters, SQLite labs, propositional replay and the Analysis I/II pilot. The original working tree was clean, with a local ignored lab and built Lake packages. Kogaion main at `1aef944feed4cf1f056a7b468548df8db5decaaf` has a separate root. The implementation branch joins both histories and carries Kogaion's MIT license and research attribution. The configured user's Git remote returned the same Mitty HEAD over SSH. An authenticated Git read of `bendeguz06/kogaion` returned repository not found. The GitHub fork relationship has not been established.
+Commit `f1f5313` joins the independent Mitty history at `ebb561b` to Kogaion at `1aef944`. This repository carries Kogaion’s MIT license, attribution and historical evidence. The research CLI, verifier and physics environment are maintained on Mitty’s main branch.
 
 | Component | Decision and ownership |
 | --- | --- |
@@ -10,7 +10,7 @@ Local Mitty main at `ebb561bbd0e4ef9219eee357bd5bb76c0293eec8` contains the pack
 | `ORCHESTRATOR.md`, `scripts/new_problem.py`, `scripts/ledger.py` | Keep intake, priority, histories and Markdown status. Require a current frozen target at solver handoff and authoritative proof evidence for new solved claims. |
 | `problems/`, `discovery/`, `ledger.jsonl` | Keep all prior evidence and its original labels. Existing labels predate this gate. |
 | `mitty/lab.py`, `mitty/runner.py`, `mitty/lean.py` | Keep the CLI for draft sheet formalization, review and small certificate traces. The research library accepts results through a separate frozen-target check. |
-| `formalizations/analysis`, `lean/OpenProblems` | Retain both pinned projects. Use the pilot's installed Lean version in the MVP. |
+| `mitty/environment`, `lean/OpenProblems` | Use the shared Mathlib and PhysLean environment for research. Replay inherited Lean projects with their own lockfile. |
 | Local research gate and library | Introduce versioned targets, explicit fidelity decisions, replayable Lean modules, axiom/dependency evidence and bounded premise lookup. |
 | Presentation layer | Retire the server, static assets, site exporter, publishing jobs and obsolete plans. |
 

@@ -161,3 +161,45 @@ def test_ledger_requires_current_whole_problem(tmp_path, monkeypatch):
         assert ledger.load()["toy"]["status"] == "UNVERIFIED"
     finally:
         db.close()
+
+
+def test_physics_retrieval_and_proof(db):
+    packages = Path(os.environ.get("MITTY_PACKAGES", kernel.PROJECT / ".lake/packages"))
+    if not packages.is_dir():
+        pytest.skip("Build the pinned physics environment first")
+    fixture = ROOT / "examples/physics"
+    target = json.loads((fixture / "spring-force.target.json").read_text())
+    approval = json.loads((fixture / "spring-force.review.json").read_text())
+    fp = research.freeze(db, target, approval)
+    ctx = premises.context(db, target["id"], fp, query="HarmonicOscillator force_eq_linear", limit=1)
+    hit, = ctx["premises"]
+    assert hit["source"] == "Physlib" and hit["revision"] == kernel.pinned_packages()["PhysLean"]
+    candidate = dict(fingerprint=fp, offer=ctx["offer"], premises=[], steps=["exact " + hit["name"]])
+    evidence = research.verify(db, target["id"], candidate)
+    assert hit["name"] in evidence["direct"]
+    assert evidence["environment"] == kernel.environment(target["imports"])
+    assert set(evidence["axioms"]) <= kernel.ALLOW_AXIOMS
+
+
+def test_package_revision_drift(tmp_path, monkeypatch):
+    package = tmp_path / "PhysLean"
+    package.mkdir()
+    subprocess.run(["git", "init", "-q", package], check=True)
+    subprocess.run(["git", "-C", package, "-c", "user.name=Fixture", "-c",
+                    "user.email=fixture@example.invalid", "commit", "--allow-empty", "-qm", "fixture"], check=True)
+    monkeypatch.setenv("MITTY_PACKAGES", str(tmp_path))
+    monkeypatch.setattr(kernel, "pinned_packages", lambda: {"PhysLean": "0" * 40})
+    with pytest.raises(ValueError, match="Revision mismatch for PhysLean"):
+        kernel.package_paths(physics=True)
+
+
+def test_physics_toolchain_drift(tmp_path, monkeypatch):
+    package = tmp_path / "PhysLean"
+    package.mkdir()
+    (package / ".git").mkdir()
+    (package / "lean-toolchain").write_text("leanprover/lean4:v4.36.0")
+    monkeypatch.setenv("MITTY_PACKAGES", str(tmp_path))
+    monkeypatch.setattr(kernel, "pinned_packages", lambda: {"PhysLean": "revision"})
+    monkeypatch.setattr(subprocess, "check_output", lambda *args, **kwargs: "revision")
+    with pytest.raises(ValueError, match="PhysLean requires leanprover/lean4:v4.36.0"):
+        kernel.package_paths(physics=True)

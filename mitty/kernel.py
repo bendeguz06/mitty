@@ -8,8 +8,8 @@ from pathlib import Path
 
 from .lean import TOOLCHAIN
 
-PROJECT = Path(__file__).resolve().parents[1] / "formalizations/analysis"
-LOCK = Path(__file__).with_name("research-manifest.json")
+PROJECT = Path(__file__).with_name("environment")
+LOCK = PROJECT / "lake-manifest.json"
 ALLOW_AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
 IDENT = r"[A-Za-z_][A-Za-z0-9_']*"
 QUALIFIED = rf"{IDENT}(?:\.{IDENT})*"
@@ -20,21 +20,51 @@ def digest(value):
                                      separators=(",", ":")).encode()).hexdigest()
 
 
-def environment():
-    return {"toolchain": TOOLCHAIN, "manifest_sha256": hashlib.sha256(LOCK.read_bytes()).hexdigest(),
+def physics_imports(imports):
+    return any(module.split(".")[0] in {"PhysLean", "Physlib"} for module in imports)
+
+
+def pinned_packages(manifest=None):
+    manifest = manifest or LOCK
+    return {p["name"].strip("«»"): p["rev"] for p in json.loads(manifest.read_text())["packages"]}
+
+
+def matching_math_baseline(pins):
+    baseline = json.loads((PROJECT / "mathlib-baseline.json").read_text())
+    if baseline["packages"].items() <= pins.items():
+        return baseline
+    return None
+
+
+def environment(imports=()):
+    # Existing mathematical reviews remain valid when their entire pinned closure matches.
+    baseline = None if physics_imports(imports) else matching_math_baseline(pinned_packages())
+    lock_hash = baseline["manifest_sha256"] if baseline else hashlib.sha256(LOCK.read_bytes()).hexdigest()
+    return {"toolchain": TOOLCHAIN, "manifest_sha256": lock_hash,
             "axioms_allowed": sorted(ALLOW_AXIOMS)}
 
 
-def package_paths():
+def package_paths(physics=False):
     packages = Path(os.environ.get("MITTY_PACKAGES", PROJECT / ".lake/packages")).resolve()
+    pins = pinned_packages()
+    baseline = None if physics else matching_math_baseline(pins)
+    if baseline:
+        pins = baseline["packages"]
     paths = []
-    for package in json.loads(LOCK.read_text())["packages"]:
-        repo = packages / package["name"]
+    for name, revision in pins.items():
+        repo = packages / name
         if not (repo / ".git").exists():
-            raise ValueError(f"Missing pinned package {package['name']}. Build formalizations/analysis first.")
+            raise ValueError(f"Missing pinned package {name}. Prepare mitty/environment with Lake.")
         actual = subprocess.check_output(["git", "-C", repo, "rev-parse", "HEAD"], text=True).strip()
-        if actual != package["rev"]:
-            raise ValueError(f"Revision mismatch for {package['name']}")
+        if actual != revision:
+            raise ValueError(f"Revision mismatch for {name}: expected {revision}, found {actual}")
+        if name in {"mathlib", "PhysLean"}:
+            required = (repo / "lean-toolchain").read_text().strip()
+            if required != TOOLCHAIN:
+                raise ValueError(f"{name} requires {required}, but Mitty is pinned to {TOOLCHAIN}")
+            for dep, rev in pinned_packages(repo / "lake-manifest.json").items():
+                if pins.get(dep) != rev:
+                    raise ValueError(f"{name} requires {dep} at {rev}; resolve the Lean environment together")
         paths.append(repo / ".lake/build/lib/lean")
     return paths
 

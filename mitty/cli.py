@@ -25,7 +25,9 @@ def dispatch():
     add.add_argument("--model", required=True)
     add.add_argument("--role", required=True, help="formalizer, reviewer, retriever, or a custom purpose")
     commands.add_parser("show")
-    commands.add_parser("run").add_argument("--checks", choices=["checkpoint", "each"], default="checkpoint")
+    run_command = commands.add_parser("run")
+    run_command.add_argument("--profile", choices=["auto", "mathlib", "physlib"], default="auto")
+    run_command.add_argument("--checks", choices=["checkpoint", "each"], default="checkpoint")
     commands.add_parser("trace").add_argument("run_id")
     results = commands.add_parser("results")
     results.add_argument("run_id")
@@ -44,7 +46,7 @@ def dispatch():
                 db.execute("INSERT INTO agents(name,provider,model,role) VALUES (?,?,?,?)", fields)
             print(f"Added {args.name} to {args.lab}")
         elif args.command == "run":
-            return run(db, args.checks)
+            return run(db, args.checks, profile=args.profile)
         elif args.command == "trace":
             if not db.execute("SELECT 1 FROM sqlite_master WHERE name='traces'").fetchone():
                 raise ValueError("No traces recorded yet.")

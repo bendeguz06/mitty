@@ -1,0 +1,9 @@
+{
+  "fingerprint": "04d3445ec2cea3e71124f0d3a08970f38820742865a240d3b9627f4e690388e6",
+  "decision": "approved",
+  "reviewer": "Mitty regression fixture",
+  "domains": "PhysLean's one-dimensional ideal oscillator and displacement in Space 1.",
+  "quantifiers": "Every oscillator of the model and every displacement.",
+  "assumptions": "The oscillator structure requires positive mass and stiffness. Force is defined from the ideal quadratic potential.",
+  "conclusion": "Vector equality between the model force and displacement scaled by negative stiffness."
+}

@@ -2,16 +2,18 @@
 import argparse
 import json
 import sqlite3
+import subprocess
 from contextlib import closing
 from pathlib import Path
 
-from . import premises, research
+from . import kernel, premises, research
 
 
 def configure(commands):
     p = commands.add_parser("research", help="review targets and verify research proofs")
     p.add_argument("--store", type=Path, default=Path(".mitty/research.sqlite3"))
     sub = p.add_subparsers(dest="action", required=True)
+    sub.add_parser("doctor", help="check pinned Lean, Mathlib and physics dependencies")
     sub.add_parser("fingerprint").add_argument("record", type=Path)
     freeze = sub.add_parser("freeze")
     freeze.add_argument("record", type=Path)
@@ -35,6 +37,11 @@ def read(path):
 
 
 def run(args):
+    if args.action == "doctor":
+        kernel.package_paths(physics=True)
+        compiler = subprocess.check_output(["lean", "+" + kernel.TOOLCHAIN, "--version"], text=True).strip()
+        print(json.dumps({"compiler": compiler, "packages": kernel.pinned_packages()}, indent=2))
+        return
     if args.action == "fingerprint":
         print(research.proposed(read(args.record)))
         return

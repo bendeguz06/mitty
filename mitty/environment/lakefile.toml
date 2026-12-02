@@ -1,0 +1,6 @@
+name = "MittyResearch"
+
+[[require]]
+name = "PhysLean"
+git = "https://github.com/leanprover-community/physlib.git"
+rev = "564c8c5282edae6356fb96be476da685a59251f1"

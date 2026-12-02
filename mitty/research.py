@@ -31,7 +31,8 @@ def proposition(record):
 
 
 def header(imports):
-    return "".join(f"import {module}\n" for module in imports) + "set_option autoImplicit false\n"
+    modules = [re.sub(r"^Physlib(?=\.|$)", "PhysLean", m) for m in imports]
+    return "".join(f"import {module}\n" for module in modules) + "set_option autoImplicit false\n"
 
 
 def proposed(record):
@@ -46,14 +47,14 @@ def proposed(record):
             raise ValueError("Invalid " + key)
     if not record["literature"] or not record["imports"]:
         raise ValueError("Literature provenance and imports are required")
-    if not all(m == "Init" or re.fullmatch(r"Mathlib(?:\.[A-Za-z0-9_]+)*", m) for m in record["imports"]):
-        raise ValueError("Only Init and pinned Mathlib modules are available")
+    if not all(m == "Init" or re.fullmatch(r"(?:Mathlib|PhysLean|Physlib)(?:\.[A-Za-z0-9_]+)*", m) for m in record["imports"]):
+        raise ValueError("Expected Init or a pinned Mathlib or PhysLean module")
     if not all(isinstance(record[k], str) and record[k].strip() for k in ("original", "statement")):
         raise ValueError("The original and formal statements are required")
     if any(len(s.splitlines()) != 1 or '--' in s or '/-' in s or '#' in s or ';' in s
            for s in [record["statement"], *record["assumptions"]]):
         raise ValueError("Expected single-line reviewed Lean expressions")
-    return kernel.digest({"record": record, "environment": kernel.environment()})
+    return kernel.digest({"record": record, "environment": kernel.environment(record["imports"])})
 
 
 def target_module(fp, record):
@@ -68,6 +69,8 @@ def build_target(directory, fp, record):
 
 
 def paths_for(imports):
+    if kernel.physics_imports(imports):
+        return kernel.package_paths(physics=True)
     return kernel.package_paths() if any(i.startswith("Mathlib") for i in imports) else []
 
 
@@ -113,7 +116,7 @@ def _freeze(db, record, review):
         db.execute("DELETE FROM blocked WHERE id=?", (record["id"],))
         db.execute("INSERT INTO targets VALUES (?,?,?,?,?,?)",
                    (record["id"], record["revision"], fp, json.dumps(record), json.dumps(review),
-                    json.dumps(kernel.environment())))
+                    json.dumps(kernel.environment(record["imports"]))))
     return fp
 
 
@@ -196,7 +199,7 @@ def verify(db, target, candidate):
         report = kernel.audit(directory, module, name, paths)
     evidence = {**report, "fingerprint": fp, "name": name, "module": module, "source": "Mitty",
                 "problem": record["problem"], "target": target, "revision": record["revision"],
-                "environment": kernel.environment(), "status": "verified locally",
+                "environment": kernel.environment(record["imports"]), "status": "verified locally",
                 "statement_hash": kernel.digest(" ".join(proposition(record).split())),
                 "offer": candidate["offer"], "offered": [p["name"] for p in offered],
                 "used_offers": [p["name"] for p in offered if p["name"] in report["dependencies"]],
