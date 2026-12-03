@@ -11,9 +11,9 @@ This runs two deterministic workers in separate processes, using Lean's standard
 
 Read `.mitty/demo/evidence.json` or the [checked example](../examples/reuse/verified/evidence.json). Compare the offered premises, direct proof constants and transitive dependencies in B's evidence. Generated Lean files, including the separate frozen proposition modules, are under `.mitty/demo/lean/`. Both workers are individually runnable with `--session A` and `--session B`. The second worker can run after the first process has exited.
 
-## Claude Code workflow
+## Agent workflow
 
-Start `claude` in this checkout. Use `/attack` for one problem or `/hunt` for discovery. Preserve the original statement and literature report under `problems/<slug>/`. The formalizer prepares a target JSON file. See the [packet target](../examples/reuse/empty-payload.target.json) for all fields. The parent target uses the same `id` and `problem`. Give intermediate targets their own ID and the parent's `problem` value.
+For Codex use `python3 -m mitty codex attack 'statement'` or `python3 -m mitty codex hunt` in this checkout. For Claude Code start `claude` here. Use `/attack` for one problem or `/hunt` for discovery. Preserve the original statement and literature report under `problems/<slug>/`. The formalizer prepares a target JSON file. See the [packet target](../examples/reuse/empty-payload.target.json) for all fields. The parent target uses the same `id` and `problem`. Give intermediate targets their own ID and the parent's `problem` value.
 
 1. Choose imports before review. For mathematics use a relevant Mathlib module, such as `Mathlib.Data.Nat.Basic`. `Init` is sufficient for the offline demo. Each explicit assumption is a Lean proposition prepended as an implication. Use binders inside the statement for hypotheses depending on quantified variables.
 2. Compute the proposed fingerprint. A separate reviewer compares the original text, domain, quantifiers, hypotheses and conclusion, and records an approval tied to that exact fingerprint. See the [review example](../examples/reuse/empty-payload.review.json). Record unresolved interpretations as blocked. The kernel checks elaboration and axioms independently of this semantic review.
@@ -36,7 +36,7 @@ The default store is `.mitty/research.sqlite3` relative to the checkout. Use `re
 
 Follow the [environment setup](COMPATIBILITY.md) to build the modules for a target. The research CLI searches the actual import closure for Mathlib and PhysLean theorems, checks allowed axioms, and returns each hit's source library and pinned revision. Use the [spring-force example](../README.md#verify-a-physics-result) to reproduce a physics proof. Local declarations are ranked together with imported hits. The context limit is 1–16 results.
 
-The current proof format supports introductions, named term applications using `exact` and `apply`, constructors, assumption, reflexivity and decidable goals. Arbitrary tactic programs, embeddings, external publication and alternative solver backends remain deferred.
+The current proof format supports introductions, named term applications using `exact` and `apply`, constructors, assumption, reflexivity and decidable goals. Arbitrary tactic programs, embeddings and external publication remain deferred.
 
 ## MVP verification record
 

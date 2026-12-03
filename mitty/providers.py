@@ -5,6 +5,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from .agents import system_prompt
+from .codex import sheet_response
 
 PROVIDERS = {
     "openai": ("OPENAI_API_KEY", "https://api.openai.com/v1/chat/completions"),
@@ -62,12 +63,15 @@ def read_stream(response, provider, on_text):
 
 def agent_response(agent, sheet, previous, on_text=None):
     provider = agent["provider"]
+    system = system_prompt(agent["role"], sheet.get("profile", "auto"))
+    context = json.dumps({"sheet": sheet, "previous_agents": previous}, ensure_ascii=False)
+    if provider == "codex":
+        model = None if agent["model"] == "default" else agent["model"]
+        return sheet_response(system, context, model, on_text)
     key_name, endpoint = PROVIDERS[provider]
     key = os.environ.get(key_name)
     if not key:
         raise ValueError(f"Set {key_name} to run this agent.")
-    system = system_prompt(agent["role"], sheet.get("profile", "auto"))
-    context = json.dumps({"sheet": sheet, "previous_agents": previous}, ensure_ascii=False)
     messages = [{"role": "user", "content": context}]
     payload = {"model": agent["model"], "messages": messages}
     headers = {"Content-Type": "application/json"}

@@ -6,12 +6,20 @@ Mitty is a research project on logic-first AI agents for symbolic reasoning. It 
 
 | Stage | Where it happens | What it produces |
 | --- | --- | --- |
-| Discover or submit | `/hunt` and `/attack` in Claude Code, `ORCHESTRATOR.md`, `plugin/` | A problem directory with the statement, literature and attempts |
+| Discover or submit | `mitty codex hunt` or `attack` or the Claude Code skills, `ORCHESTRATOR.md`, `plugin/` | A problem directory with the statement, literature and attempts |
 | Review and freeze | `mitty research fingerprint` and `freeze` | A reviewed Lean target tied to its assumptions, imports and environment |
 | Retrieve and verify | `mitty research context` and `verify` | Ranked local or library premises, a kernel-checked theorem and its axiom and dependency records |
 | Reuse and report | `mitty research export`, `problems/`, `ledger.jsonl` | Replayable Lean source, per-problem evidence and a research history |
 
-The Python CLI runs locally. Claude Code provides the discovery and solver workflows. From the root of this checkout, start `claude` and use `/attack "your conjecture"` for one problem or `/hunt` to search for one. The deterministic examples below run without a model account.
+Run Codex from the checkout with its usual CLI login. Supply the original statement as an argument or on standard input.
+
+```sh
+codex login status
+python3 -m mitty codex attack - < conjecture.txt
+python3 -m mitty codex hunt resume
+```
+
+Both Codex and Claude Code use the roles in `plugin/agents/` and the research workflow in `ORCHESTRATOR.md`. For Claude Code, start `claude` and use `/attack` or `/hunt`. The deterministic examples below run without a model account. See [CLI options, output and cancellation](docs/RUNNING.md#codex-cli).
 
 ## Run the first proof
 
@@ -48,14 +56,16 @@ The expected direct dependency is `ClassicalMechanics.HarmonicOscillator.force_e
 
 ## Run a problem sheet with a model
 
-The sheet CLI stores one sheet, its agents and their outputs in a local SQLite lab. Choose a fresh lab path and set `OPENAI_MODEL` to a model available to your account. The `run` command uses `OPENAI_API_KEY`. Markdown, text and LaTeX work directly. Text-based PDFs require Poppler's `pdftotext`.
+The sheet CLI stores one sheet, its agents and their outputs in a local SQLite lab. Choose a fresh lab path. The Codex provider uses your CLI login and configured model. Supply `--model NAME` to override it for one agent. Markdown, text and LaTeX work directly. Text-based PDFs require Poppler's `pdftotext`.
 
 ```sh
 python3 -m mitty --lab exercises.lab init examples/sheet.md
-python3 -m mitty --lab exercises.lab add-agent Ada --role formalizer --provider openai --model "$OPENAI_MODEL"
+python3 -m mitty --lab exercises.lab add-agent Ada --role formalizer --provider codex
 python3 -m mitty --lab exercises.lab show
 python3 -m mitty --lab exercises.lab run --profile physlib
 ```
+
+The existing HTTP providers also accept named models, for example `--provider openai --model "$OPENAI_MODEL"` with `OPENAI_API_KEY` set.
 
 The sheet profile guides the agent's drafts. Choose `auto` for per-goal guidance, `mathlib` for mathematical reasoning or `physlib` for physical models and assumptions. Research verification uses the imports in the reviewed target. Use `results RUN_ID` to read a sheet run and `trace RUN_ID` to inspect its propositional proof checks.
 
