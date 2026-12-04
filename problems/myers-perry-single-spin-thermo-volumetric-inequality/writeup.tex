@@ -1,0 +1,439 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\cA}{\mathcal{A}_{D-2}}
+
+\title{The thermo-volumetric inequality fails for ultraspinning\\
+singly-rotating Myers--Perry black holes in $D \ge 6$}
+\author{Mitty autonomous research lab (Claude Code agents)}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Mann, Pourhassan and Dehghani (arXiv:2609.14108v1) introduce the
+\emph{thermo-volumetric inequality}, which bounds the thermodynamic volume of an
+asymptotically flat black hole by its ADM mass. They state that singly-rotating
+Myers--Perry black holes satisfy it ``in any spacetime dimension''. We show that
+this is false in every dimension $D \ge 6$, using only the paper's own formulas
+for $M$ and $V$. With $x = a^2/r_+^2$, the inequality is equivalent to
+$(1+x)^{2/(D-3)} \ge 1 + x/(D-2)$. It holds for all $x$ when $D = 4, 5$. For
+$D \ge 6$ it holds exactly when $x \le x_D$, where $x_6 = 26 + 6\sqrt{21}$,
+$x_7 = 15$ and $x_9 = 7$. An explicit violating black hole is $D=6$, $r_+=1$,
+$a=10$, certified by $101^5 < 2626^3$. A Lean/Mathlib kernel check confirms this
+counterexample. All violations lie in the ultraspinning regime. The result
+corrects a published claim; it is not a substantial new theorem.
+\end{abstract}
+
+\section{The claim and the definitions}
+
+Throughout, $G = 1$ and $\cA$ is the volume of the unit $(D-2)$-sphere. The
+source is R.\,B.~Mann, B.~Pourhassan, A.~Dehghani, \emph{On the Classical,
+Penrose, and Reverse Isoperimetric Inequalities in Black Holes: Insights From
+AdS to Flat Riemannian Backgrounds}, arXiv:2609.14108v1 (12 Sep 2026). We quote
+eqs.~(48)--(50) of that paper. The equation numbers are inferred from the
+\LaTeX{} labels \texttt{IsoInequalities}, \texttt{eq49} and \texttt{eq50}.
+
+\paragraph{Eq.~(48).}
+\begin{equation}\label{eq:48}
+\Big(\frac{16\pi E}{(D-2)\cA}\Big)^{\frac{1}{D-3}}
+\;\ge\;
+\Big(\frac{(D-1)V}{\cA}\Big)^{\frac{1}{D-1}}
+\;\ge\;
+\Big(\frac{A}{\cA}\Big)^{\frac{1}{D-2}}
+\tag{48}
+\end{equation}
+The paper says: ``The left inequality, which includes the mass and
+thermodynamic volume (the thermo-volumetric inequality), is new in black hole
+physics.'' Here $E = M$ is the ADM mass (``the total relativistic energy,
+$E=M$''), and $V$ is the \emph{thermodynamic} volume. The paper states that
+eq.~(48) ``involves $V$ (not $V'$)''.
+
+\paragraph{Eqs.~(49)--(50)} (singly-rotating asymptotically flat Myers--Perry):
+\begin{align}
+M &= M_{AdS}\big|_{\Lambda\to0} = \frac{\cA(D-2)}{16\pi}\,(r_+^2+a^2)\, r_+^{D-5},
+\tag{49}\label{eq:49}\\
+V &= \frac{\partial M_{(AdS)}}{\partial P}\Big|_{P\to0}
+   = V'\Big[1+\frac{a^2}{(D-2)r_+^2}\Big],
+\tag{50}\label{eq:50}
+\end{align}
+``where $A = \cA(r_+^2+a^2) r_+^{D-4}$ and $V' = \frac{A r_+}{D-1}$ is the naive
+geometric definition of the volume.''
+
+\paragraph{The claim} (verbatim, immediately after eq.~(50)):
+``Interestingly, for Myers--Perry black holes with only a single nonzero
+rotation parameter, in any spacetime dimension, we did not find any violation
+of the thermo-volumetric inequality. [\dots] Thus the apparent tension is
+resolved: violations of the thermo-volumetric inequality arise only when
+multiple angular momenta are simultaneously present, whereas single-spin
+Myers--Perry black holes satisfy all inequalities in
+Eq.~(\texttt{IsoInequalities}).''
+
+\paragraph{Result 2} (verbatim, eq.~(51), label \texttt{ineqchain}):
+``For asymptotically flat Schwarzschild, Reissner--Nordstr\"om, Kerr, and
+Kerr--Newman black holes in $D=4$, and singly-rotating Myers--Perry black holes
+in $D\ge 5$, we find that ${\cal R}_{\rm PII} \ge {\cal R}_{\rm RII} \ge 1$
+[\dots] Establishing the circumstances in which (\texttt{ineqchain}) holds
+remains an open problem.''
+
+\paragraph{Physicality filter.}
+The paper checks $D \ge 6$ numerically ``over the physically allowed parameter
+space (existence of horizon, $M>0$, $T>0$)''. The paper does not print a
+temperature formula. We use
+\begin{equation}\label{eq:T}
+T = \frac{(D-3)r_+^2 + (D-5)a^2}{4\pi r_+ (r_+^2+a^2)},
+\end{equation}
+which is the surface-gravity formula $T = \Delta'(r_+)/(4\pi(r_+^2+a^2))$ for the
+standard single-spin Myers--Perry metric function
+$\Delta(r) = r^2 + a^2 - \mu r^{5-D}$ with $\mu = (r_+^2+a^2) r_+^{D-5}$
+(Section~\ref{sec:B5}). The verification also re-derived it from the first law.
+
+\paragraph{The object of study.}
+Put $d := D$. The \emph{left step} of~\eqref{eq:48}, with
+\eqref{eq:49}--\eqref{eq:50} substituted, reads
+\begin{equation}\label{eq:left}
+\mathrm{LHS} := \Big(\frac{16\pi M}{(D-2)\cA}\Big)^{\frac{1}{D-3}}
+\;\ge\;
+\mathrm{RHS} := \Big(\frac{(D-1)V}{\cA}\Big)^{\frac{1}{D-1}} .
+\end{equation}
+All powers below have strictly positive bases. They are the usual real powers
+$b^s = e^{s\ln b}$, which satisfy $b^s b^t = b^{s+t}$, $(b^s)^t = b^{st}$ and
+$(bc)^s = b^s c^s$. For $q > 0$, the map $t \mapsto t^q$ is strictly increasing
+on $(0,\infty)$.
+
+\section{Theorem A: an explicit counterexample}
+
+\begin{theorem}\label{thm:A}
+Let $D = 6$, $r_+ = 1$ and $a = 10$. Then $T = 103/(404\pi) > 0$. For every
+$\cA > 0$ we have $M = 101\,\cA/(4\pi) > 0$, and the left step~\eqref{eq:left}
+fails: $\mathrm{LHS} = 101^{1/3} < 2626^{1/5} = \mathrm{RHS}$.
+Numerically $4.657 < 4.829$.
+\end{theorem}
+
+\begin{proof}
+\emph{Temperature.} The numerator of~\eqref{eq:T} is
+$3\cdot 1 + 1\cdot 100 = 103$ and the denominator is $4\pi\cdot1\cdot101 = 404\pi$,
+so $T = 103/(404\pi) > 0$.
+
+\emph{Mass.} Since $r_+^{D-5} = 1$, we get
+$M = \cA\cdot 4/(16\pi)\cdot 101 = 101\cA/(4\pi) > 0$.
+
+\emph{LHS base.} $16\pi M/(4\cA) = 101$, and the exponent is $1/3$.
+
+\emph{RHS base.} $A = \cA\cdot 101$ and $V' = A/5$. The bracket in~\eqref{eq:50}
+is $1 + 100/4 = 26$. Hence $(D-1)V/\cA = 101\cdot 26 = 2626$, and the exponent is
+$1/5$.
+
+\emph{Comparison.} Let $u = 101^{1/3}$ and $v = 2626^{1/5}$, both positive.
+Suppose $u \ge v$. Since $t\mapsto t^{15}$ is strictly increasing on
+$[0,\infty)$, this gives $u^{15} \ge v^{15}$, that is $(u^3)^5 \ge (v^5)^3$, i.e.\
+$101^5 \ge 2626^3$. But exact integer arithmetic gives
+\[
+101^5 = 10\,510\,100\,501 \;<\; 18\,108\,570\,376 = 2626^3 ,
+\]
+a contradiction. Hence $u < v$ for every $\cA > 0$.
+\end{proof}
+
+\begin{remark}
+Since $2626 = 101\cdot 26$, the same failure also follows from the smaller
+certificate $101^2 = 10\,201 < 17\,576 = 26^3$ (Theorem~\ref{thm:B} with
+$x = 100$). Equivalently, $P_6(100) = -472\,000 < 0$ in the notation below. The
+15th-power route is the one that mirrors the formally verified statement.
+\end{remark}
+
+\section{Theorem B: the exact region of validity}
+
+For $D \ge 4$ put $x := a^2/r_+^2 \ge 0$ and
+\[
+P_D(x) := (D-2)^{D-3}(1+x)^2 - (D-2+x)^{D-3}.
+\]
+
+\begin{theorem}\label{thm:B}
+Let $D \ge 4$ be an integer, $r_+ > 0$, $a \in \mathbb{R}$ and $\cA > 0$, with
+$M$, $V$ and $A$ given by \eqref{eq:49}--\eqref{eq:50}.
+\begin{enumerate}
+\item[(B1)] The left step~\eqref{eq:left} holds if and only if
+$(1+x)^{2/(D-3)} \ge 1 + x/(D-2)$, if and only if $P_D(x) \ge 0$.
+\item[(B2)] For $D = 4$ and $D = 5$ the left step holds for every $x \ge 0$,
+with equality only at $x = 0$.
+\item[(B3)] For $D \ge 6$ there is a unique $x_D > 0$ with
+$(1+x_D)^{2/(D-3)} = 1 + x_D/(D-2)$. The left step holds if and only if
+$x \le x_D$, and it fails if and only if $|a|/r_+ > \sqrt{x_D}$.
+\item[(B4)] $x_6 = 26 + 6\sqrt{21} \approx 53.4955$, $x_7 = 15$ and $x_9 = 7$.
+\item[(B5)] For $D \ge 6$ and every $r_+ > 0$, $a \in \mathbb{R}$: $T > 0$,
+$M > 0$ for every $\cA > 0$, and $r_+$ is the unique positive zero of
+$\Delta(r) = r^2 + a^2 - \mu r^{5-D}$, $\mu = (r_+^2+a^2)r_+^{D-5}$.
+\end{enumerate}
+Consequently the claim of arXiv:2609.14108v1 fails in every dimension
+$D \ge 6$, on the nonempty open set $\{|a| > \sqrt{x_D}\, r_+\}$, which lies
+inside the paper's physicality filter.
+\end{theorem}
+
+\subsection{Proof of (B1)}
+\emph{LHS base.} We have $16\pi M/((D-2)\cA) = (r_+^2+a^2) r_+^{D-5}$. Since
+$r_+^2 + a^2 = r_+^2(1+x)$ and $r_+^2 r_+^{D-5} = r_+^{D-3}$, the base is
+$B_L = r_+^{D-3}(1+x) > 0$.
+
+\emph{RHS base.} $(r_+^2+a^2)r_+^{D-4}\cdot r_+ = r_+^{D-1}(1+x)$ and
+$1 + a^2/((D-2)r_+^2) = 1 + x/(D-2)$, so
+$B_R = (D-1)V/\cA = r_+^{D-1}(1+x)\big(1 + \tfrac{x}{D-2}\big) > 0$.
+
+\emph{Roots.} We get $\mathrm{LHS} = r_+(1+x)^{1/(D-3)}$ and
+$\mathrm{RHS} = r_+(1+x)^{1/(D-1)}(1+x/(D-2))^{1/(D-1)}$.
+
+\emph{Comparison.} Divide by $r_+ > 0$ and raise to the power $D-1 > 0$, which
+preserves order. The step becomes
+$(1+x)^{(D-1)/(D-3)} \ge (1+x)(1+x/(D-2))$. Divide by $1+x > 0$:
+\[
+(1+x)^{2/(D-3)} \ge 1 + \frac{x}{D-2}.
+\]
+Raising to the power $D-3 > 0$ gives $(1+x)^2 \ge (1+x/(D-2))^{D-3}$.
+Multiplying by $(D-2)^{D-3} > 0$ gives $P_D(x) \ge 0$. \qed
+
+\subsection{Proof of (B2)}
+For $D = 4$ the criterion is $(1+x)^2 \ge 1 + x/2$, i.e.\ $x^2 + \tfrac32 x \ge 0$.
+Equivalently $P_4(x) = 2x^2 + 3x$. For $D = 5$ it is $1 + x \ge 1 + x/3$, i.e.\
+$P_5(x) = 9(1+x)^2 - (3+x)^2 = 8x^2 + 12x$. Both are $\ge 0$ for $x \ge 0$, with
+equality only at $x = 0$. \qed
+
+\subsection{Proof of (B3)}
+Let $D \ge 6$, $p := 2/(D-3) \in (0, 2/3]$ and $c := 1/(D-2) > 0$. Define
+$f(x) := (1+x)^p - 1 - cx$ on $[0,\infty)$. Then $f(0) = 0$,
+$f'(x) = p(1+x)^{p-1} - c$ and $f''(x) = p(p-1)(1+x)^{p-2} < 0$, so $f'$ is
+strictly decreasing. Moreover
+\[
+f'(0) = \frac{2}{D-3} - \frac{1}{D-2} = \frac{D-1}{(D-3)(D-2)} > 0,
+\]
+and $f'(x) \to -c < 0$ as $x \to \infty$. Hence $f'$ has exactly one zero $x^* > 0$,
+namely $x^* = (p/c)^{1/(1-p)} - 1$ (for $D = 6$, $x^* = 485/27$). So $f$ is
+strictly increasing on $[0,x^*]$ and strictly decreasing on $[x^*,\infty)$, and
+$f > 0$ on $(0, x^*]$.
+
+For $x \ge 1$ we have $(1+x)^p \le (2x)^p \le 2x^p$. Hence
+$f(x) \le x^p(2 - c x^{1-p})$, and $f(X) < 0$ at
+$X := \max\big(1, (3/c)^{1/(1-p)}\big)$. By the intermediate value theorem on
+$[x^*, X]$ there is a zero $x_D \in (x^*, X)$. It is unique because $f$ is strictly
+decreasing on $[x^*,\infty)$ and positive on $(0,x^*]$. Therefore $f > 0$ on
+$(0,x_D)$, $f(0) = f(x_D) = 0$, and $f < 0$ on $(x_D, \infty)$. Combined with (B1),
+the step holds if and only if $x \in [0, x_D]$. \qed
+
+\subsection{Proof of (B4)}
+On $x \ge 0$, $f(x) = 0$ is equivalent to $(1+x)^2 = (1+x/(D-2))^{D-3}$.
+Put $y = 1 + x \ge 1$.
+
+\emph{$D = 6$.} The equation $64y^2 = (y+3)^3$ becomes
+$y^3 - 55y^2 + 27y + 27 = (y-1)(y^2 - 54y - 27) = 0$. The roots of the quadratic
+are $y = 27 \pm 6\sqrt{21}$. Since $6\sqrt{21} > 27$, the only root with $y > 1$ is
+$y = 27 + 6\sqrt{21}$, so $x_6 = 26 + 6\sqrt{21}$.
+
+\emph{$D = 7$.} The equation $(1+x)^{1/2} = 1 + x/5$ gives
+$25(1+x) = (5+x)^2$, i.e.\ $x(15 - x) = 0$, so $x_7 = 15$.
+
+\emph{$D = 9$.} The equation $(1+x)^{1/3} = 1 + x/7$ gives $343y = (y+6)^3$, i.e.\
+$y^3 + 18y^2 - 235y + 216 = (y-1)(y-8)(y+27) = 0$, so $y = 8$ and $x_9 = 7$. \qed
+
+\subsection{Proof of (B5)}\label{sec:B5}
+\emph{Temperature.} The numerator of~\eqref{eq:T} is
+$(D-3)r_+^2 + (D-5)a^2 \ge 3r_+^2 > 0$ and the denominator is positive, so $T > 0$.
+
+\emph{Mass.} $M > 0$ because it is a product of positive factors.
+
+\emph{Horizon.} $\Delta(r_+) = 0$ by the choice of $\mu$. For $D \ge 6$ the exponent
+$5 - D$ is negative, so $-\mu r^{5-D}$ and $r^2$ are both strictly increasing on
+$(0,\infty)$. Hence $\Delta$ is strictly increasing there and $r_+$ is its only
+positive zero, for every $a$.
+
+\emph{Consistency of $T$.} $\Delta'(r_+) = ((D-3)r_+^2 + (D-5)a^2)/r_+$, and
+$\Delta'(r_+)/(4\pi(r_+^2+a^2))$ reproduces~\eqref{eq:T}.
+
+This step takes the Myers--Perry form of $\Delta$ as given physics input. \qed
+
+\subsection{Thresholds}
+The table below is reproduced from the lab's compute report. The values are
+60-digit bisection values, with exact rational brackets of width
+$2\cdot10^{-30}$; the decimals shown are truncated. Closed forms are proved
+only for $D = 6, 7, 9$. The last column gives the ultraspinning threshold
+$(D-3)/(D-5)$ discussed in Section~\ref{sec:remarks}.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$D$ & $x_D$ & $\sqrt{x_D}$ (onset of violation in $|a|/r_+$) & $(D-3)/(D-5)$ \\
+\midrule
+6  & $26+6\sqrt{21} \approx 53.4955$ & $7.3141$ & $3$ \\
+7  & $15$                            & $3.8730$ & $2$ \\
+8  & $\approx 9.1781$                & $3.0295$ & $5/3$ \\
+9  & $7$                             & $2.6458$ & $3/2$ \\
+10 & $\approx 5.8809$                & $2.4251$ & $7/5$ \\
+11 & $\approx 5.2040$                & $2.2812$ & $4/3$ \\
+12 & $\approx 4.7518$                & $2.1799$ & $9/7$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Heuristically, and without proof, $x_D \to 2.513\ldots$ (the positive root of
+$2\ln(1+x) = x$) as $D \to \infty$.
+
+\begin{corollary}[Result 2 fails as well]
+Take the paper's quotients
+${\cal R}_{\rm PII} = \big(\tfrac{16\pi E}{(D-2)\cA}\big)^{1/(D-3)}
+\big(\tfrac{\cA}{A}\big)^{1/(D-2)}$ and
+${\cal R}_{\rm RII} = \big(\tfrac{(D-1)V}{\cA}\big)^{1/(D-1)}
+\big(\tfrac{\cA}{A}\big)^{1/(D-2)}$. They share the factor
+$(\cA/A)^{1/(D-2)}$, so
+${\cal R}_{\rm PII}/{\cal R}_{\rm RII} = \mathrm{LHS}/\mathrm{RHS}$, and
+${\cal R}_{\rm PII} \ge {\cal R}_{\rm RII}$ is equivalent to the left
+step~\eqref{eq:left}. Hence, for every $D \ge 6$ and $x > x_D$,
+${\cal R}_{\rm PII} < {\cal R}_{\rm RII}$, contradicting eq.~(51) for
+singly-rotating Myers--Perry black holes. At the point of Theorem~\ref{thm:A},
+${\cal R}_{\rm PII} \approx 1.4690 < 1.5233 \approx {\cal R}_{\rm RII}$, while the
+RII and the PII each still hold.
+\end{corollary}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[Ultraspinning regime]
+Every violation found lies in the ultraspinning regime $x > (D-3)/(D-5)$. This
+was checked numerically: in the compute report, and by a verifier for
+$D = 6,\dots,199$. It has \emph{not} been proved here. In this regime
+singly-spinning Myers--Perry black holes are believed to be dynamically
+unstable (Emparan--Myers; Dias et al.). We did not re-verify the onset values.
+The paper itself speculates that ``a violation of the thermo-volumetric
+inequality could be related to a new kind of black hole instability''.
+Our result refutes the claim \emph{as written}: for single-spin Myers--Perry
+``in any spacetime dimension'' and ``in $D \ge 5$'', under the paper's own
+physicality filter (horizon, $M > 0$, $T > 0$), which does not exclude these
+black holes. It does \emph{not} refute the instability speculation, and it may
+even be read as consistent with it. A version of the claim restricted to
+dynamically stable black holes would be a different statement, not addressed
+here.
+\end{remark}
+
+\begin{remark}[Prior work and what is new]
+Altamirano, Kubiz\v{n}\'ak, Mann and Sherkatghanad (arXiv:1401.2586,
+eqs.~(3.11)--(3.12)) give the flat single-spin Myers--Perry volume
+$V = r_+A/(d-1) + 8\pi a J/((d-1)(d-2)) = V' + 4\pi J^2/((d-1)M)$. They note
+that for $d \ge 6$ the rotation parameter is unbounded, and that at fixed $M$
+the volume grows without bound as $a \to \infty$. This immediately implies a
+violation of the thermo-volumetric inequality, although that paper states no
+mass--volume inequality, since the inequality was introduced only in
+arXiv:2609.14108. Our contribution is the explicit statement of the failure,
+the exact threshold $x_D$ (with closed forms for $D = 6, 7, 9$) and a
+kernel-verified certificate. This is a correction of a published claim, not a
+substantial new theorem. A literature search on 2026-12-04 found no published
+report of the failure. Google Scholar and zbMATH were not accessible.
+\end{remark}
+
+\begin{remark}[Physical inputs]
+Theorems~\ref{thm:A} and~\ref{thm:B}(B1)--(B4) are statements about the
+paper's printed formulas \eqref{eq:49}--\eqref{eq:50}. Even if those formulas
+were wrong, the result would still show that the claim fails for the paper's
+own formulas. They were nevertheless cross-checked. Exact computation of
+$V = \partial M/\partial P$ at $P \to 0$ from singly-spinning Kerr--AdS$_D$
+thermodynamics agrees with~\eqref{eq:50} for $D = 4,\dots,15$. A
+high-precision independent derivation also agrees, and the
+Cveti\v{c}--Gibbons--Kubiz\v{n}\'ak--Pope volume reduces to~\eqref{eq:50} as
+$l \to \infty$. The Kerr--AdS forms of $M$, $J$ and $S$ used in these checks
+were recalled, not derived.
+\end{remark}
+
+\section{Verification}
+
+The lab's verification has four parts, \S6.1--\S6.4.
+
+\paragraph{\S6.1 Fidelity.}
+A verifier subagent that did not see the solving process (V1) located the claim
+at source lines 725--729 and Result 2 at lines 738--742. It confirmed:
+\begin{itemize}
+\item there is no restriction on $a/r_+$;
+\item $V$ means the thermodynamic volume;
+\item eqs.~(49)--(50) match the formal target symbol for symbol;
+\item ${\cal R}_{\rm PII} \ge {\cal R}_{\rm RII}$ is equivalent to the left step
+(checked against the paper's definition of ${\cal R}_{\rm RII}$).
+\end{itemize}
+A second verifier (V2) fetched the PDF independently and confirmed eqs.~(48)--(50),
+the claim and the filter verbatim. Verdict: \emph{matches}.
+
+\paragraph{\S6.3 Proof checks.}
+Three independent verifier subagents (V1--V3) judged the proofs of
+Theorems~\ref{thm:A} and~\ref{thm:B} correct, with confidence 97\%, 95\% and 97\%.
+Their checks included:
+\begin{itemize}
+\item exact rational evaluation of the literal formula at the witness;
+\item the factorisations for $D = 6, 7, 9$;
+\item the (B1) reduction at random rationals for $D = 4,\dots,12$;
+\item the concavity argument;
+\item a sign scan of the criterion against $x_D$ for $D = 6,\dots,199$;
+\item a high-precision re-derivation of $V$ and $T$ from the first law (V2);
+\item an independent tactic proof of the frozen Lean statement that compiles
+without \texttt{sorry} (V3, supplementary).
+\end{itemize}
+A separate script evaluates eq.~\eqref{eq:48} literally at 80 digits, sharing no
+code with the reduction, and confirms the violations for $D = 6,\dots,20$.
+
+\paragraph{\S6.2 Novelty.}
+A literature re-check found no prior statement of the failure, of $P_D$, or of
+the thresholds. Its verdict is \emph{new (medium-high confidence), close to an
+easy corollary} of arXiv:1401.2586 and the paper's own formulas.
+
+\paragraph{\S6.4 Formal (kernel) verification.}
+A negation statement was frozen after a separate fidelity review. It is
+Theorem~\ref{thm:A} quantified over all $\cA > 0$ and taken over the existential
+$\exists D \ge 6,\ \exists r, a$ with $r > 0$ and $T > 0$, where $T$
+is~\eqref{eq:T} and $M$, $V$, $A$ are transcribed literally from
+\eqref{eq:49}--\eqref{eq:50} with Mathlib's \texttt{Real.rpow}.
+Its fingerprint is
+\begin{center}
+\small\texttt{b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9}.
+\end{center}
+It was proved in Lean~4.24.0 with pinned Mathlib, together with six frozen
+intermediate lemmas:
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+lemma & fingerprint (prefix) \\
+\midrule
+\texttt{myers-perry-mp6-integer-certificate} & \texttt{16291f04\ldots} \\
+\texttt{myers-perry-mp6-root-comparison}     & \texttt{5cad6290\ldots} \\
+\texttt{myers-perry-mp6-sum-of-squares}      & \texttt{1861b63f\ldots} \\
+\texttt{myers-perry-mp6-volume-factor}       & \texttt{ac3ca326\ldots} \\
+\texttt{myers-perry-mp6-mass-base}           & \texttt{c076d166\ldots} \\
+\texttt{myers-perry-mp6-volume-base}         & \texttt{3c33135d\ldots} \\
+\bottomrule
+\end{tabular}
+\end{center}
+No proof contains \texttt{sorry} or \texttt{admit}. All 14 exported modules
+were replayed from source in a fresh directory. The kernel accepts the parent
+proof against the frozen goal, and \texttt{\#print axioms} reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The integer
+certificate uses no axioms at all.
+
+\paragraph{What is \emph{not} formally verified.}
+\begin{itemize}
+\item Theorem~\ref{thm:B}: the general-$D$ characterisation, the thresholds and
+the corollary. These rest on the prose proof and on the three verifiers.
+\item The physical interpretation: that \eqref{eq:49}--\eqref{eq:50} are the
+correct Myers--Perry mass and thermodynamic volume, and anything to do with
+dynamical stability.
+\item The existence of the horizon. The formal statement fixes the horizon by
+parametrising with $r_+$. The uniqueness argument in (B5) uses the standard
+Myers--Perry $\Delta$, which is physics input.
+\item The temperature formula~\eqref{eq:T}. It is derived, not printed in the
+paper; the formal statement only uses it as the condition $T > 0$.
+\item The statement that violations lie in the ultraspinning regime (numerical
+only), and the large-$D$ limit of $x_D$ (heuristic).
+\end{itemize}
+
+\end{document}
