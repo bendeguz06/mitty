@@ -1,6 +1,6 @@
 # Checkpoint 2026-12-04: first physics result (tag `first-physics-result`)
 
-Written at the end of the Claude Code `/hunt` session on branch `codex`, which ran the arXiv physics discovery round. Read it together with `ORCHESTRATOR.md`, `STATUS.md` and `RESUME.md`. The 2026-11-30 handoff notes in `RESUME.md` still apply to the older queue.
+Written at the end of the Claude Code `/hunt` session on branch `codex`, which ran the arXiv physics discovery round. Read it together with `ORCHESTRATOR.md`, `STATUS.md` and `RESUME.md`. The [November handoff](archive/kogaion/RESUME.md) records Kogaion’s historical queue.
 
 ## 1. Completed result: `myers-perry-single-spin-thermo-volumetric-inequality` (SOLVED_FORMAL)
 
@@ -48,7 +48,7 @@ Store `.mitty/research.sqlite3` is gitignored. Its contents are 7 frozen targets
 - **`kerr-newman-hod-orbital-period-bound`** (N=2, T=0.5). Hod's lower bound T_min ≥ 4πM for light-speed circular orbits around Kerr–Newman has only numerical support (Peng 2503.21218 / EPJC 85 1113; 2505.23000v2). It is equivalent to the prograde critical impact parameter satisfying b ≥ 2M (Gallo–Villanueva 1509.07379). Fidelity for the target: take a ≥ 0 and use the smallest positive root of the quadratic eq. (4), not the closed form eq. (5). The companion upper bound 6√3πM is already proved (2505.23000v2).
 - **`kerr-newman-lyapunov-entropy-bound`** (N=2, T=0.5). GKR arXiv:2403.10605 eq. (5.6) gives λ² ≤ π/(4S) for the outer (retrograde) photon ring, with coordinate-time λ and S = π(r_+²+a²). Only the case with both charge and spin is open. The Kerr edge is trivial and the RN edge is covered by Gallo–Mädler 2412.10328. The sharper 4π/(27S) holds numerically. Grid script: `compute/litcheck_grid_check.py`.
 
-The other 23 candidates from this round are CANDIDATE in the ledger (`discovery/arxiv_physics_*.json`). The older queue and the UNVERIFIED items are listed in `RESUME.md`.
+The ledger contains 22 remaining CANDIDATE entries from this round (scout files in `discovery/arxiv_physics_*.json`). See [STATUS.md](STATUS.md) for Mitty’s queue.
 
 ## 4. Known limitations of the tooling
 
@@ -63,7 +63,7 @@ The other 23 candidates from this round are CANDIDATE in the ledger (`discovery/
 
 ```sh
 cd <your mitty checkout>
-git fetch origin && git checkout codex && git pull --ff-only    # or: git checkout first-physics-result
+git fetch origin && git checkout main && git pull --ff-only    # current Mitty ledger
 # Lean environment (once per machine)
 elan toolchain install "$(cat lean-toolchain)"
 (cd mitty/environment && lake exe cache get && lake build PhysLean.ClassicalMechanics.HarmonicOscillator.Basic)

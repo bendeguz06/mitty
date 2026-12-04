@@ -7,8 +7,8 @@ def test_ledger_loads():
     sys.path.insert(0, str(ROOT / "scripts"))
     import ledger
     recs = ledger.load()
-    assert "lattice-sensitivity-zd-colorings" in recs
-    assert recs["lattice-sensitivity-zd-colorings"]["status"] == "SOLVED_FORMAL"
+    assert "lattice-sensitivity-zd-colorings" not in recs
+    assert recs["myers-perry-single-spin-thermo-volumetric-inequality"]["frozen_fingerprint"]
 
 
 def test_no_absolute_machine_paths():

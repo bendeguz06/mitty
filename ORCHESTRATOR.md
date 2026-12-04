@@ -20,7 +20,7 @@ You do not do the heavy mathematical work yourself. You plan, prioritize, dispat
 
 1. Working layout:
    ```
-   ./ledger.jsonl            # one JSON object per problem, append/update only
+   ./ledger.jsonl            # Mitty events, appended per problem
    ./STATUS.md               # human-readable summary, regenerated after each problem
    ./problems/<slug>/
        statement.md          # exact statement + original source + citation
@@ -109,7 +109,7 @@ Submit the candidate through `python3 -m mitty research verify`. Record its kern
 
 ### Status labels
 
-Use `SOLVED_FORMAL` only for a successfully verified current problem target. Give the ledger the verifier's `frozen_fingerprint`. Other evidence can support PARTIAL, UNVERIFIED, STALLED, KNOWN_RESULT or ALREADY_SOLVED. Preserve inherited labels and historical certificates.
+Use `SOLVED_FORMAL` only for a successfully verified current problem target. Give the ledger the verifier's `frozen_fingerprint`. Other evidence can support PARTIAL, UNVERIFIED, STALLED, KNOWN_RESULT or ALREADY_SOLVED. Kogaion’s imported events and scout batches are historical inputs in `archive/kogaion/`. Generate Mitty’s queue, status counts and scoreboard from the root ledger.
 
 ---
 

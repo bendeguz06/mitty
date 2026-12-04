@@ -1,6 +1,6 @@
 # Historical Kogaion methodology
 
-These labels describe the inherited research ledger. For new Mitty work, see [the mandatory Lean research workflow](RESEARCH.md) and [the orchestrator](../ORCHESTRATOR.md).
+These labels describe the [archived Kogaion ledger](../archive/kogaion/ledger.jsonl). For new Mitty work, see [the mandatory Lean research workflow](RESEARCH.md) and [the orchestrator](../ORCHESTRATOR.md).
 
 This document explains, for a human reader, how the lab works and what its
 status labels mean. The operational source of truth that the agents actually
