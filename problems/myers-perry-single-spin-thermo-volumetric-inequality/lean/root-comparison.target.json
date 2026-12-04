@@ -1,0 +1,15 @@
+{
+  "id": "myers-perry-mp6-root-comparison",
+  "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+  "revision": 1,
+  "original": "Intermediate lemma for myers-perry-single-spin-thermo-volumetric-inequality (not a claim of the source). Real root comparison: the real cube root of 101 (Real.rpow with exponent (3:ℝ)⁻¹, 3 cast from ℕ) is strictly less than the real fifth root of 2626 (exponent (5:ℝ)⁻¹). Bridging lemma: mass-side and volume-side values of eq. (48) at D=6, r_+=1, a=10.",
+  "literature": [
+    "Mitty problem record problems/myers-perry-single-spin-thermo-volumetric-inequality/ (statement.md, lit_check.md, compute/report.md): exact counterexample D=6, r_+=1, a=10 reduces to 101^5 < 2626^3.",
+    "R.B. Mann, B. Pourhassan, A. Dehghani, 'On the Classical, Penrose, and Reverse Isoperimetric Inequalities in Black Holes: Insights From AdS to Flat Riemannian Backgrounds', arXiv:2609.14108v1 (2026), eq. (48) [label IsoInequalities], eqs. (49)-(50) [labels eq49, eq50], claim after eq. (50) and Result 2 / eq. (51) [label ineqchain]."
+  ],
+  "statement": "(101:ℝ) ^ ((3:ℕ):ℝ)⁻¹ < (2626:ℝ) ^ ((5:ℕ):ℝ)⁻¹",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+  ],
+  "assumptions": []
+}

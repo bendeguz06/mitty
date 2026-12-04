@@ -34,3 +34,10 @@ Counterexample: show (101:R)^(1/3) < (2626:R)^(1/5), i.e. 101^5 < 2626^3 (105101
 
 ## Scores (scout)
 N = 1, T = 0.95
+
+## Freeze record (2026-12-04)
+Seven revision-1 targets were frozen in the default research store after a separate fidelity review (verifier subagent; review files in `lean/*.review.json`, all approved). The parent fingerprint is `b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9`. The intermediate lemmas have their own IDs: `myers-perry-mp6-{integer-certificate,root-comparison,sum-of-squares,volume-factor,mass-base,volume-base}`.
+The reviewer's optional notes did not block approval and were left out of the frozen text so its fingerprint stays fixed. They are:
+(1) The explicit universal sentence is at TeX line 729: "whereas single-spin Myers--Perry black holes satisfy all inequalities in Eq. (IsoInequalities)".
+(2) Result 2 states R_PII ≥ R_RII, which is algebraically equivalent to the left step.
+(3) The equation numbers (48)–(50) are inferred from the LaTeX labels.

@@ -1,0 +1,9 @@
+{
+  "fingerprint": "16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b",
+  "reviewer": "Claude Code fidelity reviewer (verifier subagent), 2026-12-04",
+  "decision": "approved",
+  "domains": "Natural-number literals 101, 2626 with ℕ exponents 5 and 3.",
+  "quantifiers": "Closed proposition, no quantifiers.",
+  "assumptions": "None; intermediate lemma, problem field equals the parent id.",
+  "conclusion": "101^5 = 10510100501 < 18108570376 = 2626^3, a true decidable fact (checked by `decide`), the integer certificate behind 101^{1/3} < 2626^{1/5}."
+}

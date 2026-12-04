@@ -1,0 +1,9 @@
+{
+  "fingerprint": "1861b63fd868d4f9296f618122a9728ac40edcabdbc200e029c42b517a8f2dea",
+  "reviewer": "Claude Code fidelity reviewer (verifier subagent), 2026-12-04",
+  "decision": "approved",
+  "domains": "Real numbers; r_+ = 1, a = 10 with ℕ exponent 2.",
+  "quantifiers": "Closed proposition, no quantifiers.",
+  "assumptions": "None; intermediate lemma, problem field equals the parent id.",
+  "conclusion": "1^2 + 10^2 = 101 in ℝ, i.e. r_+^2 + a^2 at the witness; true by norm_num."
+}

@@ -1,0 +1,9 @@
+{
+  "fingerprint": "c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec",
+  "reviewer": "Claude Code fidelity reviewer (verifier subagent), 2026-12-04",
+  "decision": "approved",
+  "domains": "𝒜 ranges over reals with 𝒜 > 0; D = 6 cast from ℕ, r_+ = 1, a = 10; 1^{(6-5)} is Real.rpow (equals 1).",
+  "quantifiers": "For all 𝒜 > 0.",
+  "assumptions": "Only 0 < 𝒜 (needed to cancel 𝒜 in the denominator); intermediate lemma, problem field equals the parent id.",
+  "conclusion": "16 pi M/((D-2) 𝒜) = 101 with M the literal eq. (49) expression at D=6, r_+=1, a=10, syntactically the same subterm as the parent's LHS base at the witness; true (proved via one_rpow, field_simp, norm_num)."
+}

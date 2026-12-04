@@ -1,0 +1,15 @@
+{
+  "id": "myers-perry-mp6-volume-base",
+  "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+  "revision": 1,
+  "original": "Intermediate lemma for myers-perry-single-spin-thermo-volumetric-inequality (not a claim of the source). Volume-side base of eq. (48) at D=6, r_+=1, a=10, with V, V', A from eq. (50) substituted literally: for every positive unit-sphere area value 𝒜, (D-1) V/𝒜 = 2626.",
+  "literature": [
+    "Mitty problem record problems/myers-perry-single-spin-thermo-volumetric-inequality/ (statement.md, lit_check.md, compute/report.md): exact counterexample D=6, r_+=1, a=10 reduces to 101^5 < 2626^3.",
+    "R.B. Mann, B. Pourhassan, A. Dehghani, 'On the Classical, Penrose, and Reverse Isoperimetric Inequalities in Black Holes: Insights From AdS to Flat Riemannian Backgrounds', arXiv:2609.14108v1 (2026), eq. (48) [label IsoInequalities], eqs. (49)-(50) [labels eq49, eq50], claim after eq. (50) and Result 2 / eq. (51) [label ineqchain]."
+  ],
+  "statement": "∀ 𝒜 : ℝ, 0 < 𝒜 → (((6:ℕ):ℝ) - 1) * ((𝒜 * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 4)) * 1 / (((6:ℕ):ℝ) - 1) * (1 + 10 ^ 2 / ((((6:ℕ):ℝ) - 2) * (1:ℝ) ^ 2))) / 𝒜 = 2626",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+  ],
+  "assumptions": []
+}

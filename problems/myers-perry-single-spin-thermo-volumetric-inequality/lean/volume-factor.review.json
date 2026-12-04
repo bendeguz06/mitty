@@ -1,0 +1,9 @@
+{
+  "fingerprint": "ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053",
+  "reviewer": "Claude Code fidelity reviewer (verifier subagent), 2026-12-04",
+  "decision": "approved",
+  "domains": "Real numbers; D = 6 cast from ℕ (real subtraction 6 - 2 = 4), r_+ = 1, a = 10.",
+  "quantifiers": "Closed proposition, no quantifiers.",
+  "assumptions": "None; intermediate lemma, problem field equals the parent id.",
+  "conclusion": "(1^2+10^2)(1 + 10^2/((6-2) 1^2)) = 101 * 26 = 2626 in ℝ, the product (r_+^2+a^2)(1 + a^2/((D-2) r_+^2)) at the witness; true by norm_num."
+}

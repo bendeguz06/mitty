@@ -1,0 +1,9 @@
+{
+  "fingerprint": "5cad62908a78655f5c024f44e0cad713411cb5b1adb3357d8f1c93e309c406a7",
+  "reviewer": "Claude Code fidelity reviewer (verifier subagent), 2026-12-04",
+  "decision": "approved",
+  "domains": "Real numbers 101 and 2626 raised to Real.rpow exponents ((3:ℕ):ℝ)⁻¹ = 1/3 and ((5:ℕ):ℝ)⁻¹ = 1/5 (⁻¹ binds to the exponent, verified by elaboration).",
+  "quantifiers": "Closed proposition, no quantifiers.",
+  "assumptions": "None; intermediate lemma, problem field equals the parent id.",
+  "conclusion": "The real cube root of 101 (~4.657) is strictly less than the real fifth root of 2626 (~4.829); true (I proved it in Lean by raising both sides to the 15th power), and it is the witness-specialised form of the negated left step of eq. (48)."
+}
