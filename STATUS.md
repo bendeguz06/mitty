@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-04T15:18+00:00
+# STATUS — regenerated 2026-12-04T15:35+00:00
 
 ## Counts per status
 
@@ -8,11 +8,11 @@
 | PARTIAL | 8 |
 | UNVERIFIED | 4 |
 | OPEN | 18 |
-| CANDIDATE | 124 |
+| CANDIDATE | 149 |
 | STALLED | 5 |
 | ALREADY_SOLVED | 5 |
 | AMBIGUOUS | 2 |
-| SKIPPED | 10 |
+| SKIPPED | 17 |
 | POLICY | 1 |
 
 ## Results (SOLVED_* / PARTIAL)
@@ -59,6 +59,7 @@
 | slug | status | title | note |
 |---|---|---|---|
 | agrawal-conjecture-counterexample | CANDIDATE | agrawal-conjecture-counterexample | discovered by scout |
+| appt-max-purity-4xn | CANDIDATE | appt-max-purity-4xn | discovered by scout |
 | barbeau-prime-reciprocal-product | CANDIDATE | barbeau-prime-reciprocal-product | discovered by scout |
 | berge-fulkerson | CANDIDATE | berge-fulkerson | discovered by scout |
 | binomial-least-prime-factor-exceptions | CANDIDATE | binomial-least-prime-factor-exceptions | discovered by scout |
@@ -71,11 +72,15 @@
 | cambie-list-packing-exceeds-choosability-plus-one | CANDIDATE | cambie-list-packing-exceeds-choosability-plus-one | discovered by scout |
 | cambie-planar-bipartite-cubic-3-lists-two-disjoint-colourings | CANDIDATE | cambie-planar-bipartite-cubic-3-lists-two-disjoint-colourings | discovered by scout |
 | casas-alvero | CANDIDATE | casas-alvero | discovered by scout |
+| cclp-ads5-reverse-isoperimetric-abq-negative | CANDIDATE | cclp-ads5-reverse-isoperimetric-abq-negative | discovered by scout |
+| centered-cocircular-cc-newtonian-n7 | CANDIDATE | centered-cocircular-cc-newtonian-n7 | discovered by scout |
 | central-binomial-coprime-105 | CANDIDATE | central-binomial-coprime-105 | discovered by scout |
 | convex-polygon-vertex-distinct-distances | CANDIDATE | convex-polygon-vertex-distinct-distances | discovered by scout |
 | conway-99-graph | CANDIDATE | conway-99-graph | discovered by scout |
 | conway-thrackle-conjecture | CANDIDATE | conway-thrackle-conjecture | discovered by scout |
+| cqc-conjecture-2x3 | CANDIDATE | cqc-conjecture-2x3 | discovered by scout |
 | dag-equal-linear-extensions-cequalsp | CANDIDATE | dag-equal-linear-extensions-cequalsp | discovered by scout |
+| depolarizing-output-majorization | CANDIDATE | depolarizing-output-majorization | discovered by scout |
 | distance-multiplicities-1-to-n-1-general-position | CANDIDATE | distance-multiplicities-1-to-n-1-general-position | discovered by scout |
 | dniester-1-126-slinko-min-dim-nonspecial-jordan | CANDIDATE | dniester-1-126-slinko-min-dim-nonspecial-jordan | discovered by scout |
 | dniester-2-54-kostrikin-orthogonal-decomposition-sl6 | CANDIDATE | dniester-2-54-kostrikin-orthogonal-decomposition-sl6 | discovered by scout |
@@ -83,6 +88,7 @@
 | earth-moon-biplanar-chromatic | CANDIDATE | earth-moon-biplanar-chromatic | discovered by scout |
 | edge-coloring-complete-geometric-graphs | CANDIDATE | edge-coloring-complete-geometric-graphs | discovered by scout |
 | edge-unfolding-polycubes | CANDIDATE | edge-unfolding-polycubes | discovered by scout |
+| emd-black-hole-entropy-bound-z3 | CANDIDATE | emd-black-hole-entropy-bound-Z3 | discovered by scout |
 | erdos-clique-building-game-blue-wins | CANDIDATE | erdos-clique-building-game-blue-wins | discovered by scout |
 | erdos-faber-lovasz-small-n | CANDIDATE | erdos-faber-lovasz-small-n | discovered by scout |
 | erdos-furedi-loebl-sos-trees-small-n | CANDIDATE | erdos-furedi-loebl-sos-trees-small-n | discovered by scout |
@@ -117,6 +123,12 @@
 | independence-sequence-trees-unimodal | CANDIDATE | independence-sequence-trees-unimodal | discovered by scout |
 | intersecting-ap-families | CANDIDATE | intersecting-ap-families | discovered by scout |
 | johnson-graph-j2k-k-chromatic | CANDIDATE | johnson-graph-J2k-k-chromatic | discovered by scout |
+| keplerian-distance-max-12-stationary-points-3d | CANDIDATE | keplerian-distance-max-12-stationary-points-3d | discovered by scout |
+| kerr-de-sitter-entropy-specific-heat-y4 | CANDIDATE | kerr-de-sitter-entropy-specific-heat-Y4 | discovered by scout |
+| kerr-lyapunov-surface-gravity-overall-bound | CANDIDATE | kerr-lyapunov-surface-gravity-overall-bound | discovered by scout |
+| kerr-newman-hod-orbital-period-bound | CANDIDATE | kerr-newman-hod-orbital-period-bound | discovered by scout |
+| kerr-newman-lyapunov-entropy-bound | CANDIDATE | kerr-newman-lyapunov-entropy-bound | discovered by scout |
+| kerr-newman-polar-view-size-inequalities | CANDIDATE | kerr-newman-polar-view-size-inequalities | discovered by scout |
 | kobon-triangles-18-lines | CANDIDATE | kobon-triangles-18-lines | discovered by scout |
 | kourovka-12-55-mann-number-of-p-groups-monotone | CANDIDATE | kourovka-12-55-mann-number-of-p-groups-monotone | discovered by scout |
 | kourovka-14-44-kazarin-sangroniz-class-number-coprime-product | CANDIDATE | kourovka-14-44-kazarin-sangroniz-class-number-coprime-product | discovered by scout |
@@ -135,17 +147,23 @@
 | kourovka-21-89-partitions-divide-factorial | CANDIDATE | kourovka-21-89-partitions-divide-factorial | discovered by scout |
 | kourovka-21-93-herzog-schonheim | CANDIDATE | kourovka-21-93-herzog-schonheim | discovered by scout |
 | kourovka-4-13-berkovich-noninner-automorphism | CANDIDATE | kourovka-4-13-berkovich-noninner-automorphism | discovered by scout |
+| krenn-gu-ghz-graph-conjecture | CANDIDATE | krenn-gu-ghz-graph-conjecture | discovered by scout |
 | kusner-l1-equilateral-dim7 | CANDIDATE | kusner-l1-equilateral-dim7 | discovered by scout |
 | leader-long-antipodal-geodesic-one-colour-change | CANDIDATE | leader-long-antipodal-geodesic-one-colour-change | discovered by scout |
+| lee-yang-first-zero-covering-conjecture | CANDIDATE | lee-yang-first-zero-covering-conjecture | discovered by scout |
 | lonely-runner-16 | CANDIDATE | lonely-runner-16 | discovered by scout |
 | luzar-sotak-finitely-many-non-2-homogeneous-bridgeless-cubic | CANDIDATE | luzar-sotak-finitely-many-non-2-homogeneous-bridgeless-cubic | discovered by scout |
 | lyapin-5-1-power-semigroups-finite-tamura | CANDIDATE | lyapin-5-1-power-semigroups-finite-tamura | discovered by scout |
 | mattiolo-5-edge-connected-5-regular-class-2 | CANDIDATE | mattiolo-5-edge-connected-5-regular-class-2 | discovered by scout |
 | mattiolo-poorly-matchable-5-edge-connected-5-graph | CANDIDATE | mattiolo-poorly-matchable-5-edge-connected-5-graph | discovered by scout |
+| max-stabilizer-renyi-entropy-two-qudits | CANDIDATE | max-stabilizer-renyi-entropy-two-qudits | discovered by scout |
 | meir-moser-reciprocal-rectangles | CANDIDATE | meir-moser-reciprocal-rectangles | discovered by scout |
+| milne-steering-ellipsoid-chsh-bound | CANDIDATE | milne-steering-ellipsoid-chsh-bound | discovered by scout |
+| milne-steering-ellipsoid-fef-bound | CANDIDATE | milne-steering-ellipsoid-fef-bound | discovered by scout |
 | monochromatic-empty-triangles | CANDIDATE | monochromatic-empty-triangles | discovered by scout |
 | most-circular-partition-of-square | CANDIDATE | most-circular-partition-of-square | discovered by scout |
 | murty-simon-diameter-2-critical | CANDIDATE | murty-simon-diameter-2-critical | discovered by scout |
+| myers-perry-single-spin-thermo-volumetric-inequality | CANDIDATE | myers-perry-single-spin-thermo-volumetric-inequality | discovered by scout |
 | nc0-3-permutation-complexity | CANDIDATE | nc0-3-permutation-complexity | discovered by scout |
 | odd-covering-system | CANDIDATE | odd-covering-system | discovered by scout |
 | odd-distinct-covering-system | CANDIDATE | odd-distinct-covering-system | discovered by scout |
@@ -154,13 +172,19 @@
 | perfect-1-factorization-k64 | CANDIDATE | perfect-1-factorization-K64 | discovered by scout |
 | pierce-expansion-length | CANDIDATE | pierce-expansion-length | discovered by scout |
 | pierce-expansion-length-shallit | CANDIDATE | pierce-expansion-length-shallit | discovered by scout |
+| planar-keplerian-distance-at-most-10-critical-points | CANDIDATE | planar-keplerian-distance-at-most-10-critical-points | discovered by scout |
 | pointed-pseudotriangulations-vs-triangulations | CANDIDATE | pointed-pseudotriangulations-vs-triangulations | discovered by scout |
 | product-of-linear-polynomials-nlogn | CANDIDATE | product-of-linear-polynomials-nlogn | discovered by scout |
+| q-deformed-bw-f-function-cq | CANDIDATE | q-deformed-bw-f-function-cq | discovered by scout |
+| q-deformed-commutator-traceless-bound | CANDIDATE | q-deformed-commutator-traceless-bound | discovered by scout |
+| quantum-w2-monotonicity-qutrit | CANDIDATE | quantum-w2-monotonicity-qutrit | discovered by scout |
 | quartic-rationally-derived-polynomial | CANDIDATE | quartic-rationally-derived-polynomial | discovered by scout |
 | rajnik-half-flow-pair-conjecture | CANDIDATE | rajnik-half-flow-pair-conjecture | discovered by scout |
 | ramsey-c4-star | CANDIDATE | ramsey-c4-star | discovered by scout |
 | randomized-vs-quantum-query-gap-total-functions | CANDIDATE | randomized-vs-quantum-query-gap-total-functions | discovered by scout |
+| real-3qubit-cz-count | CANDIDATE | real-3qubit-cz-count | discovered by scout |
 | rectangling-a-rectangle-rational | CANDIDATE | rectangling-a-rectangle-rational | discovered by scout |
+| refined-bmv-lower-bound | CANDIDATE | refined-bmv-lower-bound | discovered by scout |
 | reflexivity-of-point-sets | CANDIDATE | reflexivity-of-point-sets | discovered by scout |
 | regular-pentagon-faced-sphere-polyhedra | CANDIDATE | regular-pentagon-faced-sphere-polyhedra | discovered by scout |
 | rolling-die-labeled-board-complexity | CANDIDATE | rolling-die-labeled-board-complexity | discovered by scout |
@@ -170,6 +194,7 @@
 | sidon-with-one-exception | CANDIDATE | sidon-with-one-exception | discovered by scout |
 | sierpinski-2k3l-covering | CANDIDATE | sierpinski-2k3l-covering | discovered by scout |
 | simplexity-of-cube | CANDIDATE | simplexity-of-cube | discovered by scout |
+| spin-alignment-conjecture-n3 | CANDIDATE | spin-alignment-conjecture-n3 | discovered by scout |
 | star-chromatic-index-subcubic | CANDIDATE | star-chromatic-index-subcubic | discovered by scout |
 | strong-edge-colouring-delta-4 | CANDIDATE | strong-edge-colouring-delta-4 | discovered by scout |
 | szemeredi-distinct-distances-no-three-collinear | CANDIDATE | szemeredi-distinct-distances-no-three-collinear | discovered by scout |
@@ -194,14 +219,21 @@
 | propp-benzel-type-013-existence | ALREADY_SOLVED | propp-benzel-type-013-existence | lit-check done: already solved. Open remainder: counting type-013 tilings. |
 | bmp-unit-distances-u23 | AMBIGUOUS | bmp-unit-distances-u23 | lit-check done. Compute far beyond this machine (AMP: ~5000 CPU-h for n=18-19). Demoted. |
 | cfg-heilbronn-square-n10 | AMBIGUOUS | cfg-heilbronn-square-n10 | lit-check done. Effectively claimed by another group; demoted. Scout had conflated Sudermann-Merx MINLP (no Lean) with the separate Lean n=9 proof. |
+| acs-nbody-problems-10-11-13-14-16 | SKIPPED | acs-nbody-problems-10-11-13-14-16 | scout flagged as apparently solved: P10: claimed proved arXiv:2609.35632 (Sep 2026). P11: claimed answered arXiv:2611.06465 (Nov 2026). P13: Moczurad-Zgliczyńsk |
+| albouy-moeckel-pfaffian-collinear-cc | SKIPPED | albouy-moeckel-pfaffian-collinear-cc | scout flagged as apparently solved: Ferrario (v2 Sep 2026): proved for even n ≤ 14 for decreasing log-convex V. W. Johnson, arXiv:2610.24371 (Oct 2026) 'Pfaffia |
 | behague-tournament-inversion-dijoin-constant | SKIPPED | behague-tournament-inversion-dijoin-constant | scout flagged as apparently solved: ANSWERED NEGATIVELY (Oct 2026): no such constant c. |
+| benguria-loss-ovals | SKIPPED | benguria-loss-ovals | scout flagged as apparently solved: Open per Linde (May 2025; bound 0.81). Claimed solved: Chitour-Denzler-Jean-Trélat 'Solution of the Ovals problem' arXiv:250 |
 | deb-higher-order-stirling-cycle-log-concave | SKIPPED | deb-higher-order-stirling-cycle-log-concave | scout flagged as apparently solved: SOLVED (claimed) Oct 2026, arXiv:2610.09362. |
 | dimitrov-square-patterns-wilf-equivalence | SKIPPED | dimitrov-square-patterns-wilf-equivalence | scout flagged as apparently solved: SOLVED (claimed) Oct 2025, arXiv:2510.18761. Not to be pursued. |
 | dudek-rodl-size-ramsey-k13-minus-edge | SKIPPED | dudek-rodl-size-ramsey-K13-minus-edge | scout flagged as apparently solved: n=4 case SOLVED (McKay 2016). General question open but n>=5 is out of reach (r_3(5,5) unknown). |
+| exner-equilateral-polygon-m-diagonals | SKIPPED | exner-equilateral-polygon-m-diagonals | scout flagged as apparently solved: Resolved: Exner, 'Necklaces with interacting beads' (math-ph/0508061, 2005) proves the p≤2 chord inequalities globally (Theo |
 | flag-barnette-conjecture | SKIPPED | FLAG-barnette-conjecture | scout flagged as apparently solved: LIKELY SOLVED: OpenAI-announced proof (2026) with human exposition and strengthening by Li, arXiv 2610.30490 (Oct 2026). Wik |
 | flag-brouwer-conjecture | SKIPPED | FLAG-brouwer-conjecture | scout flagged as apparently solved: LIKELY SOLVED: arXiv 2607.17293 (2026) states the conjecture 'has been confirmed by Kothari and Tudose (2026)'. Wikipedia ar |
 | flag-gamma-theta-eternal-domination | SKIPPED | FLAG-gamma-theta-eternal-domination | scout flagged as apparently solved: DISPROVED 2026 per the dedicated Wikipedia article (complement of the 243-vertex Berlekamp–van Lint–Seidel graph); list page |
 | flag-imbalance-conjecture | SKIPPED | FLAG-imbalance-conjecture | scout flagged as apparently solved: SOLVED: 'A Proof of the Imbalance Conjecture', arXiv 2608.09191 (Aug 2026, Schreib & Yavari, Lean 4 formalization). Wikipedi |
 | flag-sister-beiter-corrected | SKIPPED | FLAG-sister-beiter-corrected | scout flagged as apparently solved: LIKELY SOLVED: 2023 preprint claims proof of M(p) <= 2p/3 and lim M(p)/p = 2/3 (per Wikipedia). |
 | flag-three-chromatic-0-2-graphs | SKIPPED | FLAG-three-chromatic-0-2-graphs | scout flagged as apparently solved: SOLVED (negative): C. Williamson, 'Finite Three-Colourable (0,2)-Graphs Are Bipartite', arXiv 2607.10125 (July 2026). |
+| holevo-utkin-lp-zero-sum | SKIPPED | holevo-utkin-lp-zero-sum | scout flagged as apparently solved: Proved for d=3 in source (Mar 2026); CLAIMED PROVED for all d≥4 in arXiv:2605.05243 'Proof of the Holevo-Utkin conjecture on |
+| polya-szego-polygonal-faber-krahn | SKIPPED | polya-szego-polygonal-faber-krahn | scout flagged as apparently solved: Reduced to finitely many certified computations (Bogosel-Bucur 2022); local minimality n=5,6 validated (arXiv:2406.11575); m |
+| weighted-bottcher-wenzel-conjectures | SKIPPED | weighted-bottcher-wenzel-conjectures | scout flagged as apparently solved: (14) proved by T. Suzuki arXiv:2611.28196 (Nov 2026) and independently Shikunov (preprint Sep 2026); (15) proved by Liu and  |
 | _policy | POLICY | budget/abandonment policy | 2026-11-27: per-problem cap 2 solving rounds (~1.5M subagent tokens) unless a verified new lemma emerges; stall on shared obstruction or critic no-direction; ve |
