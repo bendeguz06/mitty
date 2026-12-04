@@ -1,0 +1,21 @@
+{
+  "fingerprint": "16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b",
+  "target": {
+    "id": "myers-perry-mp6-integer-certificate",
+    "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+    "revision": 1,
+    "original": "Intermediate lemma for myers-perry-single-spin-thermo-volumetric-inequality (not a claim of the source). Integer certificate for the D=6, r_+=1, a=10 counterexample: 101^5 = 10510100501 < 18108570376 = 2626^3 in the natural numbers.",
+    "literature": [
+      "Mitty problem record problems/myers-perry-single-spin-thermo-volumetric-inequality/ (statement.md, lit_check.md, compute/report.md): exact counterexample D=6, r_+=1, a=10 reduces to 101^5 < 2626^3.",
+      "R.B. Mann, B. Pourhassan, A. Dehghani, 'On the Classical, Penrose, and Reverse Isoperimetric Inequalities in Black Holes: Insights From AdS to Flat Riemannian Backgrounds', arXiv:2609.14108v1 (2026), eq. (48) [label IsoInequalities], eqs. (49)-(50) [labels eq49, eq50], claim after eq. (50) and Result 2 / eq. (51) [label ineqchain]."
+    ],
+    "statement": "(101:Nat) ^ 5 < 2626 ^ 3",
+    "imports": [
+      "Init"
+    ],
+    "assumptions": []
+  },
+  "goal": "((101:Nat) ^ 5 < 2626 ^ 3)",
+  "offer": "9575e70c1da776381af357c56be8d3b1526cd9f12c8aef1b22dd134eb81e1cb1",
+  "premises": []
+}

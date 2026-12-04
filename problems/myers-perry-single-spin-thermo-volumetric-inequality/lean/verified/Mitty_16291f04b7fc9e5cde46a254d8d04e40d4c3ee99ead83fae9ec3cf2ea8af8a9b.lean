@@ -1,0 +1,4 @@
+import Target_16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b
+set_option autoImplicit false
+theorem Mitty_16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b.result : Target_16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b.goal := by
+  exact «Nat».«le_of_ble_eq_true» «rfl»

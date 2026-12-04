@@ -1,0 +1,24 @@
+{
+ "fingerprint": "1861b63fd868d4f9296f618122a9728ac40edcabdbc200e029c42b517a8f2dea",
+ "offer": "6dd9dcb55d3a1e1ee4a05807a11a18b50d9608b9cd8abfb6959d7f508eb9c6e2",
+ "premises": [],
+ "steps": [
+  "apply Eq.trans",
+  "apply congrFun",
+  "apply congrArg",
+  "apply one_pow",
+  "apply Eq.trans",
+  "apply congrArg",
+  "apply Eq.symm",
+  "apply Nat.cast_pow",
+  "apply Eq.trans",
+  "apply congrFun",
+  "apply congrArg",
+  "apply Eq.symm",
+  "apply Nat.cast_one",
+  "apply Eq.trans",
+  "apply Eq.symm",
+  "apply Nat.cast_add",
+  "rfl"
+ ]
+}

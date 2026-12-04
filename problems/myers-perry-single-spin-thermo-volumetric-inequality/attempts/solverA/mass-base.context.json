@@ -1,0 +1,117 @@
+{
+  "fingerprint": "c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec",
+  "target": {
+    "id": "myers-perry-mp6-mass-base",
+    "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+    "revision": 1,
+    "original": "Intermediate lemma for myers-perry-single-spin-thermo-volumetric-inequality (not a claim of the source). Mass-side base of eq. (48) at D=6, r_+=1, a=10, with M from eq. (49) substituted literally: for every positive unit-sphere area value 𝒜, 16 pi M/((D-2) 𝒜) = 101.",
+    "literature": [
+      "Mitty problem record problems/myers-perry-single-spin-thermo-volumetric-inequality/ (statement.md, lit_check.md, compute/report.md): exact counterexample D=6, r_+=1, a=10 reduces to 101^5 < 2626^3.",
+      "R.B. Mann, B. Pourhassan, A. Dehghani, 'On the Classical, Penrose, and Reverse Isoperimetric Inequalities in Black Holes: Insights From AdS to Flat Riemannian Backgrounds', arXiv:2609.14108v1 (2026), eq. (48) [label IsoInequalities], eqs. (49)-(50) [labels eq49, eq50], claim after eq. (50) and Result 2 / eq. (51) [label ineqchain]."
+    ],
+    "statement": "∀ 𝒜 : ℝ, 0 < 𝒜 → 16 * Real.pi * (𝒜 * (((6:ℕ):ℝ) - 2) / (16 * Real.pi) * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 5)) / ((((6:ℕ):ℝ) - 2) * 𝒜) = 101",
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+    ],
+    "assumptions": []
+  },
+  "goal": "(∀ 𝒜 : ℝ, 0 < 𝒜 → 16 * Real.pi * (𝒜 * (((6:ℕ):ℝ) - 2) / (16 * Real.pi) * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 5)) / ((((6:ℕ):ℝ) - 2) * 𝒜) = 101)",
+  "offer": "9b0335df38261dc06f9354a431043b12252bd0a4186dd31de0cb9079b3f3827b",
+  "premises": [
+    {
+      "name": "Mitty_16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b.result",
+      "module": "Mitty_16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b",
+      "id": "16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b",
+      "statement": "((101:Nat) ^ 5 < 2626 ^ 3)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 9,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053.result",
+      "module": "Mitty_ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053",
+      "id": "ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053",
+      "statement": "(((1:ℝ) ^ 2 + 10 ^ 2) * (1 + 10 ^ 2 / ((((6:ℕ):ℝ) - 2) * (1:ℝ) ^ 2)) = 2626)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 9,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_1861b63fd868d4f9296f618122a9728ac40edcabdbc200e029c42b517a8f2dea.result",
+      "module": "Mitty_1861b63fd868d4f9296f618122a9728ac40edcabdbc200e029c42b517a8f2dea",
+      "id": "1861b63fd868d4f9296f618122a9728ac40edcabdbc200e029c42b517a8f2dea",
+      "statement": "((1:ℝ) ^ 2 + 10 ^ 2 = 101)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 7,
+      "status": "verified locally"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.GroupTheory.GroupAction.DomAct.Basic",
+      "name": "DomMulAct.instDivInvOneMonoidOfMulOpposite.eq_1",
+      "score": 5,
+      "statement": "∀ {M : Type u_1} [inst : DivInvOneMonoid Mᵐᵒᵖ], DomMulAct.instDivInvOneMonoidOfMulOpposite = inst",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Data.ENNReal.Inv",
+      "name": "ENNReal.eq_inv_of_mul_eq_one_left",
+      "score": 5,
+      "statement": "∀ {a b : ENNReal}, a * b = 1 → a = b⁻¹",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "module": "Mathlib.Topology.Algebra.InfiniteSum.Group",
+      "name": "Multipliable.multipliable_of_eq_one_or_self",
+      "score": 5,
+      "statement": "∀ {α : Type u_1} {β : Type u_2} [inst : CommGroup α] [inst_1 : UniformSpace α] [IsUniformGroup α] {f g : β → α}\n  [CompleteSpace α], Multipliable f → (∀ (b : β), g b = 1 ∨ g b = f b) → Multipliable g",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Topology.Algebra.InfiniteSum.Group",
+      "name": "Multipliable.multipliable_of_eq_one_or_self._simp_1_3",
+      "score": 5,
+      "statement": "∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {s : Finset α} {a : α}, (a ∈ Finset.filter p s) = (a ∈ s ∧ p a)",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "module": "Mathlib.Data.Nat.Digits.Lemmas",
+      "name": "Nat.sub_one_mul_sum_div_pow_eq_sub_sum_digits",
+      "score": 5,
+      "statement": "∀ {p : ℕ} (L : List ℕ) {h_nonempty : L ≠ []},\n  L.getLast h_nonempty ≠ 0 →\n    (∀ l ∈ L, l < p) → (p - 1) * ∑ i ∈ Finset.range L.length, Nat.ofDigits p L / p ^ i.succ = Nat.ofDigits p L - L.sum",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    }
+  ]
+}

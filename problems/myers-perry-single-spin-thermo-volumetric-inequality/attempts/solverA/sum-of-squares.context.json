@@ -1,0 +1,114 @@
+{
+  "fingerprint": "1861b63fd868d4f9296f618122a9728ac40edcabdbc200e029c42b517a8f2dea",
+  "target": {
+    "id": "myers-perry-mp6-sum-of-squares",
+    "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+    "revision": 1,
+    "original": "Intermediate lemma for myers-perry-single-spin-thermo-volumetric-inequality (not a claim of the source). Arithmetic in ℝ: r_+^2 + a^2 = 1^2 + 10^2 = 101 at the witness r_+=1, a=10.",
+    "literature": [
+      "Mitty problem record problems/myers-perry-single-spin-thermo-volumetric-inequality/ (statement.md, lit_check.md, compute/report.md): exact counterexample D=6, r_+=1, a=10 reduces to 101^5 < 2626^3.",
+      "R.B. Mann, B. Pourhassan, A. Dehghani, 'On the Classical, Penrose, and Reverse Isoperimetric Inequalities in Black Holes: Insights From AdS to Flat Riemannian Backgrounds', arXiv:2609.14108v1 (2026), eq. (48) [label IsoInequalities], eqs. (49)-(50) [labels eq49, eq50], claim after eq. (50) and Result 2 / eq. (51) [label ineqchain]."
+    ],
+    "statement": "(1:ℝ) ^ 2 + 10 ^ 2 = 101",
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+    ],
+    "assumptions": []
+  },
+  "goal": "((1:ℝ) ^ 2 + 10 ^ 2 = 101)",
+  "offer": "6dd9dcb55d3a1e1ee4a05807a11a18b50d9608b9cd8abfb6959d7f508eb9c6e2",
+  "premises": [
+    {
+      "name": "Mitty_16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b.result",
+      "module": "Mitty_16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b",
+      "id": "16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b",
+      "statement": "((101:Nat) ^ 5 < 2626 ^ 3)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 6,
+      "status": "verified locally"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+      "name": "Complex.natCast_add_one_cpow_ne_zero",
+      "score": 5,
+      "statement": "∀ (n : ℕ) (z : ℂ), (↑n + 1) ^ z ≠ 0",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Data.Real.Archimedean",
+      "name": "Real.exists_natCast_add_one_lt_pow_of_one_lt",
+      "score": 5,
+      "statement": "∀ {a : ℝ}, 1 < a → ∃ m, ↑m + 1 < a ^ m",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Data.Real.Archimedean",
+      "name": "Real.exists_natCast_add_one_lt_pow_of_one_lt._proof_1_1",
+      "score": 5,
+      "statement": "∀ {a : ℝ}, (∀ (x : ℕ), 0 < x → a ≤ 1 / ↑x + 1) → ∀ (q : ℚ), ↑q.den < q.num → 1 ≤ q.num - ↑q.den",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Data.Int.Cast.Defs",
+      "name": "AddCommGroupWithOne.intCast_ofNat",
+      "score": 4,
+      "statement": "∀ {R : Type u} [self : AddCommGroupWithOne R] (n : ℕ), IntCast.intCast ↑n = ↑n",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Data.Int.Cast.Defs",
+      "name": "AddCommGroupWithOne.natCast_succ",
+      "score": 4,
+      "statement": "∀ {R : Type u} [self : AddCommGroupWithOne R] (n : ℕ), ↑(n + 1) = ↑n + 1",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Data.Int.Cast.Defs",
+      "name": "AddCommGroupWithOne.natCast_zero",
+      "score": 4,
+      "statement": "∀ {R : Type u} [self : AddCommGroupWithOne R], ↑0 = 0",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Data.Int.Cast.Defs",
+      "name": "AddGroupWithOne.intCast_ofNat",
+      "score": 4,
+      "statement": "∀ {R : Type u} [self : AddGroupWithOne R] (n : ℕ), IntCast.intCast ↑n = ↑n",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    }
+  ]
+}

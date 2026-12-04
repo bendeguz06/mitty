@@ -1,0 +1,202 @@
+{
+  "fingerprint": "b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9",
+  "target": {
+    "id": "myers-perry-single-spin-thermo-volumetric-inequality",
+    "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+    "revision": 1,
+    "original": "Source claim (arXiv:2609.14108v1, text after eq. (50), verbatim): \"Interestingly, for Myers--Perry black holes with only a single nonzero rotation parameter, in any spacetime dimension, we did not find any violation of the thermo-volumetric inequality.\" Result 2 / eq. (51) repeats it for \"singly-rotating Myers--Perry black holes in D>=5\". The thermo-volumetric inequality is the left step of eq. (48): (16 pi E/((D-2) A_{D-2}))^{1/(D-3)} >= ((D-1) V/A_{D-2})^{1/(D-1)}, with E = M the ADM mass and V the thermodynamic volume (not V'). Single-spin data, eqs. (49)-(50) verbatim: M = A_{D-2}(D-2)/(16 pi) (r_+^2+a^2) r_+^{D-5}; V = V'[1 + a^2/((D-2) r_+^2)], where A = A_{D-2}(r_+^2+a^2) r_+^{D-4} and V' = A r_+/(D-1). G = 1. A_{D-2} is \"the volume of a unit (D-2)-sphere\". The paper's physicality filter for D>=6: \"existence of horizon, M>0, T>0\", with T = ((D-3) r_+^2 + (D-5) a^2)/(4 pi r_+ (r_+^2+a^2)) for singly-spinning asymptotically flat Myers-Perry. FORMAL TARGET = NEGATION of the claim: there is an integer dimension D >= 6 and real parameters r_+ > 0 (horizon radius, Lean name r) and a (rotation parameter) with T > 0, such that for every positive value of A_{D-2} (Lean name 𝒜) M > 0 and the left step of eq. (48) fails (stated as not (LHS >= RHS)). Encoding choices for review: (i) A_{D-2} is universally quantified over all positive reals instead of using Mathlib's sphere volume; this is a STRONGER negation than needed (it covers the true value 2 pi^{(D-1)/2}/Gamma((D-1)/2)). (ii) M, A, V', V are substituted literally: in the LHS, E is replaced by the eq. (49) expression for M; in the RHS, V is replaced by V'[1 + a^2/((D-2) r_+^2)] with V' = A r_+/(D-1) and A = A_{D-2}(r_+^2+a^2) r_+^{D-4}; no algebraic pre-reduction. (iii) Real exponents (D-5), (D-4), 1/(D-3), 1/(D-1) use Real.rpow with D cast from ℕ to ℝ; squares r_+^2, a^2 are natural-number powers. Bases are positive at the witness, so rpow agrees with the usual real power. (iv) 'Existence of horizon' is encoded by the paper's own parametrisation: r_+ > 0 is the horizon radius and the mass parameter mu = (r_+^2+a^2) r_+^{D-5} is fixed by Delta(r_+) = 0 for Delta(r) = r^2 + a^2 - mu r^{5-D}; for D >= 6 and mu > 0 (equivalent to M > 0) Delta is strictly increasing on r > 0, so r_+ is the unique, hence outermost, horizon. This horizon condition is NOT written as a separate Lean conjunct. (v) D >= 6 (not D >= 5): the counterexample regime; the claim is stated for every D, so a single D suffices to refute it. Out of scope: the right step of eq. (48) (reverse isoperimetric inequality), the paper's instability speculation, and dynamical stability of the witness (ultraspinning regime).",
+    "literature": [
+      "R.B. Mann, B. Pourhassan, A. Dehghani, 'On the Classical, Penrose, and Reverse Isoperimetric Inequalities in Black Holes: Insights From AdS to Flat Riemannian Backgrounds', arXiv:2609.14108v1 (2026), eq. (48) [label IsoInequalities], eqs. (49)-(50) [labels eq49, eq50], claim after eq. (50) and Result 2 / eq. (51) [label ineqchain].",
+      "Mitty problem record problems/myers-perry-single-spin-thermo-volumetric-inequality/ (statement.md, lit_check.md, compute/report.md): exact counterexample D=6, r_+=1, a=10 reduces to 101^5 < 2626^3.",
+      "Counterexample witness (lab computation, not from the source): D=6, r_+=1, a=10; LHS = 101^{1/3} ~ 4.657 < RHS = 2626^{1/5} ~ 4.829."
+    ],
+    "statement": "∃ D : ℕ, 6 ≤ D ∧ ∃ r a : ℝ, 0 < r ∧ 0 < (((D:ℝ) - 3) * r ^ 2 + ((D:ℝ) - 5) * a ^ 2) / (4 * Real.pi * r * (r ^ 2 + a ^ 2)) ∧ ∀ 𝒜 : ℝ, 0 < 𝒜 → 0 < 𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5) ∧ ¬ ((16 * Real.pi * (𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5)) / (((D:ℝ) - 2) * 𝒜)) ^ (1 / ((D:ℝ) - 3)) ≥ (((D:ℝ) - 1) * ((𝒜 * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 4)) * r / ((D:ℝ) - 1) * (1 + a ^ 2 / (((D:ℝ) - 2) * r ^ 2))) / 𝒜) ^ (1 / ((D:ℝ) - 1)))",
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+    ],
+    "assumptions": []
+  },
+  "goal": "(∃ D : ℕ, 6 ≤ D ∧ ∃ r a : ℝ, 0 < r ∧ 0 < (((D:ℝ) - 3) * r ^ 2 + ((D:ℝ) - 5) * a ^ 2) / (4 * Real.pi * r * (r ^ 2 + a ^ 2)) ∧ ∀ 𝒜 : ℝ, 0 < 𝒜 → 0 < 𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5) ∧ ¬ ((16 * Real.pi * (𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5)) / (((D:ℝ) - 2) * 𝒜)) ^ (1 / ((D:ℝ) - 3)) ≥ (((D:ℝ) - 1) * ((𝒜 * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 4)) * r / ((D:ℝ) - 1) * (1 + a ^ 2 / (((D:ℝ) - 2) * r ^ 2))) / 𝒜) ^ (1 / ((D:ℝ) - 1))))",
+  "offer": "896ef9fce2bd303719a0b21ff16d1184e309ba199fdc8d0482a9a4003f054a82",
+  "premises": [
+    {
+      "name": "Mitty_c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec.result",
+      "module": "Mitty_c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec",
+      "id": "c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec",
+      "statement": "(∀ 𝒜 : ℝ, 0 < 𝒜 → 16 * Real.pi * (𝒜 * (((6:ℕ):ℝ) - 2) / (16 * Real.pi) * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 5)) / ((((6:ℕ):ℝ) - 2) * 𝒜) = 101)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 19,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_5cad62908a78655f5c024f44e0cad713411cb5b1adb3357d8f1c93e309c406a7.result",
+      "module": "Mitty_5cad62908a78655f5c024f44e0cad713411cb5b1adb3357d8f1c93e309c406a7",
+      "id": "5cad62908a78655f5c024f44e0cad713411cb5b1adb3357d8f1c93e309c406a7",
+      "statement": "((101:ℝ) ^ ((3:ℕ):ℝ)⁻¹ < (2626:ℝ) ^ ((5:ℕ):ℝ)⁻¹)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 18,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c.result",
+      "module": "Mitty_3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c",
+      "id": "3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c",
+      "statement": "(∀ 𝒜 : ℝ, 0 < 𝒜 → (((6:ℕ):ℝ) - 1) * ((𝒜 * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 4)) * 1 / (((6:ℕ):ℝ) - 1) * (1 + 10 ^ 2 / ((((6:ℕ):ℝ) - 2) * (1:ℝ) ^ 2))) / 𝒜 = 2626)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 16,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b.result",
+      "module": "Mitty_16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b",
+      "id": "16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b",
+      "statement": "((101:Nat) ^ 5 < 2626 ^ 3)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 12,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053.result",
+      "module": "Mitty_ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053",
+      "id": "ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053",
+      "statement": "(((1:ℝ) ^ 2 + 10 ^ 2) * (1 + 10 ^ 2 / ((((6:ℕ):ℝ) - 2) * (1:ℝ) ^ 2)) = 2626)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_1861b63fd868d4f9296f618122a9728ac40edcabdbc200e029c42b517a8f2dea.result",
+      "module": "Mitty_1861b63fd868d4f9296f618122a9728ac40edcabdbc200e029c42b517a8f2dea",
+      "id": "1861b63fd868d4f9296f618122a9728ac40edcabdbc200e029c42b517a8f2dea",
+      "statement": "((1:ℝ) ^ 2 + 10 ^ 2 = 101)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 7,
+      "status": "verified locally"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Util.CompileInductive",
+      "name": "Empty.recOn.eq._@.Mathlib.Util.CompileInductive.3332165805._hygCtx._hyg.6",
+      "score": 2,
+      "statement": "Empty.recOn = Empty.recOn✝",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Util.CompileInductive",
+      "name": "False.recOn.eq._@.Mathlib.Util.CompileInductive.697101310._hygCtx._hyg.6",
+      "score": 2,
+      "statement": "False.recOn = False.recOn✝",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "module": "Mathlib.Algebra.Group.Pointwise.Finset.Basic",
+      "name": "Fintype.piFinset_inv",
+      "score": 2,
+      "statement": "∀ {ι : Type u_5} {α : ι → Type u_6} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : (i : ι) → DecidableEq (α i)]\n  [inst_3 : (i : ι) → Inv (α i)] (s : (i : ι) → Finset (α i)),\n  (Fintype.piFinset fun i => (s i)⁻¹) = (Fintype.piFinset s)⁻¹",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "Mathlib.Topology.OpenPartialHomeomorph",
+      "name": "OpenPartialHomeomorph.IsImage.leftInvOn_piecewise",
+      "score": 2,
+      "statement": "∀ {X : Type u_1} {Y : Type u_3} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]\n  {e : OpenPartialHomeomorph X Y} {s : Set X} {t : Set Y} {e' : OpenPartialHomeomorph X Y}\n  [inst_2 : (i : X) → Decidable (i ∈ s)] [inst_3 : (i : Y) → Decidable (i ∈ t)],\n  e.IsImage s t →\n    e'.IsImage s t → Set.LeftInvOn (t.piecewise ↑e.symm ↑e'.symm) (s.piecewise ↑e ↑e') (s.ite e.source e'.source)",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Logic.Equiv.PartialEquiv",
+      "name": "PartialEquiv.IsImage.leftInvOn_piecewise",
+      "score": 2,
+      "statement": "∀ {α : Type u_1} {β : Type u_2} {e : PartialEquiv α β} {s : Set α} {t : Set β} {e' : PartialEquiv α β}\n  [inst : (i : α) → Decidable (i ∈ s)] [inst_1 : (i : β) → Decidable (i ∈ t)],\n  e.IsImage s t →\n    e'.IsImage s t → Set.LeftInvOn (t.piecewise ↑e.symm ↑e'.symm) (s.piecewise ↑e ↑e') (s.ite e.source e'.source)",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "module": "Mathlib.Topology.Algebra.Group.Basic",
+      "name": "Pi.continuousInv",
+      "score": 2,
+      "statement": "∀ {ι : Type u_1} {C : ι → Type u_2} [inst : (i : ι) → TopologicalSpace (C i)] [inst_1 : (i : ι) → Inv (C i)]\n  [∀ (i : ι), ContinuousInv (C i)], ContinuousInv ((i : ι) → C i)",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Algebra.Group.Pi.Basic",
+      "name": "Pi.divInvMonoid._proof_1",
+      "score": 2,
+      "statement": "∀ {I : Type u_1} {f : I → Type u_2} [inst : (i : I) → DivInvMonoid (f i)] (a b : (i : I) → f i), a / b = a * b⁻¹",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Algebra.Group.Pi.Basic",
+      "name": "Pi.divInvMonoid._proof_2",
+      "score": 2,
+      "statement": "∀ {I : Type u_1} {f : I → Type u_2} [inst : (i : I) → DivInvMonoid (f i)] (a : (i : I) → f i), (fun i => a i ^ 0) = 1",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Algebra.Group.Pi.Basic",
+      "name": "Pi.divInvMonoid._proof_3",
+      "score": 2,
+      "statement": "∀ {I : Type u_1} {f : I → Type u_2} [inst : (i : I) → DivInvMonoid (f i)] (n : ℕ) (a : (i : I) → f i),\n  (fun i => a i ^ ↑n.succ) = (fun i => a i ^ ↑n) * a",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Algebra.Group.Pi.Basic",
+      "name": "Pi.divInvMonoid._proof_4",
+      "score": 2,
+      "statement": "∀ {I : Type u_1} {f : I → Type u_2} [inst : (i : I) → DivInvMonoid (f i)] (n : ℕ) (a : (i : I) → f i),\n  (fun i => a i ^ Int.negSucc n) = (fun i => a i ^ ↑n.succ)⁻¹",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    }
+  ]
+}
