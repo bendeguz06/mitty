@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-04T15:17+00:00
+# STATUS — regenerated 2026-12-04T15:18+00:00
 
 ## Counts per status
 
@@ -10,7 +10,7 @@
 | OPEN | 18 |
 | CANDIDATE | 124 |
 | STALLED | 5 |
-| ALREADY_SOLVED | 4 |
+| ALREADY_SOLVED | 5 |
 | AMBIGUOUS | 2 |
 | SKIPPED | 10 |
 | POLICY | 1 |
@@ -188,6 +188,7 @@
 | rainbow-multiples-coloring-n-smooth | STALLED | rainbow-multiples-coloring-n-smooth | n=195 undecided after computation. Finite-interval SAT cannot decide (known-NO cases 205/211 are SAT at same N). Periodic single-prime-quotient colourings exclu |
 | salia-double-hall-cycle-covering-a | STALLED | salia-double-hall-cycle-covering-A | Computation round: |A|=8 not decided (1/19 root cases complete, no counterexample; Hamiltonian-path case killed after 150 nodes). n<=6 independently confirmed b |
 | euclid-infinitude-of-primes | ALREADY_SOLVED | Infinitude of primes | Euclid, Elements IX.20 proves the exact statement. Attack concluded at the literature check. |
+| euclid-infinitude-of-primes-claude | ALREADY_SOLVED | Infinitude of primes (Claude Code backend run) | Claude Code backend rerun of euclid-infinitude-of-primes for backend comparison. Attack concluded at the literature check. |
 | minimum-circles-small-n | ALREADY_SOLVED | minimum-circles-small-n | lit-check done: already solved. |
 | propp-benzel-t103-n-2n-3-formula | ALREADY_SOLVED | propp-benzel-T103-n-2n-3-formula | lit-check done: already solved. Open siblings: Propp Problems 1, 14-20; T_103(a,2a-d) for d>=5. |
 | propp-benzel-type-013-existence | ALREADY_SOLVED | propp-benzel-type-013-existence | lit-check done: already solved. Open remainder: counting type-013 tilings. |
