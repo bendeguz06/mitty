@@ -1,3 +1,5 @@
+> **Newer checkpoint (2026-12-04):** see `CHECKPOINT-2026-12-04.md` (tag `first-physics-result`). It covers the physics hunt, the SOLVED_FORMAL Myers–Perry result, the research-store backup and restore, and the two queued Kerr–Newman problems. The notes below are the 2026-11-30 handoff, kept unchanged.
+
 # RESUME NOTES (written 2026-11-30 ~23:50 UTC at handoff from the laptop to the cloud machine)
 
 Read first: ORCHESTRATOR.md (incl. §9 budget policy), ledger.jsonl (via `scripts/ledger.py status|show <slug>`), STATUS.md.

@@ -83,7 +83,7 @@ NOTES:
   - Exact quantity: lambda is the coordinate-time (Boyer-Lindquist t, normalized at infinity) Lyapunov exponent of the
     equatorial circular null orbit. Verified: GKR eq. 4.81 agrees to 6 digits with a direct computation
     lambda^2 = R''(r0)/(2 r0^4 tdot^2) on a parameter grid, for both prograde and retrograde rings
-    (scratch script /tmp/claude-1000/s/050657728348/scratchpad/chk.py). The formula depends on a only through r0.
+    (scratch script, preserved in the repo as compute/litcheck_grid_check.py). The formula depends on a only through r0.
   - GKR assert 5.6 only for the OUTER ring, which is retrograde (r0 in [3m, 4m] for Kerr). Our grid finds the sharp
     bound holds for both rings, with equality only at a = q = 0. This agrees with the scout.
   - S = A/4 = pi(r_+^2 + a^2), with G = c = hbar = k_B = 1.
