@@ -1,0 +1,24 @@
+A_2 = 12.566370614359172953850573533118011536788677597500423283899778369231265625144837  (4 pi = 12.566370614359172953850573533118011536788677597500423283899778369231265625144837 )
+A_4 = 26.318945069571622983558642666336403027503198419308775003768931669920119526451213  (8 pi^2/3 = 26.318945069571622983558642666336403027503198419308775003768931669920119526451217 )
+D=6 r+=1 a=10: left=4.657009507803835630429010564845023394514421662
+               mid =4.829019335746552678405368976180119278166912477
+               right=3.170153879722700506598495134204470375163547345
+  thermo-volumetric (left>=mid) holds? False;  RII (mid>=right)? True;  PII (left>=right)? True
+  M=211.53390534171274472315 > 0, T=0.08115326306170900784 > 0
+  Delta sign changes on (0,50] grid step 1e-3: ['1'] (expect one, at r=1)
+  D= 6 r+=1 a=8: left-mid = -4.064330e-2  (violation & RII & PII & T>0: True)
+  D= 7 r+=1 a=4: left-mid = -6.262985e-3  (violation & RII & PII & T>0: True)
+  D= 8 r+=1 a=4: left-mid = -4.229152e-2  (violation & RII & PII & T>0: True)
+  D= 9 r+=1 a=3: left-mid = -1.089280e-2  (violation & RII & PII & T>0: True)
+  D=10 r+=1 a=3: left-mid = -1.488350e-2  (violation & RII & PII & T>0: True)
+  D=11 r+=1 a=3: left-mid = -1.576142e-2  (violation & RII & PII & T>0: True)
+  D=12 r+=1 a=3: left-mid = -1.537432e-2  (violation & RII & PII & T>0: True)
+  D=13 r+=1 a=3: left-mid = -1.448904e-2  (violation & RII & PII & T>0: True)
+  D=14 r+=1 a=3: left-mid = -1.344097e-2  (violation & RII & PII & T>0: True)
+  D=15 r+=1 a=2: left-mid = -1.987663e-6  (violation & RII & PII & T>0: True)
+  D=16 r+=1 a=2: left-mid = -2.798587e-4  (violation & RII & PII & T>0: True)
+  D=17 r+=1 a=2: left-mid = -4.536663e-4  (violation & RII & PII & T>0: True)
+  D=18 r+=1 a=2: left-mid = -5.601668e-4  (violation & RII & PII & T>0: True)
+  D=19 r+=1 a=2: left-mid = -6.224681e-4  (violation & RII & PII & T>0: True)
+  D=20 r+=1 a=2: left-mid = -6.554389e-4  (violation & RII & PII & T>0: True)
+all listed counterexamples confirmed by independent path: True

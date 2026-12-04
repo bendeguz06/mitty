@@ -1,0 +1,2 @@
+checks performed: 381; all exact equalities hold: True
+D=6, r+=1, a=10: V/A_4 (first principles) = 2626/5 ; eq.(50) gives 2626/5

@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-04T15:35+00:00
+# STATUS — regenerated 2026-12-04T15:41+00:00
 
 ## Counts per status
 
@@ -7,8 +7,8 @@
 | SOLVED_FORMAL | 1 |
 | PARTIAL | 8 |
 | UNVERIFIED | 4 |
-| OPEN | 18 |
-| CANDIDATE | 149 |
+| OPEN | 19 |
+| CANDIDATE | 148 |
 | STALLED | 5 |
 | ALREADY_SOLVED | 5 |
 | AMBIGUOUS | 2 |
@@ -31,6 +31,7 @@
 
 | slug | status | N | T | prio | title | source |
 |---|---|---|---|---|---|---|
+| myers-perry-single-spin-thermo-volumetric-inequality | OPEN | 2 | 0.9 | 1.8 | myers-perry-single-spin-thermo-volumetric-inequality | arXiv paper (Sep 2026); explicit claim + conjecture |
 | kamatchi-arumugam-distance-antimagic | UNVERIFIED | 3 | 0.25 | 0.75 | kamatchi-arumugam-distance-antimagic | AIM workshop problem list (AimPL graph structure/labelings), |
 | kourovka-20-37-hooshmand-subset-factorization | UNVERIFIED | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
 | horak-rosa-extended-petersen-class-1 | UNVERIFIED | 2 | 0.35 | 0.7 | horak-rosa-extended-petersen-class-1 | arXiv workshop open problem session (Cycles and Colourings 2 |
@@ -163,7 +164,6 @@
 | monochromatic-empty-triangles | CANDIDATE | monochromatic-empty-triangles | discovered by scout |
 | most-circular-partition-of-square | CANDIDATE | most-circular-partition-of-square | discovered by scout |
 | murty-simon-diameter-2-critical | CANDIDATE | murty-simon-diameter-2-critical | discovered by scout |
-| myers-perry-single-spin-thermo-volumetric-inequality | CANDIDATE | myers-perry-single-spin-thermo-volumetric-inequality | discovered by scout |
 | nc0-3-permutation-complexity | CANDIDATE | nc0-3-permutation-complexity | discovered by scout |
 | odd-covering-system | CANDIDATE | odd-covering-system | discovered by scout |
 | odd-distinct-covering-system | CANDIDATE | odd-distinct-covering-system | discovered by scout |
