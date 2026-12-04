@@ -15,7 +15,7 @@ def _terminate(signum, frame):
 
 
 def _exec(prompt, cwd, options, *, model=None, timeout=None, stdout=None):
-    command = ["codex", "--no-daemon", "--ask-for-approval", "never", "exec",
+    command = ["codex", "--ask-for-approval", "never", "exec",
                "--cd", str(cwd), *options]
     if model:
         command.extend(["--model", model])
@@ -114,7 +114,7 @@ Use this checkout's ledger, research store and verifier. When the workflow calls
 for starting a client, report the next MITTY CLI command. Keep commits local.
 The workflow argument follows as a JSON string:
 {json.dumps(argument, ensure_ascii=False)}"""
-    options = ["--sandbox", "workspace-write", "-c", "agents.enabled=true"]
+    options = ["--sandbox", "workspace-write"]
     if args.workflow in ("hunt", "attack"):
         options.extend(["-c", 'web_search="live"'])
     if args.json:
