@@ -7,8 +7,8 @@
 | SOLVED_FORMAL | 1 |
 | PARTIAL | 8 |
 | UNVERIFIED | 4 |
-| OPEN | 19 |
-| CANDIDATE | 148 |
+| OPEN | 20 |
+| CANDIDATE | 147 |
 | STALLED | 5 |
 | ALREADY_SOLVED | 5 |
 | AMBIGUOUS | 2 |
@@ -32,6 +32,7 @@
 | slug | status | N | T | prio | title | source |
 |---|---|---|---|---|---|---|
 | myers-perry-single-spin-thermo-volumetric-inequality | OPEN | 2 | 0.9 | 1.8 | myers-perry-single-spin-thermo-volumetric-inequality | arXiv paper (Sep 2026); explicit claim + conjecture |
+| kerr-newman-hod-orbital-period-bound | OPEN | 2 | 0.5 | 1.0 | kerr-newman-hod-orbital-period-bound | arXiv paper; conjecture (Hod 2011) checked numerically for K |
 | kamatchi-arumugam-distance-antimagic | UNVERIFIED | 3 | 0.25 | 0.75 | kamatchi-arumugam-distance-antimagic | AIM workshop problem list (AimPL graph structure/labelings), |
 | kourovka-20-37-hooshmand-subset-factorization | UNVERIFIED | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
 | horak-rosa-extended-petersen-class-1 | UNVERIFIED | 2 | 0.35 | 0.7 | horak-rosa-extended-petersen-class-1 | arXiv workshop open problem session (Cycles and Colourings 2 |
@@ -127,7 +128,6 @@
 | keplerian-distance-max-12-stationary-points-3d | CANDIDATE | keplerian-distance-max-12-stationary-points-3d | discovered by scout |
 | kerr-de-sitter-entropy-specific-heat-y4 | CANDIDATE | kerr-de-sitter-entropy-specific-heat-Y4 | discovered by scout |
 | kerr-lyapunov-surface-gravity-overall-bound | CANDIDATE | kerr-lyapunov-surface-gravity-overall-bound | discovered by scout |
-| kerr-newman-hod-orbital-period-bound | CANDIDATE | kerr-newman-hod-orbital-period-bound | discovered by scout |
 | kerr-newman-lyapunov-entropy-bound | CANDIDATE | kerr-newman-lyapunov-entropy-bound | discovered by scout |
 | kerr-newman-polar-view-size-inequalities | CANDIDATE | kerr-newman-polar-view-size-inequalities | discovered by scout |
 | kobon-triangles-18-lines | CANDIDATE | kobon-triangles-18-lines | discovered by scout |
