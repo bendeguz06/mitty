@@ -1,7 +1,7 @@
 ---
 name: computer
 description: Investigates a problem computationally — small cases, pattern finding, counterexample search, SAT/ILP, testing conjectured lemmas — with exact arithmetic and saved reproducible code.
-model: opus
+model: sonnet
 tools: Read, Write, Bash, Grep, Glob, WebSearch, WebFetch
 ---
 

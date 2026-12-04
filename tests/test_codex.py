@@ -58,22 +58,30 @@ def calls(tmp):
 def test_research_stdin_cwd_events_and_status(fake_codex, monkeypatch):
     statement = "For ∀ x\n$(touch INJECTED) and 'quoted' input."
     result = cli("codex", "attack", "-", "--repo", str(ROOT), "--json", "--model", "model-x",
-                 input=statement, check=True)
+                 "--no-setup", "--tier", "light=cheap-x", input=statement, check=True)
     args, cwd, prompt = calls(fake_codex)[0]
     assert cwd == str(ROOT) == args[args.index("--cd") + 1]
     assert args[-1] == "-" and args[args.index("--model") + 1] == "model-x"
     assert args[args.index("--sandbox") + 1] == "workspace-write"
+    assert "sandbox_workspace_write.network_access=true" in args
+    git_dir = subprocess.check_output(["git", "rev-parse", "--absolute-git-dir"], cwd=ROOT, text=True).strip()
+    assert str(Path(git_dir).resolve()) in [args[i + 1] for i, a in enumerate(args) if a == "--add-dir"]
+    assert "light: model=cheap-x, reasoning_effort=low" in prompt
+    assert "heavy: model=" in prompt and "Never below heavy" in prompt
+    assert "Dependencies are host-managed" in prompt and "research kernel:" in prompt
     assert "exec" in args and "never" in args and "--json" in args
     assert json.dumps(statement, ensure_ascii=False) in prompt and statement not in args
     assert "CLAUDE.md" in prompt and "plugin/skills/attack/SKILL.md" in prompt
     assert "plugin/agents/<role>.md" in prompt
     assert json.loads(result.stdout.splitlines()[-1])["type"] == "turn.completed"
     monkeypatch.setenv("MODE", "fail")
-    assert cli("codex", "hunt", "resume").returncode == 19
+    assert cli("codex", "hunt", "resume", "--no-setup", "--offline").returncode == 19
+    assert "sandbox_workspace_write.network_access=true" not in calls(fake_codex)[-1][0]
     assert "plugin/skills/hunt/SKILL.md" in calls(fake_codex)[-1][2]
     assert cli("codex", "attack").returncode == 1
     assert cli("codex", "setup", "--repo", str(fake_codex)).returncode == 1
     assert cli("codex", "hunt", "--timeout", "0").returncode == 1
+    assert cli("codex", "hunt", "--tier", "huge=x", "--no-setup").returncode == 1
     assert len(calls(fake_codex)) == 2
 
 
@@ -114,7 +122,7 @@ def test_cancellation_stops_worker_tree(fake_codex, monkeypatch, action, expecte
     monkeypatch.setenv("READY", str(ready))
     monkeypatch.setenv("ORPHAN", str(orphan))
     limit = "1" if action == "timeout" else "10"
-    with subprocess.Popen([sys.executable, "-m", "mitty", "codex", "hunt", "--timeout", limit],
+    with subprocess.Popen([sys.executable, "-m", "mitty", "codex", "hunt", "--no-setup", "--timeout", limit],
                           cwd=ROOT) as proc:
         deadline = time.monotonic() + 5
         while not ready.exists() and time.monotonic() < deadline:

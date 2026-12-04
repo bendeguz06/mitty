@@ -1,0 +1,36 @@
+{
+ "about": "Backend-neutral model tiers. Roles map to a tier; each backend maps a tier to a concrete model. ORCHESTRATOR.md section 7 states the dispatch rules. The `model:` line in plugin/agents/*.md must equal backends.claude-code[tier].model (tests/test_models.py checks this).",
+ "roles": {
+  "solver": "heavy",
+  "verifier": "heavy",
+  "formalizer": "heavy",
+  "lit-checker": "heavy",
+  "computer": "standard",
+  "scout": "standard"
+ },
+ "never_below_heavy": [
+  "verification and critic passes (ORCHESTRATOR section 6 and the round critic)",
+  "literature and novelty checks (sections 3 and 6.2)",
+  "statement-fidelity and target reviews",
+  "any computation that is the primary evidence for a claimed result"
+ ],
+ "light_tasks": [
+  "re-running a documented command or script and reporting its output",
+  "regenerating gitignored artifacts from compute/report.md instructions",
+  "compressing, moving or listing files; .gitignore and regeneration notes",
+  "transcribing finished reports into ledger notes or writeup sections without new mathematics",
+  "fixing LaTeX build errors in a finished writeup"
+ ],
+ "backends": {
+  "claude-code": {
+   "heavy": {"model": "opus"},
+   "standard": {"model": "sonnet"},
+   "light": {"model": "haiku"}
+  },
+  "codex": {
+   "heavy": {"model": "gpt-6.2-astra", "reasoning_effort": "high"},
+   "standard": {"model": "gpt-6.2-sol", "reasoning_effort": "medium"},
+   "light": {"model": "gpt-6-luna", "reasoning_effort": "low"}
+  }
+ }
+}

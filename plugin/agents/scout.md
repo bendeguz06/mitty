@@ -1,7 +1,7 @@
 ---
 name: scout
 description: Finds genuine open problems in mathematics / TCS / math physics from assigned sources and records exact verbatim statements with citations.
-model: opus
+model: sonnet
 tools: WebSearch, WebFetch, Read, Write, Bash, Grep, Glob
 ---
 

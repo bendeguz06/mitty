@@ -46,7 +46,11 @@ python3 -m mitty codex hunt kourovka
 python3 -m mitty codex hunt resume
 ```
 
-Run in the checkout root or specify `--repo PATH`. MITTY starts `codex exec` there and sends the workflow and its argument through stdin. Normal output is the final response on stdout and progress on stderr. With `--json`, stdout streams Codex events, including tool activity. The CLI uses its configured model unless you pass `--model NAME`. The research session uses workspace-write permissions, live search for attack and hunt, and noninteractive approvals. An unavailable source, tool, or permission can block a research stage. Check the final report and kernel evidence for the research outcome.
+Run in the checkout root or specify `--repo PATH`. Before each research session MITTY prepares the dependencies on the host, outside the Codex sandbox. If `.venv` is missing or was not built from the current `requirements.txt`, it runs `./setup.sh` (core tier). It then refreshes `tools/manifest.json` and checks the research kernel (`mitty research doctor`). The summary goes to stderr and into the orchestrator's prompt. Agents are told that dependencies are host-managed and not to create venvs or install packages. A stage that needs a missing tool is reported as blocked. `--no-setup` skips installation but still reports. `python3 -m mitty codex setup` (or the backend-neutral `python3 -m mitty setup [--lean] [--gap]`) runs the full setup without starting a model.
+
+MITTY then starts `codex exec` and sends the workflow and its argument through stdin. Normal output is the final response on stdout and progress on stderr. With `--json`, stdout streams Codex events, including tool activity. The session uses the workspace-write sandbox with noninteractive approvals and live web search. Two settings differ from Codex's defaults. Network access is on (`sandbox_workspace_write.network_access=true`) so agents can fetch papers and data; `--offline` turns it off. The repository's Git directory is added as a writable root (`--add-dir`) so the workflow can commit; Codex otherwise mounts `.git` read-only. Nothing is pushed. An unavailable source, tool or permission can still block a research stage. Check the final report and kernel evidence for the research outcome.
+
+The orchestrator uses Codex's configured model unless you pass `--model NAME`. Subagents use the tier table in `plugin/models.json`: heavy for solving, verification, formalization and literature checks, standard for exploratory computation and scouting, light for mechanical chores. `mitty codex` passes the table into the prompt, and the orchestrator sets `model` and `reasoning_effort` on each `spawn_agent`. Override a tier for one run with `--tier light=MODEL` (repeatable), or edit the `codex` table. The available model names depend on the Codex account.
 
 The orchestrator loads the existing skill, assigns the shared role prompts to fresh Codex subagents, and waits for independent attempts or reviews. It uses the same problem directories, ledger and checkout-local `.mitty/research.sqlite3`. A new Git worktree starts with its own local database. Use `hunt resume` to read that checkout's ledger and resume notes. See [research state and proof verification](RESEARCH.md).
 
@@ -56,8 +60,7 @@ For sheet labs, add an agent with `--provider codex`. Each turn runs read-only i
 
 ## What it costs
 
-Claude Code agents run on Claude Opus by default; the `model:` line in each
-`plugin/agents/*.md` file (symlinked into `.claude/agents/`) is the knob. A
+Agents run on the tier their role is given in `plugin/models.json`. On Claude Code that means Opus for solver, verifier, formalizer and lit-checker, Sonnet for computer and scout, and Haiku for the light chores the orchestrator hands off. The `model:` line in each `plugin/agents/*.md` file (symlinked into `.claude/agents/`) must match the table; `tests/test_models.py` checks it. ORCHESTRATOR.md section 7 has the dispatch rules: verification, critics, novelty checks and fidelity reviews never run below heavy. A
 full solving round on one problem (one computer, three solvers, one critic) is
 on the order of 1.5M subagent tokens, and the budget policy in
 `ORCHESTRATOR.md` section 9 caps most problems at two rounds. Verification is

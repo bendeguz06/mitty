@@ -33,7 +33,27 @@ core() {
   need git "$PY"
   [ -n "$(venv_py)" ] || run "$PY" -m venv .venv
   VPY="$(venv_py)"
-  run "$VPY" -m pip install -q -r requirements.txt
+  # A venv created with --without-pip (e.g. from inside an agent sandbox) has no pip.
+  # Debian/Ubuntu ship Python without ensurepip unless python3-venv is installed; fall back
+  # to uv, then to PyPA's get-pip.py, so no root access is needed.
+  if ! "$VPY" -m pip --version >/dev/null 2>&1; then
+    if "$VPY" -c "import ensurepip" 2>/dev/null; then
+      run "$VPY" -m ensurepip --upgrade
+    elif have uv; then
+      PIP_VIA_UV=1
+    else
+      need curl
+      echo "pip unavailable in .venv (no ensurepip); bootstrapping it from https://bootstrap.pypa.io/get-pip.py"
+      [ "$DRY" = 1 ] || curl -fsSL https://bootstrap.pypa.io/get-pip.py | "$VPY" - -q
+    fi
+  fi
+  if [ "${PIP_VIA_UV:-0}" = 1 ]; then
+    run uv pip install -q --python "$VPY" -r requirements.txt
+  else
+    run "$VPY" -m pip install -q -r requirements.txt
+  fi
+  # Stamp the requirements this venv satisfies; `python3 -m mitty setup` skips reinstalling when it matches.
+  [ "$DRY" = 1 ] || "$VPY" -c "import hashlib; print(hashlib.sha256(open('requirements.txt','rb').read()).hexdigest())" > .venv/.mitty-requirements
   mkdir -p tools
   if ! have gcc || ! have make; then
     echo "gcc/make not found: skipping the compiled solvers (cadical, kissat, drat-trim, nauty)."

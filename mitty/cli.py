@@ -10,7 +10,7 @@ from pathlib import Path
 from .lab import create_lab
 from .providers import PROVIDERS
 from .runner import run
-from . import codex, research_cli
+from . import bootstrap, codex, research_cli
 
 
 def dispatch():
@@ -19,6 +19,7 @@ def dispatch():
     commands = parser.add_subparsers(dest="command", required=True)
     research_cli.configure(commands)
     codex.configure(commands)
+    bootstrap.configure(commands)
     commands.add_parser("init").add_argument("sheet", type=Path)
     add = commands.add_parser("add-agent")
     add.add_argument("name")
@@ -39,6 +40,8 @@ def dispatch():
         args.model = "default"
     if args.command == "codex":
         return codex.workflow(args)
+    if args.command == "setup":
+        return bootstrap.run(args)
     if args.command == "research":
         return research_cli.run(args)
     if args.command == "init":
