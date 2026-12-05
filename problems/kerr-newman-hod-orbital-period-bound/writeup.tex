@@ -35,11 +35,16 @@ equation satisfies $T \ge 2\pi(r+M) > 4\pi M$. Equality in the first inequality
 holds only for extremal Kerr, so $4\pi M$ is an infimum that is never attained and
 is approached only as $(a,Q,r)\to(M,0,M)$. We also prove that
 $\inf_r T/M$ is strictly decreasing in $|Q|/M$ at fixed $a/M$ and in $a/M$ at
-fixed $Q/M$, a property that was previously known only numerically. The bound
-$T \ge 4\pi M$ (for $a \ge 0$, every positive root, $r > r_+$) is checked by the
-Lean~4 kernel against a frozen formal statement. The sharper bound, the infimum
-characterisation and the monotonicity theorem rest on a prose proof that three
-independent reviews judged correct.
+fixed $Q/M$, a property that was previously known only numerically. The original
+bound $T \ge 4\pi M$ (for $a \ge 0$, every positive root, $r > r_+$), the sharper
+bound $T\ge 2\pi(r+M)$ for all real $a$ (with its strict form and equality case),
+and the strict monotonicity of the minimal period in $|Q|$ and in $a$ (at fixed
+$M$) are all checked by the Lean~4 kernel against frozen formal statements, with
+axioms exactly \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+Not kernel-verified are the statement that the infimum $4\pi M$ is approached only
+as $(a,Q,r)\to(M,0,M)$, the rescaling to $T_{\min}/M$ (the formal statements are at
+fixed $M$), and the physical derivation of eq.~(4); these rest on prose proofs
+that three independent reviews judged correct.
 \end{abstract}
 
 \section{Introduction}
@@ -137,6 +142,13 @@ where $K = \{(a,Q): a\ge0,\ a^2+Q^2\le M^2\}$.
 This infimum is not attained, and it is approached only as
 $(a,Q,r)\to(M,0,M)$.
 \end{theorem}
+
+\noindent\textbf{Verification status.} Kernel-verified (Section~\ref{sec:formal},
+at fixed $M>0$, for all real $a$ with $a^2+Q^2\le M^2$ and $r>M$): the bound
+$T\ge2\pi(r+M)$ for every positive root, the strict form ($2\pi(r+M)<T$ unless
+$a=M$ and $Q=0$), and attainment of $T=2\pi(r+M)$ as a root when $a=M$, $Q=0$. Not
+kernel-verified: the statement that the infimum $4\pi M$ is approached only as
+$(a,Q,r)\to(M,0,M)$, and the physical derivation of \eqref{eq:4}.
 
 The proof occupies the rest of this section. We first treat $a\ge0$
 (Steps 0--5) and then $a<0$.
@@ -314,7 +326,15 @@ $Q/M$, on the whole Kerr--Newman parameter region.
 \noindent\textbf{Verification status.} Theorem~\ref{thm:B} was judged correct by
 three independent prose reviews (confidence: V1 88\%, V2 and V3
 ``medium-high''), with every algebraic identity checked exactly. It is
-\textbf{not} kernel-verified; no formal statement of it was frozen. As V3 notes,
+now also kernel-verified in the following precise form (Section~\ref{sec:formal}):
+at fixed $M$, with $S(a,Q)=\{T>0 : \eqref{eq:4}\text{ holds for some } r>r_+\}$,
+$\inf S(a,Q')<\inf S(a,Q)$ whenever $Q^2<Q'^2$ (B1), and
+$\inf S(a',Q)<\inf S(a,Q)$ whenever $0\le a<a'$ (B2). Not kernel-verified is the
+rescaling to $T_{\min}/M$ by homogeneity (the formal statements are at fixed $M$).
+The formal route differs from the prose proof: the minimiser step uses
+compactness (a least $T$ over a closed box) and Fermat's rule for
+$r\mapsto P(r,T^*)$, instead of the closed-form root and implicit differentiation.
+As V3 notes,
 it asserts strict decrease along coordinate slices (fixed $a$ or fixed $Q$),
 which is what the source asserts, and not joint monotonicity along arbitrary
 paths.
@@ -485,12 +505,39 @@ for \texttt{quad-diff}. The lemma
 of normalised polynomials, which the kernel closes by \texttt{rfl}. The
 generator script is \texttt{attempts/solverA1/gen.py}.
 
+\paragraph{Extension: Theorems A (sharp form) and B.}
+A second round froze 33 extension targets, each reviewed by a separate fidelity
+reviewer before proving. Five are top-level; the other 28 are intermediate lemmas
+(\texttt{kn-hod-ext-*}) that support them. All 33 were proved and accepted by the
+kernel, and every verification record has axioms exactly \texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}. The plan is in
+\texttt{lean/EXT\_PLAN.md}; the proofs are in \texttt{attempts/extA},
+\texttt{attempts/extB1} and \texttt{attempts/extB2}.
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+target & fingerprint (prefix) & statement (fixed $M>0$, $a^2+Q^2\le M^2$) \\
+\midrule
+\texttt{kn-hod-sharp-period}          & \texttt{0fba50c0\ldots} & $T\ge2\pi(r+M)$, all real $a$, $r>M$ \\
+\texttt{kn-hod-sharp-period-strict}   & \texttt{e2d6e77f\ldots} & $2\pi(r+M)<T$, or ($a=M$ and $Q=0$) \\
+\texttt{kn-hod-sharp-period-attained} & \texttt{ebfc7479\ldots} & $a=M$, $Q=0$: $T=2\pi(r+M)$ is a root \\
+\texttt{kn-hod-tmin-mono-charge}      & \texttt{81153952\ldots} & $\inf S(a,Q')<\inf S(a,Q)$ for $Q^2<Q'^2$ \\
+\texttt{kn-hod-tmin-mono-spin}        & \texttt{36094c85\ldots} & $\inf S(a',Q)<\inf S(a,Q)$ for $0\le a<a'$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $S(a,Q)=\{T \mid \exists r>r_+,\ T>0,\ \eqref{eq:4}\}$. The monotonicity
+proofs choose a minimiser by compactness (a least $T$ over a closed box) and apply
+Fermat's rule to $r\mapsto P(r,T^*)$; they do not use the closed-form root or
+implicit differentiation of the prose proof.
+
 \paragraph{What is \emph{not} formally verified.}
 \begin{itemize}
-\item The sharp bound $T\ge2\pi(r+M)$, its equality case, the case $a<0$, the
-weakening of $r>r_+$ to $r>M$, and the infimum characterisation in
-Theorem~\ref{thm:A}. These rest on the prose proof and three reviews.
-\item All of Theorem~\ref{thm:B}.
+\item The statement that the infimum $4\pi M$ is approached only as
+$(a,Q,r)\to(M,0,M)$ (Theorem~\ref{thm:A}, last sentence).
+\item The rescaling of Theorem~\ref{thm:B} to $T_{\min}/M$ by homogeneity; the
+formal statements are at fixed $M$.
 \item The physics input: that \eqref{eq:4} is the correct light-speed period
 equation. Verifier V3 re-derived it from the equatorial KN metric
 ($g_{tt} = -(1-g/r^2)$, $2g_{t\phi} = -2ag/r^2$,
@@ -565,17 +612,19 @@ the light-ring estimate and is somewhat less trivial.
 \section{Limitations}
 
 \begin{itemize}
-\item \textbf{Scope of the kernel check.} Only $T\ge4\pi M$ for $a\ge0$, every
-positive root and $r>r_+$ is kernel-verified. The sharper bound, the $a<0$ case,
-the equality and infimum statements, and Theorem~\ref{thm:B} are verified by
-prose review only.
+\item \textbf{Scope of the kernel check.} Kernel-verified: $T\ge4\pi M$ for
+$a\ge0$; the sharper bound $T\ge2\pi(r+M)$ for all real $a$ with its strict form
+and attained case; and the strict monotonicity of $\inf S(a,Q)$ in $|Q|$ and in
+$a$, all at fixed $M$. Verified by prose review only: that $4\pi M$ is approached
+only as $(a,Q,r)\to(M,0,M)$, and the rescaling to $T_{\min}/M$.
 \item \textbf{Kerr--Newman only.} Hod's conjecture in general is false
 (Section~1). Nothing here extends to other spacetimes.
 \item \textbf{Physical model.} The results are statements about
 eq.~\eqref{eq:4}. They concern equatorial light-speed circular motion as in the
-source. Relating this light-speed period to the periods of physical (massive)
-orbits is the physical reasoning of Hod and Peng; it is not part of what was
-verified here.
+source. The derivation of \eqref{eq:4} (checked by hand by verifier V3, not by the
+kernel), and relating this light-speed period to the periods of physical (massive)
+orbits, are the physical reasoning of Hod and Peng; neither is part of what the
+kernel verified.
 \item \textbf{Literature.} The EPJC full text of \cite{peng} could not be accessed;
 only its abstract was read. The abstract argues strongly against an analytic proof
 there, but this is the main residual risk for the novelty of

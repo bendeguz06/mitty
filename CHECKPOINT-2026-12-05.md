@@ -6,7 +6,7 @@ Written at the end of the Claude Code `/hunt resume` session of 2026-12-05. Per 
 
 | problem | status | what is kernel-verified | prose only (3/3 verifiers) |
 |---|---|---|---|
-| `kerr-newman-hod-orbital-period-bound` | SOLVED_FORMAL | Peng's eq. (4): every positive root has T ≥ 4πM, for a ≥ 0, a²+Q² ≤ M², r > r₊ (parent `75faafb1…` + 13 lemmas) | T > 2π(r+M) for every real a; T_min/M strictly decreasing in \|Q\| and in a |
+| `kerr-newman-hod-orbital-period-bound` | SOLVED_FORMAL | Peng's eq. (4): every positive root has T ≥ 4πM (parent `75faafb1…` + 13 lemmas); T ≥ 2π(r+M) for all real a, strict unless extremal Kerr (where it is attained); T_min strictly decreasing in \|Q\| and in a, at fixed M (5 extension tops + 28 lemmas) | the infimum 4πM approached only at (M,0,M); the T_min/M rescaling |
 | `kerr-newman-lyapunov-entropy-bound` | SOLVED_FORMAL | GKR eq. (5.6) λ² ≤ π/(4S) (parent `f220bd69…` + 7 lemmas); sharp λ² ≤ 4π/(27S) on the outer ring (`98ba2b64…` + 10 lemmas) | the sharp bound at every r₀ > r₊, with equality only for Schwarzschild |
 | `kamatchi-arumugam-distance-antimagic` | PARTIAL | — | finite check: twin-free graphs of order ≤ 10 and trees ≤ 26 (independent recomputation) |
 | `horak-rosa-extended-petersen-class-1` | PARTIAL | — | finite check: Class 1 for k = 2..11 (two independent certificate checks) |
@@ -17,7 +17,7 @@ Both SOLVED_FORMAL entries need review by a human expert before any announcement
 
 ## 2. Research store
 
-`backups/research-store-2026-12-05.sql.xz` is an xz-compressed SQL dump, 351 KB, sha256 `14da7f640cb678d613e415ae6f7dbad45e1518a9bae6b59c0a515bc5f0332bd9`. It holds 41 frozen targets, 53 context offers and 40 verified declarations. It was taken from a consistent snapshot after `pragma integrity_check`, and a test restore matched every table. CI now restores this file. `scripts/restore_research_store.py` accepts `.gz` and `.xz`.
+`backups/research-store-2026-12-05.sql.xz` is an xz-compressed SQL dump, 410 KB, sha256 `1ef3049af13de893e079a5909f8cf189a4ba9b9651ec765e5285db19982e2dc7`. It holds 74 frozen targets, 96 context offers and 73 verified declarations. It was taken from a consistent snapshot after `pragma integrity_check`, and a test restore matched every table. CI now restores this file. `scripts/restore_research_store.py` accepts `.gz` and `.xz`.
 
 ```sh
 .venv/bin/python scripts/restore_research_store.py backups/research-store-2026-12-05.sql.xz
