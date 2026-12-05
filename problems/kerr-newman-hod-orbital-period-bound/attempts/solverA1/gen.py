@@ -194,49 +194,87 @@ def split_eq(stmt):
     raise ValueError(stmt)
 
 
+PIECE_LIMIT = 900
+
+
+class Pieces:
+    """Split a rendered Expr AST into named pieces (each introduced by an Exists step)."""
+
+    def __init__(self, idx, prefix):
+        self.idx, self.prefix, self.items = idx, prefix, []
+
+    def template(self, e):
+        """Return (template_text, eq_proof_text): eq proof has type e_concrete = e_template."""
+        txt = render(e, self.idx)
+        if len(txt) <= PIECE_LIMIT and e[0] not in ("var", "num"):
+            name = f"{self.prefix}{len(self.items)}"
+            self.items.append((name, txt))
+            return name, "h" + name
+        if len(txt) <= PIECE_LIMIT:
+            return txt, f"(Eq.refl {txt})"
+        tag = e[0]
+        if tag == "neg":
+            t, p = self.template(e[1])
+            return f"({E}neg {t})", f"(congrArg {E}neg {p})"
+        if tag == "pow":
+            t, p = self.template(e[1])
+            return f"({E}pow {t} {e[2]})", f"(congrFun (congrArg {E}pow {p}) {e[2]})"
+        if tag == "div":
+            e = ("mul", e[1], ("var", INV))
+            tag = "mul"
+        t1, p1 = self.template(e[1])
+        t2, p2 = self.template(e[2])
+        return f"({E}{tag} {t1} {t2})", f"(congr (congrArg {E}{tag} {p1}) {p2})"
+
+
 def build(name):
     tgt = json.loads((LEAN / f"{name}.target.json").read_text())
     stmt = tgt["statement"]
     L, R = (P(s).parse() for s in split_eq(stmt))
+    steps = []
     if name == "quad-diff":
         atoms = ["A", "B", "C", "c", "T"]
-        intro = "intro A B C c T h"
+        steps.append("intro A B C c T h")
         rel = P("A * T ^ 2 - B * T + C").parse()
-        q = None  # D = rel exactly
-        rel_proof = "h"
+        D = padd(topoly(L), topoly(R), -1)
+        assert padd(D, topoly(rel), -1) == {}
+        # L = R + rel  ->  goal R = L  ->  R + rel = L
+        steps.append("apply Eq.symm")
+        steps.append("apply Eq.trans (Eq.symm (Iff.mpr add_eq_left h))")
+        lft, rgt = ("add", R, rel), L
     else:
         atoms = ["M", "a", "Q", "r", "Real.pi", INV]
-        intro = "intro M a Q r hr"
+        steps.append("intro M a Q r hr")
         rel = ("sub", ("mul", ("pow", ("var", "r"), 2), ("var", INV)), ("num", 1))
-        rel_proof = "(sub_eq_zero_of_eq (div_self (pow_ne_zero 2 hr)))"
+        D = padd(topoly(L), topoly(R), -1)
+        d0 = {k: v for k, v in D.items() if all(x != INV for x, _ in k)}
+        # D = -d0 * rel, i.e. L + d0 * rel = R
+        assert padd(D, pmul(d0, topoly(rel)), 1) == {}, "not of the form q*rel"
+        qa = poly_to_ast(d0)
+        assert topoly(qa) == d0
+        lft, rgt = ("add", L, ("mul", qa, rel)), R
+        idx0 = {x: j for j, x in enumerate(atoms)}
     idx = {x: j for j, x in enumerate(atoms)}
     names = [("(Inv.inv (HPow.hPow r 2))" if x == INV else x) for x in atoms]
     ctx = rarray(names)
-    D = padd(topoly(L), topoly(R), -1)
-    if name == "quad-diff":
-        assert padd(D, topoly(rel), -1) == {}
-        M = ("add", R, rel)
-    else:
-        d0 = {k: v for k, v in D.items() if all(x != INV for x, _ in k)}
-        qp = padd({}, d0, -1)
-        assert padd(D, pmul(qp, topoly(rel)), -1) == {}, "not of the form q*rel"
-        qa = poly_to_ast(qp)
-        assert topoly(qa) == qp
-        M = ("add", R, ("mul", qa, rel))
-    den = lambda e: f"(Lean.Grind.CommRing.Expr.denote {ctx} {render(e, idx)})"
-    if name == "quad-diff":
-        step3 = f"apply Eq.trans (congrArg (HAdd.hAdd {den(R)}) (Eq.symm h))"
-    else:
-        step3 = (f"apply Eq.trans (congrArg (HAdd.hAdd {den(R)}) "
-                 f"(Eq.symm (mul_eq_zero_of_right {den(M[2][1])} {rel_proof})))")
-    steps = [
-        intro,
+    den = lambda txt: f"(Lean.Grind.CommRing.Expr.denote {ctx} {txt})"
+    if name != "quad-diff":
+        steps.append("apply Eq.trans (Eq.symm (Iff.mpr add_eq_left (mul_eq_zero_of_right "
+                     f"{den(render(qa, idx))} (sub_eq_zero_of_eq (div_self (pow_ne_zero 2 hr))))))")
+    assert padd(topoly(lft), topoly(rgt), -1) == {} or name != "quad-diff"
+    pl, pr = Pieces(idx, "x"), Pieces(idx, "y")
+    _, HL = pl.template(lft)
+    _, HR = pr.template(rgt)
+    for nm, txt in pl.items + pr.items:
+        steps.append(f"apply Exists.elim (Exists.intro {txt} (Eq.refl {txt}))")
+        steps.append(f"intro {nm} h{nm}")
+    D = f"(Lean.Grind.CommRing.Expr.denote {ctx})"
+    steps += [
+        f"apply Eq.trans (congrArg {D} {HL})",
+        f"apply Eq.trans (congrArg {D} (Eq.symm {HL}))",
         "apply Eq.symm",
-        f"apply Eq.trans (Eq.symm (add_zero {den(R)}))",
-        step3,
-        f"apply Eq.trans (Eq.refl {den(M)})",
-        "apply Eq.symm",
-        f"apply Eq.trans (Eq.refl {den(L)})",
+        f"apply Eq.trans (congrArg {D} {HR})",
+        f"apply Eq.trans (congrArg {D} (Eq.symm {HR}))",
         "apply Lean.Grind.CommRing.Expr.eq_of_toPoly_eq",
         "rfl",
     ]
