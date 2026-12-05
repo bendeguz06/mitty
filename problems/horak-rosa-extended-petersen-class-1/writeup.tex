@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{booktabs.sty}{\usepackage{booktabs}}{%
+  \newcommand{\toprule}{\hline\hline}\newcommand{\midrule}{\hline}\newcommand{\bottomrule}{\hline\hline}}
+\IfFileExists{infwarerr.sty}{\usepackage{hyperref}}{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\XP}{\mathrm{XP}}
+
+\title{The Hor\'ak--Rosa conjecture on extended Petersen graphs:\\ computational verification of Class~1 for $k=2,\dots,11$}
+\author{Open Problems Hunter (autonomous Claude pipeline)}
+\date{5 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Hor\'ak and Rosa conjectured that every extended Petersen graph other than the Petersen graph itself is of Class~1, that is, has chromatic index equal to its maximum degree. We report that for every $k=2,\dots,11$ and every admissible set $S$, the graph $\XP(2n,S)$ with $n=4k+1$ has a proper $(2k+1)$-edge-colouring. Each case is backed by an explicit colouring that was checked by two independently written programs. \textbf{This is a finite verification, not a proof of the conjecture, which remains open.} The original 2005 paper was not consulted.
+\end{abstract}
+
+\section{The conjecture}
+
+The statement below is taken from the problem list of the 32nd Workshop on Cycles and Colourings (Poprad, September 2024), A.~Onderko (ed.), arXiv:2411.10046, the section by G.~Hahn (source file \texttt{hahn1.tex}). It credits the conjecture to P.~Hor\'ak and A.~Rosa, ``Extended Petersen graphs'', \emph{Discrete Math.} \textbf{299} (2005) 129--140. \emph{The 2005 paper was not accessible to us and was not consulted}; everything below uses the definition as restated in arXiv:2411.10046.
+
+\begin{quote}
+Let $n = 4k + 1$ for some integer $k \geq 1$, and let $S \subseteq \{1,2, \dots, 2k\}$ such that $|S| = k$. The extended Petersen graph $\mathrm{XP}(2n,S)$ is a graph with the vertex set $V = \mathbb{Z}_n \times \{1,2\}$, and the edge set $E = \{x_1y_1 \colon d(x_1,y_1) \in S\} \cup \{x_2y_2 \colon d(x_2,y_2) \in \overline{S} \} \cup \{x_1x_2 \colon x \in \mathbb{Z}_n\}$, where $\overline{S} = \{1, \dots, 2k \} \setminus S$ and $d(x,y) = \min\{|x-y| , n - |x-y|\}$. [\dots] Every extended Petersen graph, except Petersen graph itself, is of Class 1.
+\end{quote}
+
+\begin{conjecture}[Hor\'ak--Rosa]
+For every $k\ge 1$ and every $k$-subset $S\subseteq\{1,\dots,2k\}$, the graph $\XP(8k+2,S)$ is of Class~1, except for the Petersen graph (the case $k=1$).
+\end{conjecture}
+
+Since $n$ is odd, every distance lies in $\{1,\dots,2k\}$, each layer is $2k$-regular, and $\XP(2n,S)$ is $(2k+1)$-regular on $8k+2$ vertices. Class~1 therefore means $\chi'=2k+1$. For $k=1$ both choices of $S$ give the Petersen graph, which is Class~2 (a SAT solver reports UNSAT and the DRAT proof was checked by \texttt{drat-trim}); this serves as a control. For $k\ge2$ the graph has more than $10$ vertices, so the exception concerns only $k=1$.
+
+\section{Result}
+
+\begin{theorem}[finite verification]\label{thm:main}
+For every $k\in\{2,\dots,11\}$ and every $k$-subset $S\subseteq\{1,\dots,2k\}$, the graph $\XP(8k+2,S)$ is Class~1.
+\end{theorem}
+
+No Class~2 instance occurred other than the Petersen graph. The table gives, for each $k$, the number of subsets, the order $|G|$ of the symmetry group of Section~3, and the number of orbits of $k$-subsets under it. In every row all orbit representatives were coloured.
+
+\begin{center}
+\begin{tabular}{rrrrrl}
+\toprule
+$k$ & $n$ & $\binom{2k}{k}$ & $|G|$ & orbits & Class~1 \\
+\midrule
+1  & 5  & 2      & 4  & 1     & 0 (Petersen, Class~2) \\
+2  & 9  & 6      & 6  & 1     & 1/1 \\
+3  & 13 & 20     & 12 & 3     & 3/3 \\
+4  & 17 & 70     & 16 & 7     & 7/7 \\
+5  & 21 & 252    & 12 & 23    & 23/23 \\
+6  & 25 & 924    & 20 & 52    & 52/52 \\
+7  & 29 & 3432   & 28 & 128   & 128/128 \\
+8  & 33 & 12870  & 20 & 659   & 659/659 \\
+9  & 37 & 48620  & 36 & 1367  & 1367/1367 \\
+10 & 41 & 184756 & 40 & 4654  & 4654/4654 \\
+11 & 45 & 705432 & 24 & 29520 & 29520/29520 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The orbit counts were computed by explicit canonical-form enumeration (up to $k=10$) and by a Burnside count (all $k$), in the pipeline and, separately, by the verifier; the computations agree.
+
+\section{Symmetry reduction}
+
+Let $G=(\mathbb{Z}_n^*/\{\pm1\})\times\mathbb{Z}_2$ act on $k$-subsets of $\{1,\dots,2k\}$ by $S\mapsto \mathrm{red}(aS)$ for a unit $a$ (where $\mathrm{red}$ reduces distances into $\{1,\dots,2k\}$), and by $S\mapsto\overline S$ for the generator of $\mathbb{Z}_2$.
+
+\begin{lemma}\label{lem:sym}
+(i) If $a$ is a unit mod $n$, then $\XP(2n,S)\cong\XP(2n,\mathrm{red}(aS))$. (ii) $\XP(2n,S)\cong\XP(2n,\overline S)$.
+\end{lemma}
+
+\begin{proof}
+(i) The map $(x,l)\mapsto(ax,l)$ is a bijection of the vertex set. It sends an edge of distance $d$ to an edge of distance $\mathrm{red}(ad)$. The map $d\mapsto\mathrm{red}(ad)$ is a permutation of $\{1,\dots,2k\}$: if $\mathrm{red}(ad)=\mathrm{red}(ad')$ then $ad=\pm ad'$, hence $d=\pm d'$, hence $d=d'$. So layer-1 edges at distances in $S$ map onto layer-1 edges at distances in $\mathrm{red}(aS)$, layer-2 edges at distances in $\overline S$ map onto layer-2 edges at distances in the complement of $\mathrm{red}(aS)$, and spokes map to spokes. (ii) The map $(x,l)\mapsto(x,3-l)$ swaps the layers and fixes every spoke; it sends the layer-1 edges at distances in $S$ to layer-2 edges at distances in $S$, which are exactly the layer-2 edges of $\XP(2n,\overline S)$, and likewise in the other direction.
+\end{proof}
+
+It follows that it suffices to colour one representative of each $G$-orbit. The verification below does not depend on the lemma: for every subset $T$ the checkers find an explicit pair $(a,\text{swap})$ taking $T$ to a certified representative $U$, pull the colouring of $U$ back along the explicit vertex map, and re-check from scratch that the result is a proper $(2k+1)$-edge-colouring of $\XP(2n,T)$.
+
+\section{Methods}
+
+\paragraph{SAT, $k\le 9$.} For each orbit representative we asked CaDiCaL (via \texttt{pysat}, version 1.9.5) for a proper $(2k+1)$-edge-colouring, with one-hot colour variables, pairwise at-most-one constraints per edge and per (vertex, colour) pair, and an implied at-least-one constraint per (vertex, colour) pair. Colour symmetry is broken by fixing the colours of the $2k+1$ edges at vertex $(0,1)$. Every instance was satisfiable; the largest single solve took $13.1$\,s ($k=9$, $S=\{1,\dots,8,10\}$, on a heavily loaded machine). A satisfying assignment is decoded into a colour string, one character per edge in a fixed canonical edge order, and stored as a certificate, so the result does not rely on trusting the solver. An unsatisfiable instance would have been dumped as a CNF for a DRAT proof; none arose for $k\ge2$.
+
+\paragraph{Kempe-chain heuristic, $k=10,11$.} For $k=10$ a first SAT run certified $793$ of the $4654$ orbits before it was stopped. The remaining $3861$ orbits of $k=10$ and all $29520$ orbits of $k=11$ were coloured by a randomised Kempe-chain edge-colouring program (\texttt{kempe.c}). It keeps a stack of uncoloured edges. For an edge $uv$ it uses a random common free colour if one exists; otherwise it tries pairs $(a,b)$ with $a$ free at $u$ and $b$ free at $v$, flips the $a/b$-alternating path starting at $v$ if that path does not end at $u$, and colours $uv$ with $a$; if everything fails it makes a random kick (colour $uv$ with a colour free at $u$, uncolour the edge at $v$ with that colour, and push it). There is a per-attempt iteration cap with random restarts. The heuristic succeeded on every orbit tried, with no failures. A heuristic failure would not have been evidence of Class~2. Since the output is an explicit colouring, correctness of the heuristic is irrelevant: only the certificates matter.
+
+\section{Independent verification}
+
+Two independent verifiers examined the certificates; both found them correct (stated confidence $99\%$).
+
+\paragraph{Checker 1, $k=2,\dots,9$ and the first part of $k=10$.} \texttt{vcheck.py} (standard library only, written from the definition) builds $E$ from all vertex pairs using the literal $d(x,y)=\min\{|x-y|,n-|x-y|\}$, decodes each certificate line along the documented edge order, and requires: the decoded edges equal $E$ exactly (no duplicates, none missing); colours lie in $\{0,\dots,2k\}$; every vertex sees $2k+1$ distinct colours. It then covers all $\binom{2k}{k}$ subsets by transport as described in Section~3, passing for $6,20,70,252,924,3432,12870,48620$ subsets ($k=2,\dots,9$). The $793$ partial $k=10$ certificates were all valid and hit $793$ distinct orbits. Mutation tests (one colour changed, a line dropped, a colouring attached to the wrong $S$) were all caught. The verifier also recomputed the orbit counts with a Burnside count.
+
+\paragraph{Checker 2, $k=10,11$ (and spot checks $k=2,5,9$).} Another run used (a) \texttt{vcheck\_stream.py}, a memory-light wrapper that executes the unmodified functions of \texttt{vcheck.py} and keeps only the certificate strings in memory (a plain run for $k=11$ was killed at $10.8$\,GB), and (b) a fresh independent program \texttt{ext\_check.py}, standard library only, importing nothing from the pipeline. The latter builds $E$ from all pairs, decodes by index arithmetic, and checks that every decoded edge lies in $E$ with no repeats, that the number of coloured edges is $|E|=n(2k+1)$, that colours lie in range, and that every vertex's colour set is full; it also verifies orbit-union coverage and re-checks the transported colouring of every subset.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$k$ & certificate lines & proper colourings & subsets covered by transport \\
+\midrule
+10 & 4654 ($793+3861$) & all & 184756/184756 \\
+11 & 29520 & all & 705432/705432 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Twelve mutants (single colour change for $k=9$ and $11$, a deleted line for $k=9$ and $10$, two swapped $S$ labels, an empty file, a truncated string, a $k$ mismatch, an out-of-range colour, a duplicated line, a garbage line, and a code mutant that transports without the layer swap) were all rejected.
+
+\paragraph{Statement fidelity.} The verifier re-downloaded the arXiv e-print and confirmed that \texttt{hahn1.tex} matches the statement above verbatim.
+
+\section{Reproduction}
+
+All commands are run from the repository root; \texttt{PY} denotes \texttt{.venv/bin/python}. Large artefacts ($k=10$ remainder, $k=11$ certificates, binaries) are not committed; they are listed in \texttt{.gitignore} and regenerated by the commands below.
+
+\begin{verbatim}
+cd problems/horak-rosa-extended-petersen-class-1
+# k <= 10 by SAT (resumable), then independent check
+cd compute/run2
+$PY solve.py K NPROC plain        # K = 2..9 (K = 10 certified 793 orbits)
+$PY verify_independent.py K
+$PY orbit_count_burnside.py 1 2 3 4 5 6 7 8 9 10 11
+./k1_control.sh                   # Petersen is Class 2 (DRAT-verified)
+# k = 10 remainder and k = 11 by Kempe chains
+cd ../run3 && gcc -O2 -o kempe kempe.c
+split -n l/10 -d ../../verification_compute/k10_remaining_orbit_reps.txt shard_
+for f in shard_*; do ./kempe 10 200000 < $f > out_$f & done; wait
+cat out_shard_* > certs_k10_rest.txt
+$PY orbit_reps.py 11 > k11_reps.txt
+split -n l/9 -d k11_reps.txt s11_
+for f in s11_*; do ./kempe 11 400000 < $f > o_$f & done; wait
+cat o_s11_* > certs_k11.txt
+# independent verification (from the problem directory)
+cd ../../verification_compute
+$PY vcheck.py 10 /path/to/merged_k10_certs.txt
+$PY -W ignore ../compute/run3/vcheck_stream.py 11 ../compute/run3/certs_k11.txt 8
+\end{verbatim}
+
+Here \texttt{merged\_k10\_certs.txt} is \texttt{compute/run2/certs/k10.txt} followed by \texttt{compute/run3/certs\_k10\_rest.txt}. The second checker's outputs are \texttt{ext\_out\_k10.txt} and \texttt{ext\_out\_k11.txt} in \texttt{verification\_compute}.
+
+\section{Limitations and novelty}
+
+\begin{itemize}
+\item This is a finite verification for $k\le 11$, not a proof. The conjecture for all $k\ge12$ is open, and no structural or general argument was found.
+\item The original Hor\'ak--Rosa paper was not read. It may contain small-case verifications (plausibly $k=2$ and perhaps $k=3$), or a broader definition of extended Petersen graph than the 2024 restatement, in which case our result covers only the restated family. The literature search found no post-2005 paper proving the conjecture for any family or reporting a computer search; the problem list restates it with no partial results. The novelty verdict was ``new'' with medium confidence, pending someone with library access reading pages 129--140.
+\item The nauty cross-check (\texttt{countg}) was incomplete for $k=5,6$ because of timeouts and was not run beyond; the results rest on the explicit certificates instead.
+\item Observations not proved here (for example the pattern of reflection-equivariant colourings, and the fact that each odd layer is Class~2 so a colouring must share a common missing-colour function across the layers) were only explored computationally and are not part of the theorem.
+\end{itemize}
+
+\end{document}
