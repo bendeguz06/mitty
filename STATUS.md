@@ -11,8 +11,8 @@
 | SOLVED_FORMAL | 3 |
 | PARTIAL | 10 |
 | UNVERIFIED | 3 |
-| OPEN | 19 |
-| CANDIDATE | 145 |
+| OPEN | 20 |
+| CANDIDATE | 144 |
 | STALLED | 5 |
 | ALREADY_SOLVED | 5 |
 | AMBIGUOUS | 2 |
@@ -44,6 +44,7 @@
 | cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
 | gyarfas-3-colour-6-chromatic-monochromatic-p3 | OPEN | 3 | 0.2 | 0.6 | gyarfas-3-colour-6-chromatic-monochromatic-P3 | AIM workshop problem list (AimPL Graph Ramsey Theory), Probl |
 | kourovka-14-74-pyber-class-number-sylow-product | OPEN | 3 | 0.2 | 0.6 | kourovka-14-74-pyber-class-number-sylow-product | Kourovka 14.74 (L. Pyber) |
+| refined-bmv-lower-bound | OPEN | 3 | 0.2 | 0.6 | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 | kourovka-20-50-lytkina-involutions-xy4 | OPEN | 3 | 0.12 | 0.36 | kourovka-20-50-lytkina-involutions-xy4 | Kourovka 20.50 (D. V. Lytkina) |
 | hoffman-singleton-decomposition-k50 | OPEN | 3 | 0.12 | 0.36 | hoffman-singleton-decomposition-K50 | West's graph theory open problems; MO answer |
 | kourovka-15-29-mann-p-group-iso-aut | OPEN | 3 | 0.1 | 0.3 | kourovka-15-29-mann-p-group-iso-aut | Kourovka 15.29 (Ya. G. Berkovich) |
@@ -188,7 +189,6 @@
 | randomized-vs-quantum-query-gap-total-functions | CANDIDATE | randomized-vs-quantum-query-gap-total-functions | discovered by scout |
 | real-3qubit-cz-count | CANDIDATE | real-3qubit-cz-count | discovered by scout |
 | rectangling-a-rectangle-rational | CANDIDATE | rectangling-a-rectangle-rational | discovered by scout |
-| refined-bmv-lower-bound | CANDIDATE | refined-bmv-lower-bound | discovered by scout |
 | reflexivity-of-point-sets | CANDIDATE | reflexivity-of-point-sets | discovered by scout |
 | regular-pentagon-faced-sphere-polyhedra | CANDIDATE | regular-pentagon-faced-sphere-polyhedra | discovered by scout |
 | rolling-die-labeled-board-complexity | CANDIDATE | rolling-die-labeled-board-complexity | discovered by scout |
