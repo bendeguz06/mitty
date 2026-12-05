@@ -1,0 +1,12 @@
+killed: one colour changed -> FAIL line ((1, 2, 3, 4, 5, 6, 8, 16, 18), 'clash')
+killed: line deleted -> FAIL coverage
+killed: S labels swapped -> FAIL line ((1, 2, 3, 4, 5, 6, 7, 8, 9), 'clash')
+killed: empty file -> FAIL empty
+killed: truncated -> FAIL line ((1, 2, 3, 4, 5, 6, 7, 8, 18), 'length')
+killed: k mismatch (k9 file as k10) -> FAIL bad S (1, 2, 3, 4, 5, 6, 7, 8, 12)
+killed: colour out of range -> FAIL line ((1, 2, 3, 4, 5, 6, 7, 8, 16), 'range')
+killed: duplicate line -> FAIL dup S (1, 2, 3, 4, 5, 6, 7, 8, 12)
+killed: garbage line -> 
+killed: transport w/o layer swap -> FAIL transport ((1, 2, 3, 4, 6, 13, 15, 16, 17), 'phi not edge map')
+killed: k11 one colour changed -> FAIL line ((1, 2, 3, 5, 6, 7, 9, 10, 14, 16, 20), 'clash')
+killed: k10 line dropped -> FAIL coverage

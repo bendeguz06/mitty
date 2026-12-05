@@ -1,0 +1,8 @@
+k=11 n=45: 29520 lines, all proper 23-edge-colourings of XP(90,S)
+k=11: orbit union covers 705432 of 705432 k-subsets
+k=11: transport verified for 705432 subsets (all)
+PASS
+
+real	1m54.743s
+user	0m5.580s
+sys	0m1.692s

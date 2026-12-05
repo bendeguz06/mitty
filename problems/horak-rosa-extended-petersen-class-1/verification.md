@@ -49,3 +49,61 @@ Mutation tests: one changed colour is caught as a clash. A dropped line is caugh
 ## Verdict: CORRECT (for k = 2..9 exactly; k=10 partial at 793/4654 orbits; k>=11 not done)
 ## Confidence: 99%
 The colourings are explicit, and two independently written pieces of code agree on them. The coverage check transports the colourings and so does not depend on an isomorphism lemma. The orbit counts were re-derived two ways. The only residual uncertainty is the definition in the unread original paper.
+
+## k=10, 11 extension
+
+This was an independent re-check, done 2026-12-05. It covers the k=10 certificates (`compute/run2/certs/k10.txt`, 793 lines, plus `compute/run3/certs_k10_rest.txt`, 3861 lines) and the k=11 certificates (`compute/run3/certs_k11.txt`, 29520 lines, gitignored; it is byte-identical to the decompressed `.gz`). To regenerate it, follow `compute/run3/report.md`.
+
+### (1) Audit of `compute/run3/vcheck_stream.py`
+- It `exec`s the verbatim source of `verification_compute/vcheck.py` with only the trailing `main()` removed, and it asserts that the source ends in `main()`. So `build`, `decode` and `proper` are the unmodified functions.
+- `main()`'s loops are re-implemented in the wrapper, but they are logically identical to the original:
+  - every non-blank line is parsed;
+  - a malformed line raises an exception. It is not skipped.
+  - S is asserted to be a valid k-subset with no duplicates;
+  - every line is decoded and checked with `proper`, which checks edge-set equality, the colour range 0..2k and 2k+1 distinct colours per vertex;
+  - all C(2k,k) subsets are iterated, and for each one a covering (a, swap) is found and the colouring transported along an explicit vertex map. The result is re-checked with `proper` against `build(T)`.
+- Vacuity tests:
+  - an empty file prints "0 certificate lines", then fails with UNCOVERED;
+  - a k=9 file run as k=10 fails the assertion;
+  - one changed colour fails as a clash;
+  - a dropped line fails as UNCOVERED.
+- Minor issues:
+  - the "all proper" message prints even when there are 0 lines, although the run still fails afterwards;
+  - the k=10 run used a merged `/tmp` file that was not kept, so I re-checked from the actual files.
+- I found no defect.
+
+### (2) Own checker: `verification_compute/ext_check.py`
+I wrote this fresh, standard library only, and it imports nothing from vcheck or the pipeline.
+- It builds E from all vertex pairs using d(x,y) = min(|x-y|, n-|x-y|), with integer-encoded vertices.
+- For each line, it decodes the colour string by index arithmetic and requires all of the following:
+  - every decoded edge lies in E and none appears twice;
+  - |col| = |E| = n(2k+1);
+  - the colours lie in 0..2k;
+  - every vertex's colour bitmask is full.
+- Coverage: the union of {red(aS), complement} over units a and certified S must equal all k-subsets, with the total counted independently.
+- Full transport: for every T, it pulls a certified colouring back along x -> ax (with the layer swap where needed) and re-checks it from scratch against XP(T).
+
+The outputs are in `verification_compute/ext_out_k10.txt` and `ext_out_k11.txt`:
+
+| k | lines | all proper (2k+1)-colourings | orbit-union coverage | transport |
+|---|---|---|---|---|
+| 10 | 4654 (793+3861, no duplicate S) | yes | 184756 / 184756 | all 184756 OK |
+| 11 | 29520 | yes | 705432 / 705432 | all 705432 OK |
+
+The same checker also passes on k=2, 5 and 9 from run2.
+
+### (3) Mutation tests: `verification_compute/ext_mutate.sh`, output in `ext_mutate_out.txt`
+All 12 mutants were killed:
+- one colour changed (k=9 and k=11);
+- a line deleted (k=9 and k=10);
+- two S labels swapped;
+- an empty file;
+- a truncated string;
+- a k mismatch;
+- a colour out of range;
+- a duplicated line;
+- a garbage line;
+- a code mutant that transports without the layer swap.
+
+### Verdict: CORRECT for k = 10 and k = 11 (in addition to k = 2..9). Confidence 99%.
+Two independently written checkers agree. Each certificate is an explicit, self-validating colouring, and coverage is verified by transport without relying on the isomorphism lemma. The residual caveats are unchanged from above: the 2005 paper is unread, and this is a finite verification, not a proof of the conjecture for all k.
