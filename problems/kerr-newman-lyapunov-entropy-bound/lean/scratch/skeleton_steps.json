@@ -1,0 +1,20 @@
+{
+ "horizon_ge_mass": [
+  "intro m a q",
+  "apply le_add_of_nonneg_right",
+  "apply Real.sqrt_nonneg"
+ ],
+ "parent": [
+  "intro m a q r0 hm h hr hring",
+  "apply Eq.trans_le (lambda_rewrite m r0 q)",
+  "apply le_trans",
+  "apply mass_bound",
+  "exact hm",
+  "exact le_of_lt (lt_of_le_of_lt (horizon_ge_mass m a q) hr)",
+  "apply Iff.mpr sub_pos",
+  "apply lt_of_le_of_lt (le_trans (le_add_of_nonneg_left (sq_nonneg a)) h)",
+  "apply lt_of_eq_of_lt (pow_two m)",
+  "exact mul_lt_mul_of_pos_left (lt_of_le_of_lt (horizon_ge_mass m a q) hr) hm",
+  "exact entropy_mass m a q hm h"
+ ]
+}

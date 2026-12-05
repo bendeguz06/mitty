@@ -1,0 +1,15 @@
+{
+  "id": "kn-hod-w-nonneg",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "W = (M-a) Delta + a (r^2 - M a + a^2) >= 0 for M > 0, 0 <= a <= M, r > M, Delta > 0. Intermediate lemma (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source.",
+  "literature": [
+    "Intermediate lemma for kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/PLAN.md."
+  ],
+  "statement": "∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ≤ M → M < r → 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 → 0 ≤ (M - a) * (r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2) + a * (r ^ 2 - M * a + a ^ 2)",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}

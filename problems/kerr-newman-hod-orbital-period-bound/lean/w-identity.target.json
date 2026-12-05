@@ -1,0 +1,15 @@
+{
+  "id": "kn-hod-w-identity",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Algebraic identity: A c - B at c = 4 pi M (A, B the eq. (4) coefficients, sign convention A x^2 - B x + C) equals -4 pi W / r^2, W = (M-a) Delta + a (r^2 - M a + a^2). Intermediate lemma (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source.",
+  "literature": [
+    "Intermediate lemma for kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/PLAN.md."
+  ],
+  "statement": "∀ M a Q r : ℝ, r ≠ 0 → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * (4 * Real.pi * M) - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 = -(4 * Real.pi * ((M - a) * (r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2) + a * (r ^ 2 - M * a + a ^ 2)) / r ^ 2)",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}

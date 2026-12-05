@@ -1,0 +1,16 @@
+{
+  "id": "kn-lyap-horizon-ge-mass",
+  "problem": "kerr-newman-lyapunov-entropy-bound",
+  "revision": 1,
+  "original": "Intermediate lemma for kerr-newman-lyapunov-entropy-bound (not a claim of the source). r_+ = m + sqrt(m^2-a^2-q^2) >= m (Real.sqrt is nonnegative).",
+  "literature": [
+    "D. Giataganas, A. Kehagias, A. Riotto, 'Quasinormal Modes and Universality of the Penrose Limit of Black Hole Photon Rings', JHEP 09 (2024) 168, arXiv:2403.10605: eq. (5.6) (the bound), Sec. 4.6.4 / eq. (4.81) (Kerr-Newman lambda^2), eq. (4.51) (Schwarzschild lambda^2 = 4 pi/(27 S)).",
+    "E. Gallo, T. Madler, 'Bounds for Lyapunov exponent of circular light orbits in black holes', EPJC 85 (2025) 299, arXiv:2412.10328: eq. (48) restates GKR (5.6); eqs. (50),(52) static spherical bounds pi/(3S) and 4 pi/(27S).",
+    "Mitty problem record problems/kerr-newman-lyapunov-entropy-bound/ (statement.md, lit_check.md, compute/litcheck_grid_check.py, compute/report.md)."
+  ],
+  "statement": "∀ m a q : ℝ, m ≤ m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2)",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+  ],
+  "assumptions": []
+}

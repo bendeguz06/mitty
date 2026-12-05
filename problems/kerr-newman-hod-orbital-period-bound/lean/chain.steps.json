@@ -1,0 +1,18 @@
+[
+ {
+  "target": "kerr-newman-hod-orbital-period-bound",
+  "premises": ["kn-hod-value-pos", "kn-hod-horizon", "kn-hod-root-exclusion", "kn-hod-endpoint-w", "kn-hod-endpoint-v"],
+  "steps": [
+   "intro M a Q hM ha hQ r hr T hT hroot",
+   "apply le_of_not_gt",
+   "intro hlt",
+   "apply not_le_of_gt (Mitty_<FP:kn-hod-value-pos>.result M a Q r hM hQ (And.left (Mitty_<FP:kn-hod-horizon>.result M a Q r hM ha hQ hr)))",
+   "apply Mitty_<FP:kn-hod-root-exclusion>.result",
+   "exact hroot",
+   "exact le_of_lt hT",
+   "exact hlt",
+   "exact Mitty_<FP:kn-hod-endpoint-w>.result M a Q r hM ha (And.right (And.right (Mitty_<FP:kn-hod-horizon>.result M a Q r hM ha hQ hr))) (And.left (Mitty_<FP:kn-hod-horizon>.result M a Q r hM ha hQ hr)) (And.left (And.right (Mitty_<FP:kn-hod-horizon>.result M a Q r hM ha hQ hr)))",
+   "exact Mitty_<FP:kn-hod-endpoint-v>.result M a Q r hM ha hQ (And.left (Mitty_<FP:kn-hod-horizon>.result M a Q r hM ha hQ hr)) (And.left (And.right (Mitty_<FP:kn-hod-horizon>.result M a Q r hM ha hQ hr)))"
+  ]
+ }
+]

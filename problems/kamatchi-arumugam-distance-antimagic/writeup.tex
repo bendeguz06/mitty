@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{booktabs.sty}{\usepackage{booktabs}}{%
+  \newcommand{\toprule}{\hline\hline}\newcommand{\midrule}{\hline}\newcommand{\bottomrule}{\hline\hline}}
+\IfFileExists{infwarerr.sty}{\usepackage{hyperref}}{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The Kamatchi--Arumugam distance antimagic conjecture:\\ exhaustive verification for graphs of order at most $10$ and trees of order at most $26$}
+\author{Open Problems Hunter (autonomous Claude pipeline)}
+\date{5 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Kamatchi and Arumugam conjectured that a graph is distance antimagic if and only if no two distinct vertices have the same open neighbourhood. We report an exhaustive computation: every graph of order at most $10$ without such ``twins'' (10{,}014{,}882 graphs at order $10$) and every twin-free tree of order at most $26$ has a distance antimagic labelling, each with an explicit certificate that was checked independently. The result for order at most $8$ is due to Simanjuntak et al., and an unrefereed public computation covers order $9$; the new parts are order $10$ and the tree census. \textbf{This is a finite verification, not a proof of the conjecture, which remains open.}
+\end{abstract}
+
+\section{The conjecture}
+
+A graph $G$ on $n$ vertices is \emph{distance antimagic} if there is a bijection $f\colon V(G)\to\{1,\dots,n\}$ such that the weights $w(u)=\sum_{v\in N(u)} f(v)$, where $N(u)$ is the open neighbourhood, are pairwise distinct. The problem is stated in the AIM problem list (Graph Theory: structural properties, labelings, and connections to applications, Conjecture~1.45, due to R.~Simanjuntak, \texttt{http://aimpl.org/graphstructureapp/1/}) as follows.
+
+\begin{quote}
+Given a graph $G$, we label the vertices with integers $\{1,2,\dots,|V(G)|\}$ with the property that for distinct vertices $u$ and $v$ the sum of the labels on the neighbors of $u$ differs from the sum of labels on the neighbors of $v$. [\dots] A graph is distance antimagic if and only if all the vertices have a distinct neighborhood.
+\end{quote}
+
+The original source is N.~Kamatchi and S.~Arumugam, ``Distance antimagic graphs'', \emph{J.\ Combin.\ Math.\ Combin.\ Comput.}\ \textbf{84} (2013), 61--67. Their Conjecture~3.1 reads: ``A graph $G$ is distance antimagic if and only if $N(u)\neq N(v)$ for any two distinct vertices $u,v\in V(G)$.'' Their Conjecture~3.2 is the tree form: a tree $T$ is distance antimagic if and only if every support vertex has exactly one leaf.
+
+\begin{conjecture}[Kamatchi--Arumugam]
+A graph $G$ is distance antimagic if and only if $N(u)\ne N(v)$ for all distinct $u,v\in V(G)$.
+\end{conjecture}
+
+Call $G$ \emph{twin-free} if the condition holds. One direction is trivial: if $N(u)=N(v)$ with $u\neq v$, then $w(u)=w(v)$ for every labelling. The content is the converse. Isolated vertices are allowed, and two isolated vertices are twins. A single isolated vertex has weight $0$, which differs from every other weight because labels are positive.
+
+\section{Result}
+
+\begin{theorem}[finite verification]\label{thm:main}
+Every twin-free graph of order at most $10$, connected or not, is distance antimagic. Every twin-free tree of order at most $26$ is distance antimagic.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & all graphs & with twins & twin-free\\
+\midrule
+8 & 12{,}346 & 4{,}299 & 8{,}047\\
+9 & 274{,}668 & 68{,}754 & 205{,}914\\
+10 & 12{,}005{,}168 & 1{,}990{,}286 & 10{,}014{,}882\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The twin-free counts agree with OEIS A004110, and the totals with A000088. For trees, the twin-free counts for $n=1,\dots,26$ agree with A002988 and end with $6{,}798{,}293$ at $n=26$; the totals of all trees agree with A000055. Orders $1$ to $7$ were rerun in the independent verification (Section~\ref{sec:verif}). No twin-free graph without a labelling was found.
+
+\begin{remark}
+Theorem~\ref{thm:main} says nothing about larger orders and does not prove the conjecture. In particular, any counterexample has order at least $11$, and for trees at least $27$.
+\end{remark}
+
+\section{Method}
+
+\paragraph{Generation.} All graphs of order $n\le 10$ were generated with nauty's \texttt{geng}, and all trees with \texttt{gentreeg} (piped through \texttt{copyg}). We rely on nauty to produce each isomorphism class exactly once; this is cross-checked by the totals above.
+
+\paragraph{Labeller.} The C program \texttt{dal.c} reads graph6 lines and tests twin-freeness. For a twin-free graph it tries random labellings (64 samples, then up to $2000$ more), then local search, then exact backtracking for $n\le 14$. A line reading \texttt{NONE} would signal a counterexample, and none occurred. For general graphs of orders $9$ and $10$ the random stage alone succeeded on every twin-free graph. At $n=10$, 382 graphs missed all 64 samples. For them an exact count gives at least $98{,}100$ valid labellings out of $10!$, i.e.\ at least $2.7\%$. For trees the random stage fails increasingly often; at $n=26$ it solved $6{,}571{,}714$ trees and local search solved the remaining $226{,}579$.
+
+\paragraph{Certificates.} Every output line is either a twin witness or a labelling. A separate checker (\texttt{verify.py}, sharing no code with \texttt{dal.c}) decodes graph6 with networkx and confirms that each twin line really has twins, and that each certificate belongs to a twin-free graph and is a permutation with distinct weights. The result for orders $9$ and $10$ is no failures.
+
+\paragraph{Trees and the leaf lemma.} Conjecture~3.2 is phrased through support vertices, while the computation tests twin-freeness. The two agree.
+
+\begin{lemma}[leaf lemma]
+Let $T$ be a tree with $n\ge 3$ vertices. Then $T$ has two distinct vertices with the same open neighbourhood if and only if two leaves have a common neighbour (equivalently, some support vertex has at least two leaves).
+\end{lemma}
+\begin{proof}
+Two leaves with the same neighbour are twins. Conversely, let $N(u)=N(v)$ with $u\ne v$. Then $u,v$ are non-adjacent, since $u\in N(v)$ would force $u\in N(u)$. If both had degree at least $2$, they would share two distinct neighbours $x,y$, giving the $4$-cycle $u\,x\,v\,y$, impossible in a tree. So $\deg u=\deg v\le 1$. Degree $0$ occurs only for $n=1$. Hence $u,v$ are leaves with a common support vertex.
+\end{proof}
+
+The tree checker \texttt{tree\_leafcheck.py} confirms tree-ness, that twin-freeness equals the leaf criterion, and every certificate, with no bad lines.
+
+\paragraph{Regeneration.} The repository root is the directory containing \texttt{ORCHESTRATOR.md}. Large outputs are gitignored: \texttt{compute/n10/*.txt.xz} (103~MB) and \texttt{compute/trees/*.txt.xz} (324~MB). To rebuild them:
+\begin{verbatim}
+cd tools/nauty2_8_9 && make geng gentreeg copyg && cd -
+cd problems/kamatchi-arumugam-distance-antimagic/compute
+gcc -O3 -march=native -o dal dal.c
+./run_n10.sh          # order 10, about 15 s on 16 cores
+../../../.venv/bin/python verify.py n10/part*.txt.xz n9/part*.txt.xz
+./run_trees.sh 26 && ../../../.venv/bin/python tree_leafcheck.py 1 26
+\end{verbatim}
+The runs for orders $8$ and $9$ (under $5$~MB each) are committed.
+
+\section{Independent verification}\label{sec:verif}
+
+A separate verifier rewrote the pipeline from scratch: its own C labeller, a Python checker with its own graph6 and sparse6 decoders, and its own exhaustive counters. Its verdict is CORRECT, with stated confidence $98\%$. In summary:
+\begin{itemize}
+\item The statement matches the source: open neighbourhoods, bijective labels in $\{1,\dots,n\}$, and disconnected graphs included (a superset of the connected case). A brute-force check over all labelled graphs with $n\le 6$, without nauty, found a labelling if and only if the graph is twin-free.
+\item Orders $1$ to $10$: the counts of graphs and of twin-free graphs match A000088 and A004110, every twin-free graph received a labelling, and all certificates for $n\le 9$ plus a sample of $500{,}741$ at $n=10$ were rechecked by a third, pure-Python checker.
+\item Regenerating order $10$ with the original \texttt{dal} gave statistics identical to the committed ones. All $12{,}005{,}168$ lines were validated: $1{,}990{,}286$ twin lines really have twins, and $10{,}014{,}882$ certificates are valid.
+\item The exact labelling counts of the $382$ hard graphs at $n=10$ agree with those of \texttt{dal}, and at $n=8$ the exhaustive counts agree on all $8047$ twin-free graphs.
+\item Trees of order $1$ to $26$: every tree was enumerated and classified directly, with totals matching A000055 for all $n\le 26$ and twin-free totals matching A002988. This closed a gap in the original evidence, where the totals had been compared only up to $n=22$.
+\end{itemize}
+
+\paragraph{Limitations.} The verification is computational and finite. Its main shared assumption is that nauty's \texttt{geng} and \texttt{gentreeg} output each isomorphism class exactly once; this is mitigated by the OEIS totals and the brute-force check for $n\le 6$, but not eliminated. The OEIS cross-checks confirm counts, not the labellings themselves, which are checked by the certificate checkers. The independent numpy recount of the 382 hard graphs at $n=10$ was not run (memory), although the independent verifier's own exhaustive counts cover them. Trees of order $27$ and above and graphs of order $11$ were not attempted.
+
+\section{Credit and prior work}
+
+\begin{itemize}
+\item Kamatchi and Arumugam (2013) introduced the notion and stated Conjectures~3.1 and~3.2. They proved the conjecture for paths, cycles ($n\ne 4$), wheels ($n\neq 4$), $rK_2+K_1$ and coronas $G\odot K_1$. Simanjuntak and Wijaya, arXiv:1312.7405, restated it and gave a $D$-distance generalisation.
+\item \textbf{Order at most $8$.} R.~Simanjuntak, T.~Nadeak, F.~Yasin, K.~Wijaya, N.~Hinding, K.~A.~Sugeng, ``Another Antimagic Conjecture'', \emph{Symmetry} \textbf{13} (2021), 2071 (Theorem~1, Table~1), by exhaustive search over \texttt{geng} output. Our orders $\le 8$ reproduce this refereed result.
+\item \textbf{Order $9$.} The public repository \texttt{zach7036/distance-antimagic-order9} (August 2026) reports an exhaustive order-$9$ verification with certificates, with counts matching A004110. It is unrefereed and discloses AI assistance. Our order-$9$ run reproduces it, and we do not claim a first verification at order $9$.
+\item \textbf{Trees.} Llad\'o and Miller, \emph{Period.\ Math.\ Hungar.}\ \textbf{74} (2017), proved the tree conjecture for trees with $\ell$ leaves and $2\ell$ vertices by the Combinatorial Nullstellensatz, the strongest general tree result known to us. KA 2013 also treat subdivided stars.
+\item \textbf{Other classes.} Hypercubes (Kamatchi et al., LNCS 10398, 2017); $P_n^2$ and related graphs (Kamatchi--Ramalakshmi--Nilavarasi); circulants (Sy et al., \emph{AIMS Math.}\ \textbf{9}, 2024); join, corona and Cartesian products (Handa et al., \emph{AKCE} 2017; Cutinho--Sudha--Arumugam, \emph{AKCE} 2020; Simanjuntak--Tritama, \emph{Symmetry} 2022; Wulandari--Simanjuntak, \emph{EJGTA} 2023); separating-system constructions (Wulandari--Simanjuntak--Saputro, \emph{EJGTA} 2025); copies of regular graphs (John--Lubis--Sugeng, 2026).
+\end{itemize}
+
+The novelty search of 5 December 2026 found no claim covering order $10$ or an exhaustive tree census, and no counterexample claim. This is a finite frontier extension only. Gallian's dynamic survey (29th edition, November 2026) reports no resolution of the conjecture. One 2026 paper (Wulandari--Simanjuntak--Saputro, \emph{Aequationes Math.}) could not be accessed, so its content is unchecked.
+
+\paragraph{Status.} Both Conjecture~3.1 and its tree form remain open. The data show that valid labellings are abundant (at least $2.7\%$ of all permutations for every twin-free graph of order at most $10$), which is consistent with the conjecture but proves nothing.
+
+\end{document}

@@ -1,0 +1,15 @@
+{
+  "id": "kn-hod-horizon",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Kerr-Newman horizon facts: for M > 0, a >= 0, a^2 + Q^2 <= M^2 and r > r_+ = M + sqrt(M^2 - a^2 - Q^2): r > M, Delta = r^2 - 2Mr + a^2 + Q^2 > 0 and a <= M. Intermediate lemma (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source.",
+  "literature": [
+    "Intermediate lemma for kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/PLAN.md."
+  ],
+  "statement": "∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M + Real.sqrt (M ^ 2 - a ^ 2 - Q ^ 2) < r → M < r ∧ 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 ∧ a ≤ M",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}

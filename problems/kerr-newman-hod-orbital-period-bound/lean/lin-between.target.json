@@ -1,0 +1,15 @@
+{
+  "id": "kn-hod-lin-between",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Generic: the affine function x -> A(c + x) - B is <= 0 on [0, c] if it is <= 0 at both endpoints x = 0 and x = c. Intermediate lemma (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source.",
+  "literature": [
+    "Intermediate lemma for kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/PLAN.md."
+  ],
+  "statement": "∀ A B c T : ℝ, 0 ≤ T → T ≤ c → A * c - B ≤ 0 → A * (c + c) - B ≤ 0 → A * (c + T) - B ≤ 0",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}

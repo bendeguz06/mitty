@@ -1,0 +1,15 @@
+{
+  "id": "kn-hod-root-exclusion",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Generic: if T is a root of A x^2 - B x + C with 0 <= T < c and A c - B <= 0 and A(2c) - B <= 0, then the quadratic is <= 0 at c (combines kn-hod-quad-diff and kn-hod-lin-between). Intermediate lemma (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source.",
+  "literature": [
+    "Intermediate lemma for kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/PLAN.md."
+  ],
+  "statement": "∀ A B C c T : ℝ, A * T ^ 2 - B * T + C = 0 → 0 ≤ T → T < c → A * c - B ≤ 0 → A * (c + c) - B ≤ 0 → A * c ^ 2 - B * c + C ≤ 0",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}
