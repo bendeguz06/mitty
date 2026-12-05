@@ -1,0 +1,5 @@
+[
+ "intro m a q",
+ "apply le_add_of_nonneg_right",
+ "apply Real.sqrt_nonneg"
+]

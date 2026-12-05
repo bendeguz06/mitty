@@ -1,7 +1,13 @@
 {
- "fingerprint": "",
- "offer": "",
- "premises": [],
+ "fingerprint": "75faafb149d0fa5ca1967caa05859aedf37735852f65cd4220b7d7d32356967d",
+ "offer": "497b4592c35fbc32e76c505d9b15011f4bae143b3175c4d20e965f2f6416d21b",
+ "premises": [
+  "1c11d3bca464425e3e7a5641bec6b4b279d9a7c7a21ac4ab59efe439c12d7c0b",
+  "2cd8625569556d56c689d348b927d733bc618686a399b70c20ab7a5110560dea",
+  "6eaea6643dcf3181c00b4c0a36ddb5fd909db8fe38d1bb620e97c5ed0e68a985",
+  "8e33b8b6c4a3925c964e768adbc6150bdc0cf893f5e9613743e47dc25e6dc44a",
+  "fb16498354a494ce638979712d9a49ba52236a2829298d8fa71ca251c3139eea"
+ ],
  "steps": [
   "intro M a Q hM ha hQ r hr T hT hroot",
   "apply le_of_not_gt",

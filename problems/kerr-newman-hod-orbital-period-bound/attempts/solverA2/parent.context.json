@@ -1,0 +1,185 @@
+{
+  "fingerprint": "75faafb149d0fa5ca1967caa05859aedf37735852f65cd4220b7d7d32356967d",
+  "target": {
+    "id": "kerr-newman-hod-orbital-period-bound",
+    "problem": "kerr-newman-hod-orbital-period-bound",
+    "revision": 1,
+    "original": "Source (arXiv:2503.21218v1, verbatim): Kerr-Newman metric, Delta = r^2 - 2Mr + a^2 + Q^2, r_horizon = M + sqrt(M^2 - a^2 - Q^2). Equatorial light-speed circular motion (ds^2 = 0, dphi = 2 pi, dt = T(r)): -(1 - (2Mr - Q^2)/r^2) T(r)^2 - (4 pi a(2Mr - Q^2)/r^2) T(r) + 4 pi^2 [r^2 + a^2 + a^2(2Mr - Q^2)/r^2] = 0  (4). Closed form (5): T(r) = 2 pi [sqrt(r^2-2Mr+a^2+Q^2) - 2Ma/r + aQ^2/r^2]/[1 - 2M/r + Q^2/r^2]. Claim (7): T(r) >= 4 pi M (\"we found a lower bound for the orbital period of Kerr-Newman black holes as T(r) >= 4 pi M\"); numerical evidence only, open per lit_check. FORMAL TARGET: for all real M, a, Q with M > 0, a >= 0, a^2 + Q^2 <= M^2 (sub-extremal or extremal KN black hole), every radius r > M + sqrt(M^2 - a^2 - Q^2) (strictly outside the outer horizon), and every T > 0 satisfying eq. (4) written verbatim (with the divisions by r^2), we have T >= 4 pi M. Encoding choices for review: (i) Eq. (4) is used instead of the closed form (5); (5) is the '+' root 2 pi (r^2 sqrt(Delta) - a g)/(r^2 - g), g = 2Mr - Q^2, whose denominator vanishes at the ergosurface r^2 = g; wherever (5) is defined it is a root of (4), so the target implies (5) >= 4 pi M wherever (5) is defined and positive. (ii) Root choice: the target quantifies over EVERY positive root of (4). Outside the ergoregion (r^2 > g) eq. (4) has exactly one positive root (the prograde period, = (5)); on the ergosurface (r^2 = g, a > 0) eq. (4) is linear with one positive root; inside the ergoregion (r^2 < g, requires a > 0) both roots of (4) are positive (both co-rotating light rays, dragged by the ergoregion), the smaller being (5). The most literal reading (Peng / Liu et al.: 'the branch which gives the shorter period') is 'smallest positive root of (4) >= 4 pi M'; the target (every positive root) is formally stronger and implies it; since the larger root exceeds the smaller one, the two readings are in fact equivalent. (iii) a >= 0 is the prograde convention of the source (2505.23000: 'for a >= 0'). For a < 0, eq. (4) is the retrograde equation of a hole with spin |a| (no positive root inside the ergoregion, a larger root outside it); that case is not claimed by the source and is excluded. (iv) Q is any real (only Q^2 enters); M > 0 is the black-hole mass; G = c = 1 as in the source. (v) r is the Boyer-Lindquist radius; r > r_+ is strict (the horizon itself excluded; r_+ >= M > 0 so the divisions by r^2 are well defined). (vi) The conclusion is the non-strict >= of the source; the bound is not attained for r > r_+ (infimum approached as (a, Q, r) -> (M, 0, M)), so a strict variant would also be true but is not what was claimed. Out of scope: Hod's general conjecture for other spacetimes (false in general, see lit_check), the companion upper bound T_min <= 6 sqrt3 pi M (already proved), and monotonicity of T_min.",
+    "literature": [
+      "Y. Peng, 'Lower bound on the orbital period of Kerr-Newman black holes', arXiv:2503.21218v1, eqs. (4), (5), (7); EPJC 85 (2025) 1113.",
+      "G. Liu, Y. Peng, H. Huang, F. Yang, arXiv:2505.23000v2 (NPB 2026): 'Of the two algebraic branches, we take the branch, which gives the shorter period for a >= 0'; KN lower bound numerical only (Fig. 2).",
+      "S. Hod, 'The fastest way to circle a black hole', PRD 84 (2011) 104024, arXiv:1201.0068, eq. (37): conjecture T_inf >= 4 pi M; Kerr case proved there.",
+      "Mitty records problems/kerr-newman-hod-orbital-period-bound/ (statement.md, lit_check.md, compute/report.md)."
+    ],
+    "statement": "∀ M a Q : ℝ, 0 < M → 0 ≤ a → a ^ 2 + Q ^ 2 ≤ M ^ 2 → ∀ r : ℝ, M + Real.sqrt (M ^ 2 - a ^ 2 - Q ^ 2) < r → ∀ T : ℝ, 0 < T → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * T ^ 2 - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 * T + 4 * Real.pi ^ 2 * (r ^ 2 + a ^ 2 + a ^ 2 * (2 * M * r - Q ^ 2) / r ^ 2) = 0 → T ≥ 4 * Real.pi * M",
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecialFunctions.Sqrt"
+    ],
+    "assumptions": []
+  },
+  "goal": "(∀ M a Q : ℝ, 0 < M → 0 ≤ a → a ^ 2 + Q ^ 2 ≤ M ^ 2 → ∀ r : ℝ, M + Real.sqrt (M ^ 2 - a ^ 2 - Q ^ 2) < r → ∀ T : ℝ, 0 < T → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * T ^ 2 - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 * T + 4 * Real.pi ^ 2 * (r ^ 2 + a ^ 2 + a ^ 2 * (2 * M * r - Q ^ 2) / r ^ 2) = 0 → T ≥ 4 * Real.pi * M)",
+  "offer": "497b4592c35fbc32e76c505d9b15011f4bae143b3175c4d20e965f2f6416d21b",
+  "premises": [
+    {
+      "name": "Mitty_b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9.result",
+      "module": "Mitty_b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9",
+      "id": "b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9",
+      "statement": "(∃ D : ℕ, 6 ≤ D ∧ ∃ r a : ℝ, 0 < r ∧ 0 < (((D:ℝ) - 3) * r ^ 2 + ((D:ℝ) - 5) * a ^ 2) / (4 * Real.pi * r * (r ^ 2 + a ^ 2)) ∧ ∀ 𝒜 : ℝ, 0 < 𝒜 → 0 < 𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5) ∧ ¬ ((16 * Real.pi * (𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5)) / (((D:ℝ) - 2) * 𝒜)) ^ (1 / ((D:ℝ) - 3)) ≥ (((D:ℝ) - 1) * ((𝒜 * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 4)) * r / ((D:ℝ) - 1) * (1 + a ^ 2 / (((D:ℝ) - 2) * r ^ 2))) / 𝒜) ^ (1 / ((D:ℝ) - 1))))",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 20,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_1c11d3bca464425e3e7a5641bec6b4b279d9a7c7a21ac4ab59efe439c12d7c0b.result",
+      "module": "Mitty_1c11d3bca464425e3e7a5641bec6b4b279d9a7c7a21ac4ab59efe439c12d7c0b",
+      "id": "1c11d3bca464425e3e7a5641bec6b4b279d9a7c7a21ac4ab59efe439c12d7c0b",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M < r → 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * (4 * Real.pi * M + 4 * Real.pi * M) - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 ≤ 0)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 19,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_2cd8625569556d56c689d348b927d733bc618686a399b70c20ab7a5110560dea.result",
+      "module": "Mitty_2cd8625569556d56c689d348b927d733bc618686a399b70c20ab7a5110560dea",
+      "id": "2cd8625569556d56c689d348b927d733bc618686a399b70c20ab7a5110560dea",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ≤ M → M < r → 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * (4 * Real.pi * M) - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 ≤ 0)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 19,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_fb16498354a494ce638979712d9a49ba52236a2829298d8fa71ca251c3139eea.result",
+      "module": "Mitty_fb16498354a494ce638979712d9a49ba52236a2829298d8fa71ca251c3139eea",
+      "id": "fb16498354a494ce638979712d9a49ba52236a2829298d8fa71ca251c3139eea",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M < r → 0 < -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * (4 * Real.pi * M) ^ 2 - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 * (4 * Real.pi * M) + 4 * Real.pi ^ 2 * (r ^ 2 + a ^ 2 + a ^ 2 * (2 * M * r - Q ^ 2) / r ^ 2))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 18,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_6932676b407a06a6d3c06139c5cdc9e81282d59ba46c3bef7dea7ebd26a15133.result",
+      "module": "Mitty_6932676b407a06a6d3c06139c5cdc9e81282d59ba46c3bef7dea7ebd26a15133",
+      "id": "6932676b407a06a6d3c06139c5cdc9e81282d59ba46c3bef7dea7ebd26a15133",
+      "statement": "(∀ m a q : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → 1 / (16 * m ^ 2) ≤ Real.pi / (4 * (Real.pi * ((m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2)) ^ 2 + a ^ 2))))",
+      "problem": "kerr-newman-lyapunov-entropy-bound",
+      "source": "Mitty",
+      "score": 17,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_50df8a5d46b6d99a27c45e12dd720498afe403f5574c872bb9a7f2efeb5dce34.result",
+      "module": "Mitty_50df8a5d46b6d99a27c45e12dd720498afe403f5574c872bb9a7f2efeb5dce34",
+      "id": "50df8a5d46b6d99a27c45e12dd720498afe403f5574c872bb9a7f2efeb5dce34",
+      "statement": "(∀ M a Q r : ℝ, r ≠ 0 → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * (4 * Real.pi * M + 4 * Real.pi * M) - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 = -(4 * Real.pi * (2 * M * (r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2) + a * (2 * M * r - 2 * M * a - Q ^ 2)) / r ^ 2))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 16,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_6eaea6643dcf3181c00b4c0a36ddb5fd909db8fe38d1bb620e97c5ed0e68a985.result",
+      "module": "Mitty_6eaea6643dcf3181c00b4c0a36ddb5fd909db8fe38d1bb620e97c5ed0e68a985",
+      "id": "6eaea6643dcf3181c00b4c0a36ddb5fd909db8fe38d1bb620e97c5ed0e68a985",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M + Real.sqrt (M ^ 2 - a ^ 2 - Q ^ 2) < r → M < r ∧ 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 ∧ a ≤ M)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 16,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_716d66e6df31dc7ac426b13d44ba30156066a3efebae2ff47834dbce485ae430.result",
+      "module": "Mitty_716d66e6df31dc7ac426b13d44ba30156066a3efebae2ff47834dbce485ae430",
+      "id": "716d66e6df31dc7ac426b13d44ba30156066a3efebae2ff47834dbce485ae430",
+      "statement": "(∀ M a Q r : ℝ, r ≠ 0 → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * (4 * Real.pi * M) ^ 2 - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 * (4 * Real.pi * M) + 4 * Real.pi ^ 2 * (r ^ 2 + a ^ 2 + a ^ 2 * (2 * M * r - Q ^ 2) / r ^ 2) = 4 * Real.pi ^ 2 * ((M - a) ^ 4 + 4 * M * (M - a) ^ 2 * (r - M) + (a ^ 2 + 2 * M ^ 2) * (r - M) ^ 2 + 4 * M * (r - M) ^ 3 + (r - M) ^ 4 + (2 * M - a) ^ 2 * (M ^ 2 - a ^ 2 - Q ^ 2)) / r ^ 2)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 16,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_97ab0b7b9b4f2cdc5ff6b567336d1c3f88f7566a0c5643b02d018801b8b177aa.result",
+      "module": "Mitty_97ab0b7b9b4f2cdc5ff6b567336d1c3f88f7566a0c5643b02d018801b8b177aa",
+      "id": "97ab0b7b9b4f2cdc5ff6b567336d1c3f88f7566a0c5643b02d018801b8b177aa",
+      "statement": "(∀ M a Q r : ℝ, r ≠ 0 → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * (4 * Real.pi * M) - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 = -(4 * Real.pi * ((M - a) * (r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2) + a * (r ^ 2 - M * a + a ^ 2)) / r ^ 2))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 16,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_3697a26674d5ad7d3baa722173e47951b2523f980398974e59621dbf257f314e.result",
+      "module": "Mitty_3697a26674d5ad7d3baa722173e47951b2523f980398974e59621dbf257f314e",
+      "id": "3697a26674d5ad7d3baa722173e47951b2523f980398974e59621dbf257f314e",
+      "statement": "(∀ A B C c T : ℝ, A * T ^ 2 - B * T + C = 0 → A * c ^ 2 - B * c + C = (c - T) * (A * (c + T) - B))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 15,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_37c47c6fd39607c7ae94b63086ed07f7fbed9ada6a5eb779ecca7cee1d056ca5.result",
+      "module": "Mitty_37c47c6fd39607c7ae94b63086ed07f7fbed9ada6a5eb779ecca7cee1d056ca5",
+      "id": "37c47c6fd39607c7ae94b63086ed07f7fbed9ada6a5eb779ecca7cee1d056ca5",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ≤ M → M < r → 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 → 0 ≤ (M - a) * (r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2) + a * (r ^ 2 - M * a + a ^ 2))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 14,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec.result",
+      "module": "Mitty_c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec",
+      "id": "c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec",
+      "statement": "(∀ 𝒜 : ℝ, 0 < 𝒜 → 16 * Real.pi * (𝒜 * (((6:ℕ):ℝ) - 2) / (16 * Real.pi) * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 5)) / ((((6:ℕ):ℝ) - 2) * 𝒜) = 101)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 14,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_c6667bceb66cba868ffd9f492e7b5687e9a4d0b375fe510f43f6f3ada48ed35c.result",
+      "module": "Mitty_c6667bceb66cba868ffd9f492e7b5687e9a4d0b375fe510f43f6f3ada48ed35c",
+      "id": "c6667bceb66cba868ffd9f492e7b5687e9a4d0b375fe510f43f6f3ada48ed35c",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M < r → 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 → 0 ≤ 2 * M * (r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2) + a * (2 * M * r - 2 * M * a - Q ^ 2))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 14,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed.result",
+      "module": "Mitty_e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed",
+      "id": "e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M < r → 0 < (M - a) ^ 4 + 4 * M * (M - a) ^ 2 * (r - M) + (a ^ 2 + 2 * M ^ 2) * (r - M) ^ 2 + 4 * M * (r - M) ^ 3 + (r - M) ^ 4 + (2 * M - a) ^ 2 * (M ^ 2 - a ^ 2 - Q ^ 2))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 14,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c.result",
+      "module": "Mitty_3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c",
+      "id": "3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c",
+      "statement": "(∀ 𝒜 : ℝ, 0 < 𝒜 → (((6:ℕ):ℝ) - 1) * ((𝒜 * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 4)) * 1 / (((6:ℕ):ℝ) - 1) * (1 + 10 ^ 2 / ((((6:ℕ):ℝ) - 2) * (1:ℝ) ^ 2))) / 𝒜 = 2626)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 13,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_8e33b8b6c4a3925c964e768adbc6150bdc0cf893f5e9613743e47dc25e6dc44a.result",
+      "module": "Mitty_8e33b8b6c4a3925c964e768adbc6150bdc0cf893f5e9613743e47dc25e6dc44a",
+      "id": "8e33b8b6c4a3925c964e768adbc6150bdc0cf893f5e9613743e47dc25e6dc44a",
+      "statement": "(∀ A B C c T : ℝ, A * T ^ 2 - B * T + C = 0 → 0 ≤ T → T < c → A * c - B ≤ 0 → A * (c + c) - B ≤ 0 → A * c ^ 2 - B * c + C ≤ 0)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 13,
+      "status": "verified locally"
+    }
+  ]
+}

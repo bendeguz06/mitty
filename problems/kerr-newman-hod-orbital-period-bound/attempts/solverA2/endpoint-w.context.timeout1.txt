@@ -1,0 +1,1 @@
+mitty: Command '['lean', '+leanprover/lean4:v4.24.0', '-DautoImplicit=false', 'Search.lean']' timed out after 60 seconds

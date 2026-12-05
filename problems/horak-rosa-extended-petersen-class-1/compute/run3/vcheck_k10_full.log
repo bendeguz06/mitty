@@ -1,0 +1,8 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/bendeguz/mitty/.venv, got /home/bendeguz/mitty/problems/horak-rosa-extended-petersen-class-1/verification_compute/../../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/bendeguz/mitty/.venv, got /home/bendeguz/mitty/problems/horak-rosa-extended-petersen-class-1/verification_compute/../../../.venv
+k=10 n=41: 4654 certificate lines, all proper (2k+1)=21-edge-colourings of the literal XP
+k=10: all 184756 = C(20,10) k-subsets covered; transported colouring verified for each
+
+real	4m59.278s
+user	4m58.465s
+sys	0m0.714s

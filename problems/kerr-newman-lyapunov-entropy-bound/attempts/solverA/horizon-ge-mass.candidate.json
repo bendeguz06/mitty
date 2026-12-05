@@ -1,0 +1,10 @@
+{
+ "fingerprint": "797f95659597ada2338860f8e34b5b84c16c3001d533c73658da3617bfb84212",
+ "offer": "ad5d4f1c6c9d28cecef4f53c924cf75dd6352bff5d977d54cebe36b9de322a0b",
+ "premises": [],
+ "steps": [
+  "intro m a q",
+  "apply le_add_of_nonneg_right",
+  "apply Real.sqrt_nonneg"
+ ]
+}
