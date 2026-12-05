@@ -1,0 +1,30 @@
+{
+ "fingerprint": "e107637f3fef67a6ba8c9def0fdc5eceafed37e7e32bfc2e90a2bf17050519f4",
+ "offer": "a68110dd5d9898afbf31e6d0b47931886a9c24159da7cd2c2fbf89fdf0c2aa6b",
+ "premises": [
+  "599c69c208aac527b0fbfbd6661c918ed782d7e82b2e51a816c67403c37fa77a"
+ ],
+ "steps": [
+  "intro M a Q p r1 R T1 hex",
+  "apply Exists.elim hex",
+  "intro r hr",
+  "apply Exists.elim hr",
+  "intro T hT",
+  "apply Exists.elim (IsCompact.exists_isMinOn (IsCompact.inter_right (IsCompact.prod isCompact_Icc isCompact_Icc) (isClosed_le continuous_const (Mitty_599c69c208aac527b0fbfbd6661c918ed782d7e82b2e51a816c67403c37fa77a.result M a Q p))) (Exists.intro (Prod.mk r T) (And.intro (And.intro (And.intro (And.left hT) (And.left (And.right hT))) (And.intro (And.left (And.right (And.right hT))) (And.left (And.right (And.right (And.right hT)))))) (And.right (And.right (And.right (And.right hT)))))) (Continuous.continuousOn continuous_snd))",
+  "intro z hz",
+  "apply Exists.intro (Prod.fst z)",
+  "apply Exists.intro (Prod.snd z)",
+  "apply And.intro",
+  "exact And.left (And.left (And.left (And.left hz)))",
+  "apply And.intro",
+  "exact And.right (And.left (And.left (And.left hz)))",
+  "apply And.intro",
+  "exact And.left (And.right (And.left (And.left hz)))",
+  "apply And.intro",
+  "exact And.right (And.right (And.left (And.left hz)))",
+  "apply And.intro",
+  "exact And.right (And.left hz)",
+  "intro r2 T2 h1 h2 h3 h4 h5",
+  "exact Iff.mp isMinOn_iff (And.right hz) (Prod.mk r2 T2) (And.intro (And.intro (And.intro h1 h2) (And.intro h3 h4)) h5)"
+ ]
+}

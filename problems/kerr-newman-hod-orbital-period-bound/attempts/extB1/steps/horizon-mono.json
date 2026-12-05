@@ -1,0 +1,4 @@
+[
+ "intro M a Q a2 Q2 h0 h1",
+ "exact add_lt_add_left (Real.sqrt_lt_sqrt h0 h1) M"
+]

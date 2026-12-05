@@ -1,0 +1,12 @@
+[
+ "intro M a r T p hM hp ha haM hr hT hTY",
+ "apply Iff.mp neg_pos",
+ "apply pos_of_mul_pos_right",
+ "apply Eq.trans_gt",
+ "apply Eq.symm",
+ "apply Mitty_eeedd3fa5b02c3cdf5c7f575fea67ce6f43a03c4e1768916e5d2ea10f920265c.result M a r T p",
+ "apply add_pos_of_pos_of_nonneg",
+ "exact add_pos_of_nonneg_of_pos (mul_nonneg (mul_nonneg (mul_nonneg (le_of_lt Nat.ofNat_pos) (pow_nonneg (le_of_lt hp) 2)) (pow_nonneg (le_of_lt (mul_pos (mul_pos Nat.ofNat_pos hp) (add_pos (lt_trans hM hr) hM))) 2)) (mul_nonneg (pow_nonneg (Iff.mpr sub_nonneg haM) 2) (add_nonneg (add_nonneg (add_nonneg (mul_nonneg (le_of_lt Nat.ofNat_pos) (pow_nonneg (le_of_lt (Iff.mpr sub_pos hr)) 2)) (mul_nonneg (mul_nonneg (le_of_lt Nat.ofNat_pos) (le_of_lt (Iff.mpr sub_pos hr))) (Iff.mpr sub_nonneg haM))) (mul_nonneg (mul_nonneg (le_of_lt Nat.ofNat_pos) (le_of_lt hM)) (le_of_lt (Iff.mpr sub_pos hr)))) (pow_nonneg (Iff.mpr sub_nonneg haM) 2)))) (mul_pos (mul_pos (mul_pos Nat.ofNat_pos (pow_pos hp 2)) (pow_pos (Iff.mpr sub_pos hTY) 2)) (add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg (pow_pos (Iff.mpr sub_pos hr) 4) (mul_nonneg (mul_nonneg (le_of_lt Nat.ofNat_pos) (le_of_lt hM)) (pow_nonneg (le_of_lt (Iff.mpr sub_pos hr)) 3))) (mul_nonneg (add_nonneg (mul_nonneg (le_of_lt Nat.ofNat_pos) (pow_nonneg (le_of_lt hM) 2)) (mul_nonneg ha (Iff.mpr sub_nonneg (le_trans haM (le_mul_of_one_le_left (le_of_lt hM) Nat.one_le_ofNat))))) (pow_nonneg (le_of_lt (Iff.mpr sub_pos hr)) 2))) (mul_nonneg (mul_nonneg (mul_nonneg (le_of_lt Nat.ofNat_pos) ha) (add_nonneg (pow_nonneg (Iff.mpr sub_nonneg haM) 2) (mul_nonneg (le_of_lt Nat.ofNat_pos) (pow_nonneg (le_of_lt hM) 2)))) (le_of_lt (Iff.mpr sub_pos hr)))) (mul_nonneg (mul_nonneg (mul_nonneg (le_of_lt Nat.ofNat_pos) ha) (le_of_lt hM)) (add_nonneg (pow_nonneg (Iff.mpr sub_nonneg haM) 2) (mul_nonneg ha (le_of_lt hM))))))",
+ "exact (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (le_of_lt Nat.ofNat_pos) (le_of_lt hp)) (le_of_lt (mul_pos (mul_pos Nat.ofNat_pos hp) (add_pos (lt_trans hM hr) hM)))) hT) (le_of_lt (Iff.mpr sub_pos hTY))) (add_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (le_of_lt Nat.ofNat_pos) (le_of_lt (Iff.mpr sub_pos hr))) (add_nonneg (le_of_lt (Iff.mpr sub_pos hr)) ha)) (le_of_lt (Iff.mpr sub_pos (lt_of_le_of_lt haM (lt_add_of_pos_left M (lt_trans hM hr)))))) (mul_nonneg (mul_nonneg (le_of_lt Nat.ofNat_pos) ha) (pow_nonneg (Iff.mpr sub_nonneg haM) 2))))",
+ "exact pow_nonneg (le_of_lt (mul_pos (mul_pos Nat.ofNat_pos hp) (add_pos (lt_trans hM hr) hM))) 2"
+]

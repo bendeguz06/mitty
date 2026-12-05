@@ -1,0 +1,9 @@
+{
+ "fingerprint": "599c69c208aac527b0fbfbd6661c918ed782d7e82b2e51a816c67403c37fa77a",
+ "offer": "207a2040c73b8e97684db6e486aab7243aeebd44e876f34db959a3e5c1f83389",
+ "premises": [],
+ "steps": [
+  "intro M a Q p",
+  "exact Continuous.sub (Continuous.mul (Continuous.pow continuous_fst 2) (Continuous.sub (Continuous.pow continuous_snd 2) (Continuous.mul continuous_const (Continuous.add (Continuous.pow continuous_fst 2) continuous_const)))) (Continuous.mul (Continuous.sub (Continuous.mul continuous_const continuous_fst) continuous_const) (Continuous.pow (Continuous.sub continuous_snd continuous_const) 2))"
+ ]
+}

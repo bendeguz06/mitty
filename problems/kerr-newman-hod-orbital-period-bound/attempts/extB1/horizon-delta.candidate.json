@@ -1,0 +1,17 @@
+{
+ "fingerprint": "8b0bc34d9a244ae4cc5febd9d290a8d3f70ec7ff400fd6484b30820cd0e8a403",
+ "offer": "a56392a16433b79f2c1758803bbd013fc571b2e1d5b3fbb777477a19166933bf",
+ "premises": [],
+ "steps": [
+  "intro M a Q r hK hr",
+  "apply Eq.trans",
+  "apply Eq.trans (Eq.refl (Lean.Grind.CommRing.Expr.denote (Lean.RArray.branch 2 (Lean.RArray.branch 1 (Lean.RArray.leaf M) (Lean.RArray.leaf a)) (Lean.RArray.branch 3 (Lean.RArray.leaf Q) (Lean.RArray.branch 4 (Lean.RArray.leaf r) (Lean.RArray.leaf (Real.sqrt (HSub.hSub (HSub.hSub (HPow.hPow M 2) (HPow.hPow a 2)) (HPow.hPow Q 2))))))) (Lean.Grind.CommRing.Expr.add (Lean.Grind.CommRing.Expr.add (Lean.Grind.CommRing.Expr.sub (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.var 3) 2) (Lean.Grind.CommRing.Expr.mul (Lean.Grind.CommRing.Expr.mul (Lean.Grind.CommRing.Expr.num 2) (Lean.Grind.CommRing.Expr.var 0)) (Lean.Grind.CommRing.Expr.var 3))) (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.var 1) 2)) (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.var 2) 2))))",
+  "apply Eq.symm",
+  "apply Eq.trans (Eq.refl (HAdd.hAdd (HMul.hMul (HSub.hSub r (HAdd.hAdd M (Real.sqrt (HSub.hSub (HSub.hSub (HPow.hPow M 2) (HPow.hPow a 2)) (HPow.hPow Q 2))))) (HAdd.hAdd (HSub.hSub r M) (Real.sqrt (HSub.hSub (HSub.hSub (HPow.hPow M 2) (HPow.hPow a 2)) (HPow.hPow Q 2))))) (HSub.hSub (HPow.hPow (Real.sqrt (HSub.hSub (HSub.hSub (HPow.hPow M 2) (HPow.hPow a 2)) (HPow.hPow Q 2))) 2) (HSub.hSub (HSub.hSub (HPow.hPow M 2) (HPow.hPow a 2)) (HPow.hPow Q 2)))))",
+  "apply Eq.trans (Eq.refl (Lean.Grind.CommRing.Expr.denote (Lean.RArray.branch 2 (Lean.RArray.branch 1 (Lean.RArray.leaf M) (Lean.RArray.leaf a)) (Lean.RArray.branch 3 (Lean.RArray.leaf Q) (Lean.RArray.branch 4 (Lean.RArray.leaf r) (Lean.RArray.leaf (Real.sqrt (HSub.hSub (HSub.hSub (HPow.hPow M 2) (HPow.hPow a 2)) (HPow.hPow Q 2))))))) (Lean.Grind.CommRing.Expr.add (Lean.Grind.CommRing.Expr.mul (Lean.Grind.CommRing.Expr.sub (Lean.Grind.CommRing.Expr.var 3) (Lean.Grind.CommRing.Expr.add (Lean.Grind.CommRing.Expr.var 0) (Lean.Grind.CommRing.Expr.var 4))) (Lean.Grind.CommRing.Expr.add (Lean.Grind.CommRing.Expr.sub (Lean.Grind.CommRing.Expr.var 3) (Lean.Grind.CommRing.Expr.var 0)) (Lean.Grind.CommRing.Expr.var 4))) (Lean.Grind.CommRing.Expr.sub (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.var 4) 2) (Lean.Grind.CommRing.Expr.sub (Lean.Grind.CommRing.Expr.sub (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.var 0) 2) (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.var 1) 2)) (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.var 2) 2))))))",
+  "apply Eq.symm",
+  "apply Lean.Grind.CommRing.Expr.eq_of_toPoly_eq",
+  "rfl",
+  "exact Eq.trans (congr (congrArg HAdd.hAdd (mul_eq_zero_of_left (sub_eq_zero_of_eq hr) (HAdd.hAdd (HSub.hSub r M) (Real.sqrt (HSub.hSub (HSub.hSub (HPow.hPow M 2) (HPow.hPow a 2)) (HPow.hPow Q 2)))))) (sub_eq_zero_of_eq (Real.sq_sqrt (Iff.mpr sub_nonneg (Iff.mpr le_sub_iff_add_le' hK))))) (add_zero 0)"
+ ]
+}
