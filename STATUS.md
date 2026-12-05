@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-05T15:37+00:00
+# STATUS — regenerated 2026-12-05T15:39+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -11,8 +11,8 @@
 | SOLVED_FORMAL | 3 |
 | PARTIAL | 10 |
 | UNVERIFIED | 3 |
-| OPEN | 18 |
-| CANDIDATE | 146 |
+| OPEN | 19 |
+| CANDIDATE | 145 |
 | STALLED | 5 |
 | ALREADY_SOLVED | 5 |
 | AMBIGUOUS | 2 |
@@ -41,6 +41,7 @@
 |---|---|---|---|---|---|---|
 | kerr-newman-lyapunov-entropy-bound | UNVERIFIED | 2 | 0.5 | 1.0 | kerr-newman-lyapunov-entropy-bound | arXiv paper; proposed bound 'confirmed' (no proof given) for |
 | kourovka-20-37-hooshmand-subset-factorization | UNVERIFIED | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
+| cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
 | gyarfas-3-colour-6-chromatic-monochromatic-p3 | OPEN | 3 | 0.2 | 0.6 | gyarfas-3-colour-6-chromatic-monochromatic-P3 | AIM workshop problem list (AimPL Graph Ramsey Theory), Probl |
 | kourovka-14-74-pyber-class-number-sylow-product | OPEN | 3 | 0.2 | 0.6 | kourovka-14-74-pyber-class-number-sylow-product | Kourovka 14.74 (L. Pyber) |
 | kourovka-20-50-lytkina-involutions-xy4 | OPEN | 3 | 0.12 | 0.36 | kourovka-20-50-lytkina-involutions-xy4 | Kourovka 20.50 (D. V. Lytkina) |
@@ -79,7 +80,6 @@
 | cambie-list-packing-exceeds-choosability-plus-one | CANDIDATE | cambie-list-packing-exceeds-choosability-plus-one | discovered by scout |
 | cambie-planar-bipartite-cubic-3-lists-two-disjoint-colourings | CANDIDATE | cambie-planar-bipartite-cubic-3-lists-two-disjoint-colourings | discovered by scout |
 | casas-alvero | CANDIDATE | casas-alvero | discovered by scout |
-| cclp-ads5-reverse-isoperimetric-abq-negative | CANDIDATE | cclp-ads5-reverse-isoperimetric-abq-negative | discovered by scout |
 | centered-cocircular-cc-newtonian-n7 | CANDIDATE | centered-cocircular-cc-newtonian-n7 | discovered by scout |
 | central-binomial-coprime-105 | CANDIDATE | central-binomial-coprime-105 | discovered by scout |
 | convex-polygon-vertex-distinct-distances | CANDIDATE | convex-polygon-vertex-distinct-distances | discovered by scout |
