@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-05T15:39+00:00
+# STATUS — regenerated 2026-12-05T15:40+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -11,8 +11,8 @@
 | SOLVED_FORMAL | 3 |
 | PARTIAL | 10 |
 | UNVERIFIED | 3 |
-| OPEN | 20 |
-| CANDIDATE | 144 |
+| OPEN | 21 |
+| CANDIDATE | 143 |
 | STALLED | 5 |
 | ALREADY_SOLVED | 5 |
 | AMBIGUOUS | 2 |
@@ -39,6 +39,7 @@
 
 | slug | status | N | T | prio | title | source |
 |---|---|---|---|---|---|---|
+| kerr-newman-polar-view-size-inequalities | OPEN | 2 | 0.6 | 1.2 | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
 | kerr-newman-lyapunov-entropy-bound | UNVERIFIED | 2 | 0.5 | 1.0 | kerr-newman-lyapunov-entropy-bound | arXiv paper; proposed bound 'confirmed' (no proof given) for |
 | kourovka-20-37-hooshmand-subset-factorization | UNVERIFIED | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
 | cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
@@ -134,7 +135,6 @@
 | keplerian-distance-max-12-stationary-points-3d | CANDIDATE | keplerian-distance-max-12-stationary-points-3d | discovered by scout |
 | kerr-de-sitter-entropy-specific-heat-y4 | CANDIDATE | kerr-de-sitter-entropy-specific-heat-Y4 | discovered by scout |
 | kerr-lyapunov-surface-gravity-overall-bound | CANDIDATE | kerr-lyapunov-surface-gravity-overall-bound | discovered by scout |
-| kerr-newman-polar-view-size-inequalities | CANDIDATE | kerr-newman-polar-view-size-inequalities | discovered by scout |
 | kobon-triangles-18-lines | CANDIDATE | kobon-triangles-18-lines | discovered by scout |
 | kourovka-12-55-mann-number-of-p-groups-monotone | CANDIDATE | kourovka-12-55-mann-number-of-p-groups-monotone | discovered by scout |
 | kourovka-14-44-kazarin-sangroniz-class-number-coprime-product | CANDIDATE | kourovka-14-44-kazarin-sangroniz-class-number-coprime-product | discovered by scout |
