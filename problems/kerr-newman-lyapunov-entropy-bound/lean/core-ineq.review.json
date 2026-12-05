@@ -1,0 +1,9 @@
+{
+  "fingerprint": "44d483139a87b9b34c3a47e608d00fc32006dadf62438baed53cada86cbfd0e4",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "All variables real (Lean ℝ); ^ is Monoid.npow with ℕ exponents; Real.sqrt and |.| as in Mathlib.",
+  "quantifiers": "For all m > 0, r >= m, t > 0.",
+  "assumptions": "None; intermediate.",
+  "conclusion": "16 m^2 (r-m)^2 (4t - m r) <= t (r^2+mr+2t)^2; follows from core-identity and core-nonneg; true (re-run)."
+}

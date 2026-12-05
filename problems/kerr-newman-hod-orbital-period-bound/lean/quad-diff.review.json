@@ -1,0 +1,9 @@
+{
+  "fingerprint": "3697a26674d5ad7d3baa722173e47951b2523f980398974e59621dbf257f314e",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "A,B,C,c,T real.",
+  "quantifiers": "For all.",
+  "assumptions": "None beyond the explicit implications; intermediate lemma, problem field equals the parent id.",
+  "conclusion": "If A T^2 - B T + C = 0 then A c^2 - B c + C = (c-T)(A(c+T)-B); true (expand). Unifies with the parent's eq. (4) shape A*T^2 - B*T + C with B = 4 pi a g / r^2."
+}

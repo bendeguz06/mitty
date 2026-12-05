@@ -1,0 +1,9 @@
+{
+  "fingerprint": "c6667bceb66cba868ffd9f492e7b5687e9a4d0b375fe510f43f6f3ada48ed35c",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "M,a,Q,r real.",
+  "quantifiers": "For all.",
+  "assumptions": "None beyond the explicit implications; intermediate lemma, problem field equals the parent id.",
+  "conclusion": "V >= 0 using 2Mr-2Ma-Q^2 = (M-a)^2 + (M^2-a^2-Q^2) + 2M(r-M) >= 0 and a >= 0; true."
+}

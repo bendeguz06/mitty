@@ -1,0 +1,9 @@
+{
+  "fingerprint": "2ea8675b853dd70abf2b3eebdf5ff4e6ffa7f8921f21c2754799be6f5bbe1715",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "A,B,c,T real.",
+  "quantifiers": "For all.",
+  "assumptions": "None beyond the explicit implications; intermediate lemma, problem field equals the parent id. 0 <= T <= c and the two endpoint inequalities.",
+  "conclusion": "A(c+T) - B <= 0, true by affinity in T (convex combination of endpoints)."
+}

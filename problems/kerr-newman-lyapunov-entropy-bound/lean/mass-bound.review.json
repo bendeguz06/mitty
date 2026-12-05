@@ -1,0 +1,9 @@
+{
+  "fingerprint": "b53580cbb27a5657d71b07c4d945cb35791176f890ea9a4136930d0ef02b4cfc",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "All variables real (Lean ℝ); ^ is Monoid.npow with ℕ exponents; Real.sqrt and |.| as in Mathlib.",
+  "quantifiers": "For all m > 0, r >= m, t > 0.",
+  "assumptions": "None; intermediate.",
+  "conclusion": "Denominator t (r^2+mr+2t)^2 > 0 on the domain, so this is equivalent to core-ineq; true (re-run). Matches lambda-rewrite RHS with t := m r0 - q^2."
+}

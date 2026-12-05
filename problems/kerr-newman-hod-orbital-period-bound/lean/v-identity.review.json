@@ -1,0 +1,9 @@
+{
+  "fingerprint": "50df8a5d46b6d99a27c45e12dd720498afe403f5574c872bb9a7f2efeb5dce34",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "M,a,Q,r real, r != 0.",
+  "quantifiers": "For all.",
+  "assumptions": "None beyond the explicit implications; intermediate lemma, problem field equals the parent id.",
+  "conclusion": "A(c+c) - B = -4 pi V / r^2, V = 2M Delta + a(2Mr - 2Ma - Q^2); verified by hand and exactly at random rationals."
+}

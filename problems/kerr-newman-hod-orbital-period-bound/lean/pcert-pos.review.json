@@ -1,0 +1,9 @@
+{
+  "fingerprint": "e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "M,a,Q,r real.",
+  "quantifiers": "For all.",
+  "assumptions": "None beyond the explicit implications; intermediate lemma, problem field equals the parent id. M > 0, a^2+Q^2 <= M^2, M < r (no a >= 0 needed).",
+  "conclusion": "Pcert > 0: all summands >= 0, (r-M)^4 > 0; true."
+}

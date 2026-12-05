@@ -1,0 +1,9 @@
+{
+  "fingerprint": "716d66e6df31dc7ac426b13d44ba30156066a3efebae2ff47834dbce485ae430",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "M,a,Q,r real, r != 0.",
+  "quantifiers": "For all.",
+  "assumptions": "None beyond the explicit implications; intermediate lemma, problem field equals the parent id.",
+  "conclusion": "LHS of eq. (4) at T = 4 pi M equals 4 pi^2 Pcert / r^2; I re-derived r^2*LHS = 4 pi^2[r^4 + (a^2-4M^2) r^2 + (2M-a)^2 g] and checked P = Pcert exactly at 3000 random rational points (pi rational, identity polynomial in pi)."
+}

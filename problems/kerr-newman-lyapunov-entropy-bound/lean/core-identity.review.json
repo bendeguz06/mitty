@@ -1,0 +1,9 @@
+{
+  "fingerprint": "87d7cf13d595e4a779fd74ec9686075bd8d1074b882b046e356d524cc8d12d64",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "All variables real (Lean ℝ); ^ is Monoid.npow with ℕ exponents; Real.sqrt and |.| as in Mathlib.",
+  "quantifiers": "For all real m, r, t (unconditional polynomial identity).",
+  "assumptions": "None; intermediate, problem = parent id.",
+  "conclusion": "Degree-6 polynomial identity; true (closed by `ring` in scratch/Parent.lean, which I re-ran)."
+}

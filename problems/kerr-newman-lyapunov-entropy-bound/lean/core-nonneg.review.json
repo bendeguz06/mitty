@@ -1,0 +1,9 @@
+{
+  "fingerprint": "36aeb40f87515ab3c9150b8dd9deeaaba8774c6f027ccfd5dd6f6520bd52d0da",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "All variables real (Lean ℝ); ^ is Monoid.npow with ℕ exponents; Real.sqrt and |.| as in Mathlib.",
+  "quantifiers": "For all m > 0, x >= 0, t > 0.",
+  "assumptions": "None; intermediate.",
+  "conclusion": "Each summand is a product of nonnegative factors (squares, m, x, t); true (positivity, re-run). Summands match core-identity with x = r - m."
+}

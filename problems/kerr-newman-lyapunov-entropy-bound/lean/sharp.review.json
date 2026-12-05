@@ -1,0 +1,9 @@
+{
+  "fingerprint": "98ba2b64c2b27114c5a2ae88ea790d149efb0cc5a5c461a2172ec4b7f1024d87",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "Identical to the parent (same hypotheses, same lambda^2 and S expressions, same nondegeneracy of denominators and sqrt arguments).",
+  "quantifiers": "For all m a q r0 with m > 0, a^2+q^2 <= m^2, r0 > r_+ solving the retrograde ring equation (unique root, i.e. the outer ring).",
+  "assumptions": "No external assumptions. Correctly labelled in `original` as an OPTIONAL STRENGTHENING, NOT the GKR claim; its id differs from the parent and it must not promote the parent.",
+  "conclusion": "lambda^2 <= 4 pi/(27 S), i.e. 27 lambda^2 (r_+^2+a^2) <= 4 after cancelling pi (pi > 0, S > 0), the sharp KN bound saturated by Schwarzschild (lambda^2 = 1/(27 m^2), S = 4 pi m^2). Statement correct as the sharp bound; it implies the parent since 4/27 < 1/4. Numerically plausible: 2e5 samples incl. near-Schwarzschild and the extremal circle give max of 27 lambda^2 (r_+^2+a^2)/4 = 1 + 2e-16 (roundoff at Schwarzschild). Truth is NOT established by this review."
+}

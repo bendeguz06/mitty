@@ -1,0 +1,9 @@
+{
+  "fingerprint": "97ab0b7b9b4f2cdc5ff6b567336d1c3f88f7566a0c5643b02d018801b8b177aa",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "M,a,Q,r real, r != 0.",
+  "quantifiers": "For all.",
+  "assumptions": "None beyond the explicit implications; intermediate lemma, problem field equals the parent id.",
+  "conclusion": "A c - B = -4 pi W / r^2 with W = (M-a)Delta + a(r^2 - Ma + a^2); verified by hand (r^2(Ac-B) = -4pi(M r^2 - M g + a g)) and exactly at random rationals."
+}

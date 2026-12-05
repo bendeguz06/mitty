@@ -1,0 +1,9 @@
+{
+  "fingerprint": "9a702d1109547de7812922e58318560bfb052f941b5360078850e52bb97a64de",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "m, a, q real with m > 0, a^2+q^2 <= m^2 (same domain as parent); witness r0 real.",
+  "quantifiers": "For all m, a, q in the parent domain there exists r0 satisfying the parent's two remaining hypotheses (r0 > r_+ and the retrograde ring equation, written identically to the parent). Hence the parent's hypothesis set is satisfiable for every black hole, and in particular nonempty.",
+  "assumptions": "None. Companion target, not a claim of the source.",
+  "conclusion": "Existence of the outer ring. Mathematically true: g(r_+) <= 0 < g(4m) (I checked g(4m) = 4m^2+2q^2-2|a|sqrt(4m^2-q^2) > 0 using a^2 <= m^2-q^2), g continuous on [r_+,4m] since m r - q^2 > 0 there; in the extremal RN corner g(r_+)=0 and r0 = 2m > r_+ = m works. Numerically confirmed (one root in (r_+,10) at all 20000 samples)."
+}

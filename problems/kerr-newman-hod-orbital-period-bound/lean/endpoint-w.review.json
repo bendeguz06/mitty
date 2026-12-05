@@ -1,0 +1,9 @@
+{
+  "fingerprint": "2cd8625569556d56c689d348b927d733bc618686a399b70c20ab7a5110560dea",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "M,a,Q,r real.",
+  "quantifiers": "For all.",
+  "assumptions": "None beyond the explicit implications; intermediate lemma, problem field equals the parent id.",
+  "conclusion": "A c - B <= 0 at c = 4 pi M in the parent's syntax; true from w-identity, w-nonneg."
+}

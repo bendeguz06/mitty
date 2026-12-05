@@ -1,0 +1,9 @@
+{
+  "fingerprint": "fb16498354a494ce638979712d9a49ba52236a2829298d8fa71ca251c3139eea",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "M,a,Q,r real.",
+  "quantifiers": "For all.",
+  "assumptions": "None beyond the explicit implications; intermediate lemma, problem field equals the parent id.",
+  "conclusion": "LHS of eq. (4) at 4 pi M > 0, written as A c^2 - B c + C with c = 4 pi M in the parent's exact syntax; true from value-identity and pcert-pos (r != 0 from M < r, M > 0)."
+}

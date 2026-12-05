@@ -1,0 +1,9 @@
+{
+  "fingerprint": "37c47c6fd39607c7ae94b63086ed07f7fbed9ada6a5eb779ecca7cee1d056ca5",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-05",
+  "decision": "approved",
+  "domains": "M,a,Q,r real.",
+  "quantifiers": "For all.",
+  "assumptions": "None beyond the explicit implications; intermediate lemma, problem field equals the parent id.",
+  "conclusion": "W >= 0 using 0 <= a <= M < r, Delta > 0 and r^2 - Ma + a^2 = (r-a)^2 + a(2r-M); true."
+}
