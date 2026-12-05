@@ -1,0 +1,6 @@
+{"fingerprint": "", "offer": "", "premises": [],
+"steps": [
+"intro M a Q r hM hQ hr",
+"apply lt_of_eq_of_lt' (Eq.symm (Mitty_716d66e6df31dc7ac426b13d44ba30156066a3efebae2ff47834dbce485ae430.result M a Q r (ne_of_gt (lt_trans hM hr))))",
+"exact div_pos (mul_pos (mul_pos four_pos (pow_pos Real.pi_pos 2)) (Mitty_e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed.result M a Q r hM hQ hr)) (pow_pos (lt_trans hM hr) 2)"
+]}

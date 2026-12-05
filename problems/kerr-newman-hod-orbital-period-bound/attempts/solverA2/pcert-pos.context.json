@@ -1,0 +1,209 @@
+{
+  "fingerprint": "e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed",
+  "target": {
+    "id": "kn-hod-pcert-pos",
+    "problem": "kerr-newman-hod-orbital-period-bound",
+    "revision": 1,
+    "original": "Positivity of the certificate form Pcert for M > 0, a^2 + Q^2 <= M^2, r > M (each summand >= 0, (r-M)^4 > 0). Intermediate lemma (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source.",
+    "literature": [
+      "Intermediate lemma for kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/PLAN.md."
+    ],
+    "statement": "∀ M a Q r : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M < r → 0 < (M - a) ^ 4 + 4 * M * (M - a) ^ 2 * (r - M) + (a ^ 2 + 2 * M ^ 2) * (r - M) ^ 2 + 4 * M * (r - M) ^ 3 + (r - M) ^ 4 + (2 * M - a) ^ 2 * (M ^ 2 - a ^ 2 - Q ^ 2)",
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecialFunctions.Sqrt"
+    ],
+    "assumptions": []
+  },
+  "goal": "(∀ M a Q r : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M < r → 0 < (M - a) ^ 4 + 4 * M * (M - a) ^ 2 * (r - M) + (a ^ 2 + 2 * M ^ 2) * (r - M) ^ 2 + 4 * M * (r - M) ^ 3 + (r - M) ^ 4 + (2 * M - a) ^ 2 * (M ^ 2 - a ^ 2 - Q ^ 2))",
+  "offer": "3d8803c65856343ab5bee878e304c5c9b21da55e4ecf4c3c055ad8c89d8f0220",
+  "premises": [
+    {
+      "name": "Mitty_b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9.result",
+      "module": "Mitty_b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9",
+      "id": "b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9",
+      "statement": "(∃ D : ℕ, 6 ≤ D ∧ ∃ r a : ℝ, 0 < r ∧ 0 < (((D:ℝ) - 3) * r ^ 2 + ((D:ℝ) - 5) * a ^ 2) / (4 * Real.pi * r * (r ^ 2 + a ^ 2)) ∧ ∀ 𝒜 : ℝ, 0 < 𝒜 → 0 < 𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5) ∧ ¬ ((16 * Real.pi * (𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5)) / (((D:ℝ) - 2) * 𝒜)) ^ (1 / ((D:ℝ) - 3)) ≥ (((D:ℝ) - 1) * ((𝒜 * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 4)) * r / ((D:ℝ) - 1) * (1 + a ^ 2 / (((D:ℝ) - 2) * r ^ 2))) / 𝒜) ^ (1 / ((D:ℝ) - 1))))",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 13,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c.result",
+      "module": "Mitty_3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c",
+      "id": "3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c",
+      "statement": "(∀ 𝒜 : ℝ, 0 < 𝒜 → (((6:ℕ):ℝ) - 1) * ((𝒜 * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 4)) * 1 / (((6:ℕ):ℝ) - 1) * (1 + 10 ^ 2 / ((((6:ℕ):ℝ) - 2) * (1:ℝ) ^ 2))) / 𝒜 = 2626)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 10,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec.result",
+      "module": "Mitty_c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec",
+      "id": "c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec",
+      "statement": "(∀ 𝒜 : ℝ, 0 < 𝒜 → 16 * Real.pi * (𝒜 * (((6:ℕ):ℝ) - 2) / (16 * Real.pi) * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 5)) / ((((6:ℕ):ℝ) - 2) * 𝒜) = 101)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 10,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_2ea8675b853dd70abf2b3eebdf5ff4e6ffa7f8921f21c2754799be6f5bbe1715.result",
+      "module": "Mitty_2ea8675b853dd70abf2b3eebdf5ff4e6ffa7f8921f21c2754799be6f5bbe1715",
+      "id": "2ea8675b853dd70abf2b3eebdf5ff4e6ffa7f8921f21c2754799be6f5bbe1715",
+      "statement": "(∀ A B c T : ℝ, 0 ≤ T → T ≤ c → A * c - B ≤ 0 → A * (c + c) - B ≤ 0 → A * (c + T) - B ≤ 0)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 7,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b.result",
+      "module": "Mitty_16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b",
+      "id": "16291f04b7fc9e5cde46a254d8d04e40d4c3ee99ead83fae9ec3cf2ea8af8a9b",
+      "statement": "((101:Nat) ^ 5 < 2626 ^ 3)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 6,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_5cad62908a78655f5c024f44e0cad713411cb5b1adb3357d8f1c93e309c406a7.result",
+      "module": "Mitty_5cad62908a78655f5c024f44e0cad713411cb5b1adb3357d8f1c93e309c406a7",
+      "id": "5cad62908a78655f5c024f44e0cad713411cb5b1adb3357d8f1c93e309c406a7",
+      "statement": "((101:ℝ) ^ ((3:ℕ):ℝ)⁻¹ < (2626:ℝ) ^ ((5:ℕ):ℝ)⁻¹)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 6,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053.result",
+      "module": "Mitty_ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053",
+      "id": "ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053",
+      "statement": "(((1:ℝ) ^ 2 + 10 ^ 2) * (1 + 10 ^ 2 / ((((6:ℕ):ℝ) - 2) * (1:ℝ) ^ 2)) = 2626)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 6,
+      "status": "verified locally"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Analysis.Complex.Norm",
+      "name": "Complex.normSq_ofReal_add_I_mul_sqrt_one_sub",
+      "score": 5,
+      "statement": "∀ {x : ℝ}, ‖x‖ ≤ 1 → Complex.normSq (↑x + Complex.I * ↑√(1 - x ^ 2)) = 1",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "module": "Mathlib.Algebra.Group.Pointwise.Finset.Basic",
+      "name": "Finset.nsmul_subset_nsmul_add_of_sq_subset_add",
+      "score": 5,
+      "statement": "∀ {α : Type u_2} [inst : DecidableEq α] [inst_1 : AddMonoid α] {s t : Finset α} {n : ℕ},\n  2 • s ⊆ t + s → n ≠ 0 → n • s ⊆ (n - 1) • t + s",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "module": "Mathlib.Algebra.Group.Pointwise.Finset.Basic",
+      "name": "Finset.pow_subset_pow_mul_of_sq_subset_mul",
+      "score": 5,
+      "statement": "∀ {α : Type u_2} [inst : DecidableEq α] [inst_1 : Monoid α] {s t : Finset α} {n : ℕ},\n  s ^ 2 ⊆ t * s → n ≠ 0 → s ^ n ⊆ t ^ (n - 1) * s",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "name": "Mitty_1861b63fd868d4f9296f618122a9728ac40edcabdbc200e029c42b517a8f2dea.result",
+      "module": "Mitty_1861b63fd868d4f9296f618122a9728ac40edcabdbc200e029c42b517a8f2dea",
+      "id": "1861b63fd868d4f9296f618122a9728ac40edcabdbc200e029c42b517a8f2dea",
+      "statement": "((1:ℝ) ^ 2 + 10 ^ 2 = 101)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 5,
+      "status": "verified locally"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "module": "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+      "name": "Set.nsmul_subset_nsmul_add_of_sq_subset_add",
+      "score": 5,
+      "statement": "∀ {α : Type u_2} [inst : AddMonoid α] {s t : Set α} {n : ℕ}, 2 • s ⊆ t + s → n ≠ 0 → n • s ⊆ (n - 1) • t + s",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "module": "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+      "name": "Set.pow_subset_pow_mul_of_sq_subset_mul",
+      "score": 5,
+      "statement": "∀ {α : Type u_2} [inst : Monoid α] {s t : Set α} {n : ℕ}, s ^ 2 ⊆ t * s → n ≠ 0 → s ^ n ⊆ t ^ (n - 1) * s",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.GroupTheory.GroupAction.Quotient",
+      "name": "AddAction.equivAddSubgroupOrbitsQuotientAddGroup._proof_1",
+      "score": 4,
+      "statement": "∀ {α : Type u_1} {β : Type u_2} [inst : AddGroup α] [inst_1 : AddAction α β] (x : β) [AddAction.IsPretransitive α β]\n  (y : β), ∃ m, m +ᵥ y = x",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "module": "Mathlib.GroupTheory.GroupAction.Quotient",
+      "name": "AddAction.equivAddSubgroupOrbitsQuotientAddGroup._proof_2",
+      "score": 4,
+      "statement": "∀ {α : Type u_2} {β : Type u_1} [inst : AddGroup α] [inst_1 : AddAction α β] (x : β)\n  [inst_2 : AddAction.IsPretransitive α β],\n  (∀ (y : β), AddAction.stabilizer α y = ⊥) →\n    ∀ (H : AddSubgroup α) (y₁ y₂ : β), (AddAction.orbitRel (↥H) β) y₁ y₂ → ↑⋯.choose = ↑⋯.choose",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.GroupTheory.GroupAction.Quotient",
+      "name": "AddAction.equivAddSubgroupOrbitsQuotientAddGroup._proof_3",
+      "score": 4,
+      "statement": "∀ {α : Type u_1} {β : Type u_2} [inst : AddGroup α] [inst_1 : AddAction α β] (x : β) (H : AddSubgroup α) (g₁ g₂ : α),\n  (QuotientAddGroup.leftRel H) g₁ g₂ → ⟦-g₁ +ᵥ x⟧ = ⟦-g₂ +ᵥ x⟧",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    }
+  ]
+}

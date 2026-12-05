@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-05T11:01+00:00
+# STATUS — regenerated 2026-12-05T11:13+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -10,8 +10,8 @@
 |---|---|
 | SOLVED_FORMAL | 2 |
 | PARTIAL | 10 |
-| UNVERIFIED | 2 |
-| OPEN | 20 |
+| UNVERIFIED | 3 |
+| OPEN | 19 |
 | CANDIDATE | 146 |
 | STALLED | 5 |
 | ALREADY_SOLVED | 5 |
@@ -38,7 +38,7 @@
 
 | slug | status | N | T | prio | title | source |
 |---|---|---|---|---|---|---|
-| kerr-newman-hod-orbital-period-bound | OPEN | 2 | 0.5 | 1.0 | kerr-newman-hod-orbital-period-bound | arXiv paper; conjecture (Hod 2011) checked numerically for K |
+| kerr-newman-hod-orbital-period-bound | UNVERIFIED | 2 | 0.5 | 1.0 | kerr-newman-hod-orbital-period-bound | arXiv paper; conjecture (Hod 2011) checked numerically for K |
 | kerr-newman-lyapunov-entropy-bound | OPEN | 2 | 0.5 | 1.0 | kerr-newman-lyapunov-entropy-bound | arXiv paper; proposed bound 'confirmed' (no proof given) for |
 | kourovka-20-37-hooshmand-subset-factorization | UNVERIFIED | 3 | 0.25 | 0.75 | kourovka-20-37-hooshmand-subset-factorization | Kourovka 20.37 (M. H. Hooshmand) |
 | gyarfas-3-colour-6-chromatic-monochromatic-p3 | OPEN | 3 | 0.2 | 0.6 | gyarfas-3-colour-6-chromatic-monochromatic-P3 | AIM workshop problem list (AimPL Graph Ramsey Theory), Probl |

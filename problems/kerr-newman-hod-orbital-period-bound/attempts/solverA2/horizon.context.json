@@ -1,0 +1,210 @@
+{
+  "fingerprint": "6eaea6643dcf3181c00b4c0a36ddb5fd909db8fe38d1bb620e97c5ed0e68a985",
+  "target": {
+    "id": "kn-hod-horizon",
+    "problem": "kerr-newman-hod-orbital-period-bound",
+    "revision": 1,
+    "original": "Kerr-Newman horizon facts: for M > 0, a >= 0, a^2 + Q^2 <= M^2 and r > r_+ = M + sqrt(M^2 - a^2 - Q^2): r > M, Delta = r^2 - 2Mr + a^2 + Q^2 > 0 and a <= M. Intermediate lemma (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source.",
+    "literature": [
+      "Intermediate lemma for kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/PLAN.md."
+    ],
+    "statement": "∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M + Real.sqrt (M ^ 2 - a ^ 2 - Q ^ 2) < r → M < r ∧ 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 ∧ a ≤ M",
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecialFunctions.Sqrt"
+    ],
+    "assumptions": []
+  },
+  "goal": "(∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M + Real.sqrt (M ^ 2 - a ^ 2 - Q ^ 2) < r → M < r ∧ 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 ∧ a ≤ M)",
+  "offer": "b34d305eaf2208502e91083ee6727d5fc6509a407b861c9d4f11998afe8e0854",
+  "premises": [
+    {
+      "name": "Mitty_b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9.result",
+      "module": "Mitty_b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9",
+      "id": "b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9",
+      "statement": "(∃ D : ℕ, 6 ≤ D ∧ ∃ r a : ℝ, 0 < r ∧ 0 < (((D:ℝ) - 3) * r ^ 2 + ((D:ℝ) - 5) * a ^ 2) / (4 * Real.pi * r * (r ^ 2 + a ^ 2)) ∧ ∀ 𝒜 : ℝ, 0 < 𝒜 → 0 < 𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5) ∧ ¬ ((16 * Real.pi * (𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5)) / (((D:ℝ) - 2) * 𝒜)) ^ (1 / ((D:ℝ) - 3)) ≥ (((D:ℝ) - 1) * ((𝒜 * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 4)) * r / ((D:ℝ) - 1) * (1 + a ^ 2 / (((D:ℝ) - 2) * r ^ 2))) / 𝒜) ^ (1 / ((D:ℝ) - 1))))",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 13,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed.result",
+      "module": "Mitty_e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed",
+      "id": "e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M < r → 0 < (M - a) ^ 4 + 4 * M * (M - a) ^ 2 * (r - M) + (a ^ 2 + 2 * M ^ 2) * (r - M) ^ 2 + 4 * M * (r - M) ^ 3 + (r - M) ^ 4 + (2 * M - a) ^ 2 * (M ^ 2 - a ^ 2 - Q ^ 2))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 12,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_37c47c6fd39607c7ae94b63086ed07f7fbed9ada6a5eb779ecca7cee1d056ca5.result",
+      "module": "Mitty_37c47c6fd39607c7ae94b63086ed07f7fbed9ada6a5eb779ecca7cee1d056ca5",
+      "id": "37c47c6fd39607c7ae94b63086ed07f7fbed9ada6a5eb779ecca7cee1d056ca5",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ≤ M → M < r → 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 → 0 ≤ (M - a) * (r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2) + a * (r ^ 2 - M * a + a ^ 2))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec.result",
+      "module": "Mitty_c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec",
+      "id": "c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec",
+      "statement": "(∀ 𝒜 : ℝ, 0 < 𝒜 → 16 * Real.pi * (𝒜 * (((6:ℕ):ℝ) - 2) / (16 * Real.pi) * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 5)) / ((((6:ℕ):ℝ) - 2) * 𝒜) = 101)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_c6667bceb66cba868ffd9f492e7b5687e9a4d0b375fe510f43f6f3ada48ed35c.result",
+      "module": "Mitty_c6667bceb66cba868ffd9f492e7b5687e9a4d0b375fe510f43f6f3ada48ed35c",
+      "id": "c6667bceb66cba868ffd9f492e7b5687e9a4d0b375fe510f43f6f3ada48ed35c",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M < r → 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 → 0 ≤ 2 * M * (r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2) + a * (2 * M * r - 2 * M * a - Q ^ 2))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c.result",
+      "module": "Mitty_3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c",
+      "id": "3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c",
+      "statement": "(∀ 𝒜 : ℝ, 0 < 𝒜 → (((6:ℕ):ℝ) - 1) * ((𝒜 * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 4)) * 1 / (((6:ℕ):ℝ) - 1) * (1 + 10 ^ 2 / ((((6:ℕ):ℝ) - 2) * (1:ℝ) ^ 2))) / 𝒜 = 2626)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 9,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_2ea8675b853dd70abf2b3eebdf5ff4e6ffa7f8921f21c2754799be6f5bbe1715.result",
+      "module": "Mitty_2ea8675b853dd70abf2b3eebdf5ff4e6ffa7f8921f21c2754799be6f5bbe1715",
+      "id": "2ea8675b853dd70abf2b3eebdf5ff4e6ffa7f8921f21c2754799be6f5bbe1715",
+      "statement": "(∀ A B c T : ℝ, 0 ≤ T → T ≤ c → A * c - B ≤ 0 → A * (c + c) - B ≤ 0 → A * (c + T) - B ≤ 0)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 7,
+      "status": "verified locally"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Analysis.Complex.Norm",
+      "name": "Complex.normSq_ofReal_add_I_mul_sqrt_one_sub",
+      "score": 6,
+      "statement": "∀ {x : ℝ}, ‖x‖ ≤ 1 → Complex.normSq (↑x + Complex.I * ↑√(1 - x ^ 2)) = 1",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Analysis.Complex.Norm",
+      "name": "Complex.normSq_ofReal_sub_I_mul_sqrt_one_sub",
+      "score": 6,
+      "statement": "∀ {x : ℝ}, ‖x‖ ≤ 1 → Complex.normSq (↑x - Complex.I * ↑√(1 - x ^ 2)) = 1",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "name": "Mitty_5cad62908a78655f5c024f44e0cad713411cb5b1adb3357d8f1c93e309c406a7.result",
+      "module": "Mitty_5cad62908a78655f5c024f44e0cad713411cb5b1adb3357d8f1c93e309c406a7",
+      "id": "5cad62908a78655f5c024f44e0cad713411cb5b1adb3357d8f1c93e309c406a7",
+      "statement": "((101:ℝ) ^ ((3:ℕ):ℝ)⁻¹ < (2626:ℝ) ^ ((5:ℕ):ℝ)⁻¹)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 6,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053.result",
+      "module": "Mitty_ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053",
+      "id": "ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053",
+      "statement": "(((1:ℝ) ^ 2 + 10 ^ 2) * (1 + 10 ^ 2 / ((((6:ℕ):ℝ) - 2) * (1:ℝ) ^ 2)) = 2626)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 6,
+      "status": "verified locally"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Data.Real.Sqrt",
+      "name": "Real.sqrt_lt_sqrt_iff_of_pos",
+      "score": 6,
+      "statement": "∀ {x y : ℝ}, 0 < y → (√x < √y ↔ x < y)",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Topology.Instances.AddCircle.Real",
+      "name": "AddCircle.instProperlyDiscontinuousVAddSubtypeAddOppositeRealMemAddSubgroupOpZmultiples",
+      "score": 5,
+      "statement": "∀ (p : ℝ), ProperlyDiscontinuousVAdd ↥(AddSubgroup.zmultiples p).op ℝ",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Analysis.SpecificLimits.Basic",
+      "name": "ENNReal.exists_pos_tsum_mul_lt_of_countable",
+      "score": 5,
+      "statement": "∀ {ε : ENNReal},\n  ε ≠ 0 →\n    ∀ {ι : Type u_4} [Countable ι] (w : ι → ENNReal),\n      (∀ (i : ι), w i ≠ ⊤) → ∃ δ, (∀ (i : ι), 0 < δ i) ∧ ∑' (i : ι), w i * ↑(δ i) < ε",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Data.ENNReal.Inv",
+      "name": "ENNReal.le_of_forall_pos_nnreal_lt",
+      "score": 5,
+      "statement": "∀ {x y : ENNReal}, (∀ (r : NNReal), 0 < r → ↑r < x → ↑r ≤ y) → x ≤ y",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Data.ENNReal.Operations",
+      "name": "ENNReal.lt_add_of_sub_lt_left",
+      "score": 5,
+      "statement": "∀ {a b c : ENNReal}, a ≠ ⊤ ∨ b ≠ ⊤ → a - b < c → a < b + c",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    }
+  ]
+}

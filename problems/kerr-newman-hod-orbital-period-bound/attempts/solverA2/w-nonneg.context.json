@@ -1,0 +1,218 @@
+{
+  "fingerprint": "37c47c6fd39607c7ae94b63086ed07f7fbed9ada6a5eb779ecca7cee1d056ca5",
+  "target": {
+    "id": "kn-hod-w-nonneg",
+    "problem": "kerr-newman-hod-orbital-period-bound",
+    "revision": 1,
+    "original": "W = (M-a) Delta + a (r^2 - M a + a^2) >= 0 for M > 0, 0 <= a <= M, r > M, Delta > 0. Intermediate lemma (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source.",
+    "literature": [
+      "Intermediate lemma for kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/PLAN.md."
+    ],
+    "statement": "∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ≤ M → M < r → 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 → 0 ≤ (M - a) * (r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2) + a * (r ^ 2 - M * a + a ^ 2)",
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecialFunctions.Sqrt"
+    ],
+    "assumptions": []
+  },
+  "goal": "(∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ≤ M → M < r → 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 → 0 ≤ (M - a) * (r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2) + a * (r ^ 2 - M * a + a ^ 2))",
+  "offer": "4fce7bf1fb417ecb59dc76fc89c8417e39f3a212f7a602c2fd8ba6cb4a2df615",
+  "premises": [
+    {
+      "name": "Mitty_e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed.result",
+      "module": "Mitty_e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed",
+      "id": "e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M < r → 0 < (M - a) ^ 4 + 4 * M * (M - a) ^ 2 * (r - M) + (a ^ 2 + 2 * M ^ 2) * (r - M) ^ 2 + 4 * M * (r - M) ^ 3 + (r - M) ^ 4 + (2 * M - a) ^ 2 * (M ^ 2 - a ^ 2 - Q ^ 2))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9.result",
+      "module": "Mitty_b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9",
+      "id": "b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9",
+      "statement": "(∃ D : ℕ, 6 ≤ D ∧ ∃ r a : ℝ, 0 < r ∧ 0 < (((D:ℝ) - 3) * r ^ 2 + ((D:ℝ) - 5) * a ^ 2) / (4 * Real.pi * r * (r ^ 2 + a ^ 2)) ∧ ∀ 𝒜 : ℝ, 0 < 𝒜 → 0 < 𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5) ∧ ¬ ((16 * Real.pi * (𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5)) / (((D:ℝ) - 2) * 𝒜)) ^ (1 / ((D:ℝ) - 3)) ≥ (((D:ℝ) - 1) * ((𝒜 * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 4)) * r / ((D:ℝ) - 1) * (1 + a ^ 2 / (((D:ℝ) - 2) * r ^ 2))) / 𝒜) ^ (1 / ((D:ℝ) - 1))))",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 10,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec.result",
+      "module": "Mitty_c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec",
+      "id": "c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec",
+      "statement": "(∀ 𝒜 : ℝ, 0 < 𝒜 → 16 * Real.pi * (𝒜 * (((6:ℕ):ℝ) - 2) / (16 * Real.pi) * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 5)) / ((((6:ℕ):ℝ) - 2) * 𝒜) = 101)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 9,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c.result",
+      "module": "Mitty_3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c",
+      "id": "3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c",
+      "statement": "(∀ 𝒜 : ℝ, 0 < 𝒜 → (((6:ℕ):ℝ) - 1) * ((𝒜 * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 4)) * 1 / (((6:ℕ):ℝ) - 1) * (1 + 10 ^ 2 / ((((6:ℕ):ℝ) - 2) * (1:ℝ) ^ 2))) / 𝒜 = 2626)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 8,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_2ea8675b853dd70abf2b3eebdf5ff4e6ffa7f8921f21c2754799be6f5bbe1715.result",
+      "module": "Mitty_2ea8675b853dd70abf2b3eebdf5ff4e6ffa7f8921f21c2754799be6f5bbe1715",
+      "id": "2ea8675b853dd70abf2b3eebdf5ff4e6ffa7f8921f21c2754799be6f5bbe1715",
+      "statement": "(∀ A B c T : ℝ, 0 ≤ T → T ≤ c → A * c - B ≤ 0 → A * (c + c) - B ≤ 0 → A * (c + T) - B ≤ 0)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 7,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053.result",
+      "module": "Mitty_ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053",
+      "id": "ac3ca3264d08cba0df189d3cc575fcae49b3af9bf5cf785733ce4cbc68e51053",
+      "statement": "(((1:ℝ) ^ 2 + 10 ^ 2) * (1 + 10 ^ 2 / ((((6:ℕ):ℝ) - 2) * (1:ℝ) ^ 2)) = 2626)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 5,
+      "status": "verified locally"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "module": "Mathlib.Data.Nat.Choose.Sum",
+      "name": "Nat.four_pow_le_two_mul_add_one_mul_central_binom",
+      "score": 5,
+      "statement": "∀ (n : ℕ), 4 ^ n ≤ (2 * n + 1) * (2 * n).choose n",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Data.Nat.Choose.Central",
+      "name": "Nat.four_pow_le_two_mul_self_mul_centralBinom",
+      "score": 5,
+      "statement": "∀ (n : ℕ), 0 < n → 4 ^ n ≤ 2 * n * n.centralBinom",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Data.Nat.Cast.Order.Ring",
+      "name": "Nat.two_mul_sq_add_one_le_two_pow_two_mul",
+      "score": 5,
+      "statement": "∀ (k : ℕ), 2 * k ^ 2 + 1 ≤ 2 ^ (2 * k)",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Algebra.Order.Ring.Unbundled.Basic",
+      "name": "four_mul_le_pow_two_add",
+      "score": 5,
+      "statement": "∀ {R : Type u} [inst : CommSemiring R] [inst_1 : LinearOrder R] [ExistsAddOfLE R] [MulPosStrictMono R]\n  [AddLeftReflectLE R] [AddLeftMono R] (a b : R), 4 * a * b ≤ (a + b) ^ 2",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Algebra.Order.Ring.Unbundled.Basic",
+      "name": "two_mul_le_add_pow_two",
+      "score": 5,
+      "statement": "∀ {R : Type u} [inst : CommSemiring R] [inst_1 : LinearOrder R] [ExistsAddOfLE R] [MulPosStrictMono R]\n  [AddLeftReflectLE R] [AddLeftMono R] (a b : R), 2 * a * b ≤ a ^ 2 + b ^ 2",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Algebra.Ring.Hom.Defs",
+      "name": "AddMonoidHom.coe_addMonoidHom_mkRingHomOfMulSelfOfTwoNeZero",
+      "score": 4,
+      "statement": "∀ {α : Type u_2} {β : Type u_3} [inst : CommRing α] [inst_1 : IsDomain α] [inst_2 : CommRing β] (f : β →+ α)\n  (h : ∀ (x : β), f (x * x) = f x * f x) (h_two : 2 ≠ 0) (h_one : f 1 = 1),\n  ↑(f.mkRingHomOfMulSelfOfTwoNeZero h h_two h_one) = f",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Algebra.Ring.Hom.Defs",
+      "name": "AddMonoidHom.coe_fn_mkRingHomOfMulSelfOfTwoNeZero",
+      "score": 4,
+      "statement": "∀ {α : Type u_2} {β : Type u_3} [inst : CommRing α] [inst_1 : IsDomain α] [inst_2 : CommRing β] (f : β →+ α)\n  (h : ∀ (x : β), f (x * x) = f x * f x) (h_two : 2 ≠ 0) (h_one : f 1 = 1),\n  ⇑(f.mkRingHomOfMulSelfOfTwoNeZero h h_two h_one) = ⇑f",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Algebra.Ring.Hom.Defs",
+      "name": "AddMonoidHom.mkRingHomOfMulSelfOfTwoNeZero._proof_1",
+      "score": 4,
+      "statement": "(1 + 1).AtLeastTwo",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Algebra.Ring.Hom.Defs",
+      "name": "AddMonoidHom.mkRingHomOfMulSelfOfTwoNeZero._proof_2",
+      "score": 4,
+      "statement": "∀ {α : Type u_1} {β : Type u_2} [inst : CommRing α] [IsDomain α] [inst_2 : CommRing β] (f : β →+ α),\n  (∀ (x : β), f (x * x) = f x * f x) → 2 ≠ 0 → ∀ (x y : β), f (x * y) = f x * f y",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Algebra.Ring.Hom.Defs",
+      "name": "AddMonoidHom.mkRingHomOfMulSelfOfTwoNeZero._proof_3",
+      "score": 4,
+      "statement": "∀ {α : Type u_1} {β : Type u_2} [inst : CommRing α] [inst_1 : CommRing β] (f : β →+ α), (↑f).toFun 0 = 0",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    }
+  ]
+}

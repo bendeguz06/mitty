@@ -51,3 +51,30 @@ Identities I re-derived by hand and checked exactly at about 4000 random rationa
 ### Verdicts
 - Main theorem (T >= 2pi(r+M) > 4piM for every positive root): CORRECT, confidence 95%.
 - Monotonicity theorem (Theorems B and C): CORRECT, confidence 88%. The novelty and source wording of the companion claim (2504.09061 is withdrawn) were not checked here.
+
+## V2
+
+Verifier V2 (ORCHESTRATOR 6.3). Read only statement.md, lean/parent.target.json, attempts/solverB.md. Scripts: `verification_compute/V2_identities.py`, `V2_stress.py`, `V2_recheck.py`, `V2_exact_sign.py`, `V2_mono.py` (stdlib only).
+
+### Statement fidelity: MATCHES
+Lean target = source eq. (4) verbatim with divisions by r^2, M>0, a>=0, a^2+Q^2<=M^2, r>r_+, every T>0 root, conclusion T >= 4 pi M. Step 1 (r^2 LHS(4) = -4 pi^2 P(T/2pi)) re-derived by hand and checked exactly. Reading `-(1-..)*T^2` either way gives the same value.
+
+### Main theorem (Theorem A + Step 5)
+- All identities (I0, I1, I2, I3, I-lc, P_e(0), I4, I7, I8, P_r, Q-shift) re-derived by hand and checked exactly at 4000 random rational points: 0 failures.
+- Key Lemma: convex/linear case (c>=0, includes c=0, includes a=0) uses chord bound with P_e(0)<0, P_e(X)<=0: valid. Concave case: P_e' strictly decreasing, P_e'(X)>=0 (needs r^2>b^2: r>M>=M-a>=0, true), so P_e strictly increasing on [0,X]: valid. Leading coefficient vanishing is covered by the convex branch.
+- Reduction P = P_e - e(x-a)^2 with e>=0: correct, no sign assumption on x needed.
+- Ergoregion (two positive roots): the argument bounds P on all of [0,X), so it covers both roots; the stable root formulas x1=N/D, x2 verified.
+- Stress tests: 60-digit Decimal, 90k positive roots (34k two-root ergoregion cases), near r->r_+, a->M, Q->0, ergosurface, u=a. Two apparent negatives (about -1e-33) were roundoff (catastrophic cancellation in Delta); exact Fraction recheck gives P(r+M)<0 and x1-(r+M)=+3e-43 at 200 digits. Exact rational test of "P<0 on [0,r+M)" (endpoints + concave vertex) at 200k points including r in (M, r_+]: 0 failures; P(r+M)=0 only at a=M, Q=0.
+- No root < 2pi(r+M) or < 4piM found.
+Verdict (main): CORRECT. Confidence high (short argument, every step checked by hand and exactly).
+
+### Monotonicity (Theorems B, C)
+- inf over r>r_+ equals min of x1 on [r_+,inf) (continuity at r_+ for a>0 since D(r_+)=ag>0; blow-up for a=0; f>=r+M gives coercivity): valid.
+- Theorem B: r_+ strictly decreases in Q^2, so r* admissible; P_{Q'}(x*)=(Q'^2-Q^2)(x*-a)^2>0, P_{Q'}(0)<0, IVT: valid.
+- Theorem C: I7 correct; second-term bound (r^2+g)(a'-a)<=3r^2(M-a) valid; interior case: f C^1 for r>r_+, P_x(x1)=2r^2 sqrt(Delta)>0 (also on ergosurface), I8 gives y=r^2/sqrt(s) (y>0 since x*>=r*+M>a), AM-GM g/sqrt(s)>=2sqrt(Mr)>=2M, bracket >= r^2(M+a)>0; horizon case: x*=(r^2+a^2)/a, y=r^2/a, 2r^2>3a(M-a): all valid.
+- Numerics (50-digit Decimal, 3000 paired tests incl. steps down to 1e-6 of the remaining range): 0 violations; m(0,0)=3 sqrt3, m(1-1e-12,0)->2.
+Verdict (monotonicity): CORRECT. Confidence medium-high.
+
+### Minor issues (non-fatal)
+1. "T_min = min_r T(r)" may be attained only at r=r_+ (excluded) for some a>0; the proof correctly works with the infimum, but the word "minimum" should be "infimum" there.
+2. The novelty claim ("Peng's open companion claim") is not a mathematical step and was not assessed here.

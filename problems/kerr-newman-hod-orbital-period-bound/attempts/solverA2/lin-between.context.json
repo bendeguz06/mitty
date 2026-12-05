@@ -1,0 +1,190 @@
+{
+  "fingerprint": "2ea8675b853dd70abf2b3eebdf5ff4e6ffa7f8921f21c2754799be6f5bbe1715",
+  "target": {
+    "id": "kn-hod-lin-between",
+    "problem": "kerr-newman-hod-orbital-period-bound",
+    "revision": 1,
+    "original": "Generic: the affine function x -> A(c + x) - B is <= 0 on [0, c] if it is <= 0 at both endpoints x = 0 and x = c. Intermediate lemma (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source.",
+    "literature": [
+      "Intermediate lemma for kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/PLAN.md."
+    ],
+    "statement": "∀ A B c T : ℝ, 0 ≤ T → T ≤ c → A * c - B ≤ 0 → A * (c + c) - B ≤ 0 → A * (c + T) - B ≤ 0",
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SpecialFunctions.Sqrt"
+    ],
+    "assumptions": []
+  },
+  "goal": "(∀ A B c T : ℝ, 0 ≤ T → T ≤ c → A * c - B ≤ 0 → A * (c + c) - B ≤ 0 → A * (c + T) - B ≤ 0)",
+  "offer": "2c27c053abbbf071bdac69aaa1813f40cb02aa59e387a6541269a4458a67493e",
+  "premises": [
+    {
+      "name": "Mitty_b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9.result",
+      "module": "Mitty_b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9",
+      "id": "b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9",
+      "statement": "(∃ D : ℕ, 6 ≤ D ∧ ∃ r a : ℝ, 0 < r ∧ 0 < (((D:ℝ) - 3) * r ^ 2 + ((D:ℝ) - 5) * a ^ 2) / (4 * Real.pi * r * (r ^ 2 + a ^ 2)) ∧ ∀ 𝒜 : ℝ, 0 < 𝒜 → 0 < 𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5) ∧ ¬ ((16 * Real.pi * (𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5)) / (((D:ℝ) - 2) * 𝒜)) ^ (1 / ((D:ℝ) - 3)) ≥ (((D:ℝ) - 1) * ((𝒜 * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 4)) * r / ((D:ℝ) - 1) * (1 + a ^ 2 / (((D:ℝ) - 2) * r ^ 2))) / 𝒜) ^ (1 / ((D:ℝ) - 1))))",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 9,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c.result",
+      "module": "Mitty_3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c",
+      "id": "3c33135da45b6331455aca13994f8b617478697c7650317b73f4223d4d2ed93c",
+      "statement": "(∀ 𝒜 : ℝ, 0 < 𝒜 → (((6:ℕ):ℝ) - 1) * ((𝒜 * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 4)) * 1 / (((6:ℕ):ℝ) - 1) * (1 + 10 ^ 2 / ((((6:ℕ):ℝ) - 2) * (1:ℝ) ^ 2))) / 𝒜 = 2626)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 6,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec.result",
+      "module": "Mitty_c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec",
+      "id": "c076d16642db9d6292652b48846c8e02dd93ec8627c7685b03d7d3c59158a2ec",
+      "statement": "(∀ 𝒜 : ℝ, 0 < 𝒜 → 16 * Real.pi * (𝒜 * (((6:ℕ):ℝ) - 2) / (16 * Real.pi) * ((1:ℝ) ^ 2 + 10 ^ 2) * (1:ℝ) ^ (((6:ℕ):ℝ) - 5)) / ((((6:ℕ):ℝ) - 2) * 𝒜) = 101)",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 6,
+      "status": "verified locally"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Algebra.Order.Ring.Defs",
+      "name": "IsOrderedRing.mul_le_mul_of_nonneg_left",
+      "score": 5,
+      "statement": "∀ {R : Type u_1} {inst : Semiring R} {inst_1 : PartialOrder R} [self : IsOrderedRing R] (a b c : R),\n  a ≤ b → 0 ≤ c → c * a ≤ c * b",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic",
+      "name": "Left.mul_lt_mul_of_nonneg",
+      "score": 5,
+      "statement": "∀ {α : Type u_1} [inst : MulZeroClass α] {a b c d : α} [inst_1 : Preorder α] [PosMulStrictMono α] [MulPosMono α],\n  a < b → c < d → 0 ≤ a → 0 ≤ c → a * c < b * d",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Algebra.Order.Ring.Defs",
+      "name": "OrderedSemiring.mul_le_mul_of_nonneg_left",
+      "score": 5,
+      "statement": "∀ {R : Type u} (self : OrderedSemiring R) (a b c : R), a ≤ b → 0 ≤ c → c * a ≤ c * b",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Algebra.Order.Module.Defs",
+      "name": "PosSMulMono.smul_le_smul_of_nonneg_left",
+      "score": 5,
+      "statement": "∀ {α : Type u_1} {β : Type u_2} {inst : SMul α β} {inst_1 : Preorder α} {inst_2 : Preorder β} {inst_3 : Zero α}\n  [self : PosSMulMono α β] ⦃a : α⦄, 0 ≤ a → ∀ ⦃b₁ b₂ : β⦄, b₁ ≤ b₂ → a • b₁ ≤ a • b₂",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Algebra.Order.Field.Basic",
+      "name": "_private.Mathlib.Algebra.Order.Field.Basic.0.exists_lt_mul_left_of_nonneg",
+      "score": 5,
+      "statement": "∀ {α : Type u_2} [inst : Field α] [inst_1 : LinearOrder α] [IsStrictOrderedRing α] {a b c : α},\n  0 ≤ a → 0 ≤ c → c < a * b → ∃ a' ∈ Set.Ico 0 a, c < a' * b",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "Mathlib.Data.EReal.Inv",
+      "name": "_private.Mathlib.Data.EReal.Inv.0.EReal.exists_lt_mul_left_of_nonneg",
+      "score": 5,
+      "statement": "∀ {a b c : EReal}, 0 ≤ a → 0 ≤ c → c < a * b → ∃ a' ∈ Set.Ioo 0 a, c < a' * b",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Algebra.Order.GroupWithZero.Unbundled.Defs",
+      "name": "le_mul_of_le_mul_of_nonneg_left",
+      "score": 5,
+      "statement": "∀ {α : Type u_1} [inst : Mul α] [inst_1 : Zero α] [inst_2 : Preorder α] {a b c d : α} [PosMulMono α],\n  a ≤ b * c → c ≤ d → 0 ≤ b → a ≤ b * d",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Algebra.Order.GroupWithZero.Unbundled.Defs",
+      "name": "lt_mul_of_lt_mul_of_nonneg_left",
+      "score": 5,
+      "statement": "∀ {α : Type u_1} [inst : Mul α] [inst_1 : Zero α] [inst_2 : Preorder α] {a b c d : α} [PosMulMono α],\n  a < b * c → c ≤ d → 0 ≤ b → a < b * d",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Algebra.Order.GroupWithZero.Unbundled.Defs",
+      "name": "lt_of_mul_lt_mul_of_nonneg_left",
+      "score": 5,
+      "statement": "∀ {α : Type u_1} [inst : Mul α] [inst_1 : Zero α] [inst_2 : Preorder α] {a b c : α} [PosMulReflectLT α],\n  a * b < a * c → 0 ≤ a → b < c",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Algebra.Order.Module.Defs",
+      "name": "lt_of_smul_lt_smul_of_nonneg_left",
+      "score": 5,
+      "statement": "∀ {α : Type u_1} {β : Type u_2} {a : α} {b₁ b₂ : β} [inst : SMul α β] [inst_1 : Preorder α] [inst_2 : Preorder β]\n  [inst_3 : Zero α] [PosSMulReflectLT α β], a • b₁ < a • b₂ → 0 ≤ a → b₁ < b₂",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic",
+      "name": "monotone_mul_left_of_nonneg",
+      "score": 5,
+      "statement": "∀ {M₀ : Type u_2} [inst : MonoidWithZero M₀] [inst_1 : Preorder M₀] {a : M₀} [PosMulMono M₀],\n  0 ≤ a → Monotone fun x => a * x",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Algebra.Order.Module.Defs",
+      "name": "monotone_smul_left_of_nonneg",
+      "score": 5,
+      "statement": "∀ {α : Type u_1} {β : Type u_2} {a : α} [inst : SMul α β] [inst_1 : Preorder α] [inst_2 : Preorder β] [inst_3 : Zero α]\n  [PosSMulMono α β], 0 ≤ a → Monotone fun x => a • x",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    },
+    {
+      "axioms": [],
+      "module": "Mathlib.Algebra.Order.GroupWithZero.Unbundled.Defs",
+      "name": "mul_le_mul_of_nonneg_left",
+      "score": 5,
+      "statement": "∀ {α : Type u_1} [inst : Mul α] [inst_1 : Zero α] [inst_2 : Preorder α] {a b c : α} [PosMulMono α],\n  b ≤ c → 0 ≤ a → a * b ≤ a * c",
+      "source": "Mathlib",
+      "revision": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "status": "pinned imported theorem"
+    }
+  ]
+}
