@@ -1,0 +1,37 @@
+{
+   "sources" : [
+      {
+         "usage" : "toplevel",
+         "filename" : "bmv_lower.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "README.txt"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "bmv_certificate.py"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "numerical_checks.py"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "spmpsci.bst"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svglov2.clo"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "sympy_crosscheck.py"
+      }
+   ],
+   "spec_version" : 1,
+   "texlive_version" : "2025",
+   "process" : {
+      "compiler" : "pdflatex"
+   }
+}

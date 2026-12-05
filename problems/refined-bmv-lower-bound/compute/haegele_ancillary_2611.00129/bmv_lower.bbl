@@ -1,0 +1,84 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{DOI~\discretionary{}{}{}#1}\else
+  \providecommand{\doi}{DOI~\discretionary{}{}{}\begingroup
+  \urlstyle{rm}\Url}\fi
+
+\bibitem{araki1990}
+Araki, H.: On an inequality of {Lieb} and {Thirring}.
+\newblock Lett. Math. Phys. \textbf{19}, 167--170 (1990)
+
+\bibitem{bmv1975}
+Bessis, D., Moussa, P., Villani, M.: Monotonic converging variational
+  approximations to the functional integrals in quantum statistical mechanics.
+\newblock J. Math. Phys. \textbf{16}(11), 2318--2325 (1975)
+
+\bibitem{carlenlieb2017}
+Carlen, E.A., Lieb, E.H.: Some trace inequalities for exponential and
+  logarithmic functions.
+\newblock arXiv:1709.05450 (2017)
+
+\bibitem{cha2026}
+Cha, H., Lee, J.: One-parameter counterexamples to the refined
+  {Bessis--Moussa--Villani} conjecture.
+\newblock arXiv:2603.19927v6 (2026)
+
+\bibitem{dinh2026}
+Dinh, T.H.: On the failure of the upper bound in the refined {BMV} conjecture
+  and a pinching correction.
+\newblock arXiv:2605.17782 (2026)
+
+\bibitem{golden1965}
+Golden, S.: Lower bounds for the {Helmholtz} function.
+\newblock Phys. Rev. \textbf{137}, B1127--B1128 (1965)
+
+\bibitem{haegele2007}
+H{\"a}gele, D.: Proof of the cases $p \le 7$ of the {Lieb--Seiringer}
+  formulation of the {Bessis--Moussa--Villani} conjecture.
+\newblock J. Stat. Phys. \textbf{127}, 1167--1171 (2007)
+
+\bibitem{hillarjohnson2002}
+Hillar, C.J., Johnson, C.R.: Eigenvalues of words in two positive definite
+  letters.
+\newblock SIAM J. Matrix Anal. Appl. \textbf{23}, 916--928 (2002).
+\newblock ArXiv:math/0511411
+
+\bibitem{klepschweighofer2008}
+Klep, I., Schweighofer, M.: Sums of {H}ermitian squares and the {BMV}
+  conjecture.
+\newblock J. Stat. Phys. \textbf{133}, 739 (2008)
+
+\bibitem{liebseiringer2004}
+Lieb, E.H., Seiringer, R.: Equivalent forms of the {Bessis--Moussa--Villani}
+  conjecture.
+\newblock J. Stat. Phys. \textbf{115}, 185--190 (2004)
+
+\bibitem{liebthirring1976}
+Lieb, E.H., Thirring, W.: Inequalities for the moments of the eigenvalues of
+  the {Schr\"odinger} {Hamiltonian} and their relation to {Sobolev}
+  inequalities.
+\newblock In: E.H. Lieb, B.~Simon, A.S. Wightman (eds.) Studies in Mathematical
+  Physics, pp. 269--303. Princeton University Press (1976)
+
+\bibitem{oqp40}
+{Open Quantum Problems}: Problem 40: Refinement of the
+  {Bessis--Moussa--Villani} conjecture.
+\newblock
+  \url{https://oqp.iqoqi.oeaw.ac.at/refinement-of-the-bessis-moussa-villani-conjecture}
+  (accessed 2026)
+
+\bibitem{stahl2013}
+Stahl, H.R.: Proof of the {BMV} conjecture.
+\newblock Acta Math. \textbf{211}, 255--290 (2013)
+
+\bibitem{thompson1965}
+Thompson, C.J.: Inequality with applications in statistical mechanics.
+\newblock J. Math. Phys. \textbf{6}, 1812--1813 (1965)
+
+\bibitem{trotter1959}
+Trotter, H.F.: On the product of semi-groups of operators.
+\newblock Proc. Amer. Math. Soc. \textbf{10}, 545--551 (1959)
+
+\end{thebibliography}
