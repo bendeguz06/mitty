@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-04T16:13+00:00
+# STATUS — regenerated 2026-12-05T10:45+00:00
 
 ## Counts per status
 
@@ -236,4 +236,4 @@
 | holevo-utkin-lp-zero-sum | SKIPPED | holevo-utkin-lp-zero-sum | scout flagged as apparently solved: Proved for d=3 in source (Mar 2026); CLAIMED PROVED for all d≥4 in arXiv:2605.05243 'Proof of the Holevo-Utkin conjecture on |
 | polya-szego-polygonal-faber-krahn | SKIPPED | polya-szego-polygonal-faber-krahn | scout flagged as apparently solved: Reduced to finitely many certified computations (Bogosel-Bucur 2022); local minimality n=5,6 validated (arXiv:2406.11575); m |
 | weighted-bottcher-wenzel-conjectures | SKIPPED | weighted-bottcher-wenzel-conjectures | scout flagged as apparently solved: (14) proved by T. Suzuki arXiv:2611.28196 (Nov 2026) and independently Shikunov (preprint Sep 2026); (15) proved by Liu and  |
-| _policy | POLICY | budget/abandonment policy | 2026-11-27: per-problem cap 2 solving rounds (~1.5M subagent tokens) unless a verified new lemma emerges; stall on shared obstruction or critic no-direction; ve |
+| _policy | POLICY | budget/abandonment policy | 2026-12-05 (user instruction): discovery DISABLED. No scout rounds and no new problem registration. Effort goes only to the existing registry (UNVERIFIED verifi |
