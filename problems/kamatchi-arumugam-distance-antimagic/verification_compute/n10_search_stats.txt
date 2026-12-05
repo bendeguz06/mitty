@@ -1,0 +1,9 @@
+# dav search, geng n=10 in 8 residue classes
+total 1309798 twins 268825 twinfree 1040973 random 1040973 local 0 exhaustive 0 FAIL 0 bad 0 | firsttry 263710 tries1-3 431746 4-15 320335 16-63 25151 64-299 31 ls1 0 exh 0 ls2 0
+total 1382073 twins 311953 twinfree 1070120 random 1070120 local 0 exhaustive 0 FAIL 0 bad 0 | firsttry 260837 tries1-3 438034 4-15 342328 16-63 28892 64-299 29 ls1 0 exh 0 ls2 0
+total 1426606 twins 180282 twinfree 1246324 random 1246324 local 0 exhaustive 0 FAIL 0 bad 0 | firsttry 306672 tries1-3 515968 4-15 392234 16-63 31408 64-299 42 ls1 0 exh 0 ls2 0
+total 1714279 twins 233815 twinfree 1480464 random 1480464 local 0 exhaustive 0 FAIL 0 bad 0 | firsttry 356692 tries1-3 603852 4-15 477980 16-63 41880 64-299 60 ls1 0 exh 0 ls2 0
+total 1693854 twins 265132 twinfree 1428722 random 1428722 local 0 exhaustive 0 FAIL 0 bad 0 | firsttry 349943 tries1-3 588132 4-15 453728 16-63 36869 64-299 50 ls1 0 exh 0 ls2 0
+total 1408663 twins 196865 twinfree 1211798 random 1211798 local 0 exhaustive 0 FAIL 0 bad 0 | firsttry 297383 tries1-3 498747 4-15 383815 16-63 31807 64-299 46 ls1 0 exh 0 ls2 0
+total 1665894 twins 225103 twinfree 1440791 random 1440791 local 0 exhaustive 0 FAIL 0 bad 0 | firsttry 334525 tries1-3 580379 4-15 482029 16-63 43785 64-299 73 ls1 0 exh 0 ls2 0
+total 1404001 twins 308311 twinfree 1095690 random 1095690 local 0 exhaustive 0 FAIL 0 bad 0 | firsttry 272559 tries1-3 451640 4-15 344074 16-63 27386 64-299 31 ls1 0 exh 0 ls2 0
