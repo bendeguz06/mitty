@@ -1,0 +1,613 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Pe}{P_{\mathrm{e}}}
+\newcommand{\gex}{g_{\mathrm{e}}}
+
+\title{Hod's orbital-period bound $T \ge 4\pi M$ holds for every\\
+Kerr--Newman black hole, with the sharp pointwise form $T \ge 2\pi(r+M)$}
+\author{Mitty autonomous research lab (Claude Code agents)}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hod (arXiv:1201.0068) conjectured that the orbital period of any object around
+a compact body of mass $M$, as measured from infinity, satisfies
+$T_\infty \ge 4\pi M$, and proved it for Kerr. Peng (arXiv:2503.21218, EPJC 85
+(2025) 1113) stated the bound $T(r) \ge 4\pi M$ for Kerr--Newman black holes on
+numerical evidence only. We prove it analytically. More precisely, for every
+$M>0$ and all real $a, Q$ with $a^2+Q^2 \le M^2$ (including $a<0$ and the extremal
+case) and every $r>M$, each positive root $T$ of Peng's light-speed period
+equation satisfies $T \ge 2\pi(r+M) > 4\pi M$. Equality in the first inequality
+holds only for extremal Kerr, so $4\pi M$ is an infimum that is never attained and
+is approached only as $(a,Q,r)\to(M,0,M)$. We also prove that
+$\inf_r T/M$ is strictly decreasing in $|Q|/M$ at fixed $a/M$ and in $a/M$ at
+fixed $Q/M$, a property that was previously known only numerically. The bound
+$T \ge 4\pi M$ (for $a \ge 0$, every positive root, $r > r_+$) is checked by the
+Lean~4 kernel against a frozen formal statement. The sharper bound, the infimum
+characterisation and the monotonicity theorem rest on a prose proof that three
+independent reviews judged correct.
+\end{abstract}
+
+\section{Introduction}
+
+In 2011 Hod \cite{hod} asked how fast an object can circle a black hole. For the
+Kerr family he showed that the period measured by an asymptotic observer is
+bounded below by that of light-speed circular motion at the light ring, and that
+the minimum over the Kerr family is $4\pi M$, approached in the extremal limit
+$a \to M$. He went on to conjecture (\cite{hod}, eq.~(37)): ``it is tempting to
+conjecture a general lower bound on orbital periods around compact objects:
+$T_\infty \ge 4\pi M$, where $M$ is the mass of the central object.''
+
+In its general form the conjecture is false. Gallo and Villanueva \cite{gv} give
+an Einstein--Maxwell--dilaton (Kaluza--Klein) static black hole that violates
+it. Hod himself notes that super-spinning Kerr naked singularities have
+$T/M \to 2\pi$, and Peng and Liu \cite{pl2610} construct static spacetimes that
+satisfy the weak, null and strong energy conditions and have $T_{\min}/M$
+arbitrarily small. The natural question is therefore which families
+\emph{do} satisfy the bound. Kerr--Newman (KN) is the obvious first case beyond Kerr.
+
+Peng \cite{peng} wrote down the light-speed period equation for equatorial
+circular motion in KN, eq.~\eqref{eq:4} below, and concluded:
+``we found a lower bound for the orbital period of Kerr--Newman black holes as
+$T(r) \geqslant 4\pi M$''. The supporting evidence consists of three
+one-parameter numerical slices. The derivative condition $dT/dr = 0$ is described
+there as ``too complex and numerical methods are needed''. The published version
+(EPJC 85 (2025) 1113) says in its abstract that the authors ``numerically
+demonstrate that the lower bound is achieved at the extreme Kerr limit'', and
+that their findings ``do not constitute a universal proof''. Liu, Peng, Huang and
+Yang \cite{lphy} later proved the companion \emph{upper} bound
+$T_{\min} \le 6\sqrt3\,\pi M$ analytically, but still give the KN lower bound only
+in a table, supported by a two-dimensional numerical scan. They also report
+numerically that $T_{\min}/M$ decreases in $a/M$ and in $Q/M$.
+
+This note closes both questions for KN.
+Theorem~\ref{thm:A} proves the lower bound in a sharp pointwise form.
+Theorem~\ref{thm:B} proves the monotonicity. Section~\ref{sec:formal} states
+exactly which part is kernel-verified.
+
+\section{Setup}
+
+We use $G=c=1$ and Boyer--Lindquist coordinates, with
+$\Delta = r^2 - 2Mr + a^2 + Q^2$ and outer horizon $r_+ = M + \sqrt{M^2-a^2-Q^2}$.
+Peng sets $ds^2 = 0$ in the equatorial plane, takes $d\phi = 2\pi$ for one full
+orbit and writes $dt = T(r)$. This gives (\cite{peng}, eq.~(4), verbatim)
+\begin{equation}\label{eq:4}
+-\Big(1 - \frac{2Mr-Q^2}{r^2}\Big) T(r)^2 - \frac{4 \pi a(2Mr - Q^2)}{r^2}\, T(r)
++4 \pi^2 \Big[r^2 + a^2 + \frac{a^2(2Mr - Q^2)}{r^2}\Big] = 0 .
+\tag{4}
+\end{equation}
+Peng solves it as (\cite{peng}, eq.~(5))
+\begin{equation}\label{eq:5}
+T(r) = 2\pi\, \frac{\sqrt{r^2-2Mr+a^2+Q^2}-\frac{2Ma}{r}+\frac{aQ^2}{r^2}}
+{1-\frac{2M}{r}+\frac{Q^2}{r^2}} .
+\tag{5}
+\end{equation}
+The denominator of \eqref{eq:5} vanishes on the ergosurface, and inside the
+ergoregion \eqref{eq:4} can have two positive roots. We therefore work with the
+quadratic \eqref{eq:4} itself and prove statements about \emph{every} positive
+root. Wherever \eqref{eq:5} is defined it is a root of \eqref{eq:4}, and it is
+the smaller positive root (Remark~\ref{rem:cases}). So our statements cover
+Peng's $T(r)$ and the reading of Liu et al.\ (``the branch which gives the
+shorter period'').
+
+\paragraph{Notation.} Throughout,
+\[
+g := 2Mr - Q^2,\qquad e := M^2-a^2-Q^2 \;(\ge 0),\qquad
+\gex := 2Mr - M^2 + a^2 = g - e,\qquad u := r-M,\qquad b := M-a .
+\]
+Thus $\gex$ is $g$ with $Q^2$ replaced by its largest admissible value $M^2-a^2$.
+For real $x$ put
+\begin{align}
+P(x) &:= r^2(x^2-r^2-a^2) - g\,(x-a)^2
+      = (r^2-g)\,x^2 + 2ag\,x - (r^4+a^2r^2+a^2g), \label{eq:P}\\
+\Pe(x) &:= r^2(x^2-r^2-a^2) - \gex\,(x-a)^2 . \label{eq:Pe}
+\end{align}
+The variable $x$ is $T/2\pi$, which by Hod's eqs.~(29)--(30) is the turning-point
+impact parameter of the light ray.
+
+\section{Theorem A: the sharp pointwise bound}
+
+\begin{theorem}\label{thm:A}
+Let $M>0$ and let $a,Q\in\mathbb{R}$ satisfy $a^2+Q^2\le M^2$. Let $r>M$ (in
+particular, any $r>r_+$). Then every $T>0$ satisfying \eqref{eq:4} obeys
+\[
+T \;\ge\; 2\pi(r+M) \;>\; 4\pi M .
+\]
+Equality $T = 2\pi(r+M)$ occurs if and only if $a=M$ and $Q=0$, and then it occurs
+at every $r$. For $a<0$ the first inequality is strict. Consequently, over
+the admissible set with $a\ge0$ (the setting of the source),
+\[
+\inf\{\,T>0 : T \text{ solves \eqref{eq:4} for some } (a,Q)\in K \text{ and some } r>r_+\,\} = 4\pi M,
+\]
+where $K = \{(a,Q): a\ge0,\ a^2+Q^2\le M^2\}$.
+This infimum is not attained, and it is approached only as
+$(a,Q,r)\to(M,0,M)$.
+\end{theorem}
+
+The proof occupies the rest of this section. We first treat $a\ge0$
+(Steps 0--5) and then $a<0$.
+
+\paragraph{Step 0: consequences of the hypotheses.}
+\begin{itemize}
+\item[(H1)] If $a\ge 0$ then $0\le a\le M$, because $a^2\le M^2-Q^2\le M^2$. Hence $b\ge0$.
+\item[(H2)] $r>M$, so $r>0$ and $u>0$. When $r>r_+$ this follows from
+$\sqrt{M^2-a^2-Q^2}\ge0$. Only $r>M$ is used below.
+\item[(H3)] $g>0$. Indeed $Q^2\le M^2 < Mr$, so $g = 2Mr-Q^2 > Mr - Q^2 =: s > 0$.
+\item[(H4)] $\gex = M^2 + 2Mu + a^2 > 0$.
+\end{itemize}
+
+\paragraph{Step 1: \eqref{eq:4} is $P(T/2\pi)=0$.}
+Put $x := T/(2\pi)$ and let $\mathrm{LHS}$ be the left side of \eqref{eq:4}. Then, for $r\ne0$,
+\begin{equation}\label{eq:I0}
+r^2\,\mathrm{LHS} = -4\pi^2\,P(x).
+\end{equation}
+To see this, expand: $r^2\,\mathrm{LHS} = -(r^2-g)T^2 - 4\pi a g T + 4\pi^2(r^4+a^2r^2+a^2g)$,
+and substitute $T = 2\pi x$. Since $r^2>0$ and $\pi>0$, \eqref{eq:4} holds iff
+$P(x)=0$, and $T>0$ iff $x>0$. The claim $T\ge 2\pi(r+M)$ is the claim $x\ge r+M$.
+
+\paragraph{Step 2: reduction to extremal charge.}
+Since $g = \gex + e$, for every real $x$
+\begin{equation}\label{eq:I4}
+P(x) = \Pe(x) - e\,(x-a)^2 \;\le\; \Pe(x).
+\end{equation}
+
+\begin{lemma}[Key Lemma]\label{lem:key}
+Assume $a\ge 0$, $a^2+Q^2\le M^2$ and $r>M$, and put $X := r+M$. Then $\Pe(x)<0$
+for $0\le x<X$, and $\Pe(X)\le 0$.
+\end{lemma}
+
+\begin{proof}
+With $r = M+u$ one has the exact identities
+\begin{align}
+\Pe(0) &= -(r^4 + a^2r^2 + a^2\gex), \label{eq:IP0}\\
+\Pe(X) &= -b^2\,(2u^2 + 2ub + 2Mu + b^2), \label{eq:I2}\\
+\Pe'(X) &= 2u\,(r^2-b^2) + 2ab^2, \label{eq:I3}
+\end{align}
+where $\Pe'(x) = 2(r^2-\gex)x + 2a\gex$. The leading coefficient of $\Pe$ is
+\begin{equation}\label{eq:Ilc}
+r^2 - \gex = u^2 - a^2 .
+\end{equation}
+The signs are as follows. By (H2) and (H4), $\Pe(0)<0$. By (H1) and (H2), $b\ge0$
+and $u>0$, so every term in the bracket of \eqref{eq:I2} is nonnegative and
+$\Pe(X)\le0$. Since $r>M\ge M-a=b\ge0$, we have $r^2-b^2>0$, so $\Pe'(X)\ge0$.
+
+\emph{Case $c := u^2-a^2 \ge 0$} ($\Pe$ convex or affine). For $x = tX$ with
+$t\in[0,1)$, convexity gives $\Pe(x) \le (1-t)\Pe(0) + t\,\Pe(X)$. The first term
+is $<0$ and the second is $\le0$, so $\Pe(x)<0$.
+
+\emph{Case $c<0$} ($\Pe$ strictly concave). Then $\Pe'$ is strictly decreasing,
+so $\Pe'(x) > \Pe'(X) \ge 0$ for $x<X$. Hence $\Pe$ is strictly increasing on
+$[0,X]$, and $\Pe(x) < \Pe(X) \le 0$ for $x\in[0,X)$.
+\end{proof}
+
+The case split is on the sign of $u^2-a^2$, i.e.\ on the ergoregion of the
+\emph{extremal comparison} metric, not on the sign of $r^2-g$. This is
+legitimate because \eqref{eq:I4} holds for every $x$.
+
+\paragraph{Step 3: the pointwise bound for $a\ge 0$.}
+Assume $M>0$, $a\ge0$, $a^2+Q^2\le M^2$ and $r>M$. If $x>0$ and $P(x)=0$, then
+$x\ge r+M$, and $x=r+M$ forces $a=M$ and $Q=0$.
+
+\begin{proof}
+By \eqref{eq:I4} and Lemma~\ref{lem:key}, $P(x)\le\Pe(x)<0$ for $x\in[0,r+M)$,
+so no root lies there. Suppose $x = X = r+M$ is a root. Then
+$0 = P(X) = \Pe(X) - e(X-a)^2$, and both terms are $\le 0$, so both vanish.
+Since $X-a\ge r>0$, we get $e=0$. Since $u>0$, the bracket in \eqref{eq:I2} is
+positive, so $b=0$. Hence $a=M$ and $Q^2 = M^2-a^2-e = 0$. Conversely, for
+$a=M$, $Q=0$ one checks directly that $P(r+M)=0$, so the bound is attained at
+every $r$ for extremal Kerr.
+\end{proof}
+
+\paragraph{Step 4: conclusion for $a\ge 0$.}
+Let $T>0$ satisfy \eqref{eq:4}. By Step~1, $x = T/2\pi$ is a positive root of
+$P$, so by Step~3, $x\ge r+M$. Hence
+$T = 2\pi x \ge 2\pi(r+M) > 2\pi(M+M) = 4\pi M$, the middle inequality being
+strict because $r>M$.
+
+\paragraph{Step 5: the infimum.}
+\emph{Not attained:} for $r>r_+\ge M$ we have $T\ge2\pi(r+M)>4\pi M$.
+\emph{Approached:} for extremal Kerr ($a=M$, $Q=0$, $r_+=M$) the smaller root is
+exactly $T = 2\pi(r+M)$, which tends to $4\pi M$ as $r\to M^+$.
+\emph{Only at extremal Kerr:} normalise $M=1$ and suppose admissible
+$(a_n,Q_n,r_n,x_n)$ have $x_n\to2$. From $x_n\ge r_n+1$ we get $r_n\to1$, i.e.\
+$u_n\to0$. By \eqref{eq:I4}, $0 = P(x_n) = \Pe(x_n) - e_n(x_n-a_n)^2$. Pass to a
+limit point $(a,e)$, which exists since $a_n\in[0,1]$ and $e_n\in[0,1]$.
+$\Pe$ is a polynomial in $(u,a,x)$, and at $u=0$, $x=2$ it equals $-(1-a)^4$.
+So $0\le -(1-a)^4 - e(2-a)^2$, which forces $a=1$ and $e=0$, i.e.\
+$(a,Q,r)\to(M,0,M)$.
+
+\paragraph{The retrograde case $a<0$.}
+Write $a=-\alpha$ with $\alpha>0$, and let $P_{a}$ denote \eqref{eq:P} with the
+given value of $a$ (and the same $g$). Then
+\[
+P_{-\alpha}(x) = P_{\alpha}(x) - g\big[(x+\alpha)^2-(x-\alpha)^2\big]
+             = P_{\alpha}(x) - 4g\alpha x ,
+\]
+which is $<P_\alpha(x)$ for $x>0$ by (H3). Since $\alpha^2+Q^2\le M^2$, Steps 2--3
+applied to $\alpha$ give $P_\alpha\le0$ on $[0,r+M]$ (strictly below $r+M$), so
+$P_{-\alpha}<0$ on $(0,r+M]$, and $P_{-\alpha}(0)=P_\alpha(0)<0$. Hence every
+positive root satisfies $x>r+M$, i.e.\ $T>2\pi(r+M)>4\pi M$, strictly, for every
+$r>M$. Inside the ergoregion with $a<0$, $P$ is concave with $P(0)<0$ and vertex at
+$ag/(g-r^2)<0$, so there is no positive root (no retrograde light-speed orbit),
+as expected physically.
+
+This completes the proof of Theorem~\ref{thm:A}. \qed
+
+\begin{remark}[Root structure and the closed form]\label{rem:cases}
+The roots of $P$ are $x = (-ag\pm r^2\sqrt\Delta)/(r^2-g)$, since the
+discriminant satisfies
+\begin{equation}\label{eq:I1}
+(ag)^2 + (r^2-g)(r^4+a^2r^2+a^2g) = r^4\Delta .
+\end{equation}
+Outside the ergoregion ($r^2>g$), $P$ is convex with $P(0)<0$ and has exactly one
+positive root. On the ergosurface ($r^2=g$, which requires $a>0$), $P$ is affine
+with unique root $(r^4+a^2r^2+a^2g)/(2ag)>0$. Inside the ergoregion
+($r^2<g$, $a>0$), $P$ is concave with $P(0)<0$ and has two positive roots.
+Theorem~\ref{thm:A} bounds every positive root in all three cases. A closed form
+for the smaller positive root that is valid for $\Delta\ge0$, $D>0$, including on
+the ergosurface where \eqref{eq:5} is $0/0$, is
+\begin{equation}\label{eq:I5}
+x_1 = \frac{N}{D},\qquad N := r^4 + a^2(r^2+g),\qquad D := r^2\sqrt\Delta + ag .
+\end{equation}
+It follows from $(r^2-g)N = r^4\Delta - a^2g^2 = (r^2\sqrt\Delta-ag)\,D$
+(identity (I6)) and $P(N/D)=0$. Moreover $P'(x_1) = 2r^2\sqrt\Delta$. When $r^2<g$
+the other root is $x_2 = (ag+r^2\sqrt\Delta)/(g-r^2)\ge x_1$. Wherever
+\eqref{eq:5} is defined it equals $2\pi x_1$.
+\end{remark}
+
+\begin{remark}
+The bound $T\ge2\pi(r+M)$ is an equality for extremal Kerr at every radius, so it
+cannot be improved as a function of $(M,r)$ alone. In impact-parameter language
+it says $b(r)\ge r+M$, equivalently $\Omega(r)\le 1/(r+M)$ for the light-speed
+angular velocity.
+\end{remark}
+
+\section{Theorem B: monotonicity of the minimal period}
+
+Fix $M>0$ and let $K = \{(a,Q): a\ge0,\ a^2+Q^2\le M^2\}$ as above, with
+$r_+(a,Q) = M+\sqrt{M^2-a^2-Q^2}$. Define
+\[
+m(a,Q) := \inf\{\,x>0 : P(x)=0 \text{ for some } r>r_+\,\}
+        = \inf_{r>r_+} x_1(r),
+\]
+where the second equality holds because every positive root is $\ge x_1(r)$.
+Then the minimal period of the source is $T_{\min} = 2\pi\, m(a,Q)$.
+As verifiers V1 and V2 point out, $T_{\min}$ is in general an \emph{infimum}
+over $r>r_+$, not a minimum: for some $a>0$ the infimum is reached only at
+$r = r_+$, which is excluded. The source's word ``minimum'' should be read this
+way; nothing below depends on attainment inside $r>r_+$.
+
+\paragraph{Attainment on the closed half-line.}
+Let $f(r) := x_1(r) = N/D$. If $a>0$, $f$ is continuous on $[r_+,\infty)$ since
+$D(r_+) = ag>0$. If $a=0$, $f$ is continuous on $(r_+,\infty)$ and
+$f = r^2/\sqrt\Delta\to\infty$ as $r\to r_+$. Theorem~\ref{thm:A} gives
+$f(r)\ge r+M\to\infty$ as $r\to\infty$. Hence $f$ attains its minimum on
+$[r_+,\infty)$ at some $r^*$, with $r^*>r_+$ when $a=0$. (Uniqueness of the
+minimiser is neither claimed nor needed.) By continuity $m = f(r^*)$, and
+$f(r^*)\ge r^*+M>a$.
+
+\begin{theorem}\label{thm:B}
+Let $M>0$.
+\begin{itemize}
+\item[(B1)] If $(a,Q),(a,Q')\in K$ and $Q'^2>Q^2$, then $m(a,Q')<m(a,Q)$.
+\item[(B2)] If $(a,Q),(a',Q)\in K$ and $a<a'$, then $m(a',Q)<m(a,Q)$.
+\end{itemize}
+Since $m$ is homogeneous of degree one in $(M,a,Q)$, $T_{\min}/M$ is strictly
+decreasing in $|Q|/M$ at fixed $a/M$, and strictly decreasing in $a/M$ at fixed
+$Q/M$, on the whole Kerr--Newman parameter region.
+\end{theorem}
+
+\noindent\textbf{Verification status.} Theorem~\ref{thm:B} was judged correct by
+three independent prose reviews (confidence: V1 88\%, V2 and V3
+``medium-high''), with every algebraic identity checked exactly. It is
+\textbf{not} kernel-verified; no formal statement of it was frozen. As V3 notes,
+it asserts strict decrease along coordinate slices (fixed $a$ or fixed $Q$),
+which is what the source asserts, and not joint monotonicity along arbitrary
+paths.
+
+\begin{proof}[Proof of (B1)]
+Since $r_+(a,Q')<r_+(a,Q)\le r^*$, the radius $r^*$ is admissible for $Q'$. Let
+$x^* = f(r^*)$. Then $P_Q(x^*)=0$ at $r^*$, by \eqref{eq:I5}; at $r^*=r_+$ this
+also holds, since $\Delta=0$ there. Because $P$ is affine in $Q^2$,
+\[
+P_{Q'}(x^*) = P_Q(x^*) + (Q'^2-Q^2)(x^*-a)^2 > 0 ,
+\]
+while $P_{Q'}(0)<0$ by (H3). By the intermediate value theorem $P_{Q'}$ has a
+root in $(0,x^*)$ at radius $r^*$, so $m(a,Q')<x^* = m(a,Q)$.
+\end{proof}
+
+\begin{proof}[Proof of (B2)]
+Since $r_+(a',Q)<r_+(a,Q)\le r^*$, the radius $r^*$ is admissible for $a'$. Let
+$x^* = f(r^*)$ and $y := x^*-a>0$. At fixed $r$, $Q$ and $x$,
+\begin{equation}\label{eq:I7}
+P_{a'}(x^*) - P_a(x^*) = (a'-a)\big[\,2(gy - ar^2) - (r^2+g)(a'-a)\,\big].
+\end{equation}
+The second term in the bracket is at most $(r^2+2Mr)(M-a)\le 3r^2(M-a)$, using
+$g\le 2Mr\le 2r^2$ and $a'\le M$.
+
+\emph{(i) Interior minimum, $r^*>r_+$.} Here $\Delta>0$ and $D>0$, so $f$ is $C^1$
+near $r^*$. Differentiating $P(f(r),r)=0$ gives $P_x f' + P_r = 0$ with
+$P_x = 2r^2\sqrt\Delta>0$. Hence $f'(r^*)=0$ implies $P_r(x^*,r^*)=0$, where
+$P_r = 2rx^2 - 4r^3 - 2a^2r - 2M(x-a)^2$. The identity
+\begin{equation}\label{eq:I8}
+\tfrac12 r P_r - P = s\,(x-a)^2 - r^4,\qquad s = Mr-Q^2>0,
+\end{equation}
+then gives $y^2 = r^4/s$, so $y = r^2/\sqrt s$. This is the KN light-ring relation
+$b_{\mathrm{ph}} = a + r^2/\sqrt{Mr-Q^2}$ (cf.\ Hsiao--Lee--Lin \cite{hll}, eq.~(39)).
+Since $g = Mr+s$, the AM--GM inequality gives
+$g/\sqrt s\ge 2\sqrt{Mr}\ge 2M$. Therefore
+$2(gy-ar^2) = 2r^2(g/\sqrt s - a)\ge 2r^2(2M-a)$, and the bracket in
+\eqref{eq:I7} is at least $2r^2(2M-a) - 3r^2(M-a) = r^2(M+a)>0$.
+
+\emph{(ii) Horizon minimum, $r^*=r_+$} (only possible when $a>0$). Here
+$\Delta=0$, $g = r^2+a^2$, $x^* = (r^2+a^2)/a$ and $y = r^2/a$ (identity (I9)).
+The first term is $2(gy-ar^2) = 2r^4/a$. Then $2r^4/a>3r^2(M-a)$, because
+$2r^2\ge 2M^2 > \tfrac34 M^2 \ge 3a(M-a)$.
+
+In both cases $P_{a'}(x^*)>0$ and $P_{a'}(0)<0$, so by the intermediate value
+theorem $m(a',Q)<x^* = m(a,Q)$.
+\end{proof}
+
+\begin{remark}
+Consequences: $m(a,Q)>2M$ except at extremal Kerr, where the infimum $2M$ is
+not attained. On the extremal boundary, $f(r_+ = M) = (M^2+a^2)/a$, which agrees
+with the value $2\pi(2M^2-Q^2)/a$ for $T$ noted in the literature check. The
+reference values $m(0,0) = 3\sqrt3\,M$ (Schwarzschild) and $m(M,0)=2M$
+(extremal Kerr) are reproduced numerically.
+\end{remark}
+
+\section{Formal verification}\label{sec:formal}
+
+\paragraph{The frozen statement.}
+After a separate fidelity review, the following Lean~4/Mathlib statement was
+frozen with fingerprint
+\begin{center}
+\small\texttt{75faafb149d0fa5ca1967caa05859aedf37735852f65cd4220b7d7d32356967d}.
+\end{center}
+In mathematical notation it reads: for all real $M,a,Q$ with $0<M$, $0\le a$ and
+$a^2+Q^2\le M^2$, for every real $r$ with $M+\sqrt{M^2-a^2-Q^2}<r$, and for every
+real $T$ with $0<T$,
+\[
+-\Big(1-\frac{2Mr-Q^2}{r^2}\Big)T^2 - \frac{4\pi a(2Mr-Q^2)}{r^2}\,T
++ 4\pi^2\Big(r^2+a^2+\frac{a^2(2Mr-Q^2)}{r^2}\Big) = 0
+\;\Longrightarrow\; T\ge 4\pi M .
+\]
+Here $\sqrt{\cdot}$ is \texttt{Real.sqrt}, $\pi$ is \texttt{Real.pi}, and eq.~\eqref{eq:4}
+is transcribed verbatim, divisions by $r^2$ included. The imports are
+\texttt{Mathlib.Analysis.SpecialFunctions.Pow.Real} and
+\texttt{Mathlib.Analysis.SpecialFunctions.Sqrt}; there are no extra
+assumptions. The exact Lean string is in \texttt{lean/parent.target.json}.
+
+Compared with Theorem~\ref{thm:A}, the formal statement
+(i) assumes $a\ge0$ (the source's prograde convention);
+(ii) assumes $r>r_+$ rather than $r>M$;
+(iii) concludes the non-strict $T\ge 4\pi M$, as in the source, not
+$T\ge 2\pi(r+M)$ or strictness; and
+(iv) says nothing about the infimum, the equality case, or $a<0$.
+It does quantify over \emph{every} positive root of \eqref{eq:4}, so it covers
+both roots inside the ergoregion and the ergosurface.
+
+\paragraph{The formal proof route.}
+The kernel-checked chain does not formalise the Key Lemma. It follows a direct
+argument at the single value $c = 4\pi M$, set out in \texttt{lean/PLAN.md}.
+Write \eqref{eq:4} as $AT^2 - BT + C = 0$ and suppose, for contradiction, that
+$0<T<c$ is a root.
+\begin{enumerate}
+\item \texttt{quad-diff}: $Ac^2 - Bc + C = (c-T)\,(A(c+T)-B)$.
+\item \texttt{lin-between}: $x\mapsto A(c+x)-B$ is affine, so it is $\le0$ on
+$[0,c]$ once it is $\le 0$ at $x=0$ and $x=c$.
+\item \texttt{w-identity}, \texttt{w-nonneg}, \texttt{endpoint-w}:
+$Ac-B = -4\pi W/r^2$ with $W = (M-a)\Delta + a(r^2-Ma+a^2)\ge0$, using
+$r^2-Ma+a^2 = (r-a)^2 + a(2r-M)$.
+\item \texttt{v-identity}, \texttt{v-nonneg}, \texttt{endpoint-v}:
+$2Ac-B = -4\pi V/r^2$ with $V = 2M\Delta + a(2Mr-2Ma-Q^2)\ge0$, using
+$2Mr-2Ma-Q^2 = (M-a)^2 + (M^2-a^2-Q^2) + 2M(r-M)$.
+\item \texttt{root-exclusion}: from 1--2, $Ac^2-Bc+C\le0$.
+\item \texttt{value-identity}, \texttt{pcert-pos}, \texttt{value-pos}:
+$Ac^2-Bc+C = 4\pi^2 P_{\mathrm{cert}}/r^2>0$, where, with $s = r-M>0$,
+\[
+P_{\mathrm{cert}} = (M-a)^4 + 4M(M-a)^2 s + (a^2+2M^2)s^2 + 4Ms^3 + s^4
++ (2M-a)^2(M^2-a^2-Q^2).
+\]
+Every term is $\ge 0$ and $s^4>0$. This contradicts step 5.
+\item \texttt{horizon}: $r>r_+$ implies $r>M$, $\Delta>0$ and $a\le M$.
+\end{enumerate}
+This is a second, independent proof of the non-strict bound for $a\ge0$. It is
+the one the kernel checked.
+
+\paragraph{What was checked, and how.}
+The chain consists of 14 frozen targets: the parent and 13 intermediate lemmas,
+each frozen with its own fingerprint after fidelity review. All 14 were proved in
+Lean~v4.24.0 with the pinned Mathlib (manifest SHA-256 prefix
+\texttt{b8815989\ldots}) and accepted by the kernel; each verification record
+reports status ``verified locally''.
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+target & fingerprint (prefix) & premises used \\
+\midrule
+\texttt{kn-hod-quad-diff}       & \texttt{3697a266\ldots} & none \\
+\texttt{kn-hod-value-identity}  & \texttt{716d66e6\ldots} & none \\
+\texttt{kn-hod-w-identity}      & \texttt{97ab0b7b\ldots} & none \\
+\texttt{kn-hod-v-identity}      & \texttt{50df8a5d\ldots} & none \\
+\texttt{kn-hod-lin-between}     & \texttt{2ea8675b\ldots} & none \\
+\texttt{kn-hod-horizon}         & \texttt{6eaea664\ldots} & none \\
+\texttt{kn-hod-pcert-pos}       & \texttt{e90459b3\ldots} & none \\
+\texttt{kn-hod-w-nonneg}        & \texttt{37c47c6f\ldots} & none \\
+\texttt{kn-hod-v-nonneg}        & \texttt{c6667bce\ldots} & none \\
+\texttt{kn-hod-root-exclusion}  & \texttt{8e33b8b6\ldots} & quad-diff, lin-between \\
+\texttt{kn-hod-value-pos}       & \texttt{fb164983\ldots} & value-identity, pcert-pos \\
+\texttt{kn-hod-endpoint-w}      & \texttt{2cd86255\ldots} & w-identity, w-nonneg \\
+\texttt{kn-hod-endpoint-v}      & \texttt{1c11d3bc\ldots} & v-identity, v-nonneg \\
+parent                           & \texttt{75faafb1\ldots} & root-exclusion, horizon, value-pos, endpoint-w, endpoint-v \\
+\bottomrule
+\end{tabular}
+\end{center}
+No proof contains \texttt{sorry} or \texttt{admit}, and no new axioms are
+introduced. The axiom audit of every one of the 14 results reports exactly
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The
+verified modules are exported to \texttt{lean/verified/}.
+
+\paragraph{The restricted proof language.}
+Proofs are submitted in the lab's restricted format: a list of steps using only
+introductions, \texttt{apply} and \texttt{exact} with named terms,
+constructors, assumption, reflexivity and decidable goals. Arbitrary tactic
+programs such as \texttt{ring}, \texttt{field\_simp}, \texttt{linarith} or
+\texttt{nlinarith} are not available. The parent proof is 10 steps: it opens with
+\texttt{le\_of\_not\_gt}, contradicts \texttt{value-pos}, and applies
+\texttt{root-exclusion} by unification, so the coefficients of \eqref{eq:4} never
+have to be named.
+
+The four polynomial and rational identities (\texttt{quad-diff},
+\texttt{w-identity}, \texttt{v-identity}, \texttt{value-identity}) are proved by
+\emph{reflection} through Lean core's commutative-ring normaliser. Each side is
+transcribed into a term of \texttt{Lean.Grind.CommRing.Expr} whose
+\texttt{denote} is definitionally equal to it, with $x/r^2$ encoded as $x$ times
+the atom $(r^2)^{-1}$. A single side relation is added: $r^2\cdot(r^2)^{-1}-1=0$
+(from \texttt{div\_self}) for the three field identities, or the root hypothesis
+for \texttt{quad-diff}. The lemma
+\texttt{Lean.Grind.CommRing.Expr.eq\_of\_toPoly\_eq} reduces the goal to equality
+of normalised polynomials, which the kernel closes by \texttt{rfl}. The
+generator script is \texttt{attempts/solverA1/gen.py}.
+
+\paragraph{What is \emph{not} formally verified.}
+\begin{itemize}
+\item The sharp bound $T\ge2\pi(r+M)$, its equality case, the case $a<0$, the
+weakening of $r>r_+$ to $r>M$, and the infimum characterisation in
+Theorem~\ref{thm:A}. These rest on the prose proof and three reviews.
+\item All of Theorem~\ref{thm:B}.
+\item The physics input: that \eqref{eq:4} is the correct light-speed period
+equation. Verifier V3 re-derived it from the equatorial KN metric
+($g_{tt} = -(1-g/r^2)$, $2g_{t\phi} = -2ag/r^2$,
+$g_{\phi\phi} = r^2+a^2+a^2g/r^2$, $d\phi = 2\pi$, $dt = T$) and found an exact match.
+\end{itemize}
+
+\section{Prose verification}
+
+Three verifier subagents (V1--V3) read the source statement, the frozen target
+and the prose proof, and checked the argument adversarially. V1 also read the
+arXiv PDF of \cite{peng} and confirmed that eqs.~(4), (5) and the claim match the
+frozen statement. Every identity used above
+(\eqref{eq:I0}, \eqref{eq:P}, \eqref{eq:I1}, \eqref{eq:I2}, \eqref{eq:I3},
+\eqref{eq:Ilc}, \eqref{eq:IP0}, \eqref{eq:I4}, \eqref{eq:I5}, (I6),
+\eqref{eq:I7}, \eqref{eq:I8}, (I9), the extremal-Kerr root, the retrograde
+shift and $\Pe(2M)|_{r=M} = -(M-a)^4$) was checked exactly, symbolically (V3)
+or at thousands of random rational points (V1, V2), with no failures. V2 ran an
+exact rational test of ``$P<0$ on $[0,r+M)$'' at $2\times10^5$ points, including
+$r\in(M,r_+]$, and high-precision stress tests near $r\to r_+$, $a\to M$, $Q\to0$
+and on the ergosurface; no root below $2\pi(r+M)$ was found. Verdicts: main
+theorem CORRECT (V1 95\%, V2 high, V3 high); monotonicity CORRECT (V1 88\%,
+V2 and V3 medium-high). The only issues raised were minor: ``minimum'' should
+read ``infimum'' for $T_{\min}$ (V1, V2), and Theorem~\ref{thm:B} concerns
+coordinate slices (V3).
+
+\section{Credit and novelty}
+
+\begin{itemize}
+\item \textbf{Hod 2011} \cite{hod}: source of the conjecture, and the Kerr case
+($Q=0$). Hod identifies $T(r)/2\pi$ with the turning-point impact parameter
+(eqs.~(29)--(30)) and gives the closed form
+$T_{\min} = 2\pi(r_{\mathrm{ph}}^{3/2}/\sqrt M + a)$, which decreases
+monotonically in $a/M$ and equals $4\pi M$ at $a=M$.
+\item \textbf{Gallo--Villanueva 2015} \cite{gv}: for general stationary
+axisymmetric metrics the critical points of $T(r)$ are the equatorial circular
+null geodesics, so $T_{\min} = 2\pi b_{\mathrm{ph}}$. They state that the
+conjecture ``has not yet been proven'' and give a non-KN counterexample.
+\item \textbf{Hsiao--Lee--Lin 2020} \cite{hll}: closed forms for the KN
+equatorial critical impact parameter, including the light-ring relation
+$b_{sc} = a + r_{sc}^2/\sqrt{Mr_{sc}-Q^2}$ (their eq.~(39), with their sign
+conventions), which is the relation $y = r^2/\sqrt s$ used in (B2). They find
+numerically that $|b_{sc}|$ decreases with $Q$; this numerical observation is
+repeated in Hsieh--Lee--Lin (arXiv:2101.09008) and Wang--Lee--Lin
+(arXiv:2208.11906). They state no $2M$ lower bound.
+\item \textbf{Peng 2025} \cite{peng}: eq.~\eqref{eq:4} and the KN claim
+$T\ge4\pi M$, supported numerically on three slices.
+\item \textbf{Liu--Peng--Huang--Yang 2026} \cite{lphy}: analytic proof of
+$T_{\min}\le 6\sqrt3\,\pi M$ for KN; the lower bound and the monotonicity of
+$T_{\min}/M$ in $a/M$ and $Q/M$ are supported by a two-dimensional numerical scan
+only. This paper merges the withdrawn arXiv:2504.09061.
+\item \textbf{A mis-citation.} Peng and Liu \cite{pl2610} write ``The $4\pi M$
+bound is a theorem for the rotating Kerr [11] and Kerr--Newman families [13]'',
+where [13] is Peng's EPJC 2025 paper. That paper is numerical by its own abstract,
+so as of October 2026 this was an overstatement. Theorem~\ref{thm:A} supplies the
+missing proof.
+\end{itemize}
+
+\paragraph{Novelty assessment.} A literature check (2026-12-04) and a separate
+novelty check (2026-12-05), covering INSPIRE forward citations of the key papers,
+the arXiv API and targeted web searches, gave the following verdicts.
+\emph{Theorem~\ref{thm:A}: new (medium confidence).} No prior analytic KN proof of
+$T\ge4\pi M$ was found, and no pointwise bound $T(r)\ge 2\pi(r+M)$ (equivalently
+$b(r)\ge r+M$ or $\Omega(r)\le 1/(r+M)$) was found even for Kerr.
+\emph{Theorem~\ref{thm:B}: new as a rigorous analytic statement (medium-low
+confidence).} The qualitative facts were known numerically: the $|Q|$-monotonicity
+from the Hsiao--Lee--Lin line of work, and the $a$-monotonicity analytically for
+$Q=0$ (Hod) and numerically for general KN (Liu et al., Peng). Part (B1) is close
+to an elementary observation, since $P$ is affine in $Q^2$ and the admissible range
+of $r$ grows with $|Q|$; a referee would likely regard it as easy. Part (B2) needs
+the light-ring estimate and is somewhat less trivial.
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{Scope of the kernel check.} Only $T\ge4\pi M$ for $a\ge0$, every
+positive root and $r>r_+$ is kernel-verified. The sharper bound, the $a<0$ case,
+the equality and infimum statements, and Theorem~\ref{thm:B} are verified by
+prose review only.
+\item \textbf{Kerr--Newman only.} Hod's conjecture in general is false
+(Section~1). Nothing here extends to other spacetimes.
+\item \textbf{Physical model.} The results are statements about
+eq.~\eqref{eq:4}. They concern equatorial light-speed circular motion as in the
+source. Relating this light-speed period to the periods of physical (massive)
+orbits is the physical reasoning of Hod and Peng; it is not part of what was
+verified here.
+\item \textbf{Literature.} The EPJC full text of \cite{peng} could not be accessed;
+only its abstract was read. The abstract argues strongly against an analytic proof
+there, but this is the main residual risk for the novelty of
+Theorem~\ref{thm:A}. Older lensing and near-horizon literature (e.g.\
+Bardeen--Press--Teukolsky 1972, Chandrasekhar's monograph) was not searched page
+by page, and Google Scholar was not queried directly. The pointwise inequality
+$b(r)\ge r+M$ is elementary enough that it could appear there unnoticed.
+\item \textbf{Monotonicity.} Theorem~\ref{thm:B} gives strict decrease along the
+coordinate slices only, not along arbitrary paths in $(a,Q)$. Uniqueness of the
+minimising radius is not established.
+\item \textbf{Computation.} Numerical scans (e.g.\ $3\times10^5$ random
+configurations including $1.2\times10^5$ ergoregion samples) support every
+statement but are not part of any proof.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{hod}
+S.~Hod, \emph{The fastest way to circle a black hole}, Phys.\ Rev.\ D \textbf{84}
+(2011) 104024, arXiv:1201.0068.
+\bibitem{peng}
+Y.~Peng, \emph{Lower bound on the orbital period of Kerr--Newman black holes},
+arXiv:2503.21218 (2025); published as \emph{The lower bound on the orbital period
+of Kerr--Newman black holes}, Eur.\ Phys.\ J.\ C \textbf{85} (2025) 1113.
+\bibitem{lphy}
+G.~Liu, Y.~Peng, H.~Huang, F.~Yang, arXiv:2505.23000v2 (2026), Nucl.\ Phys.\ B
+(2026) 117722.
+\bibitem{gv}
+E.~Gallo, J.~R.~Villanueva, arXiv:1509.07379, Phys.\ Rev.\ D (2015).
+\bibitem{hll}
+Y.-W.~Hsiao, D.-S.~Lee, C.-Y.~Lin, arXiv:1910.04372, Phys.\ Rev.\ D (2020).
+\bibitem{pl2610}
+Y.~Peng, G.~Liu, arXiv:2610.40843v1 (October 2026).
+\end{thebibliography}
+
+\end{document}
