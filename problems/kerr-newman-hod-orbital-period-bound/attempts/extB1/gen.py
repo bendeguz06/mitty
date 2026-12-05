@@ -124,8 +124,12 @@ S["pp-continuous"] = ["intro M a Q p",
     "(Continuous.mul (Continuous.sub (Continuous.mul continuous_const continuous_fst) continuous_const) "
     "(Continuous.pow (Continuous.sub continuous_snd continuous_const) 2))"]
 
-# ---------------- box-min
-HSET = (f"(IsCompact.inter_right (IsCompact.prod isCompact_Icc isCompact_Icc) (isClosed_le continuous_const ({L('pp-continuous')} M a Q p)))")
+# ---------------- box-min  (pp-continuous inlined: the ranked context did not offer it)
+PPCONT = ("(Continuous.sub (Continuous.mul (Continuous.pow continuous_fst 2) (Continuous.sub (Continuous.pow continuous_snd 2) "
+    "(Continuous.mul continuous_const (Continuous.add (Continuous.pow continuous_fst 2) continuous_const)))) "
+    "(Continuous.mul (Continuous.sub (Continuous.mul continuous_const continuous_fst) continuous_const) "
+    "(Continuous.pow (Continuous.sub continuous_snd continuous_const) 2)))")
+HSET = (f"(IsCompact.inter_right (IsCompact.prod isCompact_Icc isCompact_Icc) (isClosed_le continuous_const {PPCONT}))")
 MEM = ("(And.intro (And.intro (And.intro (And.left hT) (And.left (And.right hT))) (And.intro (And.left (And.right (And.right hT))) "
        "(And.left (And.right (And.right (And.right hT)))))) (And.right (And.right (And.right (And.right hT)))))")
 S["box-min"] = ["intro M a Q p r1 R T1 hex",
@@ -171,6 +175,69 @@ S["max-property"] = ["intro M a Q p T0 hM hp hK hT0 hmin r hr",
     f"apply Exists.elim ({L('ivt')} M a Q r p T0 (le_of_lt hT0) ({L('p0-neg')} M a Q r p hM hp {HQ} {HRM}) hpos)",
     "intro T hT",
     "exact absurd (hmin r T hr (And.left hT) (le_of_eq (Eq.symm (And.right (And.right hT))))) (not_le_of_gt (And.left (And.right hT)))"]
+
+# ---------------- minimiser
+HQK = HQ
+P20 = pre("20*p*M"); P9 = pre("9*M"); P3 = pre("3*M")
+WIT = f"({L('witness')} M a Q p hM hp hK)"
+H39 = f"(le_of_lt (lt_of_sub_pos (lt_of_lt_of_eq (add_pos (mul_pos four_pos hM) (add_pos hM hM)) {refl('4*M + (M+M)', '9*M - 3*M', ['M'])})))"
+H0T = "(le_of_lt (mul_pos (mul_pos Nat.ofNat_pos hp) hM))"
+HM9 = f"(lt_of_sub_pos (lt_of_lt_of_eq (add_pos (mul_pos four_pos hM) (mul_pos four_pos hM)) {refl('4*M + 4*M', '9*M - M', ['M'])}))"
+H20 = f"(lt_of_sub_pos (lt_of_lt_of_eq (mul_pos (mul_pos two_pos hp) (Iff.mpr sub_pos hR)) {refl('2*p*(r - 9*M)', '2*p*(r+M) - 20*p*M', ['M', 'p', 'r'])}))"
+H5 = "And.right (And.right (And.right (And.right (And.right hT))))"
+S["minimiser"] = ["intro M a Q p hM hp hK",
+    f"apply Exists.elim ({L('box-min')} M a Q p {RP} {P9} {P20} (Exists.intro {P3} (Exists.intro {P20} (And.intro (le_of_lt (And.left {WIT})) (And.intro {H39} (And.intro {H0T} (And.intro (le_refl {P20}) (le_of_lt (And.right {WIT})))))))))",
+    "intro r0 h", "apply Exists.elim h", "intro T0 hT",
+    "apply Exists.intro r0", "apply Exists.intro T0",
+    "apply And.intro", "exact And.left hT",
+    "apply And.intro",
+    "apply lt_of_le_of_ne (And.left (And.right (And.right hT)))",
+    "intro h0",
+    "apply absurd (And.left (And.right (And.right (And.right (And.right hT)))))",
+    "apply not_le_of_gt",
+    "apply Eq.subst h0",
+    f"exact {L('p0-neg')} M a Q r0 p hM hp {HQ} (le_trans (le_add_of_nonneg_right (Real.sqrt_nonneg ({X}))) (And.left hT))",
+    "apply And.intro", "exact And.left (And.right (And.right (And.right (And.right hT))))",
+    "intro r T hr hT0 hP",
+    f"apply Or.elim (le_or_gt r {P9})",
+    "intro hR",
+    f"apply Or.elim (le_or_gt T {P20})",
+    "intro hT1",
+    f"exact {H5} r T hr hR (le_of_lt hT0) hT1 hP",
+    "intro hT1",
+    "exact le_of_lt (lt_of_le_of_lt (And.left (And.right (And.right (And.right hT)))) hT1)",
+    "intro hR",
+    "apply le_trans (And.left (And.right (And.right (And.right hT))))",
+    "apply le_of_lt",
+    f"apply lt_of_lt_of_le {H20}",
+    "apply le_of_not_gt", "intro hlt",
+    f"exact absurd hP (not_le_of_gt ({L('key')} M a Q r T p hM hp hK (lt_trans {HM9} hR) (le_of_lt hT0) hlt))"]
+
+# ---------------- top: kn-hod-tmin-mono-charge (file ext-tmin-mono-charge)
+PI = {"pi": "Real.pi"}
+X2 = "HSub.hSub (HSub.hSub (HPow.hPow M 2) (HPow.hPow a 2)) (HPow.hPow Q2 2)"
+HRM0 = f"(le_trans (le_add_of_nonneg_right (Real.sqrt_nonneg ({X}))) (And.left hT))"
+HR0 = f"(lt_of_lt_of_le hM {HRM0})"
+HQ2 = "(le_trans (le_add_of_nonneg_left (sq_nonneg a)) hK2)"
+HM3 = f"(lt_of_sub_pos (lt_of_lt_of_eq (add_pos hM hM) {refl('M + M', '3*M - M', ['M'])}))"
+P20pi = pre("20*pi*M", PI)
+WITpi = f"({L('witness')} M a Q Real.pi hM Real.pi_pos hK)"
+EQ4 = L('eq4-iff')
+S["tmin-mono-charge"] = ["intro M a Q Q2 hM ha hK hK2 hQQ",
+    f"apply Exists.elim ({L('minimiser')} M a Q Real.pi hM Real.pi_pos hK)",
+    "intro r0 h", "apply Exists.elim h", "intro T0 hT",
+    f"apply Exists.elim ({L('ivt')} M a Q2 r0 Real.pi T0 (le_of_lt (And.left (And.right hT))) ({L('p0-neg')} M a Q2 r0 Real.pi hM Real.pi_pos {HQ2} {HRM0}) ({L('charge-gain')} M a Q Q2 r0 T0 Real.pi Real.pi_pos {HR0} hQQ (And.left (And.right (And.right hT)))))",
+    "intro T1 hT1",
+    f"apply Exists.elim ({L('ivt')} M a Q {P3} Real.pi {P20pi} (le_of_lt (mul_pos (mul_pos Nat.ofNat_pos Real.pi_pos) hM)) ({L('p0-neg')} M a Q {P3} Real.pi hM Real.pi_pos {HQ} (le_of_lt {HM3})) (And.right {WITpi}))",
+    "intro Tw hTw",
+    f"apply {L('sinf-compare')}",
+    f"exact Exists.intro Tw (Exists.intro {P3} (And.intro (And.left {WITpi}) (And.intro (And.left hTw) (Iff.mpr ({EQ4} M a Q {P3} Tw Real.pi (ne_of_gt (lt_trans hM {HM3}))) (And.right (And.right hTw))))))",
+    "intro t ht", "apply Exists.elim ht", "intro r hr",
+    f"exact And.right (And.right (And.right hT)) r t (le_of_lt (And.left hr)) (And.left (And.right hr)) (le_of_eq (Eq.symm (Iff.mp ({EQ4} M a Q r t Real.pi (ne_of_gt (lt_of_lt_of_le hM (le_trans (le_add_of_nonneg_right (Real.sqrt_nonneg ({X}))) (le_of_lt (And.left hr)))))) (And.right (And.right hr)))))",
+    "intro t ht", "apply Exists.elim ht", "intro r hr",
+    "exact le_of_lt (And.left (And.right hr))",
+    f"exact Exists.intro r0 (And.intro (lt_of_lt_of_le ({L('horizon-mono')} M a Q a Q2 (Iff.mpr sub_nonneg (Iff.mpr le_sub_iff_add_le' hK2)) (sub_lt_sub_left hQQ {pre('M^2 - a^2')})) (And.left hT)) (And.intro (And.left hT1) (Iff.mpr ({EQ4} M a Q2 r0 T1 Real.pi (ne_of_gt {HR0})) (And.right (And.right hT1)))))",
+    "exact And.left (And.right hT1)"]
 
 if __name__ == "__main__":
     for k, v in S.items():
