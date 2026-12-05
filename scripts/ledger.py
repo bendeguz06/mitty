@@ -122,7 +122,7 @@ def scoreboard():
     for r in res:
         summ=r.get('result_summary','').split('. ')[0].rstrip('.').replace('|','\\|')
         ver=r.get('verification_level','none')
-        for tag,label in (('LEAN COMPLETE','Lean 4, 0 sorry'),('FORMAL (certificates)','Lean 4 certificates'),
+        for tag,label in (('LEAN KERNEL','Lean 4 kernel'),('LEAN COMPLETE','Lean 4, 0 sorry'),('FORMAL (certificates)','Lean 4 certificates'),
                           ('DRAT','DRAT certificates + independent verifiers'),('independent','independent verifiers')):
             if tag in ver: ver=label; break
         else: ver=ver.split(';')[0][:60].replace('|','\\|')

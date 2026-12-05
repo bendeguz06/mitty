@@ -8,7 +8,7 @@ Commit `f1f5313` joins the independent Mitty history at `ebb561b` to Kogaion at 
 | --- | --- |
 | `plugin/agents`, `plugin/skills`, `.claude` | Keep Claude Code for discovery, literature, formalization, fidelity review, solver attempts and independent review. |
 | `ORCHESTRATOR.md`, `scripts/new_problem.py`, `scripts/ledger.py` | Keep intake, priority, histories and Markdown status. Require a current frozen target at solver handoff and authoritative proof evidence for new solved claims. |
-| `problems/`, `discovery/`, `ledger.jsonl` | Keep all prior evidence and its original labels. Existing labels predate this gate. |
+| `problems/`, `discovery/`, `ledger.jsonl` | The root ledger and discovery inputs track Mitty research. The imported Kogaion ledger, discovery inputs and handoff are in `archive/kogaion/`. Historical problem evidence retains its original paths. |
 | `mitty/lab.py`, `mitty/runner.py`, `mitty/lean.py` | Keep the CLI for draft sheet formalization, review and small certificate traces. The research library accepts results through a separate frozen-target check. |
 | `mitty/environment`, `lean/OpenProblems` | Use the shared Mathlib and PhysLean environment for research. Replay inherited Lean projects with their own lockfile. |
 | Local research gate and library | Introduce versioned targets, explicit fidelity decisions, replayable Lean modules, axiom/dependency evidence and bounded premise lookup. |
@@ -16,7 +16,7 @@ Commit `f1f5313` joins the independent Mitty history at `ebb561b` to Kogaion at 
 
 ## Tracing an existing problem
 
-For `lattice-sensitivity-zd-colorings`, the scout record and literature evidence identify the precise conjecture. The problem folder holds the statement, attempts, computation, Lean source and verification reports. The append-only ledger projects them into STATUS.md. Read the historical declaration and its evidence in that folder. This audit does not certify any inherited label under the new policy.
+The [Myers–Perry counterexample](../problems/myers-perry-single-spin-thermo-volumetric-inequality/) has a statement, solver attempts, verification reports and Lean exports. Its whole-problem proof earns one entry in [Mitty’s scoreboard](../README.md#mitty-research-scoreboard). The supporting lemmas are recorded in the research store.
 
 ## Research path
 
