@@ -13,4 +13,4 @@ for row in db.execute("SELECT targets.record, declarations.name, fingerprint FRO
     o = json.loads(row["record"])
     s = len(terms & tokens(proposition(o) + " " + o["original"]))
     res.append((s, o["id"], row["fingerprint"][:8]))
-for r in sorted(res, reverse=True)[:22]: print(r)
+for r in sorted(res, reverse=True)[:60]: print(r)
