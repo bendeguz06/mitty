@@ -1,0 +1,3 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+set_option autoImplicit false
+def Target_a6b44322bfd25b7d18cb42404e16e67e0c1181c280aa11bb9b8aad71ce2bf182.goal : Prop := (∀ m r Q : ℝ, 840 * m ^ 3 * (4 * ((m * r - Q) * (r ^ 2 + m * r + 2 * (m * r - Q)) ^ 2) - 27 * (4 * m ^ 2 - 2 * Q) * ((r - m) ^ 2 * (4 * (m * r - Q) - m * r))) = 21 * Q ^ 2 * ((r - m) * (640 * m ^ 4 + 160 * (r - m) ^ 4 + m * (r - m) * ((40 * (r - m) - 23 * m) ^ 2 + 4831 * m ^ 2))) + 3360 * (m ^ 2 - Q) ^ 2 * (((r - m) + m) * ((r - m) - 2 * m) ^ 2 * ((r - m) ^ 2 + 14 * m * (r - m) + 4 * m ^ 2)) + 10 * (m ^ 2 - Q) * Q * ((r - m) * (12096 * m ^ 4 + 672 * (r - m) ^ 4 + m * (r - m) * ((84 * (r - m) - 99 * m) ^ 2 + 15567 * m ^ 2))) + 13440 * m ^ 3 * (m ^ 2 - Q) * Q ^ 2)

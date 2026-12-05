@@ -37,7 +37,8 @@ strictly. The proof rests on one explicit polynomial identity with manifestly
 nonnegative terms. A separate, cruder argument ($\lambda^2\le 1/(16m^2)$) proves
 GKR (5.6) and has been checked by the Lean~4 kernel against a frozen formal
 statement. The sharp bound rests on a prose proof that three independent reviews
-judged correct. Its kernel verification is pending.
+judged correct, and its statement for the outer photon ring has also been checked by
+the Lean~4 kernel against a frozen formal statement.
 \end{abstract}
 
 \section{Introduction}
@@ -440,11 +441,18 @@ polynomials is closed by \texttt{rfl}, that is, by kernel evaluation of
 \texttt{add\_nonneg}/\texttt{mul\_nonneg}/\texttt{pow\_nonneg}/\texttt{sq\_nonneg}
 tree, and the remaining lemmas are short \texttt{apply} chains.
 
-\paragraph{Sharp: kernel verification: PENDING.}
-\textbf{[PLACEHOLDER --- to be updated by the orchestrator when the sharp kernel
-chain (fingerprint \texttt{98ba2b64\ldots}) completes: state VERIFIED/NOT VERIFIED,
-the list of intermediate targets with fingerprints and premises, and the axiom
-audit.]} The planned chain (\texttt{lean/SHARP\_PLAN.md}) formalises the proof of
+\paragraph{Sharp: kernel verification: VERIFIED.}
+The frozen sharp target (fingerprint \texttt{98ba2b64\ldots}, the bound
+$27\lambda^2(r_+^2+a^2)\le4$ on the outer photon ring) passed
+\texttt{mitty research verify}, together with all ten intermediate targets
+\texttt{kn-lyap-sharp-*} (identity \texttt{a6b44322}, nonneg \texttt{503e7063},
+poly \texttt{c23e1ae1}, lambda-bound \texttt{0a0067e7}, sqrt-id \texttt{572ce1cc},
+sqrt-bound \texttt{7757372a}, entropy-id \texttt{f85f9624}, entropy \texttt{0c7c9125},
+combine \texttt{b5d795b2}, pi \texttt{e4c829f2}). Every proof reports exactly the axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The parent's direct
+premises are \texttt{lambda-rewrite}, \texttt{sharp-pi}, \texttt{sharp-combine},
+\texttt{sharp-entropy} and \texttt{sharp-lambda-bound}; the one-line proof of
+\texttt{horizon-ge-mass} is inlined. Evidence: \texttt{attempts/solverC/}. The chain (\texttt{lean/SHARP\_PLAN.md}) formalises the proof of
 Theorem~\ref{thm:sharp}. It uses ten intermediate targets plus the verified
 \texttt{lambda-rewrite} and \texttt{horizon-ge-mass}. Identity \eqref{eq:I3}, multiplied by
 $840$, is embedded with the two quadratics written as integer sums of squares:
@@ -454,8 +462,9 @@ $840$, is embedded with the two quadratics written as integer sums of squares:
 \]
 This removes all fractions and makes the nonnegativity step a pure
 \texttt{add}/\texttt{mul}/\texttt{sq}/\texttt{pow\_nonneg} tree. The sign split on $T$
-is performed as a case split on the sign of $\lambda^2$. Until the placeholder
-above is replaced, the sharp bound has the status of a verified prose proof only.
+is performed as a case split on the sign of $\lambda^2$. The equality case and the
+extension to every $r_0>r_+$ are not part of the frozen statement and rest on the
+prose proof.
 
 \paragraph{Prose verification.} Three verifier subagents (V1--V3) checked the
 proof of Theorem~\ref{thm:sharp} against the source and the frozen targets, and
@@ -503,10 +512,9 @@ Kerr--Newman family only.
 \section{Limitations}
 
 \begin{itemize}
-\item \textbf{Scope of the kernel check.} Only GKR (5.6), via the crude route, is
-kernel-verified. The sharp bound, its equality case, and the extension to all
-$r_0>r_+$ rest on the prose proof and three reviews until the sharp chain is
-completed (see the placeholder in Section~\ref{sec:formal}).
+\item \textbf{Scope of the kernel check.} GKR (5.6) (via the crude route) and the
+sharp bound on the outer photon ring are kernel-verified. The equality case and the
+extension to all $r_0>r_+$ rest on the prose proof and three reviews.
 \item \textbf{Physics input.} Both the theorem and the formal statements take
 \eqref{eq:lambda} and $S=\pi(r_+^2+a^2)$ as given. The identification of
 \eqref{eq:lambda} with the coordinate-time Lyapunov exponent

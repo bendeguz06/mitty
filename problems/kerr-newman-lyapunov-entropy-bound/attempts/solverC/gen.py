@@ -163,7 +163,7 @@ def sharp(inline_hgm=False):
 ALL = {'sharp-identity': sharp_identity, 'sharp-sqrt-id': sharp_sqrt_id, 'sharp-entropy-id': sharp_entropy_id,
        'sharp-nonneg': sharp_nonneg, 'sharp-poly': sharp_poly, 'sharp-lambda-bound': sharp_lambda_bound,
        'sharp-sqrt-bound': sharp_sqrt_bound, 'sharp-entropy': sharp_entropy, 'sharp-combine': sharp_combine,
-       'sharp-pi': sharp_pi, 'sharp': sharp}
+       'sharp-pi': sharp_pi, 'sharp': lambda: sharp(inline_hgm=True)}  # horizon-ge-mass not offered by context: inlined
 def render(steps, names):
     out = []
     for s in steps:
