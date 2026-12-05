@@ -466,6 +466,40 @@ def endpoint_eq():
     return steps
 
 
+def sharp_period():
+    return ["intro M a Q hM hK r hr T hT h4", "apply Iff.mp not_lt", "intro hlt",
+            "exact ne_of_lt ({KEY} M a Q r T Real.pi hM Real.pi_pos hK hr (le_of_lt hT) hlt) "
+            "(Iff.mp ({IFF} M a Q r T Real.pi (ne_of_gt (lt_trans hM hr))) h4)"]
+
+
+def sharp_period_strict():
+    return ["intro M a Q hM hK r hr T hT h4",
+            "apply Or.elim (lt_or_eq_of_le ({SHARP} M a Q hM hK r hr T hT h4))",
+            "intro h", "exact Or.inl h",
+            "intro h", "apply Or.inr",
+            "exact {ENDEQ} M a Q r Real.pi hM Real.pi_pos hK hr (Eq.rec (Iff.mp ({IFF} M a Q r T Real.pi "
+            "(ne_of_gt (lt_trans hM hr))) h4) (Eq.symm h))"]
+
+
+def sharp_period_attained():
+    # Pp_Q(Y) = (a - M) * A + Q * B  (p = Real.pi, Y = 2 pi (r+M))
+    Y = "(2 * Real.pi * (r + M))"
+    Pp = parse(f"r ^ 2 * ({Y} ^ 2 - 4 * Real.pi ^ 2 * (r ^ 2 + a ^ 2)) - (2 * M * r - Q ^ 2) * ({Y} - 2 * Real.pi * a) ^ 2")
+    W1 = "(2 * (r - M) ^ 2 + 2 * (r - M) * (M - a) + 2 * M * (r - M) + (M - a) ^ 2)"
+    A = parse(f"-(4 * Real.pi ^ 2 * (a - M) * {W1}) + (M + a) * ({Y} - 2 * Real.pi * a) ^ 2")
+    B = parse(f"Q * ({Y} - 2 * Real.pi * a) ^ 2")
+    Rr = ("+", ("*", parse("a - M"), A), ("*", ("var", "Q"), B))
+    V = ["M", "a", "Q", "r", "Real.pi"]
+    return (["intro M a Q r hM hr ha hQ",
+             "apply Eq.trans ({SCALE} M a Q r (HMul.hMul (HMul.hMul 2 Real.pi) (HAdd.hAdd r M)) Real.pi "
+             "(ne_of_gt (lt_trans hM hr)))",
+             "apply Iff.mpr div_eq_zero_iff", "apply Or.inl", "apply Iff.mpr neg_eq_zero",
+             "apply Eq.symm",
+             "apply Eq.trans (Eq.symm (Eq.trans (congr (congrArg HAdd.hAdd (mul_eq_zero_of_left "
+             f"(sub_eq_zero_of_eq ha) {lean_term(A)})) (mul_eq_zero_of_left hQ {lean_term(B)})) (add_zero 0)))",
+             "apply Eq.symm"] + identity(Pp, Rr, V))
+
+
 def render(steps, names):
     out = []
     for s in steps:
@@ -481,7 +515,9 @@ def real_names():
 
 ALL = {"eq4-scale": eq4_scale, "eq4-iff": eq4_iff, "charge-reduction": charge_reduction,
        "retro-shift": retro_shift, "pe-cert": pe_cert, "pe-endpoint": pe_endpoint, "pe-key": pe_key,
-       "key": key, "endpoint-eq": endpoint_eq}
+       "key": key, "endpoint-eq": endpoint_eq,
+       "sharp-period": sharp_period, "sharp-period-strict": sharp_period_strict,
+       "sharp-period-attained": sharp_period_attained}
 
 if __name__ == "__main__":
     which = sys.argv[1:] or list(ALL)
