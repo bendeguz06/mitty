@@ -1,0 +1,183 @@
+{
+  "fingerprint": "c23e1ae17519d32b462bfdf4e17fec72f06894c8fae7ecb5a2f5577970a04ae6",
+  "target": {
+    "id": "kn-lyap-sharp-poly",
+    "problem": "kerr-newman-lyapunov-entropy-bound",
+    "revision": 1,
+    "original": "Intermediate lemma for the SHARP target kerr-newman-lyapunov-entropy-bound-sharp (not a claim of the source; route of attempts/solverB.md, verified 3/3 in verification.md). Key polynomial inequality M >= 0 (solverB Step 3): 27 (4m^2-2q^2) U T <= 4 P D^2 for m > 0, r >= m, q^2 <= m^2, with t = m r - q^2 written out as in the output of kn-lyap-lambda-rewrite. Follows from kn-lyap-sharp-identity (Q := q^2), kn-lyap-sharp-nonneg (x := r - m, Q := q^2) and 840 m^3 > 0.",
+    "literature": [
+      "D. Giataganas, A. Kehagias, A. Riotto, 'Quasinormal Modes and Universality of the Penrose Limit of Black Hole Photon Rings', JHEP 09 (2024) 168, arXiv:2403.10605: eq. (5.6) (the bound), Sec. 4.6.4 / eq. (4.81) (Kerr-Newman lambda^2), eq. (4.51) (Schwarzschild lambda^2 = 4 pi/(27 S)).",
+      "E. Gallo, T. Madler, 'Bounds for Lyapunov exponent of circular light orbits in black holes', EPJC 85 (2025) 299, arXiv:2412.10328: eq. (48) restates GKR (5.6); eqs. (50),(52) static spherical bounds pi/(3S) and 4 pi/(27S).",
+      "Mitty problem record problems/kerr-newman-lyapunov-entropy-bound/ (statement.md, lit_check.md, compute/litcheck_grid_check.py, compute/report.md)."
+    ],
+    "statement": "∀ m r q : ℝ, 0 < m → m ≤ r → q ^ 2 ≤ m ^ 2 → 27 * (4 * m ^ 2 - 2 * q ^ 2) * ((r - m) ^ 2 * (4 * (m * r - q ^ 2) - m * r)) ≤ 4 * ((m * r - q ^ 2) * (r ^ 2 + m * r + 2 * (m * r - q ^ 2)) ^ 2)",
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+    ],
+    "assumptions": []
+  },
+  "goal": "(∀ m r q : ℝ, 0 < m → m ≤ r → q ^ 2 ≤ m ^ 2 → 27 * (4 * m ^ 2 - 2 * q ^ 2) * ((r - m) ^ 2 * (4 * (m * r - q ^ 2) - m * r)) ≤ 4 * ((m * r - q ^ 2) * (r ^ 2 + m * r + 2 * (m * r - q ^ 2)) ^ 2))",
+  "offer": "66f09dcb2553c8212eff6eab88e02a5ac0d095d4d79a69a4cfb03a35b25ffb10",
+  "premises": [
+    {
+      "name": "Mitty_503e7063ea926a893a9914c74f4ef7312df4becb2431fac9a2c6f5da65f4bde4.result",
+      "module": "Mitty_503e7063ea926a893a9914c74f4ef7312df4becb2431fac9a2c6f5da65f4bde4",
+      "id": "503e7063ea926a893a9914c74f4ef7312df4becb2431fac9a2c6f5da65f4bde4",
+      "statement": "(∀ m x Q : ℝ, 0 < m → 0 ≤ x → 0 ≤ Q → Q ≤ m ^ 2 → 0 ≤ 21 * Q ^ 2 * (x * (640 * m ^ 4 + 160 * x ^ 4 + m * x * ((40 * x - 23 * m) ^ 2 + 4831 * m ^ 2))) + 3360 * (m ^ 2 - Q) ^ 2 * ((x + m) * (x - 2 * m) ^ 2 * (x ^ 2 + 14 * m * x + 4 * m ^ 2)) + 10 * (m ^ 2 - Q) * Q * (x * (12096 * m ^ 4 + 672 * x ^ 4 + m * x * ((84 * x - 99 * m) ^ 2 + 15567 * m ^ 2))) + 13440 * m ^ 3 * (m ^ 2 - Q) * Q ^ 2)",
+      "problem": "kerr-newman-lyapunov-entropy-bound",
+      "source": "Mitty",
+      "score": 16,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_44d483139a87b9b34c3a47e608d00fc32006dadf62438baed53cada86cbfd0e4.result",
+      "module": "Mitty_44d483139a87b9b34c3a47e608d00fc32006dadf62438baed53cada86cbfd0e4",
+      "id": "44d483139a87b9b34c3a47e608d00fc32006dadf62438baed53cada86cbfd0e4",
+      "statement": "(∀ m r t : ℝ, 0 < m → m ≤ r → 0 < t → 16 * m ^ 2 * ((r - m) ^ 2 * (4 * t - m * r)) ≤ t * (r ^ 2 + m * r + 2 * t) ^ 2)",
+      "problem": "kerr-newman-lyapunov-entropy-bound",
+      "source": "Mitty",
+      "score": 12,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_75faafb149d0fa5ca1967caa05859aedf37735852f65cd4220b7d7d32356967d.result",
+      "module": "Mitty_75faafb149d0fa5ca1967caa05859aedf37735852f65cd4220b7d7d32356967d",
+      "id": "75faafb149d0fa5ca1967caa05859aedf37735852f65cd4220b7d7d32356967d",
+      "statement": "(∀ M a Q : ℝ, 0 < M → 0 ≤ a → a ^ 2 + Q ^ 2 ≤ M ^ 2 → ∀ r : ℝ, M + Real.sqrt (M ^ 2 - a ^ 2 - Q ^ 2) < r → ∀ T : ℝ, 0 < T → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * T ^ 2 - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 * T + 4 * Real.pi ^ 2 * (r ^ 2 + a ^ 2 + a ^ 2 * (2 * M * r - Q ^ 2) / r ^ 2) = 0 → T ≥ 4 * Real.pi * M)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 12,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_1c11d3bca464425e3e7a5641bec6b4b279d9a7c7a21ac4ab59efe439c12d7c0b.result",
+      "module": "Mitty_1c11d3bca464425e3e7a5641bec6b4b279d9a7c7a21ac4ab59efe439c12d7c0b",
+      "id": "1c11d3bca464425e3e7a5641bec6b4b279d9a7c7a21ac4ab59efe439c12d7c0b",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M < r → 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * (4 * Real.pi * M + 4 * Real.pi * M) - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 ≤ 0)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_2cd8625569556d56c689d348b927d733bc618686a399b70c20ab7a5110560dea.result",
+      "module": "Mitty_2cd8625569556d56c689d348b927d733bc618686a399b70c20ab7a5110560dea",
+      "id": "2cd8625569556d56c689d348b927d733bc618686a399b70c20ab7a5110560dea",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ≤ M → M < r → 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * (4 * Real.pi * M) - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 ≤ 0)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_6932676b407a06a6d3c06139c5cdc9e81282d59ba46c3bef7dea7ebd26a15133.result",
+      "module": "Mitty_6932676b407a06a6d3c06139c5cdc9e81282d59ba46c3bef7dea7ebd26a15133",
+      "id": "6932676b407a06a6d3c06139c5cdc9e81282d59ba46c3bef7dea7ebd26a15133",
+      "statement": "(∀ m a q : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → 1 / (16 * m ^ 2) ≤ Real.pi / (4 * (Real.pi * ((m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2)) ^ 2 + a ^ 2))))",
+      "problem": "kerr-newman-lyapunov-entropy-bound",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_a6b44322bfd25b7d18cb42404e16e67e0c1181c280aa11bb9b8aad71ce2bf182.result",
+      "module": "Mitty_a6b44322bfd25b7d18cb42404e16e67e0c1181c280aa11bb9b8aad71ce2bf182",
+      "id": "a6b44322bfd25b7d18cb42404e16e67e0c1181c280aa11bb9b8aad71ce2bf182",
+      "statement": "(∀ m r Q : ℝ, 840 * m ^ 3 * (4 * ((m * r - Q) * (r ^ 2 + m * r + 2 * (m * r - Q)) ^ 2) - 27 * (4 * m ^ 2 - 2 * Q) * ((r - m) ^ 2 * (4 * (m * r - Q) - m * r))) = 21 * Q ^ 2 * ((r - m) * (640 * m ^ 4 + 160 * (r - m) ^ 4 + m * (r - m) * ((40 * (r - m) - 23 * m) ^ 2 + 4831 * m ^ 2))) + 3360 * (m ^ 2 - Q) ^ 2 * (((r - m) + m) * ((r - m) - 2 * m) ^ 2 * ((r - m) ^ 2 + 14 * m * (r - m) + 4 * m ^ 2)) + 10 * (m ^ 2 - Q) * Q * ((r - m) * (12096 * m ^ 4 + 672 * (r - m) ^ 4 + m * (r - m) * ((84 * (r - m) - 99 * m) ^ 2 + 15567 * m ^ 2))) + 13440 * m ^ 3 * (m ^ 2 - Q) * Q ^ 2)",
+      "problem": "kerr-newman-lyapunov-entropy-bound",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9.result",
+      "module": "Mitty_b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9",
+      "id": "b74b1a51672322121eea068992ff0a74e64fd2203c754dc470b8a177f989b5b9",
+      "statement": "(∃ D : ℕ, 6 ≤ D ∧ ∃ r a : ℝ, 0 < r ∧ 0 < (((D:ℝ) - 3) * r ^ 2 + ((D:ℝ) - 5) * a ^ 2) / (4 * Real.pi * r * (r ^ 2 + a ^ 2)) ∧ ∀ 𝒜 : ℝ, 0 < 𝒜 → 0 < 𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5) ∧ ¬ ((16 * Real.pi * (𝒜 * ((D:ℝ) - 2) / (16 * Real.pi) * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 5)) / (((D:ℝ) - 2) * 𝒜)) ^ (1 / ((D:ℝ) - 3)) ≥ (((D:ℝ) - 1) * ((𝒜 * (r ^ 2 + a ^ 2) * r ^ ((D:ℝ) - 4)) * r / ((D:ℝ) - 1) * (1 + a ^ 2 / (((D:ℝ) - 2) * r ^ 2))) / 𝒜) ^ (1 / ((D:ℝ) - 1))))",
+      "problem": "myers-perry-single-spin-thermo-volumetric-inequality",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed.result",
+      "module": "Mitty_e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed",
+      "id": "e90459b3b8d569414df307f646af42ce11ceac7ac0708d503903f7faa553a6ed",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M < r → 0 < (M - a) ^ 4 + 4 * M * (M - a) ^ 2 * (r - M) + (a ^ 2 + 2 * M ^ 2) * (r - M) ^ 2 + 4 * M * (r - M) ^ 3 + (r - M) ^ 4 + (2 * M - a) ^ 2 * (M ^ 2 - a ^ 2 - Q ^ 2))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_f220bd69f7ef0acf51daa21c139da9a0cbffe6f151abd2c8c8e6d07a8cbd62f1.result",
+      "module": "Mitty_f220bd69f7ef0acf51daa21c139da9a0cbffe6f151abd2c8c8e6d07a8cbd62f1",
+      "id": "f220bd69f7ef0acf51daa21c139da9a0cbffe6f151abd2c8c8e6d07a8cbd62f1",
+      "statement": "(∀ m a q r0 : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2) < r0 → r0 ^ 2 - 3 * m * r0 + 2 * q ^ 2 - 2 * |a| * Real.sqrt (m * r0 - q ^ 2) = 0 → (m - r0) ^ 2 * (4 * q ^ 2 - 3 * m * r0) / ((q ^ 2 - m * r0) * (r0 * (3 * m + r0) - 2 * q ^ 2) ^ 2) ≤ Real.pi / (4 * (Real.pi * ((m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2)) ^ 2 + a ^ 2))))",
+      "problem": "kerr-newman-lyapunov-entropy-bound",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_fb16498354a494ce638979712d9a49ba52236a2829298d8fa71ca251c3139eea.result",
+      "module": "Mitty_fb16498354a494ce638979712d9a49ba52236a2829298d8fa71ca251c3139eea",
+      "id": "fb16498354a494ce638979712d9a49ba52236a2829298d8fa71ca251c3139eea",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M < r → 0 < -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * (4 * Real.pi * M) ^ 2 - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 * (4 * Real.pi * M) + 4 * Real.pi ^ 2 * (r ^ 2 + a ^ 2 + a ^ 2 * (2 * M * r - Q ^ 2) / r ^ 2))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_37c47c6fd39607c7ae94b63086ed07f7fbed9ada6a5eb779ecca7cee1d056ca5.result",
+      "module": "Mitty_37c47c6fd39607c7ae94b63086ed07f7fbed9ada6a5eb779ecca7cee1d056ca5",
+      "id": "37c47c6fd39607c7ae94b63086ed07f7fbed9ada6a5eb779ecca7cee1d056ca5",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ≤ M → M < r → 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 → 0 ≤ (M - a) * (r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2) + a * (r ^ 2 - M * a + a ^ 2))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 10,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_50df8a5d46b6d99a27c45e12dd720498afe403f5574c872bb9a7f2efeb5dce34.result",
+      "module": "Mitty_50df8a5d46b6d99a27c45e12dd720498afe403f5574c872bb9a7f2efeb5dce34",
+      "id": "50df8a5d46b6d99a27c45e12dd720498afe403f5574c872bb9a7f2efeb5dce34",
+      "statement": "(∀ M a Q r : ℝ, r ≠ 0 → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * (4 * Real.pi * M + 4 * Real.pi * M) - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 = -(4 * Real.pi * (2 * M * (r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2) + a * (2 * M * r - 2 * M * a - Q ^ 2)) / r ^ 2))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 10,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_6eaea6643dcf3181c00b4c0a36ddb5fd909db8fe38d1bb620e97c5ed0e68a985.result",
+      "module": "Mitty_6eaea6643dcf3181c00b4c0a36ddb5fd909db8fe38d1bb620e97c5ed0e68a985",
+      "id": "6eaea6643dcf3181c00b4c0a36ddb5fd909db8fe38d1bb620e97c5ed0e68a985",
+      "statement": "(∀ M a Q r : ℝ, 0 < M → 0 ≤ a → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M + Real.sqrt (M ^ 2 - a ^ 2 - Q ^ 2) < r → M < r ∧ 0 < r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 ∧ a ≤ M)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 10,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_716d66e6df31dc7ac426b13d44ba30156066a3efebae2ff47834dbce485ae430.result",
+      "module": "Mitty_716d66e6df31dc7ac426b13d44ba30156066a3efebae2ff47834dbce485ae430",
+      "id": "716d66e6df31dc7ac426b13d44ba30156066a3efebae2ff47834dbce485ae430",
+      "statement": "(∀ M a Q r : ℝ, r ≠ 0 → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * (4 * Real.pi * M) ^ 2 - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 * (4 * Real.pi * M) + 4 * Real.pi ^ 2 * (r ^ 2 + a ^ 2 + a ^ 2 * (2 * M * r - Q ^ 2) / r ^ 2) = 4 * Real.pi ^ 2 * ((M - a) ^ 4 + 4 * M * (M - a) ^ 2 * (r - M) + (a ^ 2 + 2 * M ^ 2) * (r - M) ^ 2 + 4 * M * (r - M) ^ 3 + (r - M) ^ 4 + (2 * M - a) ^ 2 * (M ^ 2 - a ^ 2 - Q ^ 2)) / r ^ 2)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 10,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_87d7cf13d595e4a779fd74ec9686075bd8d1074b882b046e356d524cc8d12d64.result",
+      "module": "Mitty_87d7cf13d595e4a779fd74ec9686075bd8d1074b882b046e356d524cc8d12d64",
+      "id": "87d7cf13d595e4a779fd74ec9686075bd8d1074b882b046e356d524cc8d12d64",
+      "statement": "(∀ m r t : ℝ, t * (r ^ 2 + m * r + 2 * t) ^ 2 - 16 * m ^ 2 * ((r - m) ^ 2 * (4 * t - m * r)) = t * (r - m) ^ 4 + 6 * m * t * (r - m) * ((r - m) - m) ^ 2 + 6 * m ^ 3 * t * (r - m) + (r - m) ^ 2 * (2 * t - 4 * m ^ 2) ^ 2 + m ^ 2 * t * (r - m) ^ 2 + m * (r - m) * (4 * m * (r - m) - 3 * t) ^ 2 + 3 * m * (r - m) * t ^ 2 + 4 * m ^ 4 * t + 8 * m ^ 2 * t ^ 2 + 4 * t ^ 3)",
+      "problem": "kerr-newman-lyapunov-entropy-bound",
+      "source": "Mitty",
+      "score": 10,
+      "status": "verified locally"
+    }
+  ]
+}

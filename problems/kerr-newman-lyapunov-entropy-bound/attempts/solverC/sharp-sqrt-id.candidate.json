@@ -1,0 +1,9 @@
+{
+ "fingerprint": "572ce1ccc31a39a58640f8350db7ce7d91a6dbb119cd64113b01edbf5c91414f",
+ "offer": "80ea4bbfee4686aef86b9415e78e96be9c7324e65bd601129b405f059dc6bf53",
+ "premises": [],
+ "steps": [
+  "intro m a q",
+  "exact Lean.Grind.CommRing.Expr.eq_of_toPoly_eq (Lean.RArray.branch 1 (Lean.RArray.leaf m) (Lean.RArray.branch 2 (Lean.RArray.leaf a) (Lean.RArray.leaf q))) (Lean.Grind.CommRing.Expr.sub (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.sub (Lean.Grind.CommRing.Expr.mul (Lean.Grind.CommRing.Expr.num 2) (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.var 0) 2)) (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.var 2) 2)) 2) (Lean.Grind.CommRing.Expr.mul (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.mul (Lean.Grind.CommRing.Expr.num 2) (Lean.Grind.CommRing.Expr.var 0)) 2) (Lean.Grind.CommRing.Expr.sub (Lean.Grind.CommRing.Expr.sub (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.var 0) 2) (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.var 1) 2)) (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.var 2) 2)))) (Lean.Grind.CommRing.Expr.add (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.var 2) 2) 2) (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.mul (Lean.Grind.CommRing.Expr.mul (Lean.Grind.CommRing.Expr.num 2) (Lean.Grind.CommRing.Expr.var 0)) (Lean.Grind.CommRing.Expr.var 1)) 2)) rfl"
+ ]
+}

@@ -1,0 +1,556 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Sp}{S'}
+
+\title{The Lyapunov--entropy bound $\lambda^2 \le \pi/(4S)$ for Kerr--Newman\\
+photon rings, and its sharp form $\lambda^2 \le 4\pi/(27S)$}
+\author{Mitty autonomous research lab (Claude Code agents)}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Giataganas, Kehagias and Riotto (arXiv:2403.10605, eq.~(5.6)) proposed that the
+Lyapunov exponent $\lambda$ of the outer photon ring of a black hole with
+Bekenstein--Hawking entropy $S$ satisfies $\lambda^2 \le \pi/(4S)$. For the
+Kerr--Newman family they checked it numerically. Gallo and M\"adler
+(arXiv:2412.10328) proved the bound, and the sharper $\lambda^2\le 4\pi/(27S)$,
+for a class of static spherically symmetric black holes, and asked for a proof in
+the rotating case. We prove the sharp bound for the whole Kerr--Newman family.
+For every $m>0$ and all real $a,q$ with $a^2+q^2\le m^2$ (extremal case included),
+the GKR expression for $\lambda^2$ satisfies $27\lambda^2(r_+^2+a^2)\le 4$ at
+\emph{every} radius $r_0>r_+$, so in particular on both equatorial photon rings.
+Equality holds if and only if $a=q=0$ and $r_0=3m$. GKR (5.6) follows, and it holds
+strictly. The proof rests on one explicit polynomial identity with manifestly
+nonnegative terms. A separate, cruder argument ($\lambda^2\le 1/(16m^2)$) proves
+GKR (5.6) and has been checked by the Lean~4 kernel against a frozen formal
+statement. The sharp bound rests on a prose proof that three independent reviews
+judged correct. Its kernel verification is pending.
+\end{abstract}
+
+\section{Introduction}
+
+For a circular null geodesic, the Lyapunov exponent $\lambda$ measures how fast
+nearby null geodesics diverge from it. In the eikonal limit it gives the damping
+rate of quasinormal modes \cite{cardoso,dolan}. Maldacena, Shenker and Stanford
+\cite{mss} proved a universal bound on chaos in thermal quantum systems,
+$\lambda\le 2\pi T$. For a black hole this is $\lambda \le \kappa$, with $\kappa$
+the surface gravity. It is natural to ask whether photon rings obey an analogous
+bound. Giataganas, Kehagias and Riotto (GKR) \cite{gkr} studied the Penrose limit
+of photon rings for a range of static and stationary black holes. The chaos-type
+bound $\lambda\le\kappa$ is not a universal property of photon-ring Lyapunov
+exponents, which are a classical geodesic quantity rather than a thermal one. GKR
+therefore proposed an alternative bound in which the black-hole entropy is the
+central quantity (\cite{gkr}, Sec.~5, verbatim):
+
+\begin{quote}
+``We suggest an alternative robust upper bound which is universally satisfied
+with the central quantity being the entropy of the black hole. The bound is
+motivated by the standard relation between the surface gravity and the entropy in
+Schwarzschild black holes $\kappa^2_{Schw}=\pi/(4S)$, and reads
+\begin{equation}\label{eq:gkr}
+\lambda^2\le\frac{\pi}{4S}. \tag{5.6}
+\end{equation}
+We have confirmed that is satisfied for the outer photon rings of the static or
+stationary black holes under study, for the whole parametric space including the
+extremal limits.''
+\end{quote}
+
+GKR give no proof. For Schwarzschild, $\lambda^2 = 1/(27m^2) = 4\pi/(27S)$
+(\cite{gkr}, eq.~(4.51)), so (5.6) holds there with ratio $16/27$.
+
+Gallo and M\"adler \cite{gm} proved two static bounds. They proved
+$\lambda^2\le\pi/(3S)$ for static spherically symmetric black holes under the
+dominant energy condition with non-positive trace. They also proved the sharper
+$\lambda^2\le 4\pi/(27S)$ under Hod's additional monotonicity condition on the
+radial pressure (\cite{gm}, v3, eqs.~(3.30)--(3.32)); Schwarzschild saturates it.
+Reissner--Nordstr\"om satisfies these hypotheses. They write: ``It would be
+intriguing to establish a general proof of the validity of some form of these
+inequalities for rotating black holes.''
+
+This note answers that question for the Kerr--Newman family.
+Theorem~\ref{thm:sharp} proves the sharp bound $\lambda^2\le 4\pi/(27S)$ for all
+Kerr--Newman parameters, with Schwarzschild as the unique equality case.
+Corollary~\ref{cor:gkr} deduces (5.6), and it holds strictly. The ring equation is
+never needed: the bound holds at every radius outside the outer horizon.
+Section~\ref{sec:formal} states exactly what has been kernel-checked.
+
+\section{Setup}
+
+We use $G=c=\hbar=k_B=1$ and Boyer--Lindquist coordinates. The Kerr--Newman
+black hole has mass $m>0$, rotation parameter $a$ and charge $q$, with
+$a^2+q^2\le m^2$. GKR (\cite{gkr}, Sec.~4.6.4) write
+\[
+\Delta(r)=r^2-2mr+a^2+q^2,\qquad r_{h\pm}=m\pm\sqrt{m^2-a^2-q^2},
+\]
+and we write $r_+ := r_{h+}$. The Bekenstein--Hawking entropy is
+$S=A/4=\pi(r_+^2+a^2)$. For the equatorial circular photon orbit of radius $r_0$,
+GKR give (\cite{gkr}, eq.~(4.81), verbatim)
+\begin{equation}\label{eq:lambda}
+\lambda^2=\frac{(m-r_0)^2\,(4q^2-3mr_0)}{(q^2-mr_0)\,\big(r_0(3m+r_0)-2q^2\big)^2}.
+\end{equation}
+Here $\lambda$ is the Lyapunov exponent with respect to Boyer--Lindquist
+coordinate time $t$, normalised at infinity (see Remark~\ref{rem:geodesic}). The
+photon-ring radius solves
+$16a^2r^2\Delta/\Delta'^2 - r^2(r\Delta'-4\Delta)^2/\Delta'^2=0$. Put
+$X=r^2-3mr+2q^2$. For $r>r_+\ge m$ we have $\Delta'\neq0$, and
+$r\Delta'-4\Delta=-2(X+2a^2)$, so the ring equation is equivalent to
+$X^2=4a^2(mr-q^2)$. The outer (retrograde) ring is the branch
+\begin{equation}\label{eq:ring}
+r_0^2-3mr_0+2q^2-2|a|\sqrt{mr_0-q^2}=0,
+\end{equation}
+which has exactly one root in $(r_+,\infty)$, lying in $(r_+,4m]$
+(\texttt{lean/PLAN.md}). The prograde ring is the other sign. Note that
+\eqref{eq:lambda} contains $a$ only through $r_0$.
+
+\paragraph{Notation.} Throughout, $Q:=q^2$, $w:=\sqrt{m^2-a^2-Q}\ge 0$, $r_+=m+w$ and
+$\Sp := r_+^2+a^2 = S/\pi$. We also set
+\[
+P:=mr_0-Q,\quad T:=3mr_0-4Q,\quad D:=r_0^2+3mr_0-2Q,\quad U:=(r_0-m)^2,\quad x:=r_0-m .
+\]
+Since $(4Q-3mr_0)/(Q-mr_0)=T/P$, we have
+\begin{equation}\label{eq:UT}
+\lambda^2=\frac{U\,T}{P\,D^2}\qquad\text{whenever } P\neq0 .
+\end{equation}
+
+\section{The sharp bound}
+
+\begin{theorem}\label{thm:sharp}
+Let $m>0$ and $a,q\in\mathbb{R}$ with $a^2+q^2\le m^2$, and let $r_0>r_+=m+\sqrt{m^2-a^2-q^2}$
+be arbitrary. Define $\lambda^2$ by \eqref{eq:lambda}. Then
+\[
+27\,\lambda^2\,(r_+^2+a^2)\le 4,\qquad\text{equivalently}\qquad \lambda^2\le\frac{4\pi}{27S},
+\]
+with equality if and only if $a=q=0$ and $r_0=3m$. In particular the bound holds on
+the retrograde ring \eqref{eq:ring}, and on the prograde ring wherever it lies
+outside the horizon. On a photon ring, equality holds if and only if $a=q=0$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 0 (consequences of the hypotheses).} Since $a^2\ge0$, we have
+$Q\le m^2$. Also $r_0>r_+=m+w\ge m>0$. Hence
+\begin{itemize}
+\item $P=mr_0-Q>m^2-Q\ge0$, so $P>0$;
+\item $D=r_0^2+3mr_0-2Q>m^2+3m^2-2m^2=2m^2>0$;
+\item $x=r_0-m>0$, and $\Sp\ge r_+^2\ge m^2>0$.
+\end{itemize}
+So no denominator in \eqref{eq:lambda} vanishes, and \eqref{eq:UT} holds. The
+ring equation \eqref{eq:ring} is never used below.
+
+\textbf{Step 1 (entropy identity).} From $w^2=m^2-a^2-Q$ we get
+$r_+^2=m^2+2mw+w^2=2mr_+-a^2-Q$, hence
+\[
+\Sp = 2mr_+-Q = 2m^2+2mw-Q .
+\]
+
+\textbf{Step 2 (entropy bound).} Since $a^2\ge0$ and $\sqrt{\cdot}$ is monotone,
+$w\le\sqrt{m^2-Q}$. Next, $\sqrt{m^2-Q}\le m-Q/(2m)$: the right side is
+$\ge m/2>0$, and $(m-Q/(2m))^2=m^2-Q+Q^2/(4m^2)\ge m^2-Q$. Therefore
+\begin{equation}\label{eq:Sbound}
+\Sp\le 4m^2-2Q .
+\end{equation}
+Equality in the first inequality requires $a=0$. (If $m^2-Q=0$, then $a=0$ is
+forced anyway.) Equality in the second requires $Q=0$. So equality in
+\eqref{eq:Sbound} holds if and only if $a=q=0$.
+
+\textbf{Step 3 (key polynomial inequality).} Define
+\[
+M:=4PD^2-27\,U\,T\,(4m^2-2Q).
+\]
+With $x=r_0-m$, the following is an exact polynomial identity in $(m,x,Q)$:
+\begin{equation}\label{eq:I3}
+m^3M = Q^2 M_0 + (m^2-Q)^2 M_1 + (m^2-Q)\,Q\,W + 16m^3(m^2-Q)Q^2,
+\end{equation}
+where
+\begin{align*}
+M_0 &= x\,(16m^4+134m^3x-46m^2x^2+40mx^3+4x^4)
+     = x\,\big[16m^4+4x^4+m x\,(40x^2-46mx+134m^2)\big],\\
+M_1 &= 4\,(x+m)\,(x-2m)^2\,(x^2+14mx+4m^2),\\
+W   &= x\,(144m^4+302m^3x-198m^2x^2+84mx^3+8x^4)
+     = x\,\big[144m^4+8x^4+m x\,(84x^2-198mx+302m^2)\big].
+\end{align*}
+For $x\ge0$ (and $m>0$) every term on the right of \eqref{eq:I3} is nonnegative:
+\begin{itemize}
+\item $40x^2-46mx+134m^2>0$ (discriminant $46^2-4\cdot40\cdot134=-19324<0$), so
+$M_0\ge0$, with $M_0=0$ only at $x=0$.
+\item $84x^2-198mx+302m^2>0$ (discriminant $198^2-4\cdot84\cdot302=-62268<0$), so
+$W\ge0$, with $W=0$ only at $x=0$.
+\item $M_1\ge0$, with $M_1=0$ only at $x=2m$, i.e.\ $r_0=3m$.
+\item $Q\ge0$ and $m^2-Q\ge0$.
+\end{itemize}
+Hence $M\ge0$ for all $r_0\ge m$ and $0\le Q\le m^2$. Next we determine when $M=0$.
+If $0<Q<m^2$, the last term $16m^3(m^2-Q)Q^2$ is positive, so $M>0$. If $Q=0$, then
+$m^3M=m^4M_1$, which vanishes only at $r_0=3m$. (As a cross-check, for $m=1$ one has
+$M(r,0)=4r(r-3)^2(r^2+12r-9)$.) If $Q=m^2$, then $m^3M=m^4M_0$, which vanishes only at
+$r_0=m$; Step~0 excludes this. Thus, under the hypotheses of the theorem,
+\[
+M=0 \iff Q=0\ \text{and}\ r_0=3m .
+\]
+
+\textbf{Step 4 (conclusion).} Since $P,D>0$, dividing $M\ge0$ by $PD^2$ and using
+\eqref{eq:UT} shows that $M\ge0$ is equivalent to
+\begin{equation}\label{eq:lam4}
+27\,\lambda^2\,(4m^2-2Q)\le4 .
+\end{equation}
+We split on the sign of $T$.
+\begin{itemize}
+\item If $T\le0$, then $\lambda^2=UT/(PD^2)\le0$ and $\Sp>0$, so
+$27\lambda^2\Sp\le0<4$ (strict).
+\item If $T>0$, then $\lambda^2\ge0$, and \eqref{eq:Sbound} together with
+\eqref{eq:lam4} gives $27\lambda^2\Sp\le27\lambda^2(4m^2-2Q)\le4$.
+\end{itemize}
+Hence $27\lambda^2\Sp\le4$. Since $S=\pi\Sp$ and $\pi>0$, this is
+$\lambda^2\le 4\pi/(27S)$.
+
+\textbf{Equality.} By the case split, equality forces $T>0$. Then $\lambda^2>0$,
+because $\lambda^2=0$ would need $U=0$, i.e.\ $r_0=m$, which is excluded. So both
+inequalities in the chain must be tight. Tightness of \eqref{eq:Sbound} gives
+$a=q=0$, and $M=0$ gives $r_0=3m$. Conversely, for $a=q=0$ and $r_0=3m$ we have
+$\lambda^2=1/(27m^2)$ and $\Sp=4m^2$, so equality holds. On the ring
+\eqref{eq:ring} with $a=q=0$, the equation reads $r_0(r_0-3m)=0$ with $r_0>2m$, so
+$r_0=3m$ automatically. The prograde case is identical, because the ring
+equation was never used.
+\end{proof}
+
+All cases are covered without separate treatment, because Steps 0--4 use only
+$m>0$, $a^2+q^2\le m^2$ and $r_0>r_+$. These include the extremal case ($w=0$),
+Reissner--Nordstr\"om ($a=0$), Kerr ($q=0$), extremal Reissner--Nordstr\"om ($r_0=2m$,
+$Q=m^2$, where $m^3M=m^4M_0(m)>0$), and both signs of $a$ and $q$.
+
+\begin{corollary}\label{cor:sup}
+Over all Kerr--Newman parameters and both equatorial photon rings,
+$\sup 4\lambda^2 S/\pi = 16/27$. The supremum is a maximum, attained only at
+Schwarzschild ($a=q=0$, $r_0=3m$).
+\end{corollary}
+
+\section{GKR (5.6)}
+
+\begin{corollary}\label{cor:gkr}
+Under the hypotheses of Theorem~\ref{thm:sharp}, $\lambda^2<\pi/(4S)$. In particular
+the Kerr--Newman instance of GKR (5.6) holds, strictly, on the outer (retrograde)
+photon ring for the whole parameter space $a^2+q^2\le m^2$, extremal limits included.
+\end{corollary}
+
+\begin{proof}
+$\Sp>0$ and $4/27<1/4$, so $\lambda^2\le 4/(27\Sp)<1/(4\Sp)=\pi/(4S)$.
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}[A crude bound: (5.6) is weak]\label{rem:crude}
+GKR (5.6) does not need the entropy in any essential way. Put $t:=mr_0-q^2$, which is
+$>0$ for $r_0>r_+$. Then
+$\lambda^2=(r_0-m)^2(4t-mr_0)/\big(t(r_0^2+mr_0+2t)^2\big)$, and with $x=r_0-m$ one has
+the exact identity
+\begin{align*}
+t\,(r_0^2+mr_0+2t)^2-16m^2(r_0-m)^2(4t-mr_0)
+&= t x^4 + 6mt\,x(x-m)^2 + 6m^3t\,x + x^2(2t-4m^2)^2 + m^2t\,x^2\\
+&\quad + m x\,(4mx-3t)^2 + 3m x\,t^2 + 4m^4t + 8m^2t^2 + 4t^3 .
+\end{align*}
+Every summand is $\ge0$ when $m>0$, $x\ge0$ and $t>0$. Hence
+$\lambda^2\le 1/(16m^2)$ for every $r_0\ge m$ with $t>0$. Combined with
+$\Sp=2m^2+2mw-q^2\le 4m^2$, this gives $\lambda^2\le1/(16m^2)\le\pi/(4S)$. This is
+the route the kernel-checked proof of (5.6) follows (Section~\ref{sec:formal}).
+Numerically, $\sup m^2\lambda^2\approx0.0393$ (at $r_0\approx2.85m$,
+$q^2\approx0.818m^2$), so $16m^2\lambda^2\le0.63$ in practice. By contrast, the Kerr
+mass bound $\lambda^2\le1/(27m^2)$ (\cite{gkr}, eq.~(4.68): for $q=0$,
+$\lambda^2=3(m-r_0)^2/(r_0^2(3m+r_0)^2)$, maximised at $r_0=3m$) \emph{fails} for
+Kerr--Newman: $27m^2\lambda^2$ reaches about $1.06$. The sharp bound of
+Theorem~\ref{thm:sharp} therefore really does need the charge-dependent entropy
+estimate \eqref{eq:Sbound}.
+\end{remark}
+
+\begin{remark}[No monotonicity in $|a|$ on the retrograde ring]\label{rem:nonmono}
+Let $V:=4\lambda^2S/\pi=4\lambda^2\Sp$ on the retrograde ring, and set $m=1$. Fix
+$0<Q<1$. At $a=0$ the ring is $r_1=(3+\sqrt{9-8Q})/2\ge2$, the root of $X=r^2-3r+2Q$.
+Write \eqref{eq:ring} as $g(r,a)=X-2a\sqrt{r-Q}=0$ with $a\ge0$. Since
+$\partial_rg(r_1,0)=2r_1-3>0$, the implicit function theorem gives
+$dr_0/da(0^+)=2\sqrt{r_1-Q}/(2r_1-3)>0$. Next, $r_+=1+\sqrt{1-a^2-Q}$ has zero
+derivative at $a=0$. Logarithmic differentiation of \eqref{eq:UT} gives
+$\partial_r\lambda^2=\lambda^2 Z/\big((r-1)TPD\big)$ with
+$Z=2TPD+3(r-1)PD-(r-1)TD-2(2r+3)(r-1)TP$, and one has the exact identity
+\[
+Z = X\,(-6r^2-6r+15rQ+19Q-8Q^2) + 12Q\,\big(r(2-Q)-Q\big).
+\]
+On $X=0$ this gives $Z=12Q(r_1(2-Q)-Q)\ge12Q(4-3Q)>0$. Hence
+$dV/da(0^+)=4\Sp\,\partial_r\lambda^2\,dr_0/da>0$. So for every $0<|q|<m$, $V$ strictly
+\emph{increases} in $|a|$ near $a=0$ on the retrograde ring, and at fixed $q$ the
+maximum over $a$ is not the Reissner--Nordstr\"om value. For example, at $q=0.9m$,
+$V(a=0)\approx0.30595$ and $V(a=0.1m)\approx0.31169$. On the prograde ring
+$dr_0/da<0$, so $V$ decreases near $a=0$. Two further statements are supported only
+numerically and are \emph{not} proved here: that $V$ is nonincreasing in $|q|$ at
+fixed $a$ on both rings, and that it is nonincreasing in $|a|$ on the prograde
+ring.
+\end{remark}
+
+\begin{remark}[Geodesic re-derivation of \eqref{eq:lambda}]\label{rem:geodesic}
+Consider equatorial Kerr--Newman null geodesics with $E=1$, impact parameter $b=L/E$
+and zero Carter constant. Then
+\[
+r^2\frac{dr}{d\tau}=\pm\sqrt{R},\qquad R(r)=(r^2+a^2-ab)^2-\Delta\,(b-a)^2,\qquad
+r^2\frac{dt}{d\tau}=\frac{(r^2+a^2)(r^2+a^2-ab)}{\Delta}+a(b-a).
+\]
+A circular orbit has $R(r_0)=R'(r_0)=0$. Linearising $(dr/d\tau)^2=R/r^4$ gives
+$\delta\ddot r=(R''(r_0)/(2r_0^4))\,\delta r$, so the coordinate-time exponent is
+$\lambda^2=R''(r_0)/\big(2(r_0^2\dot t)^2\big)$. To work in exact rationals, choose
+rational $m$, $r_0$, $s$ and set $Q=mr_0-s^2$ and $a=X/(2s)$. Then $\sqrt\Delta$ is
+rational. At 2353 such points (both rings, both signs of $a$), plus
+Reissner--Nordstr\"om points, this expression agrees \emph{exactly} with
+\eqref{eq:lambda}. An independent floating-point re-derivation (2000 random
+$(a,q)$, both rings) agrees to finite-difference accuracy. So \eqref{eq:lambda} is the
+squared Boyer--Lindquist coordinate-time Lyapunov exponent of the equatorial
+circular null orbit, as GKR state. This check is computational and is not part of
+the formal verification.
+\end{remark}
+
+\section{Formal verification}\label{sec:formal}
+
+\paragraph{Frozen statements.} Two Lean~4/Mathlib statements were frozen after a
+separate fidelity review. The import is \texttt{Mathlib.Analysis.SpecialFunctions.Pow.Real},
+and there are no extra assumptions. Below they are written in ASCII Lean syntax
+(\texttt{forall}, \texttt{Real}, \texttt{<=}, \texttt{->} for the Unicode
+symbols). Line breaks are whitespace. The byte-exact strings are in
+\texttt{lean/parent.target.json} and \texttt{lean/sharp.target.json}.
+
+\smallskip\noindent
+\emph{Parent} (GKR (5.6)), fingerprint
+\texttt{f220bd69f7ef0acf51daa21c139da9a0cbffe6f151abd2c8c8e6d07a8cbd62f1}:
+{\small
+\begin{verbatim}
+forall m a q r0 : Real, 0 < m -> a ^ 2 + q ^ 2 <= m ^ 2 ->
+  m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2) < r0 ->
+  r0 ^ 2 - 3 * m * r0 + 2 * q ^ 2 - 2 * |a| * Real.sqrt (m * r0 - q ^ 2) = 0 ->
+  (m - r0) ^ 2 * (4 * q ^ 2 - 3 * m * r0) /
+      ((q ^ 2 - m * r0) * (r0 * (3 * m + r0) - 2 * q ^ 2) ^ 2)
+    <= Real.pi / (4 * (Real.pi * ((m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2)) ^ 2 + a ^ 2)))
+\end{verbatim}
+}
+\noindent
+\emph{Sharp}, fingerprint
+\texttt{98ba2b64c2b27114c5a2ae88ea790d149efb0cc5a5c461a2172ec4b7f1024d87}: identical,
+except that the right-hand side is
+{\small
+\begin{verbatim}
+4 * Real.pi / (27 * (Real.pi * ((m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2)) ^ 2 + a ^ 2)))
+\end{verbatim}
+}
+\noindent
+Both encode \eqref{eq:lambda} and $S=\pi(r_+^2+a^2)$ verbatim; $\pi$ is not
+cancelled. The ring hypothesis is the retrograde branch \eqref{eq:ring}, and
+$|a|$ covers both signs of $a$. Both statements quantify over every root
+$r_0>r_+$. On this domain $q^2-mr_0<0$ and $r_0(3m+r_0)-2q^2>0$, so Lean's convention
+$x/0=0$ plays no role. Theorem~\ref{thm:sharp} is stronger than either statement,
+since it drops the ring hypothesis. The formal statements do not mention the
+equality case, the prograde ring, or Remarks~\ref{rem:crude}--\ref{rem:geodesic}.
+Existence of the ring root is a separate companion target, which is not proved.
+
+\paragraph{Parent: kernel-verified.} The parent follows the crude route of
+Remark~\ref{rem:crude}, not the proof of Theorem~\ref{thm:sharp}. It was proved
+from seven auxiliary lemmas. Each lemma was frozen with its own fingerprint after
+review, proved in Lean~v4.24.0 with the pinned Mathlib (manifest SHA-256 prefix
+\texttt{b8815989\ldots}), and accepted by the kernel; each verification record
+reports status ``verified locally''. The lemma statements, in ASCII Lean syntax, are:
+{\small
+\begin{verbatim}
+core-identity:   forall m r t : Real,
+  t * (r ^ 2 + m * r + 2 * t) ^ 2 - 16 * m ^ 2 * ((r - m) ^ 2 * (4 * t - m * r))
+  = t * (r - m) ^ 4 + 6 * m * t * (r - m) * ((r - m) - m) ^ 2
+    + 6 * m ^ 3 * t * (r - m) + (r - m) ^ 2 * (2 * t - 4 * m ^ 2) ^ 2
+    + m ^ 2 * t * (r - m) ^ 2 + m * (r - m) * (4 * m * (r - m) - 3 * t) ^ 2
+    + 3 * m * (r - m) * t ^ 2 + 4 * m ^ 4 * t + 8 * m ^ 2 * t ^ 2 + 4 * t ^ 3
+core-nonneg:     forall m x t : Real, 0 < m -> 0 <= x -> 0 < t ->
+  0 <= t * x ^ 4 + 6 * m * t * x * (x - m) ^ 2 + 6 * m ^ 3 * t * x
+    + x ^ 2 * (2 * t - 4 * m ^ 2) ^ 2 + m ^ 2 * t * x ^ 2
+    + m * x * (4 * m * x - 3 * t) ^ 2 + 3 * m * x * t ^ 2
+    + 4 * m ^ 4 * t + 8 * m ^ 2 * t ^ 2 + 4 * t ^ 3
+core-ineq:       forall m r t : Real, 0 < m -> m <= r -> 0 < t ->
+  16 * m ^ 2 * ((r - m) ^ 2 * (4 * t - m * r)) <= t * (r ^ 2 + m * r + 2 * t) ^ 2
+lambda-rewrite:  forall m r0 q : Real,
+  (m - r0) ^ 2 * (4 * q ^ 2 - 3 * m * r0)
+      / ((q ^ 2 - m * r0) * (r0 * (3 * m + r0) - 2 * q ^ 2) ^ 2)
+  = (r0 - m) ^ 2 * (4 * (m * r0 - q ^ 2) - m * r0)
+      / ((m * r0 - q ^ 2) * (r0 ^ 2 + m * r0 + 2 * (m * r0 - q ^ 2)) ^ 2)
+mass-bound:      forall m r t : Real, 0 < m -> m <= r -> 0 < t ->
+  (r - m) ^ 2 * (4 * t - m * r) / (t * (r ^ 2 + m * r + 2 * t) ^ 2)
+    <= 1 / (16 * m ^ 2)
+horizon-ge-mass: forall m a q : Real, m <= m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2)
+entropy-mass:    forall m a q : Real, 0 < m -> a ^ 2 + q ^ 2 <= m ^ 2 ->
+  1 / (16 * m ^ 2)
+    <= Real.pi / (4 * (Real.pi * ((m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2)) ^ 2 + a ^ 2)))
+\end{verbatim}
+}
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+target & fingerprint (prefix) & frozen premises used \\
+\midrule
+\texttt{kn-lyap-core-identity}   & \texttt{87d7cf13\ldots} & none \\
+\texttt{kn-lyap-core-nonneg}     & \texttt{36aeb40f\ldots} & none \\
+\texttt{kn-lyap-lambda-rewrite}  & \texttt{578abb9d\ldots} & none \\
+\texttt{kn-lyap-horizon-ge-mass} & \texttt{797f9565\ldots} & none \\
+\texttt{kn-lyap-entropy-mass}    & \texttt{6932676b\ldots} & none \\
+\texttt{kn-lyap-core-ineq}       & \texttt{44d48313\ldots} & core-identity, core-nonneg \\
+\texttt{kn-lyap-mass-bound}      & \texttt{b53580cb\ldots} & core-ineq \\
+parent                            & \texttt{f220bd69\ldots} & lambda-rewrite, mass-bound, entropy-mass \\
+\bottomrule
+\end{tabular}
+\end{center}
+The parent proof is 11 steps. It rewrites the left side by \texttt{lambda-rewrite},
+bounds it by $1/(16m^2)$ via \texttt{mass-bound} with $r:=r_0$ and
+$t:=mr_0-q^2$, and closes with \texttt{entropy-mass}. The side conditions
+$m\le r_0$ and $0<mr_0-q^2$ come from $r_0>r_+$ and $a^2+q^2\le m^2$. The parent
+inlines the one-line proof of $m\le r_+$ (\texttt{le\_add\_of\_nonneg\_right} applied to
+\texttt{Real.sqrt\_nonneg}) instead of citing \texttt{horizon-ge-mass}; that lemma
+is verified but not on the dependency path. The ring hypothesis is introduced and
+never used. No proof contains \texttt{sorry} or \texttt{admit}, and no new axioms
+are introduced. The axiom audit of the parent and of every lemma reports exactly
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The verified
+modules are exported to \texttt{lean/verified/}; the proof steps are in
+\texttt{attempts/solverA/}.
+
+\paragraph{The restricted proof language and reflection.} Proofs are submitted in
+the lab's restricted format: a list of steps using only introductions,
+\texttt{apply} and \texttt{exact} with named terms, constructors, assumption,
+reflexivity and decidable goals. Tactic programs such as \texttt{ring},
+\texttt{field\_simp}, \texttt{positivity} or \texttt{nlinarith} are not available.
+The degree-6 identity \texttt{core-identity} is proved by \emph{reflection} through
+Lean core's commutative-ring normaliser. Each side, and each of the ten summands on
+the right, is transcribed into a term of \texttt{Lean.Grind.CommRing.Expr} over the
+variable context $(m,r,t)$, packaged as a \texttt{Lean.RArray}. Then
+\texttt{Lean.Grind.CommRing.Expr.denote\_toPoly} rewrites each side as the
+denotation of its normal-form polynomial, and the summands are combined with
+\texttt{Lean.Grind.CommRing.Poly.denote\_combine}. The final equality of normalised
+polynomials is closed by \texttt{rfl}, that is, by kernel evaluation of
+\texttt{Expr.toPoly}. The proof is 61 steps and is generated by
+\texttt{attempts/solverA/gen\_core\_identity.py} (helpers in
+\texttt{attempts/solverA/reflect.py}). The nonnegativity lemma is a pure
+\texttt{add\_nonneg}/\texttt{mul\_nonneg}/\texttt{pow\_nonneg}/\texttt{sq\_nonneg}
+tree, and the remaining lemmas are short \texttt{apply} chains.
+
+\paragraph{Sharp: kernel verification: PENDING.}
+\textbf{[PLACEHOLDER --- to be updated by the orchestrator when the sharp kernel
+chain (fingerprint \texttt{98ba2b64\ldots}) completes: state VERIFIED/NOT VERIFIED,
+the list of intermediate targets with fingerprints and premises, and the axiom
+audit.]} The planned chain (\texttt{lean/SHARP\_PLAN.md}) formalises the proof of
+Theorem~\ref{thm:sharp}. It uses ten intermediate targets plus the verified
+\texttt{lambda-rewrite} and \texttt{horizon-ge-mass}. Identity \eqref{eq:I3}, multiplied by
+$840$, is embedded with the two quadratics written as integer sums of squares:
+\[
+40(40x^2-46mx+134m^2)=(40x-23m)^2+4831m^2,\qquad
+84(84x^2-198mx+302m^2)=(84x-99m)^2+15567m^2 .
+\]
+This removes all fractions and makes the nonnegativity step a pure
+\texttt{add}/\texttt{mul}/\texttt{sq}/\texttt{pow\_nonneg} tree. The sign split on $T$
+is performed as a case split on the sign of $\lambda^2$. Until the placeholder
+above is replaced, the sharp bound has the status of a verified prose proof only.
+
+\paragraph{Prose verification.} Three verifier subagents (V1--V3) checked the
+proof of Theorem~\ref{thm:sharp} against the source and the frozen targets, and
+each judged both the parent and the sharp statement correct. Each confirmed
+\eqref{eq:I3} as an exact polynomial identity with its own exact-arithmetic
+expander. V1 re-fetched \cite{gkr} and confirmed \eqref{eq:lambda}, $\Delta$, $r_{h\pm}$
+and (5.6) verbatim. V2 ran a 60-digit adversarial local maximisation of
+$27\lambda^2\Sp$ (free points, near-extremal points, and both rings); every run converged to
+Schwarzschild with value below $4$. V3 re-derived $\lambda^2$ from the geodesic
+equations independently. The only issue found was cosmetic: the source proof's
+regroupings of $M_0$ and $W$ omitted a factor $m$. They are given above in corrected
+form, $mx(40x^2-46mx+134m^2)$ and $mx(84x^2-198mx+302m^2)$. With $m>0$ the argument
+is unaffected.
+
+\section{Credit and novelty}
+
+\begin{itemize}
+\item \textbf{Giataganas--Kehagias--Riotto} \cite{gkr}: the conjecture (5.6), its
+numerical confirmation for Kerr--Newman, the formula \eqref{eq:lambda} (eq.~(4.81)),
+the Kerr formula (eq.~(4.68)), and the Schwarzschild identity $\lambda^2=4\pi/(27S)$
+(eq.~(4.51)).
+\item \textbf{Gallo--M\"adler} \cite{gm}: the static spherically symmetric bounds
+$\pi/(3S)$ and $4\pi/(27S)$, the latter giving the $a=0$ (Reissner--Nordstr\"om)
+slice of Theorem~\ref{thm:sharp}, and the explicit question for rotating black
+holes. Their argument uses Hod's light-ring radius bounds \cite{hod1,hod2}. It does
+not extend to $a\neq0$, because $S$ is then not a function of $r_+$ alone.
+\item \textbf{Kerr slice} ($q=0$): elementary and effectively known. The maximum of
+\eqref{eq:lambda} over $r_0$ is $1/(27m^2)$ at $r_0=3m$, and $S\le4\pi m^2$.
+\item \textbf{Eikonal correspondence} \cite{cardoso,dolan}: context only; it turns
+the result into a bound on the eikonal quasinormal damping rate.
+\item \textbf{New here} (literature searches of 4--5 December 2026, INSPIRE and
+Semantic Scholar citation sweeps of \cite{gkr,gm}, arXiv and web searches): we
+found no proof, and no statement for rotating black holes, of
+$\lambda^2\le4\pi/(27S)$ or $\lambda^2\le\pi/(4S)$ beyond GKR's numerical check. The
+observation that \eqref{eq:lambda} can be bounded at every $r_0>r_+$, the identity
+\eqref{eq:I3}, and the entropy estimate \eqref{eq:Sbound} were not found in the
+literature. Lee--Gwak \cite{lg} bound $\lambda$ for rotating black holes with
+anisotropic matter by local quantities at the ring, with no entropy or area bound.
+The crude bound of Remark~\ref{rem:crude} is new as a written statement but
+elementary. Its main content is that (5.6) is a weak conjecture for this family.
+Novelty is real but modest: the result answers the Gallo--M\"adler question for the
+Kerr--Newman family only.
+\end{itemize}
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{Scope of the kernel check.} Only GKR (5.6), via the crude route, is
+kernel-verified. The sharp bound, its equality case, and the extension to all
+$r_0>r_+$ rest on the prose proof and three reviews until the sharp chain is
+completed (see the placeholder in Section~\ref{sec:formal}).
+\item \textbf{Physics input.} Both the theorem and the formal statements take
+\eqref{eq:lambda} and $S=\pi(r_+^2+a^2)$ as given. The identification of
+\eqref{eq:lambda} with the coordinate-time Lyapunov exponent
+(Remark~\ref{rem:geodesic}) is a computational check, not a formal one. The choice
+of Boyer--Lindquist time normalised at infinity follows GKR. Other time
+normalisations would change $\lambda$ by a redshift factor and are not treated.
+\item \textbf{Family.} The results concern Kerr--Newman equatorial circular photon
+orbits only. Non-equatorial (spherical) photon orbits, other rotating spacetimes, and
+higher dimensions are not addressed.
+\item \textbf{Side claims.} The monotonicity of $4\lambda^2S/\pi$ in $|q|$ (both rings)
+and in $|a|$ (prograde ring) is only numerical (Remark~\ref{rem:nonmono}). We give no
+explicit closed form for the maximum over $a$ at fixed $q$ on the retrograde ring,
+and no explicit gap function quantifying how close to $16/27$ the ratio can be away
+from Schwarzschild.
+\item \textbf{Existence of the ring.} Existence and uniqueness of the retrograde
+root are argued in \texttt{lean/PLAN.md} (convexity plus sign change). Its formal
+companion target is not proved. This does not affect Theorem~\ref{thm:sharp}, which
+holds at every $r_0>r_+$.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{gkr}
+D.~Giataganas, A.~Kehagias, A.~Riotto, \emph{Quasinormal modes and universality of
+the Penrose limit of black hole photon rings}, JHEP \textbf{09} (2024) 168,
+arXiv:2403.10605.
+\bibitem{gm}
+E.~Gallo, T.~M\"adler, \emph{Bounds for Lyapunov exponent of circular light orbits
+in black holes}, Eur.\ Phys.\ J.\ C \textbf{85} (2025) 299, arXiv:2412.10328.
+\bibitem{mss}
+J.~Maldacena, S.~H.~Shenker, D.~Stanford, \emph{A bound on chaos}, JHEP \textbf{08}
+(2016) 106, arXiv:1503.01409.
+\bibitem{cardoso}
+V.~Cardoso, A.~S.~Miranda, E.~Berti, H.~Witek, V.~T.~Zanchin, \emph{Geodesic stability,
+Lyapunov exponents and quasinormal modes}, Phys.\ Rev.\ D \textbf{79} (2009) 064016,
+arXiv:0812.1806.
+\bibitem{dolan}
+S.~R.~Dolan, \emph{The quasinormal mode spectrum of a Kerr black hole in the eikonal
+limit}, Phys.\ Rev.\ D \textbf{82} (2010) 104003, arXiv:1007.5097.
+\bibitem{hod1}
+S.~Hod, arXiv:2012.03962.
+\bibitem{hod2}
+S.~Hod, arXiv:2311.17462.
+\bibitem{lg}
+Lee, Gwak, arXiv:2610.30736 (October 2026).
+\end{thebibliography}
+
+\end{document}

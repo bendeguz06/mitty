@@ -1,0 +1,2 @@
+mitty: Mitty_c23e1ae17519d32b462bfdf4e17fec72f06894c8fae7ecb5a2f5577970a04ae6.lean:8:62: error: typeclass instance problem is stuck, it is often due to metavariables
+  Nat.AtLeastTwo ?m.42

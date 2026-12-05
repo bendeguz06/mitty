@@ -1,0 +1,24 @@
+{
+ "fingerprint": "7757372adbfad9d917a8b35c3daf99cd6afa0df0c12d8ce3887ce22deb7e9b8b",
+ "offer": "9f8eefc4247f4a89e102ab3fa6f4fd22fd65848457b38353eefb20e8cffdd889",
+ "premises": [
+  "572ce1ccc31a39a58640f8350db7ce7d91a6dbb119cd64113b01edbf5c91414f"
+ ],
+ "steps": [
+  "intro m a q hm h",
+  "apply le_of_sq_le_sq",
+  "apply Eq.trans_le",
+  "apply Eq.trans",
+  "apply mul_pow",
+  "apply congrArg",
+  "apply Real.sq_sqrt",
+  "exact (Iff.mpr sub_nonneg (Iff.mpr le_sub_iff_add_le' h))",
+  "apply Iff.mp sub_nonneg",
+  "apply Eq.trans_ge",
+  "exact Eq.symm (Mitty_572ce1ccc31a39a58640f8350db7ce7d91a6dbb119cd64113b01edbf5c91414f.result m a q)",
+  "apply add_nonneg",
+  "apply sq_nonneg",
+  "apply sq_nonneg",
+  "exact Iff.mpr sub_nonneg (le_trans (le_trans (le_add_of_nonneg_left (sq_nonneg a)) h) (le_mul_of_one_le_left (sq_nonneg m) one_le_two))"
+ ]
+}
