@@ -31,7 +31,7 @@ jobs:
       - name: Check Lean compatibility
         run: python -m mitty research doctor
       - name: Restore Mitty proof evidence for ledger checks
-        run: python scripts/restore_research_store.py backups/research-store-2026-12-04.sql.gz
+        run: python scripts/restore_research_store.py backups/research-store-2026-12-05.sql.xz
       - name: Ledger lint
         run: python scripts/lint_ledger.py
       - name: Tests
