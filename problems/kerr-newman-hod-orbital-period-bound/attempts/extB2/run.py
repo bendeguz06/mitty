@@ -10,7 +10,7 @@ name, query = sys.argv[1], sys.argv[2]
 tid = gen.tgt(name)['id']; fp = gen.fps()[name]
 steps = json.load(open(os.path.join(HERE, name + ".steps.json")))
 prem = sorted(set(re.findall(r"Mitty_([0-9a-f]{64})\.result", " ".join(steps))))
-query = query + " " + " ".join(f"Mitty_{p}.result" for p in prem)
+if not os.environ.get("NOAPPEND"): query = query + " " + " ".join(f"Mitty_{p}.result" for p in prem)
 c = subprocess.run([PY, "-m", "mitty", "research", "context", tid, fp, "--query", query, "--limit", "16"],
                    cwd=ROOT, capture_output=True, text=True)
 open(os.path.join(HERE, name + ".context.json"), "w").write(c.stdout)

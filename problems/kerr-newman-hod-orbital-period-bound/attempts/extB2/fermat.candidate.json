@@ -1,0 +1,11 @@
+{
+ "fingerprint": "964e680f36f495507cb222fec8530b9c55d4ab6d3f5df7822825d4d76f42d546",
+ "offer": "e30d0e7c690fbbf9da1ce7c5839d09edd2d5bd3e63c0c38cd1d586097c47f8a0",
+ "premises": [
+  "ea7323be3bb1212a21d8c460979055dd643341d4d1bdd1eb938de86439d21783"
+ ],
+ "steps": [
+  "intro M a Q p T r0 rl hl hmax",
+  "exact IsLocalMax.hasDerivAt_eq_zero (IsMaxOn.isLocalMax (Iff.mpr isMaxOn_iff hmax) (Ioi_mem_nhds hl)) (Mitty_ea7323be3bb1212a21d8c460979055dd643341d4d1bdd1eb938de86439d21783.result M a Q p T r0)"
+ ]
+}

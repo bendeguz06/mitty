@@ -1,0 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+set_option autoImplicit false
+def Target_eeedd3fa5b02c3cdf5c7f575fea67ce6f43a03c4e1768916e5d2ea10f920265c.goal : Prop := (∀ M a r T p : ℝ, (2 * p * (r + M)) ^ 2 * -(r ^ 2 * (T ^ 2 - 4 * p ^ 2 * (r ^ 2 + a ^ 2)) - (2 * M * r - M ^ 2 + a ^ 2) * (T - 2 * p * a) ^ 2) = 4 * p ^ 2 * (2 * p * (r + M)) ^ 2 * ((M - a) ^ 2 * (2 * (r - M) ^ 2 + 2 * (r - M) * (M - a) + 2 * M * (r - M) + (M - a) ^ 2)) + 4 * p ^ 2 * (2 * p * (r + M) - T) ^ 2 * ((r - M) ^ 4 + 4 * M * (r - M) ^ 3 + (4 * M ^ 2 + a * (4 * M - a)) * (r - M) ^ 2 + 2 * a * ((M - a) ^ 2 + 4 * M ^ 2) * (r - M) + 4 * a * M * ((M - a) ^ 2 + a * M)) + 2 * p * (2 * p * (r + M)) * T * (2 * p * (r + M) - T) * (2 * (r - M) * ((r - M) + a) * (r + M - a) + 2 * a * (M - a) ^ 2))

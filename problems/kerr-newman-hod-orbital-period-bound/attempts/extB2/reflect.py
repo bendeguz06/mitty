@@ -36,6 +36,7 @@ def parse(s):
 def expr(e, vars):
     k = e[0]
     if k == 'num': return f"({P}num {e[1]})"
+    if k == 'var' and e[1][0] == 'N' and e[1][1:].isdigit(): return f"({P}natCast {e[1][1:]})"
     if k == 'var': return f"({P}var {vars.index(e[1])})"
     if k == 'neg': return f"({P}neg {expr(e[1], vars)})"
     if k == '^': return f"({P}pow {expr(e[1], vars)} {e[2]})"
