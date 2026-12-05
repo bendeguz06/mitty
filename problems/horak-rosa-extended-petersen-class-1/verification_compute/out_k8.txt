@@ -1,0 +1,2 @@
+k=8 n=33: 659 certificate lines, all proper (2k+1)=17-edge-colourings of the literal XP
+k=8: all 12870 = C(16,8) k-subsets covered; transported colouring verified for each

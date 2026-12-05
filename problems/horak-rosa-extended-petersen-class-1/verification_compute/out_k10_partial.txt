@@ -1,0 +1,1 @@
+k=10 n=41: 793 certificate lines, all proper (2k+1)=21-edge-colourings of the literal XP
