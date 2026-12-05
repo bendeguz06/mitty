@@ -1,0 +1,9 @@
+{
+  "fingerprint": "bb8643aa7de2aec7a78aef92499c120c6d78168ae700a076ca29b27cc664b5cf",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent, independent of ext_gen.py author), 2026-12-05",
+  "decision": "approved",
+  "domains": "All variables real; p plays pi (arbitrary real unless hypotheses restrict it). Pp(r,T) := r^2(T^2-4p^2(r^2+a^2))-(2Mr-Q^2)(T-2pa)^2 where it appears.",
+  "quantifiers": "Universally quantified over all listed reals; hypotheses are explicit implications.",
+  "assumptions": "No external assumptions; intermediate lemma (problem = parent id), cannot change parent status.",
+  "conclusion": "Identity r*dPr-2Pp=2(sY^2-4p^2r^4). Checked independently: exact rational evaluation at 300 random points (Schwartz-Zippel) of the Lean text itself, parsed mechanically. Pass."
+}

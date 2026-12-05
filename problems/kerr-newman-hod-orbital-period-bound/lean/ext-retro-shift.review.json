@@ -1,0 +1,9 @@
+{
+  "fingerprint": "c6c6872d96687d07b9e4a09f30f6e9d01c00900628cbd2fedbcdaea2f8dd8c75",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent, independent of ext_gen.py author), 2026-12-05",
+  "decision": "approved",
+  "domains": "All variables real; p plays pi (arbitrary real unless hypotheses restrict it). Pp(r,T) := r^2(T^2-4p^2(r^2+a^2))-(2Mr-Q^2)(T-2pa)^2 where it appears.",
+  "quantifiers": "Universally quantified over all listed reals; hypotheses are explicit implications.",
+  "assumptions": "No external assumptions; intermediate lemma (problem = parent id), cannot change parent status.",
+  "conclusion": "a<=0,T>=0,p>=0,g>=0: Pp_{-a}-Pp_a=-8gpaT>=0. TRUE. Used in key for a<0."
+}

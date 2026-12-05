@@ -1,0 +1,15 @@
+{
+  "id": "kn-hod-ext-endpoint-eq",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Intermediate lemma for the extension of kerr-newman-hod-orbital-period-bound (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source and cannot change the parent's status. See lean/EXT_PLAN.md. Equality case of Theorem A (T-scaled): if T = 2p(r+M) is a root of Pp then a = M and Q = 0 (solverB Step 4).",
+  "literature": [
+    "Extension of kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/EXT_PLAN.md and attempts/solverB.md."
+  ],
+  "statement": "∀ M a Q r p : ℝ, 0 < M → 0 < p → a ^ 2 + Q ^ 2 ≤ M ^ 2 → M < r → r ^ 2 * ((2 * p * (r + M)) ^ 2 - 4 * p ^ 2 * (r ^ 2 + a ^ 2)) - (2 * M * r - Q ^ 2) * ((2 * p * (r + M)) - 2 * p * a) ^ 2 = 0 → a = M ∧ Q = 0",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}

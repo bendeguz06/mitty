@@ -1,0 +1,15 @@
+{
+  "id": "kn-hod-ext-spin-gain-horizon",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Intermediate lemma for the extension of kerr-newman-hod-orbital-period-bound (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source and cannot change the parent's status. See lean/EXT_PLAN.md. solverB Theorem C case (ii): minimiser on the horizon (Delta = 0, forces a > 0, aT = 2p(r^2+a^2)); increasing a makes Pp positive since 2r^2 > 3a(M-a).",
+  "literature": [
+    "Extension of kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/EXT_PLAN.md and attempts/solverB.md."
+  ],
+  "statement": "∀ M a a2 Q r T p : ℝ, 0 < M → 0 < p → 0 ≤ a → a < a2 → a2 ^ 2 + Q ^ 2 ≤ M ^ 2 → M ≤ r → r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2 = 0 → 0 ≤ r ^ 2 * (T ^ 2 - 4 * p ^ 2 * (r ^ 2 + a ^ 2)) - (2 * M * r - Q ^ 2) * (T - 2 * p * a) ^ 2 → 0 < r ^ 2 * (T ^ 2 - 4 * p ^ 2 * (r ^ 2 + a2 ^ 2)) - (2 * M * r - Q ^ 2) * (T - 2 * p * a2) ^ 2",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}

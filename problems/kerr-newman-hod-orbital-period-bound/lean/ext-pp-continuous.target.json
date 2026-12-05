@@ -1,0 +1,19 @@
+{
+  "id": "kn-hod-ext-pp-continuous",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Intermediate lemma for the extension of kerr-newman-hod-orbital-period-bound (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source and cannot change the parent's status. See lean/EXT_PLAN.md. Pp is jointly continuous in (r, T).",
+  "literature": [
+    "Extension of kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/EXT_PLAN.md and attempts/solverB.md."
+  ],
+  "statement": "∀ M a Q p : ℝ, Continuous (fun z : ℝ × ℝ => (z.1) ^ 2 * ((z.2) ^ 2 - 4 * p ^ 2 * ((z.1) ^ 2 + a ^ 2)) - (2 * M * (z.1) - Q ^ 2) * ((z.2) - 2 * p * a) ^ 2)",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Topology.Order.IntermediateValue",
+    "Mathlib.Topology.Order.Compact"
+  ],
+  "assumptions": []
+}

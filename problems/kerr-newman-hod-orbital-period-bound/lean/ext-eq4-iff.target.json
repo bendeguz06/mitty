@@ -1,0 +1,15 @@
+{
+  "id": "kn-hod-ext-eq4-iff",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Intermediate lemma for the extension of kerr-newman-hod-orbital-period-bound (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source and cannot change the parent's status. See lean/EXT_PLAN.md. For r != 0, eq. (4) (pi replaced by a parameter p) holds iff Pp(T) = 0 (solverB Step 1).",
+  "literature": [
+    "Extension of kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/EXT_PLAN.md and attempts/solverB.md."
+  ],
+  "statement": "∀ M a Q r T p : ℝ, r ≠ 0 → (-(1 - (2 * M * r - Q ^ 2) / r ^ 2) * T ^ 2 - 4 * p * a * (2 * M * r - Q ^ 2) / r ^ 2 * T + 4 * p ^ 2 * (r ^ 2 + a ^ 2 + a ^ 2 * (2 * M * r - Q ^ 2) / r ^ 2) = 0 ↔ r ^ 2 * (T ^ 2 - 4 * p ^ 2 * (r ^ 2 + a ^ 2)) - (2 * M * r - Q ^ 2) * (T - 2 * p * a) ^ 2 = 0)",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}

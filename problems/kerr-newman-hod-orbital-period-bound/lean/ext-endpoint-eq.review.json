@@ -1,0 +1,9 @@
+{
+  "fingerprint": "35c432fd44cd1cdfb9b9f44e982aa28060c5892775d003e36945fd7841a94bcb",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent, independent of ext_gen.py author), 2026-12-05",
+  "decision": "approved",
+  "domains": "All variables real; p plays pi (arbitrary real unless hypotheses restrict it). Pp(r,T) := r^2(T^2-4p^2(r^2+a^2))-(2Mr-Q^2)(T-2pa)^2 where it appears.",
+  "quantifiers": "Universally quantified over all listed reals; hypotheses are explicit implications.",
+  "assumptions": "No external assumptions; intermediate lemma (problem = parent id), cannot change parent status.",
+  "conclusion": "Hyps 0<M,0<p,a^2+Q^2<=M^2,M<r, Pp(r,2p(r+M))=0. TRUE: Pp=Pe(X)-eY^2, Pe(X)=-4p^2b^2(2u^2+2ub+2Mu+b^2)<=0 since b=M-a>=0 for all a in [-M,M], u>0; Y=2p(r+M-a)>0; so e=0,b=0 => a=M, Q^2=0. Satisfiable (a=M,Q=0). Used in sharp-period-strict."
+}

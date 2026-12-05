@@ -1,0 +1,9 @@
+{
+  "fingerprint": "ebfc7479cb8125ccda182754339bcf5f9fb262ede4d9cb8ed53d7d113c7b6462",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent, independent of ext_gen.py author), 2026-12-05",
+  "decision": "approved",
+  "domains": "M>0, r>M, a=M, Q=0 (extremal Kerr) at every r>M.",
+  "quantifiers": "For all M,r with 0<M<r.",
+  "assumptions": "None. r>0 so divisions genuine; identity reduces to pe-endpoint at a=M (b=0), re-checked exactly.",
+  "conclusion": "T=2pi(r+M) satisfies verbatim eq. (4) (T>0 automatic): the 'if' half / sharpness of writeup Theorem A. The three A-records together are Theorem A except its infimum/limit sentence, which is not formalised (EXT_PLAN says so; must not be claimed as kernel-verified). Fidelity: MATCHES (for the part claimed)."
+}

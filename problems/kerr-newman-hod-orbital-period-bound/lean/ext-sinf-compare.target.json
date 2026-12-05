@@ -1,0 +1,19 @@
+{
+  "id": "kn-hod-ext-sinf-compare",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Intermediate lemma for the extension of kerr-newman-hod-orbital-period-bound (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source and cannot change the parent's status. See lean/EXT_PLAN.md. Generic infimum comparison: sInf S2 <= t1 < t0 <= sInf S1.",
+  "literature": [
+    "Extension of kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/EXT_PLAN.md and attempts/solverB.md."
+  ],
+  "statement": "∀ (S1 S2 : Set ℝ) (t0 t1 : ℝ), (∃ t : ℝ, t ∈ S1) → (∀ t : ℝ, t ∈ S1 → t0 ≤ t) → (∀ t : ℝ, t ∈ S2 → 0 ≤ t) → t1 ∈ S2 → t1 < t0 → sInf S2 < sInf S1",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Topology.Order.IntermediateValue",
+    "Mathlib.Topology.Order.Compact"
+  ],
+  "assumptions": []
+}

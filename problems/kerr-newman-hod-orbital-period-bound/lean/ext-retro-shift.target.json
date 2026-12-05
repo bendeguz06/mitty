@@ -1,0 +1,15 @@
+{
+  "id": "kn-hod-ext-retro-shift",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Intermediate lemma for the extension of kerr-newman-hod-orbital-period-bound (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source and cannot change the parent's status. See lean/EXT_PLAN.md. Retrograde shift: Pp(a) = Pp(-a) + 8 p a (2Mr-Q^2) T <= Pp(-a) for a <= 0, T >= 0 (solverB 'Retrograde case').",
+  "literature": [
+    "Extension of kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/EXT_PLAN.md and attempts/solverB.md."
+  ],
+  "statement": "∀ M a Q r T p : ℝ, a ≤ 0 → 0 ≤ T → 0 ≤ p → 0 ≤ 2 * M * r - Q ^ 2 → r ^ 2 * (T ^ 2 - 4 * p ^ 2 * (r ^ 2 + a ^ 2)) - (2 * M * r - Q ^ 2) * (T - 2 * p * a) ^ 2 ≤ r ^ 2 * (T ^ 2 - 4 * p ^ 2 * (r ^ 2 + (-a) ^ 2)) - (2 * M * r - Q ^ 2) * (T - 2 * p * (-a)) ^ 2",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}

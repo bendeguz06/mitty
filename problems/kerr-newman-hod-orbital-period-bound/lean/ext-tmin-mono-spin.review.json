@@ -1,0 +1,9 @@
+{
+  "fingerprint": "36094c850a71dcf7eb10312b960ed716cad3e6d3b72c53f64e363bc74a805d54",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent, independent of ext_gen.py author), 2026-12-05",
+  "decision": "approved",
+  "domains": "M>0 fixed; 0<=a<a2; both (a,Q),(a2,Q) black holes (a2^2+Q^2<=M^2 is the binding one; a^2+Q^2<=M^2 is implied but harmless); Q any real. Same S, same T_min reading as tmin-mono-charge.",
+  "quantifiers": "For all such M,a,a2,Q. Both sets nonempty and bounded below by 0 (same witness), so sInf is the genuine infimum; no junk-value triviality.",
+  "assumptions": "None. Homogeneity as for B1. Numerical check (3000 random slices incl. a=0 and extremal a2): no violation; m(0,0)=3sqrt3 M, m(M,0)=2M, m(0,M)=4M as expected.",
+  "conclusion": "sInf S(a2,Q) < sInf S(a,Q): strict decrease of T_min in a at fixed Q (slice), = writeup Thm B2 / Peng's 'decreasing in a/M'. Fidelity: MATCHES."
+}

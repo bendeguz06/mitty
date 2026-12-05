@@ -1,0 +1,9 @@
+{
+  "fingerprint": "2b0628dceeaed1173dc20a19e52a490c79850aba07a1fb1cae428ae5f6c2a25c",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent, independent of ext_gen.py author), 2026-12-05",
+  "decision": "approved",
+  "domains": "All variables real; p plays pi (arbitrary real unless hypotheses restrict it). Pp(r,T) := r^2(T^2-4p^2(r^2+a^2))-(2Mr-Q^2)(T-2pa)^2 where it appears.",
+  "quantifiers": "Universally quantified over all listed reals; hypotheses are explicit implications.",
+  "assumptions": "No external assumptions; intermediate lemma (problem = parent id), cannot change parent status.",
+  "conclusion": "Existence of (r0,T0), r0>=r_+ (closed), T0>0, Pp>=0, T0 minimal. TRUE: box-min on [r_+,9M]x[0,20pM] (witness point (3M,20pM)); r>9M excluded by key; T>20pM trivially larger; T0>0 by p0-neg. Allowing r0=r_+ is correct and needed (attainment may be on the horizon)."
+}

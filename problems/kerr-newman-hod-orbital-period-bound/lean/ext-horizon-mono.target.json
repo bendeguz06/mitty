@@ -1,0 +1,15 @@
+{
+  "id": "kn-hod-ext-horizon-mono",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Intermediate lemma for the extension of kerr-newman-hod-orbital-period-bound (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source and cannot change the parent's status. See lean/EXT_PLAN.md. r_+ strictly decreases when M^2 - a^2 - Q^2 strictly decreases (so the minimiser radius r* >= r_+(a,Q) is admissible for (a2,Q2)).",
+  "literature": [
+    "Extension of kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/EXT_PLAN.md and attempts/solverB.md."
+  ],
+  "statement": "∀ M a Q a2 Q2 : ℝ, 0 ≤ M ^ 2 - a2 ^ 2 - Q2 ^ 2 → M ^ 2 - a2 ^ 2 - Q2 ^ 2 < M ^ 2 - a ^ 2 - Q ^ 2 → M + Real.sqrt (M ^ 2 - a2 ^ 2 - Q2 ^ 2) < M + Real.sqrt (M ^ 2 - a ^ 2 - Q ^ 2)",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}

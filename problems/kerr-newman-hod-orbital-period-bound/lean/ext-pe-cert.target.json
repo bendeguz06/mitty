@@ -1,0 +1,15 @@
+{
+  "id": "kn-hod-ext-pe-cert",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Intermediate lemma for the extension of kerr-newman-hod-orbital-period-bound (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source and cannot change the parent's status. See lean/EXT_PLAN.md. Certificate for the Key Lemma (replaces solverB's convex/concave case split): with Y = 2p(r+M), u = r-M, Y^2 (-Pe(T)) = 4p^2 Y^2 (M-a)^2(2u^2+2u(M-a)+2Mu+(M-a)^2) + 4p^2 (Y-T)^2 D0 + 2pYT(Y-T) L, where D0 = Pe_x(X) - Pe_x(0) and L = Pe_x'(X) in solverB's x-variables (I2, I3, I-P0).",
+  "literature": [
+    "Extension of kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/EXT_PLAN.md and attempts/solverB.md."
+  ],
+  "statement": "∀ M a r T p : ℝ, (2 * p * (r + M)) ^ 2 * -(r ^ 2 * (T ^ 2 - 4 * p ^ 2 * (r ^ 2 + a ^ 2)) - (2 * M * r - M ^ 2 + a ^ 2) * (T - 2 * p * a) ^ 2) = 4 * p ^ 2 * (2 * p * (r + M)) ^ 2 * ((M - a) ^ 2 * (2 * (r - M) ^ 2 + 2 * (r - M) * (M - a) + 2 * M * (r - M) + (M - a) ^ 2)) + 4 * p ^ 2 * (2 * p * (r + M) - T) ^ 2 * ((r - M) ^ 4 + 4 * M * (r - M) ^ 3 + (4 * M ^ 2 + a * (4 * M - a)) * (r - M) ^ 2 + 2 * a * ((M - a) ^ 2 + 4 * M ^ 2) * (r - M) + 4 * a * M * ((M - a) ^ 2 + a * M)) + 2 * p * (2 * p * (r + M)) * T * (2 * p * (r + M) - T) * (2 * (r - M) * ((r - M) + a) * (r + M - a) + 2 * a * (M - a) ^ 2)",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}

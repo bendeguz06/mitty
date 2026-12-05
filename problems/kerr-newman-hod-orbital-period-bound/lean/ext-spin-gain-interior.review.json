@@ -1,0 +1,9 @@
+{
+  "fingerprint": "38daa175a1b8748ef85c485bffa8a176f44d2688e51383bdbdda7e259f75212d",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent, independent of ext_gen.py author), 2026-12-05",
+  "decision": "approved",
+  "domains": "All variables real; p plays pi (arbitrary real unless hypotheses restrict it). Pp(r,T) := r^2(T^2-4p^2(r^2+a^2))-(2Mr-Q^2)(T-2pa)^2 where it appears.",
+  "quantifiers": "Universally quantified over all listed reals; hypotheses are explicit implications.",
+  "assumptions": "No external assumptions; intermediate lemma (problem = parent id), cannot change parent status.",
+  "conclusion": "M<r, T>=2p(r+M), Pp_a=0, dPr=0, 0<=a<a2, a2^2+Q^2<=M^2 => Pp_{a2}>0. TRUE: light-ring gives sY^2=4p^2r^4, Y>0; amgm gY>=4pMr^2; bracket>=pr^2(M+a)>0 using g<=2Mr<=2r^2, a2-a<=M-a. Satisfiable (a=Q=0,r=3M,T=6sqrt3 p). Float check at actual light rings: positive."
+}

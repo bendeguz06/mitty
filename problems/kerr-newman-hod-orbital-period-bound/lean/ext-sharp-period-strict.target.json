@@ -1,0 +1,17 @@
+{
+  "id": "kn-hod-sharp-period-strict",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Writeup Theorem A (solverB Theorem A, verified 3/3 in prose): 'Let M>0 and let a,Q in R satisfy a^2+Q^2<=M^2. Let r>M (in particular, any r>r_+). Then every T>0 satisfying (4) obeys T >= 2 pi (r+M) > 4 pi M. Equality T = 2 pi (r+M) occurs if and only if a=M and Q=0, and then it occurs at every r. For a<0 the first inequality is strict.' Eq. (4) of arXiv:2503.21218v1 (verbatim, with divisions by r^2): -(1 - (2Mr - Q^2)/r^2) T^2 - 4 pi a (2Mr - Q^2)/r^2 T + 4 pi^2 [r^2 + a^2 + a^2 (2Mr - Q^2)/r^2] = 0. FORMAL (extension A, strict part / 'only if' of the equality case): same hypotheses as kn-hod-sharp-period; conclusion: T > 2 pi (r + M) unless a = M and Q = 0 (extremal Kerr). In particular strict for a < 0 and for every non-extremal-Kerr configuration.",
+  "literature": [
+    "Mitty writeup problems/kerr-newman-hod-orbital-period-bound/writeup.tex (Theorems A and B) and attempts/solverB.md (prose proof, 3/3 verified, verification.md).",
+    "Y. Peng, 'Lower bound on the orbital period of Kerr-Newman black holes', arXiv:2503.21218v1, eq. (4); EPJC 85 (2025) 1113.",
+    "Y. Peng, arXiv:2504.09061 (withdrawn, merged into G. Liu, Y. Peng, H. Huang, F. Yang, arXiv:2505.23000): companion claim 'T_min/M decreasing in Q/M and a/M' (numerical)."
+  ],
+  "statement": "∀ M a Q : ℝ, 0 < M → a ^ 2 + Q ^ 2 ≤ M ^ 2 → ∀ r : ℝ, M < r → ∀ T : ℝ, 0 < T → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * T ^ 2 - 4 * (Real.pi) * a * (2 * M * r - Q ^ 2) / r ^ 2 * T + 4 * (Real.pi) ^ 2 * (r ^ 2 + a ^ 2 + a ^ 2 * (2 * M * r - Q ^ 2) / r ^ 2) = 0 → 2 * Real.pi * (r + M) < T ∨ (a = M ∧ Q = 0)",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}

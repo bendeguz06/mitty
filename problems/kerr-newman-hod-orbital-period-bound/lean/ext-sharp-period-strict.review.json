@@ -1,0 +1,9 @@
+{
+  "fingerprint": "e2d6e77f4bf4cdb52860664e00371e26c7b78cfb53f0c081eff33bd132fc1e94",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent, independent of ext_gen.py author), 2026-12-05",
+  "decision": "approved",
+  "domains": "Same domain as kn-hod-sharp-period (a any real, a^2+Q^2<=M^2, r>M).",
+  "quantifiers": "For all such M,a,Q,r and every positive root T of verbatim eq. (4).",
+  "assumptions": "None. Truth: if T=2p(r+M) is a root then Pp=Pe-eY^2 with both terms <=0 (b=M-a>=0 holds for all a in [-M,M]; Y=2p(r+M-a)>0), so e=0 and b=0 (endpoint-eq). Combined with sharp-period gives T>2p(r+M) or (a=M,Q=0).",
+  "conclusion": "2pi(r+M)<T or (a=M and Q=0). This is the 'only if' half of the equality case and contains the 'strict for a<0' clause (a<0 => a != M). The disjunction is the correct form: at a=M,Q=0 the root is exactly 2pi(r+M) (other root, if any, larger), so no stronger unconditional strictness is true. Fidelity: MATCHES."
+}

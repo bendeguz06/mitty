@@ -1,0 +1,9 @@
+{
+  "fingerprint": "0fba50c08dbbabf2b8979a25dade43b0f18f35c1c7d2fa29a738f6a42c44a4a7",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent, independent of ext_gen.py author), 2026-12-05",
+  "decision": "approved",
+  "domains": "M,a,Q,r,T real; M>0; a ANY real (a<0 = retrograde, stronger than the source's a>=0, matches writeup Thm A 'a,Q in R'); a^2+Q^2<=M^2 (BH incl. extremal); r>M, weaker than r>r_+ so the statement is stronger and implies the frozen parent (2pi(r+M)>4piM). r>M>0 so /r^2 is genuine; no sqrt appears.",
+  "quantifiers": "For all such M,a,Q,r and EVERY T>0 solving eq. (4). Eq. (4) is token-identical to the frozen parent's (only 'Real.pi' parenthesised, same parse).",
+  "assumptions": "None beyond explicit implications. Truth: Pp<=Pe (charge reduction), Pe<0 on [0,2p(r+M)) (pe-cert certificate, re-verified exactly), retro-shift for a<0; 2e5 float samples incl. ergoregion/extremal: min (T-X)/X = -2e-9 (rounding at a=M,Q=0).",
+  "conclusion": "T >= 2 pi (r+M): exactly the first inequality of writeup Theorem A. Fidelity: MATCHES."
+}

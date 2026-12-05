@@ -1,0 +1,15 @@
+{
+  "id": "kn-hod-ext-light-ring",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Intermediate lemma for the extension of kerr-newman-hod-orbital-period-bound (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source and cannot change the parent's status. See lean/EXT_PLAN.md. solverB I8 (T-scaled): r P_r - 2P = 2(s y^2 - r^4), s = Mr - Q^2, so at a stationary root s (T-2pa)^2 = 4p^2 r^4 (light-ring relation).",
+  "literature": [
+    "Extension of kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/EXT_PLAN.md and attempts/solverB.md."
+  ],
+  "statement": "∀ M a Q r T p : ℝ, r * (2 * r * T ^ 2 - 16 * p ^ 2 * r ^ 3 - 8 * p ^ 2 * a ^ 2 * r - 2 * M * (T - 2 * p * a) ^ 2) - 2 * (r ^ 2 * (T ^ 2 - 4 * p ^ 2 * (r ^ 2 + a ^ 2)) - (2 * M * r - Q ^ 2) * (T - 2 * p * a) ^ 2) = 2 * ((M * r - Q ^ 2) * (T - 2 * p * a) ^ 2 - 4 * p ^ 2 * r ^ 4)",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "kn-hod-tmin-mono-spin",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Source companion claim (Peng, arXiv:2504.09061, merged into 2505.23000): the minimum T_min = min_r T(r) of the KN light-speed orbital period has T_min/M decreasing in Q/M and a/M ('This equation is too complex and numerical methods are needed'). Writeup Theorem B (solverB Theorems B and C, verified 3/3 in prose): fix M>0, K = {(a,Q): a>=0, a^2+Q^2<=M^2}, r_+(a,Q) = M + sqrt(M^2-a^2-Q^2), m(a,Q) := inf{x>0 : P(x)=0 for some r>r_+}, T_min = 2 pi m(a,Q) (an infimum; not attained in general). (B1) (a,Q),(a,Q') in K, Q'^2>Q^2 => m(a,Q') < m(a,Q). (B2) (a,Q),(a',Q) in K, a<a' => m(a',Q) < m(a,Q). Eq. (4) of arXiv:2503.21218v1 (verbatim, with divisions by r^2): -(1 - (2Mr - Q^2)/r^2) T^2 - 4 pi a (2Mr - Q^2)/r^2 T + 4 pi^2 [r^2 + a^2 + a^2 (2Mr - Q^2)/r^2] = 0. FORMAL encoding: S(a,Q) := {T : R | exists r, r_+(a,Q) < r and 0 < T and (4) holds} is the set of all positive periods of equatorial light-speed circular orbits outside the horizon (both roots in the ergoregion included; the infimum equals the infimum of the shorter-period branch (5), because the larger root exceeds the smaller one and the smaller root x1 = N/D is continuous through the ergosurface where (5) is 0/0). T_min(a,Q) := sInf S(a,Q). S is nonempty and bounded below by 0, so Real sInf is the true infimum (the junk value sInf of an empty/unbounded set never arises; nonemptiness is proved, not assumed). M is fixed, so strict decrease of T_min at fixed M is the same as strict decrease of T_min/M in |Q|/M (resp. a/M) by homogeneity; the rescaling is not formalised. FORMAL (B2): for M > 0, 0 <= a < a2, (a,Q) and (a2,Q) both (sub)extremal: sInf S(a2,Q) < sInf S(a,Q), i.e. T_min strictly decreasing in a at fixed Q (prograde a >= 0, as in the source). The hypothesis a^2+Q^2 <= M^2 is implied by the others and kept for literal match with '(a,Q),(a',Q) in K'.",
+  "literature": [
+    "Mitty writeup problems/kerr-newman-hod-orbital-period-bound/writeup.tex (Theorems A and B) and attempts/solverB.md (prose proof, 3/3 verified, verification.md).",
+    "Y. Peng, 'Lower bound on the orbital period of Kerr-Newman black holes', arXiv:2503.21218v1, eq. (4); EPJC 85 (2025) 1113.",
+    "Y. Peng, arXiv:2504.09061 (withdrawn, merged into G. Liu, Y. Peng, H. Huang, F. Yang, arXiv:2505.23000): companion claim 'T_min/M decreasing in Q/M and a/M' (numerical)."
+  ],
+  "statement": "∀ M a a2 Q : ℝ, 0 < M → 0 ≤ a → a < a2 → a ^ 2 + Q ^ 2 ≤ M ^ 2 → a2 ^ 2 + Q ^ 2 ≤ M ^ 2 → sInf {T : ℝ | ∃ r : ℝ, M + Real.sqrt (M ^ 2 - a2 ^ 2 - Q ^ 2) < r ∧ 0 < T ∧ -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * T ^ 2 - 4 * (Real.pi) * a2 * (2 * M * r - Q ^ 2) / r ^ 2 * T + 4 * (Real.pi) ^ 2 * (r ^ 2 + a2 ^ 2 + a2 ^ 2 * (2 * M * r - Q ^ 2) / r ^ 2) = 0} < sInf {T : ℝ | ∃ r : ℝ, M + Real.sqrt (M ^ 2 - a ^ 2 - Q ^ 2) < r ∧ 0 < T ∧ -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * T ^ 2 - 4 * (Real.pi) * a * (2 * M * r - Q ^ 2) / r ^ 2 * T + 4 * (Real.pi) ^ 2 * (r ^ 2 + a ^ 2 + a ^ 2 * (2 * M * r - Q ^ 2) / r ^ 2) = 0}",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Topology.Order.IntermediateValue",
+    "Mathlib.Topology.Order.Compact"
+  ],
+  "assumptions": []
+}

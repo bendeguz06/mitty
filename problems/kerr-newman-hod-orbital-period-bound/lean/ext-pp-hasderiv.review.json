@@ -1,0 +1,9 @@
+{
+  "fingerprint": "ea7323be3bb1212a21d8c460979055dd643341d4d1bdd1eb938de86439d21783",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent, independent of ext_gen.py author), 2026-12-05",
+  "decision": "approved",
+  "domains": "All variables real; p plays pi (arbitrary real unless hypotheses restrict it). Pp(r,T) := r^2(T^2-4p^2(r^2+a^2))-(2Mr-Q^2)(T-2pa)^2 where it appears.",
+  "quantifiers": "Universally quantified over all listed reals; hypotheses are explicit implications.",
+  "assumptions": "No external assumptions; intermediate lemma (problem = parent id), cannot change parent status.",
+  "conclusion": "HasDerivAt of r->Pp(r,T) with derivative dPr(r0) at every r0. Re-derived: d/dr[r^2T^2-4p^2r^4-4p^2a^2r^2-(2Mr-Q^2)Y^2]=2rT^2-16p^2r^3-8p^2a^2r-2MY^2. TRUE."
+}

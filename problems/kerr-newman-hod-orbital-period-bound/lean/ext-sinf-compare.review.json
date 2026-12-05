@@ -1,0 +1,9 @@
+{
+  "fingerprint": "38020de725bf3ae4f11f2b0f6e8f05498e916a78faf2d899e988846a70542ab1",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent, independent of ext_gen.py author), 2026-12-05",
+  "decision": "approved",
+  "domains": "All variables real; p plays pi (arbitrary real unless hypotheses restrict it). Pp(r,T) := r^2(T^2-4p^2(r^2+a^2))-(2Mr-Q^2)(T-2pa)^2 where it appears.",
+  "quantifiers": "Universally quantified over all listed reals; hypotheses are explicit implications.",
+  "assumptions": "No external assumptions; intermediate lemma (problem = parent id), cannot change parent status.",
+  "conclusion": "S1 nonempty, bounded below by t0; S2 bounded below by 0; t1 in S2, t1<t0 => sInf S2<sInf S1. TRUE (csInf_le gives sInf S2<=t1; le_csInf gives t0<=sInf S1). Hypotheses rule out the junk-value cases."
+}

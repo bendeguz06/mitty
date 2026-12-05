@@ -1,0 +1,9 @@
+{
+  "fingerprint": "964e680f36f495507cb222fec8530b9c55d4ab6d3f5df7822825d4d76f42d546",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent, independent of ext_gen.py author), 2026-12-05",
+  "decision": "approved",
+  "domains": "All variables real; p plays pi (arbitrary real unless hypotheses restrict it). Pp(r,T) := r^2(T^2-4p^2(r^2+a^2))-(2Mr-Q^2)(T-2pa)^2 where it appears.",
+  "quantifiers": "Universally quantified over all listed reals; hypotheses are explicit implications.",
+  "assumptions": "No external assumptions; intermediate lemma (problem = parent id), cannot change parent status.",
+  "conclusion": "Hyps rl<r0, r0 maximises f=Pp(.,T) on (rl,inf). Conclusion dPr(r0)=0 with dPr=2rT^2-16p^2r^3-8p^2a^2r-2M(T-2pa)^2, which I re-derived as d/dr Pp. TRUE (open set, local max, IsLocalMax.hasDerivAt_eq_zero). Non-vacuous. Used in B2 interior case with rl=r_+."
+}

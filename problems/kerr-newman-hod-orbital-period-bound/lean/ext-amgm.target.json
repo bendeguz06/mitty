@@ -1,0 +1,15 @@
+{
+  "id": "kn-hod-ext-amgm",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Intermediate lemma for the extension of kerr-newman-hod-orbital-period-bound (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source and cannot change the parent's status. See lean/EXT_PLAN.md. AM-GM step of solverB Theorem C: g = Mr + s, g/sqrt(s) >= 2 sqrt(Mr) >= 2M, stated without sqrt: s Y^2 = 4p^2 r^4 implies g Y >= 4pM r^2.",
+  "literature": [
+    "Extension of kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/EXT_PLAN.md and attempts/solverB.md."
+  ],
+  "statement": "∀ M Q r p Y : ℝ, 0 < M → 0 < p → M ≤ r → 0 < M * r - Q ^ 2 → 0 ≤ Y → (M * r - Q ^ 2) * Y ^ 2 = 4 * p ^ 2 * r ^ 4 → 4 * p * M * r ^ 2 ≤ (2 * M * r - Q ^ 2) * Y",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}

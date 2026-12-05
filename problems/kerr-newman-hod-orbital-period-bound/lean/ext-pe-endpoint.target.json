@@ -1,0 +1,15 @@
+{
+  "id": "kn-hod-ext-pe-endpoint",
+  "problem": "kerr-newman-hod-orbital-period-bound",
+  "revision": 1,
+  "original": "Intermediate lemma for the extension of kerr-newman-hod-orbital-period-bound (problem = kerr-newman-hod-orbital-period-bound); not a claim from the source and cannot change the parent's status. See lean/EXT_PLAN.md. solverB I2 (T-scaled): Pe(2p(r+M)) = -4p^2 (M-a)^2 (2u^2 + 2u(M-a) + 2Mu + (M-a)^2), u = r - M.",
+  "literature": [
+    "Extension of kerr-newman-hod-orbital-period-bound; see problems/kerr-newman-hod-orbital-period-bound/lean/EXT_PLAN.md and attempts/solverB.md."
+  ],
+  "statement": "∀ M a r p : ℝ, r ^ 2 * ((2 * p * (r + M)) ^ 2 - 4 * p ^ 2 * (r ^ 2 + a ^ 2)) - (2 * M * r - M ^ 2 + a ^ 2) * ((2 * p * (r + M)) - 2 * p * a) ^ 2 = -(4 * p ^ 2 * ((M - a) ^ 2 * (2 * (r - M) ^ 2 + 2 * (r - M) * (M - a) + 2 * M * (r - M) + (M - a) ^ 2)))",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt"
+  ],
+  "assumptions": []
+}

@@ -1,0 +1,9 @@
+{
+  "fingerprint": "b1d7f4e21246547ac7b761d38bf73818837e101e9cf5edeccc504c9b8c197186",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent, independent of ext_gen.py author), 2026-12-05",
+  "decision": "approved",
+  "domains": "All variables real; p plays pi (arbitrary real unless hypotheses restrict it). Pp(r,T) := r^2(T^2-4p^2(r^2+a^2))-(2Mr-Q^2)(T-2pa)^2 where it appears.",
+  "quantifiers": "Universally quantified over all listed reals; hypotheses are explicit implications.",
+  "assumptions": "No external assumptions; intermediate lemma (problem = parent id), cannot change parent status.",
+  "conclusion": "Delta=0 at (a,Q,r), M<=r, Pp_a>=0, 0<=a<a2, a2^2+Q^2<=M^2 => Pp_{a2}>0. TRUE: Pp_a=-(aT-2p(r^2+a^2))^2 forces a>0, Y=2pr^2/a, bracket=2pr^4/a-p(r^2+g)d>=pr^2(2r^2/a-3(M-a))>0 since 3a(M-a)<=3M^2/4<2r^2. Float check (1e5 samples incl. a->0, extremal): min Pp_{a2}/r^4=1.8e-4>0."
+}
