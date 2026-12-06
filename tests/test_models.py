@@ -30,12 +30,3 @@ def test_judgement_roles_stay_heavy():
     for role in ("solver", "verifier", "formalizer", "lit-checker"):
         assert roles[role] == "heavy"
 
-
-def test_dispatch_table_and_overrides():
-    policy = tiers.load(ROOT)
-    text = tiers.dispatch_table(policy, "codex", tiers.parse_overrides(["heavy=big"]))
-    assert "- heavy: model=big, reasoning_effort=high" in text
-    assert "verifier=heavy" in text and "Light tasks" in text
-    for bad in (["heavy"], ["tiny=x"], ["light="]):
-        with pytest.raises(ValueError):
-            tiers.parse_overrides(bad)

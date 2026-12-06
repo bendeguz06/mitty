@@ -1,41 +1,79 @@
 # Mitty
 
-Mitty is a research project on logic-first AI agents for symbolic reasoning. It builds on [Kogaion](https://github.com/TRBF/kogaion) for problem discovery, literature review and adversarial checking. Mitty adds a Lean workflow for mathematical and physical claims. A reviewer checks the translation of the original question, a solver proposes a proof, and Lean checks it against the reviewed statement.
+**Run physics problems on Claude Code and get answers a proof checker has accepted.**
 
-## Follow a problem through the system
+Give Mitty a conjecture from a physics paper: a plain statement, a URL or an arXiv id. Claude Code then runs it through a research lab. Subagents check whether the problem is still open, turn it into a precise Lean statement, attack it with computation and proof, try hard to break the result, and send the proof to the Lean kernel together with [Physlib](https://github.com/leanprover-community/physlib) and Mathlib. A result is marked solved only when the kernel accepts a proof of the reviewed statement.
 
-| Stage | Where it happens | What it produces |
+```sh
+claude
+/attack "Hod's bound T >= 4*pi*M on light-speed circular orbits holds for every Kerr-Newman black hole (arXiv:2503.21218)"
+```
+
+That request is one of the results in the [scoreboard](#research-scoreboard). Peng had checked the Kerr–Newman case only numerically. Mitty proved it in Lean for every Kerr–Newman black hole and also proved the sharper bound T ≥ 2π(r+M). The same pipeline handles mathematics, but physics is what it is built for: physical assumptions such as positive mass or a sub-extremal horizon become explicit hypotheses, so no proof can quietly drop them.
+
+## Quick start
+
+1. Install Python 3.12+, [elan](https://github.com/leanprover/elan) and [Claude Code](https://claude.com/claude-code).
+2. Install the Lean toolchain, then build the Python tools. Full steps, including Windows and macOS, are in [INSTALL.md](INSTALL.md). Inside Claude Code you can also run `/setup`.
+
+   ```sh
+   elan toolchain install "$(cat lean-toolchain)"
+   ./setup.sh
+   ./setup.sh --check
+   ```
+3. Start `claude` in the checkout and use one of the two entry points:
+
+   | Command | What it does |
+   | --- | --- |
+   | `/attack <statement, URL or arXiv id>` | Runs the whole pipeline on one problem you supply |
+   | `/hunt` | Runs the autonomous loop: finds open problems, ranks them and works through the queue |
+
+Both entry points follow [`ORCHESTRATOR.md`](ORCHESTRATOR.md). The orchestrating session plans, dispatches and keeps the ledger. It never does the mathematics itself.
+
+## The pipeline
+
+Each problem gets a directory under `problems/<slug>/`. Every stage writes its evidence there, and the outcome of each stage is appended to [`ledger.jsonl`](ledger.jsonl).
+
+```text
+ intake ─► literature check ─► score ─► formalize & review ─► freeze ─► solve ─► verify ─► record
+            (still open?)               (Lean target)         (fingerprint)        (4 checks)
+```
+
+| # | Stage | Who does it | What it produces |
+| --- | --- | --- | --- |
+| 1 | **Intake.** `/attack` takes your statement. `/hunt` sends `scout`s to arXiv, problem lists and survey papers. | `scout` | `statement.md` with the verbatim statement, its source and known partial results |
+| 2 | **Literature check.** Searches arXiv, Scholar, zbMATH, forward citations and recent AI-assisted claims. A problem that is already solved stops here. | `lit-checker` | `lit_check.md` with every query logged and a verdict of OPEN, SOLVED, PARTIAL or AMBIGUOUS |
+| 3 | **Score.** Notability × tractability decides what gets solving effort. | orchestrator | Priority in the ledger |
+| 4 | **Formalize and review.** The formalizer writes a Lean target, choosing the Physlib or Mathlib imports and stating each physical assumption as a hypothesis. A separate reviewer compares it with the original text: domain, quantifiers, hypotheses and conclusion. | `formalizer`, reviewer | `lean/*.target.json` and `lean/*.review.json` |
+| 5 | **Freeze.** The reviewed target gets a fingerprint tied to its statement, assumptions, imports and Lean environment. A failed review blocks every later stage. | `mitty research freeze` | A frozen target in the research store |
+| 6 | **Retrieve context.** The librarian ranks premises from Physlib, Mathlib and lemmas the lab has already verified. | `mitty research context` | A context receipt that solvers must cite |
+| 7 | **Solve.** One computer explores small cases, numerics and counterexamples. Up to three solvers use different strategies and never see each other's work. A fresh critic finds each attempt's weakest step, and its critique goes to new solvers. Useful lemmas are frozen and verified as their own targets. | `computer`, `solver` | `attempts/`, `compute/` with `report.md`, candidate proofs |
+| 8 | **Verify.** All four checks are required: (1) a statement-fidelity check against the original source, (2) a novelty re-check of the method and key lemmas, (3) three adversarial `verifier`s who see only the statement and the proof, and (4) the Lean kernel checks the proof against the frozen target. | `verifier`, `lit-checker`, `mitty research verify` | `verification.md`, `novelty_check.md`, kernel evidence with an axiom audit and dependencies |
+| 9 | **Record.** The final status goes into the ledger, a write-up is produced for PARTIAL and above, and the verified Lean source is exported for replay. | orchestrator, `mitty research export` | `writeup.tex`, `lean/` exports, [`STATUS.md`](STATUS.md), the scoreboard below |
+
+### Statuses and honesty rules
+
+A status is never higher than its evidence. `SOLVED_FORMAL` requires stage 8 in full, including a kernel-checked proof of the problem's own frozen target. A verified intermediate lemma cannot promote its parent. A special case or a weakened statement is `PARTIAL`. A result that turns out to be in the literature is `KNOWN_RESULT` or `ALREADY_SOLVED`. A problem that makes no progress after its budget becomes `STALLED`. The rules are in [ORCHESTRATOR.md §0](ORCHESTRATOR.md) and the budget in §9.
+
+### Agents and models
+
+The roles live in [`plugin/agents/`](plugin/agents/), and [`plugin/models.json`](plugin/models.json) maps them to model tiers:
+
+| Tier | Claude model | Roles |
 | --- | --- | --- |
-| Discover or submit | `mitty codex hunt` or `attack` or the Claude Code skills, `ORCHESTRATOR.md`, `plugin/` | A problem directory with the statement, literature and attempts |
-| Review and freeze | `mitty research fingerprint` and `freeze` | A reviewed Lean target tied to its assumptions, imports and environment |
-| Retrieve and verify | `mitty research context` and `verify` | Ranked local or library premises, a kernel-checked theorem and its axiom and dependency records |
-| Reuse and report | `mitty research export`, `problems/`, `ledger.jsonl` | Replayable Lean source, per-problem evidence and a research history |
+| heavy | Opus | `solver`, `verifier`, `formalizer`, `lit-checker`, plus every critic, fidelity review and novelty check |
+| standard | Sonnet | `computer` for exploration, `scout` |
+| light | Haiku | Mechanical chores only, such as re-running documented commands and moving files |
 
-Run Codex from the checkout with its usual CLI login. Supply the original statement as an argument or on standard input.
+The agents and the `/attack`, `/hunt` and `/setup` skills also ship as the `mitty` Claude Code plugin ([`.claude-plugin/`](.claude-plugin/)).
 
-```sh
-codex login status
-python3 -m mitty codex attack - < conjecture.txt
-python3 -m mitty codex hunt resume
-```
+## Try the verifier without a model
 
-Both Codex and Claude Code use the roles in `plugin/agents/` and the research workflow in `ORCHESTRATOR.md`. For Claude Code, start `claude` and use `/attack` or `/hunt`. The deterministic examples below run without a model account. See [CLI options, output and cancellation](docs/RUNNING.md#codex-cli).
+These examples run the stages 5–9 tooling directly, with no Claude session.
 
-## Run the first proof
+### A physics proof
 
-Install Python 3.10+ and [elan](https://github.com/leanprover/elan), then run from the repository root. The inherited Kogaion scientific tools require Python 3.12+.
-
-```sh
-elan toolchain install "$(cat lean-toolchain)"
-python3 scripts/demo_reuse.py .mitty/demo
-python3 -m mitty research --store .mitty/demo/research.sqlite3 show empty-payload
-```
-
-The first worker proves a cancellation lemma. The second retrieves it and uses it to prove a statement about packet lengths. The demo writes the proof dependencies to `.mitty/demo/evidence.json` and exports Lean source under `.mitty/demo/lean/`.
-
-## Verify a physics result
-
-This example asks whether an ideal one-dimensional spring exerts a restoring force proportional to displacement. The reviewed target quantifies over the oscillator model, which supplies positive mass and stiffness. The selected Physlib release calls its modules `PhysLean`.
+Does an ideal one-dimensional spring exert a restoring force proportional to displacement? The reviewed target quantifies over Physlib's harmonic oscillator model, which supplies positive mass and stiffness. The pinned Physlib release calls its modules `PhysLean`.
 
 ```sh
 (cd mitty/environment && lake exe cache get && lake build PhysLean.ClassicalMechanics.HarmonicOscillator.Basic)
@@ -44,7 +82,7 @@ fp=$(python3 -m mitty research freeze examples/physics/spring-force.target.json 
 python3 -m mitty research context spring-force "$fp" --query 'HarmonicOscillator force_eq_linear' --limit 1 > .mitty/spring-context.json
 ```
 
-Use `jq` to submit the theorem returned by that search as a one-step proof. The verifier checks the proof, records its actual dependencies and exports the declaration for replay.
+Use `jq` to submit the retrieved theorem as a one-step proof. The verifier checks the proof, records its actual dependencies and exports the declaration for replay.
 
 ```sh
 jq '{fingerprint, offer, premises: [], steps: ["exact " + .premises[0].name]}' .mitty/spring-context.json > .mitty/spring-candidate.json
@@ -52,24 +90,26 @@ python3 -m mitty research verify spring-force .mitty/spring-candidate.json
 python3 -m mitty research export "$fp" .mitty/spring-lean
 ```
 
-The expected direct dependency is `ClassicalMechanics.HarmonicOscillator.force_eq_linear`. You can supply a different reviewed target and import the modules it needs. See [running a research session](docs/RESEARCH.md) and [upgrading Lean and the libraries together](docs/COMPATIBILITY.md).
+The expected direct dependency is `ClassicalMechanics.HarmonicOscillator.force_eq_linear`.
 
-## Run a problem sheet with a model
-
-The sheet CLI stores one sheet, its agents and their outputs in a local SQLite lab. Choose a fresh lab path. The Codex provider uses your CLI login and configured model. Supply `--model NAME` to override it for one agent. Markdown, text and LaTeX work directly. Text-based PDFs require Poppler's `pdftotext`.
+### Lemma reuse between workers
 
 ```sh
-python3 -m mitty --lab exercises.lab init examples/sheet.md
-python3 -m mitty --lab exercises.lab add-agent Ada --role formalizer --provider codex
-python3 -m mitty --lab exercises.lab show
-python3 -m mitty --lab exercises.lab run --profile physlib
+python3 scripts/demo_reuse.py .mitty/demo
+python3 -m mitty research --store .mitty/demo/research.sqlite3 show empty-payload
 ```
 
-The existing HTTP providers also accept named models, for example `--provider openai --model "$OPENAI_MODEL"` with `OPENAI_API_KEY` set.
+The first worker proves a cancellation lemma. The second retrieves it and uses it to prove a statement about packet lengths. Dependencies are written to `.mitty/demo/evidence.json`, and the Lean source is exported under `.mitty/demo/lean/`.
 
-The sheet profile guides the agent's drafts. Choose `auto` for per-goal guidance, `mathlib` for mathematical reasoning or `physlib` for physical models and assumptions. Research verification uses the imports in the reviewed target. Use `results RUN_ID` to read a sheet run and `trace RUN_ID` to inspect its propositional proof checks.
+## Further reading
 
-## Mitty research scoreboard
+- [docs/RESEARCH.md](docs/RESEARCH.md) explains the freeze, context and verify commands and the candidate proof format.
+- [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) explains how to upgrade Lean, Mathlib and Physlib together.
+- [ORCHESTRATOR.md](ORCHESTRATOR.md) is the full research protocol the session follows.
+
+Mitty builds on [Kogaion](https://github.com/TRBF/kogaion) for problem discovery, literature review and adversarial checking. It adds the Lean freeze-and-verify workflow and the Physlib environment.
+
+## Research scoreboard
 
 The scoreboard comes from [Mitty’s ledger](ledger.jsonl). See the [current queue](STATUS.md) and the checkpoints for [2026-12-04](CHECKPOINT-2026-12-04.md) and [2026-12-05](CHECKPOINT-2026-12-05.md). On a fresh checkout, [restore the research store](CHECKPOINT-2026-12-05.md#2-research-store) before regenerating the report. Kogaion’s [original ledger](archive/kogaion/ledger.jsonl) is archived with its upstream attribution and [MIT license](LICENSE).
 <!-- scoreboard:start -->

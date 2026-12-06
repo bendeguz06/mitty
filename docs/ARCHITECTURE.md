@@ -20,7 +20,7 @@ The [Myers–Perry counterexample](../problems/myers-perry-single-spin-thermo-vo
 
 ## Research path
 
-On this branch, `mitty codex` runs the same intake and literature-review workflows through noninteractive Codex sessions. The orchestrator delegates to fresh workers that read the role files in `plugin/agents/`. Claude Code continues to load those files through `.claude/agents/`. A formalizer submits its Lean proposition and explicit assumptions. A separate fidelity review covers the original domain, quantifiers, hypotheses and conclusion. Freezing requires successful Lean elaboration. The solver receives the frozen fingerprint and retrieved premises. The verifier constructs the theorem from that snapshot, checks it with the pinned kernel and audits axiom and constant dependencies. Intermediate lemmas go through the same procedure with their own target and originating problem. Indexing such a lemma leaves the parent open.
+The Claude Code orchestrator delegates to fresh workers that read the role files in `plugin/agents/` through `.claude/agents/`. A formalizer submits its Lean proposition and explicit assumptions. A separate fidelity review covers the original domain, quantifiers, hypotheses and conclusion. Freezing requires successful Lean elaboration. The solver receives the frozen fingerprint and retrieved premises. The verifier constructs the theorem from that snapshot, checks it with the pinned kernel and audits axiom and constant dependencies. Intermediate lemmas go through the same procedure with their own target and originating problem. Indexing such a lemma leaves the parent open.
 
 See [the roadmap](ROADMAP.md) for deferred phases and [the compatibility report](COMPATIBILITY.md) for library environments.
 

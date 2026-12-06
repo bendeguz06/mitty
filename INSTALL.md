@@ -13,7 +13,7 @@ Ask before running anything with `sudo`.
 
 ## 2. Prepare the research checker
 
-Start in the Mitty checkout containing `mitty/research.py`. Install elan if needed, then run `elan toolchain install "$(cat lean-toolchain)"`. Use [the research instructions](docs/RESEARCH.md) to prepare Mathlib and the physics library or run the offline demo. The checkout supplies the Claude Code skills and the Codex CLI adapter. For Codex, install the CLI on PATH, sign in with `codex login`, then follow the [Codex CLI instructions](docs/RUNNING.md#codex-cli).
+Start in the Mitty checkout containing `mitty/research.py`. Install elan if needed, then run `elan toolchain install "$(cat lean-toolchain)"`. Use [the research instructions](docs/RESEARCH.md) to prepare Mathlib and the physics library or run the offline demo. The checkout supplies the Claude Code skills.
 
 ## 3. Build the tools
 

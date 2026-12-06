@@ -1,5 +1,5 @@
 {
- "about": "Backend-neutral model tiers. Roles map to a tier; each backend maps a tier to a concrete model. ORCHESTRATOR.md section 7 states the dispatch rules. The `model:` line in plugin/agents/*.md must equal backends.claude-code[tier].model (tests/test_models.py checks this).",
+ "about": "Model tiers. Roles map to a tier; the Claude Code backend maps each tier to a concrete model. ORCHESTRATOR.md section 7 states the dispatch rules. The `model:` line in plugin/agents/*.md must equal backends.claude-code[tier].model (tests/test_models.py checks this).",
  "roles": {
   "solver": "heavy",
   "verifier": "heavy",
@@ -23,14 +23,15 @@
  ],
  "backends": {
   "claude-code": {
-   "heavy": {"model": "opus"},
-   "standard": {"model": "sonnet"},
-   "light": {"model": "haiku"}
-  },
-  "codex": {
-   "heavy": {"model": "gpt-6.2-astra", "reasoning_effort": "high"},
-   "standard": {"model": "gpt-6.2-sol", "reasoning_effort": "medium"},
-   "light": {"model": "gpt-6-luna", "reasoning_effort": "low"}
+   "heavy": {
+    "model": "opus"
+   },
+   "standard": {
+    "model": "sonnet"
+   },
+   "light": {
+    "model": "haiku"
+   }
   }
  }
 }

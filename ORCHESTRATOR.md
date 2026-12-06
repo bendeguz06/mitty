@@ -115,9 +115,9 @@ Use `SOLVED_FORMAL` only for a successfully verified current problem target. Giv
 
 ## 7. Subagent templates and model tiers
 
-Role prompts: `plugin/agents/*.md`. They are backend-neutral; only the `model:` frontmatter line is Claude Code specific.
+Role prompts: `plugin/agents/*.md`. Their `model:` frontmatter line must match the Claude Code tier table.
 
-`plugin/models.json` is the single source for models. Each role has a default tier (`heavy`, `standard`, `light`), and each backend maps a tier to a concrete model (Claude Code: opus / sonnet / haiku; Codex: the `codex` table, which `mitty codex` passes to its orchestrator).
+`plugin/models.json` is the single source for models. Each role has a default tier (`heavy`, `standard`, `light`), and the Claude Code backend maps each tier to a concrete model (opus / sonnet / haiku).
 
 - **Heavy:** solver, verifier, formalizer, lit-checker. The following never run below heavy: verification and critic passes (Section 6, the round critic), literature and novelty checks (Sections 3, 6.2), statement-fidelity and target reviews, and any computation that is the primary evidence for a claimed result.
 - **Standard:** computer (exploratory small cases, pattern search, testing lemmas) and scout. Raise a computer dispatch to heavy when its output will be the evidence for a claim.

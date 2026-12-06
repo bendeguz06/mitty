@@ -10,7 +10,7 @@ from pathlib import Path
 from .lab import create_lab
 from .providers import PROVIDERS
 from .runner import run
-from . import bootstrap, codex, research_cli
+from . import bootstrap, research_cli
 
 
 def dispatch():
@@ -18,13 +18,12 @@ def dispatch():
     parser.add_argument("--lab", type=Path, default=Path("mitty.lab"), help="local lab database")
     commands = parser.add_subparsers(dest="command", required=True)
     research_cli.configure(commands)
-    codex.configure(commands)
     bootstrap.configure(commands)
     commands.add_parser("init").add_argument("sheet", type=Path)
     add = commands.add_parser("add-agent")
     add.add_argument("name")
-    add.add_argument("--provider", required=True, choices=[*PROVIDERS, "codex"])
-    add.add_argument("--model", help="model name (Codex defaults to its configured model)")
+    add.add_argument("--provider", required=True, choices=list(PROVIDERS))
+    add.add_argument("--model", required=True, help="model name")
     add.add_argument("--role", required=True, help="formalizer, reviewer, retriever, or a custom purpose")
     commands.add_parser("show")
     run_command = commands.add_parser("run")
@@ -34,12 +33,6 @@ def dispatch():
     results = commands.add_parser("results")
     results.add_argument("run_id")
     args = parser.parse_args()
-    if args.command == "add-agent" and args.model is None:
-        if args.provider != "codex":
-            parser.error("--model is required for this provider")
-        args.model = "default"
-    if args.command == "codex":
-        return codex.workflow(args)
     if args.command == "setup":
         return bootstrap.run(args)
     if args.command == "research":
