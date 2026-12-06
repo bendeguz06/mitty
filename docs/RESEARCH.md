@@ -13,7 +13,7 @@ Read `.mitty/demo/evidence.json` or the [checked example](../examples/reuse/veri
 
 ## Agent workflow
 
-For Codex use `python3 -m mitty codex attack 'statement'` or `python3 -m mitty codex hunt` in this checkout. For Claude Code start `claude` here. Use `/attack` for one problem or `/hunt` for discovery. Preserve the original statement and literature report under `problems/<slug>/`. The formalizer prepares a target JSON file. See the [packet target](../examples/reuse/empty-payload.target.json) for all fields. The parent target uses the same `id` and `problem`. Give intermediate targets their own ID and the parent's `problem` value.
+Start `claude` in this checkout. Use `/attack` for one problem or `/hunt` for discovery. Preserve the original statement and literature report under `problems/<slug>/`. The formalizer prepares a target JSON file. See the [packet target](../examples/reuse/empty-payload.target.json) for all fields. The parent target uses the same `id` and `problem`. Give intermediate targets their own ID and the parent's `problem` value.
 
 1. Choose imports before review. For mathematics use a relevant Mathlib module, such as `Mathlib.Data.Nat.Basic`. `Init` is sufficient for the offline demo. Each explicit assumption is a Lean proposition prepended as an implication. Use binders inside the statement for hypotheses depending on quantified variables.
 2. Compute the proposed fingerprint. A separate reviewer compares the original text, domain, quantifiers, hypotheses and conclusion, and records an approval tied to that exact fingerprint. See the [review example](../examples/reuse/empty-payload.review.json). Record unresolved interpretations as blocked. The kernel checks elaboration and axioms independently of this semantic review.
