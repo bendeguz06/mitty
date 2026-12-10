@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T15:10+00:00
+# STATUS — regenerated 2026-12-10T15:14+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -31,6 +31,13 @@
 | kerr-newman-polar-view-size-inequalities | OPEN | 2 | 0.6 | 1.2 |  | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
 | cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 |  | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
 | refined-bmv-lower-bound | OPEN | 3 | 0.2 | 0.6 |  | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
+
+## Token use by role/model
+
+| agent | pass | model | dispatches | tokens | escalations | shadow |
+|---|---|---|---|---|---|---|
+| lit-checker | triage | sonnet | 2 | 51477 | 0 | 0 |
+| **total** | | | 2 | 51477 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
