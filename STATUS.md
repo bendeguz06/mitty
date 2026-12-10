@@ -56,8 +56,8 @@
 | max-stabilizer-renyi-entropy-two-qudits | CANDIDATE | max-stabilizer-renyi-entropy-two-qudits | discovered by scout |
 | milne-steering-ellipsoid-chsh-bound | CANDIDATE | milne-steering-ellipsoid-chsh-bound | 2026-12-10: triage lit-check (standard) dispatched together with milne-steering-ellipsoid-fef-bound. |
 | milne-steering-ellipsoid-fef-bound | CANDIDATE | milne-steering-ellipsoid-fef-bound | 2026-12-10: triage lit-check (standard) dispatched together with milne-steering-ellipsoid-chsh-bound. |
-| q-deformed-bw-f-function-cq | CANDIDATE | q-deformed-bw-f-function-cq | discovered by scout |
-| q-deformed-commutator-traceless-bound | CANDIDATE | q-deformed-commutator-traceless-bound | discovered by scout |
+| q-deformed-bw-f-function-cq | CANDIDATE | q-deformed-bw-f-function-cq | 2026-12-10: triage lit-check (standard) dispatched together with q-deformed-commutator-traceless-bound. |
+| q-deformed-commutator-traceless-bound | CANDIDATE | q-deformed-commutator-traceless-bound | 2026-12-10: triage lit-check (standard) dispatched together with q-deformed-bw-f-function-cq; checking overlap with Suzuki arXiv:2611.28196. |
 | quantum-w2-monotonicity-qutrit | CANDIDATE | quantum-w2-monotonicity-qutrit | discovered by scout |
 | real-3qubit-cz-count | CANDIDATE | real-3qubit-cz-count | discovered by scout |
 | spin-alignment-conjecture-n3 | CANDIDATE | spin-alignment-conjecture-n3 | discovered by scout |
