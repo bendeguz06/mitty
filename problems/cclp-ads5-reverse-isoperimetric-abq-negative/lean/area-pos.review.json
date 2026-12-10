@@ -1,0 +1,9 @@
+{
+  "fingerprint": "09ca72f8d6c3c046db8efb8f2a4140774912f927e90913622ffb785aa53a0a7f",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "rp a b q g real; 0<rp, a^2 g^2<1, b^2 g^2<1, CCLP (8) numerator >= 0; no sign condition on g or abq (lemma is more general than needed, fine).",
+  "quantifiers": "Universal.",
+  "assumptions": "None. Intermediate (problem = parent id). Reviewer scripts lean/scratch/review_firstlaw.py(.out), review_targets.py(.out).",
+  "conclusion": "0 < A with A string-identical in value to the parent's A (checked by evaluation). TRUE as far as checked: 20112 admissible adversarial samples (g of both signs, Xi -> 0, b tiny, |q| over 6 decades), 0 failures; the proof sketch (WLOG ab>0>=q, -q <= ab + rp^2 h, p^2 h^2 < (y+s)^2 using g^2 ab < 1) is sound on inspection."
+}

@@ -1,0 +1,9 @@
+{
+  "fingerprint": "02ab009d42107d0c181492c4cff16c644d87804de21ee0885a8f4349998fed33",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "Real variables exactly as in the statement; hypotheses as written (m>0 and a^2+q^2<=m^2 where present). Any Real.sqrt / division in the statement has nonnegative radicand and nonzero denominator under its own hypotheses, or the lemma is a pure ring identity.",
+  "quantifiers": "Universal over all listed real variables (existential only where stated). 324m^2(m^2-a^2-q^2) <= W^2 for a root in [2m,3m]. True via z-id (all bracketed terms >= 0, 2r(r+m)^2 > 0); numerically checked.",
+  "assumptions": "No external assumptions; no axioms beyond the Lean core three. Intermediate lemma (problem field = parent id kerr-newman-polar-view-size-inequalities; not a claim of the source). It cannot promote the parent by itself: its conclusion is not the parent's conclusion under the parent's hypotheses; the parent needs x, y, z AND ph-ge-2m, ph-le-3m.",
+  "conclusion": "324m^2(m^2-a^2-q^2) <= W^2 for a root in [2m,3m]. True via z-id (all bracketed terms >= 0, 2r(r+m)^2 > 0); numerically checked. Approved as a true intermediate lemma."
+}

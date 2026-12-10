@@ -1,0 +1,17 @@
+{
+  "id": "qdef-anticommutator-cast",
+  "problem": "q-deformed-commutator-traceless-bound",
+  "revision": 1,
+  "original": "Intermediate lemma for q-deformed-commutator-traceless-bound (not a claim of the source). For integer 3x3 matrices X, Y cast entrywise to ℂ, the q-deformed commutator at q = -1 (real -1 embedded in ℂ) equals the entrywise cast of the integer anticommutator XY + YX.",
+  "literature": [
+    "D. Chruscinski, G. Kimura, H. Ohno, T. Singal, 'Bounding the Frobenius norm of a q-deformed commutator', Linear Algebra Appl. 646 (2022) 95-106, arXiv:2202.11520v2: eq. (2) ([A,B]_q := AB - qBA, q in R, A,B in M_n(C)), eqs. (3)-(4) (sharp constant c(n) as a sup), eq. (7), eq. (24) (g(n)), Conjecture 2 / eq. (26) (Sect. 3), [Case 2-1] (Sect. 1).",
+    "D. Patil, Gemini, Claude, 'The q-deformed Boettcher-Wenzel inequality fails for traceless matrices', Zenodo 10.5281/zenodo.24736702 (2 Dec 2026, unrefereed): family A_s=[[0,s,0],[0,-1,0],[0,0,1]], B_b=[[-q,0,0],[b,1,0],[0,0,0]] (stated for q>0; Conjecture 1).",
+    "Mitty problem record problems/q-deformed-commutator-traceless-bound/ (statement.md, lit_check.md): lit-checker extension of the Patil family to q<0 (Conjecture 2, n=3). Witness used in the planned proof (lab computation, recomputed exactly by the formalizer 2026-12-10): q=-1, A=[[0,2,0],[0,-1,0],[0,0,1]] (tr A = 0), B=[[1,0,0],[-1,1,0],[0,0,0]]: ||AB+BA||_F^2 = 37 > 36 = max[g(3)*4, 2]*6*3. Alternative q=-2, A=[[0,5,0],[0,-1,0],[0,0,1]], B=[[2,0,0],[-1,1,0],[0,0,0]]: 820 > 810 = 5*27*6."
+  ],
+  "statement": "∀ X Y : Matrix (Fin 3) (Fin 3) ℤ, X.map (Int.castRingHom ℂ) * Y.map (Int.castRingHom ℂ) - ((-1 : ℝ) : ℂ) • (Y.map (Int.castRingHom ℂ) * X.map (Int.castRingHom ℂ)) = (X * Y + Y * X).map (Int.castRingHom ℂ)",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.Trace",
+    "Mathlib.Data.Complex.Basic"
+  ],
+  "assumptions": []
+}

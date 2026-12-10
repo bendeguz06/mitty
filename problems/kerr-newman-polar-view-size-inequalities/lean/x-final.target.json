@@ -1,0 +1,15 @@
+{
+  "id": "kn-size-x-final",
+  "problem": "kerr-newman-polar-view-size-inequalities",
+  "revision": 1,
+  "original": "Intermediate lemma for kerr-newman-polar-view-size-inequalities (not a claim of the source). Generic sqrt/division step for X: if m, d, A > 0 and A <= 27 m^2 d then 3 sqrt 3 m / sqrt(A/d) >= 1 (0 < A/d <= 27 m^2, sqrt(A/d) <= sqrt(27 m^2) = 3 sqrt 3 m).",
+  "literature": [
+    "X.-H. Feng, H. Lu, 'On the Size of Rotating Black Holes', Eur. Phys. J. C 80 (2020) 551, arXiv:1911.12368 (v1 only): eq. (2.26) (polar shadow radius sqrt(a^2+eta) at xi=0), eq. (2.33) (X, Y, Z), Sec. 4 eqs. (4.2)-(4.4) (Kerr-Newman X, Delta, R_+, r_+, xi, eta), Sec. 4.1 eqs. (4.5) (cubic, largest root), (4.6), (4.7) (R_sh), (4.8)-(4.11) (lambda, sigma; closed forms; numerical claim).",
+    "Mitty problem record problems/kerr-newman-polar-view-size-inequalities/ (statement.md, lit_check.md)."
+  ],
+  "statement": "∀ m A d : ℝ, 0 < m → 0 < d → 0 < A → A ≤ 27 * m ^ 2 * d → 3 * Real.sqrt 3 * m / Real.sqrt (A / d) ≥ 1",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+  ],
+  "assumptions": []
+}

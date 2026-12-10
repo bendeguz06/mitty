@@ -1,0 +1,9 @@
+{
+  "fingerprint": "fa26a0cd92391bab220119ac24bce01568cd68ac4a6c6a4d7f3c7a654c07f0c7",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "Real variables exactly as in the statement; hypotheses as written (m>0 and a^2+q^2<=m^2 where present). Any Real.sqrt / division in the statement has nonnegative radicand and nonzero denominator under its own hypotheses, or the lemma is a pure ring identity.",
+  "quantifiers": "Universal over all listed real variables (existential only where stated). Ring identity p(2m) = -m(4(m^2-a^2-q^2)+a^2); expands to 0 exactly (sympy).",
+  "assumptions": "No external assumptions; no axioms beyond the Lean core three. Intermediate lemma (problem field = parent id kerr-newman-polar-view-size-inequalities; not a claim of the source). It cannot promote the parent by itself: its conclusion is not the parent's conclusion under the parent's hypotheses; the parent needs x, y, z AND ph-ge-2m, ph-le-3m.",
+  "conclusion": "Ring identity p(2m) = -m(4(m^2-a^2-q^2)+a^2); expands to 0 exactly (sympy). Approved as a true intermediate lemma."
+}

@@ -1,0 +1,9 @@
+{
+  "fingerprint": "9b37611065ab677ca378febeacaa8b1fa7dd21e8681bbd2fc6443359e0f524b1",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "rp a b g real; 0<rp, 0<g, Xi_a, Xi_b>0; q=0; no horizon condition (stronger than the Kerr-AdS5 statement, which is fine for a sanity lemma). Outside the parent's domain (abq<0 excludes q=0); not used to prove the parent.",
+  "quantifiers": "Universal.",
+  "assumptions": "None. Intermediate (problem = parent id). Reviewer scripts lean/scratch/review_firstlaw.py(.out), review_targets.py(.out).",
+  "conclusion": "0 <= F(q=0); the string equals core-poly's F with q=0 (checked by evaluation). TRUE as far as checked: 60000 adversarial samples including points with negative T-numerator, 0 failures (relative tolerance 1e-25). Not proved by the reviewer."
+}

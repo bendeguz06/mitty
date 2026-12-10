@@ -1,0 +1,3 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+set_option autoImplicit false
+def Target_bd4ee9cf0b362aed27e26c8873a4de0257a2fdc9fb9a304ed21a37ba33c0f883.goal : Prop := (∀ m a q r : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → r ^ 3 - 3 * m * r ^ 2 + (a ^ 2 + 2 * q ^ 2) * r + a ^ 2 * m = 0 → (∀ s : ℝ, s ^ 3 - 3 * m * s ^ 2 + (a ^ 2 + 2 * q ^ 2) * s + a ^ 2 * m = 0 → s ≤ r) → 3 * Real.sqrt 3 * m / Real.sqrt ((6 * m * r ^ 2 - 4 * q ^ 2 * r - 2 * a ^ 2 * m) / (r - m)) ≥ 1 ∧ Real.sqrt ((6 * m * r ^ 2 - 4 * q ^ 2 * r - 2 * a ^ 2 * m) / (r - m)) / (Real.sqrt 3 * Real.sqrt (r ^ 2 + a ^ 2)) ≥ 1 ∧ 2 * Real.sqrt (r ^ 2 + a ^ 2) / (3 * Real.sqrt ((m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2)) ^ 2 + a ^ 2)) ≥ 1)

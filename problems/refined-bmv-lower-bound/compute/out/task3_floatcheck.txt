@@ -1,0 +1,5 @@
+n 3 max rel diff poly vs definition 6.77e-17 min G 0.0002327
+n 4 max rel diff poly vs definition 1.32e-20 min G 3.1451e-11
+n 5 max rel diff poly vs definition 9.28e-22 min G 4.3908e-10
+n 6 max rel diff poly vs definition 6.72e-9 min G 6.0344e-6
+n 7 max rel diff poly vs definition 7.96e-22 min G 2.5152e-16

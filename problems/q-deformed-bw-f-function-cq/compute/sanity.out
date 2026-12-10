@@ -1,0 +1,15 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/bendeguz/mitty/.venv, got /home/bendeguz/mitty/problems/q-deformed-bw-f-function-cq/../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/bendeguz/mitty/.venv, got /home/bendeguz/mitty/problems/q-deformed-bw-f-function-cq/../../.venv
+grad err 8.041586667395517e-11
+f forms 380.1146247615927 380.11462476159267 380.1146247615927
+n=2 cplx q -5 best ratio 1.0000000000000007
+n=2 cplx q -1 best ratio 1.0000000000000004
+n=2 cplx q -0.5 best ratio 1.0000000000000004
+n=2 cplx q 0 best ratio 1.0000000000000004
+n=2 cplx q 0.5 best ratio 1.0000000000000002
+n=2 cplx q 1 best ratio 1.0000000000000002
+n=2 cplx q 3 best ratio 1.0000000000000002
+n=2 cplx q 10 best ratio 1.0000000000000002
+normal A random eval q -3 0.04937433655955894
+normal A random eval q 0 0.2535964138720657
+normal A random eval q 2 0.32750617978293534

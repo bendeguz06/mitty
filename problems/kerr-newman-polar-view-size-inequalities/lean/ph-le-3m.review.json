@@ -1,0 +1,9 @@
+{
+  "fingerprint": "f43d8b29db79cdee6f40c65710d6bad814d57b2477fcc6e832b9ae6b162d49fb",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "Real variables exactly as in the statement; hypotheses as written (m>0 and a^2+q^2<=m^2 where present). Any Real.sqrt / division in the statement has nonnegative radicand and nonzero denominator under its own hypotheses, or the lemma is a pure ring identity.",
+  "quantifiers": "Universal over all listed real variables (existential only where stated). 0<m, 2m<=r, p(r)=0 -> r <= 3m. True: r^2(3m-r) = (a^2+2q^2) r + a^2 m >= 0 and r^2 > 0.",
+  "assumptions": "No external assumptions; no axioms beyond the Lean core three. Intermediate lemma (problem field = parent id kerr-newman-polar-view-size-inequalities; not a claim of the source). It cannot promote the parent by itself: its conclusion is not the parent's conclusion under the parent's hypotheses; the parent needs x, y, z AND ph-ge-2m, ph-le-3m.",
+  "conclusion": "0<m, 2m<=r, p(r)=0 -> r <= 3m. True: r^2(3m-r) = (a^2+2q^2) r + a^2 m >= 0 and r^2 > 0. Approved as a true intermediate lemma."
+}

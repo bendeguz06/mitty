@@ -1,0 +1,6 @@
+n 7 P divisible, deg R 122 nnz 7195
+omega0 19 omega1 8
+chart II positive boxes 1 unresolved 0 min coeff 1152.0 time 2.6
+chart III positive boxes 1 unresolved 0 min coeff 0.014824256640769924 time 5.2
+chart I positive boxes 1 unresolved 0 min coeff 990.0722796781556 time 7.2
+CERTIFIED n= 7

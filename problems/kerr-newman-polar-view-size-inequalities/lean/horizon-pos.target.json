@@ -1,0 +1,15 @@
+{
+  "id": "kn-size-horizon-pos",
+  "problem": "kerr-newman-polar-view-size-inequalities",
+  "revision": 1,
+  "original": "Intermediate lemma for kerr-newman-polar-view-size-inequalities (not a claim of the source). R_+^2 > 0: m + sqrt(...) >= m > 0.",
+  "literature": [
+    "X.-H. Feng, H. Lu, 'On the Size of Rotating Black Holes', Eur. Phys. J. C 80 (2020) 551, arXiv:1911.12368 (v1 only): eq. (2.26) (polar shadow radius sqrt(a^2+eta) at xi=0), eq. (2.33) (X, Y, Z), Sec. 4 eqs. (4.2)-(4.4) (Kerr-Newman X, Delta, R_+, r_+, xi, eta), Sec. 4.1 eqs. (4.5) (cubic, largest root), (4.6), (4.7) (R_sh), (4.8)-(4.11) (lambda, sigma; closed forms; numerical claim).",
+    "Mitty problem record problems/kerr-newman-polar-view-size-inequalities/ (statement.md, lit_check.md)."
+  ],
+  "statement": "∀ m a q : ℝ, 0 < m → 0 < (m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2)) ^ 2 + a ^ 2",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+  ],
+  "assumptions": []
+}

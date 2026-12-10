@@ -1,0 +1,15 @@
+{
+  "id": "kn-size-quad-root",
+  "problem": "kerr-newman-polar-view-size-inequalities",
+  "revision": 1,
+  "original": "Intermediate lemma for kerr-newman-polar-view-size-inequalities (not a claim of the source). Generic: a monic real quadratic that is <= 0 at x has a root s >= x. Witness s = (-b + sqrt(b^2 - 4c))/2; b^2 - 4c >= (2x + b)^2 >= 0 and sqrt(b^2 - 4c) >= |2x + b| >= 2x + b.",
+  "literature": [
+    "X.-H. Feng, H. Lu, 'On the Size of Rotating Black Holes', Eur. Phys. J. C 80 (2020) 551, arXiv:1911.12368 (v1 only): eq. (2.26) (polar shadow radius sqrt(a^2+eta) at xi=0), eq. (2.33) (X, Y, Z), Sec. 4 eqs. (4.2)-(4.4) (Kerr-Newman X, Delta, R_+, r_+, xi, eta), Sec. 4.1 eqs. (4.5) (cubic, largest root), (4.6), (4.7) (R_sh), (4.8)-(4.11) (lambda, sigma; closed forms; numerical claim).",
+    "Mitty problem record problems/kerr-newman-polar-view-size-inequalities/ (statement.md, lit_check.md)."
+  ],
+  "statement": "∀ b c x : ℝ, x ^ 2 + b * x + c ≤ 0 → ∃ s : ℝ, x ≤ s ∧ s ^ 2 + b * s + c = 0",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+  ],
+  "assumptions": []
+}

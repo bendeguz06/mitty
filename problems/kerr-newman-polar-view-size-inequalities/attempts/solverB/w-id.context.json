@@ -1,0 +1,102 @@
+{
+  "fingerprint": "644a820fe28e8ccb73e48e3b8ddaef2f3c881489b39b9b759a5c02834f8ec16a",
+  "target": {
+    "id": "kn-size-w-id",
+    "problem": "kerr-newman-polar-view-size-inequalities",
+    "revision": 1,
+    "original": "Intermediate lemma for kerr-newman-polar-view-size-inequalities (not a claim of the source). Polynomial identity (exact sympy check): (r + m)(4(r^2 + a^2) - 9(2m^2 - q^2)) = 2m(8r^2 - 9mr - 9m^2) + q^2 (r + 9m) + 4 p(r). Pure ring identity.",
+    "literature": [
+      "X.-H. Feng, H. Lu, 'On the Size of Rotating Black Holes', Eur. Phys. J. C 80 (2020) 551, arXiv:1911.12368 (v1 only): eq. (2.26) (polar shadow radius sqrt(a^2+eta) at xi=0), eq. (2.33) (X, Y, Z), Sec. 4 eqs. (4.2)-(4.4) (Kerr-Newman X, Delta, R_+, r_+, xi, eta), Sec. 4.1 eqs. (4.5) (cubic, largest root), (4.6), (4.7) (R_sh), (4.8)-(4.11) (lambda, sigma; closed forms; numerical claim).",
+      "Mitty problem record problems/kerr-newman-polar-view-size-inequalities/ (statement.md, lit_check.md)."
+    ],
+    "statement": "∀ m a q r : ℝ, (r + m) * (4 * (r ^ 2 + a ^ 2) - 9 * (2 * m ^ 2 - q ^ 2)) = 2 * m * (8 * r ^ 2 - 9 * m * r - 9 * m ^ 2) + q ^ 2 * (r + 9 * m) + 4 * (r ^ 3 - 3 * m * r ^ 2 + (a ^ 2 + 2 * q ^ 2) * r + a ^ 2 * m)",
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+    ],
+    "assumptions": []
+  },
+  "goal": "(∀ m a q r : ℝ, (r + m) * (4 * (r ^ 2 + a ^ 2) - 9 * (2 * m ^ 2 - q ^ 2)) = 2 * m * (8 * r ^ 2 - 9 * m * r - 9 * m ^ 2) + q ^ 2 * (r + 9 * m) + 4 * (r ^ 3 - 3 * m * r ^ 2 + (a ^ 2 + 2 * q ^ 2) * r + a ^ 2 * m))",
+  "offer": "b2aace1fbccc028efd4db8e48ad79e9ae48a76a5a683a9e77bf94a5cf13a643c",
+  "premises": [
+    {
+      "name": "Mitty_87d7cf13d595e4a779fd74ec9686075bd8d1074b882b046e356d524cc8d12d64.result",
+      "module": "Mitty_87d7cf13d595e4a779fd74ec9686075bd8d1074b882b046e356d524cc8d12d64",
+      "id": "87d7cf13d595e4a779fd74ec9686075bd8d1074b882b046e356d524cc8d12d64",
+      "statement": "(∀ m r t : ℝ, t * (r ^ 2 + m * r + 2 * t) ^ 2 - 16 * m ^ 2 * ((r - m) ^ 2 * (4 * t - m * r)) = t * (r - m) ^ 4 + 6 * m * t * (r - m) * ((r - m) - m) ^ 2 + 6 * m ^ 3 * t * (r - m) + (r - m) ^ 2 * (2 * t - 4 * m ^ 2) ^ 2 + m ^ 2 * t * (r - m) ^ 2 + m * (r - m) * (4 * m * (r - m) - 3 * t) ^ 2 + 3 * m * (r - m) * t ^ 2 + 4 * m ^ 4 * t + 8 * m ^ 2 * t ^ 2 + 4 * t ^ 3)",
+      "problem": "kerr-newman-lyapunov-entropy-bound",
+      "source": "Mitty",
+      "score": 13,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_a6b44322bfd25b7d18cb42404e16e67e0c1181c280aa11bb9b8aad71ce2bf182.result",
+      "module": "Mitty_a6b44322bfd25b7d18cb42404e16e67e0c1181c280aa11bb9b8aad71ce2bf182",
+      "id": "a6b44322bfd25b7d18cb42404e16e67e0c1181c280aa11bb9b8aad71ce2bf182",
+      "statement": "(∀ m r Q : ℝ, 840 * m ^ 3 * (4 * ((m * r - Q) * (r ^ 2 + m * r + 2 * (m * r - Q)) ^ 2) - 27 * (4 * m ^ 2 - 2 * Q) * ((r - m) ^ 2 * (4 * (m * r - Q) - m * r))) = 21 * Q ^ 2 * ((r - m) * (640 * m ^ 4 + 160 * (r - m) ^ 4 + m * (r - m) * ((40 * (r - m) - 23 * m) ^ 2 + 4831 * m ^ 2))) + 3360 * (m ^ 2 - Q) ^ 2 * (((r - m) + m) * ((r - m) - 2 * m) ^ 2 * ((r - m) ^ 2 + 14 * m * (r - m) + 4 * m ^ 2)) + 10 * (m ^ 2 - Q) * Q * ((r - m) * (12096 * m ^ 4 + 672 * (r - m) ^ 4 + m * (r - m) * ((84 * (r - m) - 99 * m) ^ 2 + 15567 * m ^ 2))) + 13440 * m ^ 3 * (m ^ 2 - Q) * Q ^ 2)",
+      "problem": "kerr-newman-lyapunov-entropy-bound",
+      "source": "Mitty",
+      "score": 12,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_bb8643aa7de2aec7a78aef92499c120c6d78168ae700a076ca29b27cc664b5cf.result",
+      "module": "Mitty_bb8643aa7de2aec7a78aef92499c120c6d78168ae700a076ca29b27cc664b5cf",
+      "id": "bb8643aa7de2aec7a78aef92499c120c6d78168ae700a076ca29b27cc664b5cf",
+      "statement": "(∀ M a Q r T p : ℝ, r * (2 * r * T ^ 2 - 16 * p ^ 2 * r ^ 3 - 8 * p ^ 2 * a ^ 2 * r - 2 * M * (T - 2 * p * a) ^ 2) - 2 * (r ^ 2 * (T ^ 2 - 4 * p ^ 2 * (r ^ 2 + a ^ 2)) - (2 * M * r - Q ^ 2) * (T - 2 * p * a) ^ 2) = 2 * ((M * r - Q ^ 2) * (T - 2 * p * a) ^ 2 - 4 * p ^ 2 * r ^ 4))",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 12,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_c23e1ae17519d32b462bfdf4e17fec72f06894c8fae7ecb5a2f5577970a04ae6.result",
+      "module": "Mitty_c23e1ae17519d32b462bfdf4e17fec72f06894c8fae7ecb5a2f5577970a04ae6",
+      "id": "c23e1ae17519d32b462bfdf4e17fec72f06894c8fae7ecb5a2f5577970a04ae6",
+      "statement": "(∀ m r q : ℝ, 0 < m → m ≤ r → q ^ 2 ≤ m ^ 2 → 27 * (4 * m ^ 2 - 2 * q ^ 2) * ((r - m) ^ 2 * (4 * (m * r - q ^ 2) - m * r)) ≤ 4 * ((m * r - q ^ 2) * (r ^ 2 + m * r + 2 * (m * r - q ^ 2)) ^ 2))",
+      "problem": "kerr-newman-lyapunov-entropy-bound",
+      "source": "Mitty",
+      "score": 12,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_38daa175a1b8748ef85c485bffa8a176f44d2688e51383bdbdda7e259f75212d.result",
+      "module": "Mitty_38daa175a1b8748ef85c485bffa8a176f44d2688e51383bdbdda7e259f75212d",
+      "id": "38daa175a1b8748ef85c485bffa8a176f44d2688e51383bdbdda7e259f75212d",
+      "statement": "(∀ M a a2 Q r T p : ℝ, 0 < M → 0 < p → 0 ≤ a → a < a2 → a2 ^ 2 + Q ^ 2 ≤ M ^ 2 → M < r → 2 * p * (r + M) ≤ T → r ^ 2 * (T ^ 2 - 4 * p ^ 2 * (r ^ 2 + a ^ 2)) - (2 * M * r - Q ^ 2) * (T - 2 * p * a) ^ 2 = 0 → 2 * r * T ^ 2 - 16 * p ^ 2 * r ^ 3 - 8 * p ^ 2 * a ^ 2 * r - 2 * M * (T - 2 * p * a) ^ 2 = 0 → 0 < r ^ 2 * (T ^ 2 - 4 * p ^ 2 * (r ^ 2 + a2 ^ 2)) - (2 * M * r - Q ^ 2) * (T - 2 * p * a2) ^ 2)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_503e7063ea926a893a9914c74f4ef7312df4becb2431fac9a2c6f5da65f4bde4.result",
+      "module": "Mitty_503e7063ea926a893a9914c74f4ef7312df4becb2431fac9a2c6f5da65f4bde4",
+      "id": "503e7063ea926a893a9914c74f4ef7312df4becb2431fac9a2c6f5da65f4bde4",
+      "statement": "(∀ m x Q : ℝ, 0 < m → 0 ≤ x → 0 ≤ Q → Q ≤ m ^ 2 → 0 ≤ 21 * Q ^ 2 * (x * (640 * m ^ 4 + 160 * x ^ 4 + m * x * ((40 * x - 23 * m) ^ 2 + 4831 * m ^ 2))) + 3360 * (m ^ 2 - Q) ^ 2 * ((x + m) * (x - 2 * m) ^ 2 * (x ^ 2 + 14 * m * x + 4 * m ^ 2)) + 10 * (m ^ 2 - Q) * Q * (x * (12096 * m ^ 4 + 672 * x ^ 4 + m * x * ((84 * x - 99 * m) ^ 2 + 15567 * m ^ 2))) + 13440 * m ^ 3 * (m ^ 2 - Q) * Q ^ 2)",
+      "problem": "kerr-newman-lyapunov-entropy-bound",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_716d66e6df31dc7ac426b13d44ba30156066a3efebae2ff47834dbce485ae430.result",
+      "module": "Mitty_716d66e6df31dc7ac426b13d44ba30156066a3efebae2ff47834dbce485ae430",
+      "id": "716d66e6df31dc7ac426b13d44ba30156066a3efebae2ff47834dbce485ae430",
+      "statement": "(∀ M a Q r : ℝ, r ≠ 0 → -(1 - (2 * M * r - Q ^ 2) / r ^ 2) * (4 * Real.pi * M) ^ 2 - 4 * Real.pi * a * (2 * M * r - Q ^ 2) / r ^ 2 * (4 * Real.pi * M) + 4 * Real.pi ^ 2 * (r ^ 2 + a ^ 2 + a ^ 2 * (2 * M * r - Q ^ 2) / r ^ 2) = 4 * Real.pi ^ 2 * ((M - a) ^ 4 + 4 * M * (M - a) ^ 2 * (r - M) + (a ^ 2 + 2 * M ^ 2) * (r - M) ^ 2 + 4 * M * (r - M) ^ 3 + (r - M) ^ 4 + (2 * M - a) ^ 2 * (M ^ 2 - a ^ 2 - Q ^ 2)) / r ^ 2)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_964e680f36f495507cb222fec8530b9c55d4ab6d3f5df7822825d4d76f42d546.result",
+      "module": "Mitty_964e680f36f495507cb222fec8530b9c55d4ab6d3f5df7822825d4d76f42d546",
+      "id": "964e680f36f495507cb222fec8530b9c55d4ab6d3f5df7822825d4d76f42d546",
+      "statement": "(∀ M a Q p T r0 rl : ℝ, rl < r0 → (∀ r : ℝ, rl < r → r ^ 2 * (T ^ 2 - 4 * p ^ 2 * (r ^ 2 + a ^ 2)) - (2 * M * r - Q ^ 2) * (T - 2 * p * a) ^ 2 ≤ r0 ^ 2 * (T ^ 2 - 4 * p ^ 2 * (r0 ^ 2 + a ^ 2)) - (2 * M * r0 - Q ^ 2) * (T - 2 * p * a) ^ 2) → 2 * r0 * T ^ 2 - 16 * p ^ 2 * r0 ^ 3 - 8 * p ^ 2 * a ^ 2 * r0 - 2 * M * (T - 2 * p * a) ^ 2 = 0)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 11,
+      "status": "verified locally"
+    }
+  ]
+}

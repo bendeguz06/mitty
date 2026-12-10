@@ -1,0 +1,11 @@
+{
+ "_note": "Parent skeleton in the restricted step language. Replace each LEMMA:<key> by Mitty_<frozen fingerprint of <key>.target.json>.result. Checked only for proof_body syntax and (with full-tactic stand-ins t_<key>) in Targets.lean; not evidence.",
+ "parent": [
+  "intro m a q r hm hdom hp hmax",
+  "constructor",
+  "exact LEMMA:x m a q r hm hdom (LEMMA:ph-ge-2m m a q r hm hdom hp hmax) (LEMMA:ph-le-3m m a q r hm (LEMMA:ph-ge-2m m a q r hm hdom hp hmax) hp) hp",
+  "constructor",
+  "exact LEMMA:y m a q r hm hdom (LEMMA:ph-ge-2m m a q r hm hdom hp hmax) (LEMMA:ph-le-3m m a q r hm (LEMMA:ph-ge-2m m a q r hm hdom hp hmax) hp) hp",
+  "exact LEMMA:z m a q r hm hdom (LEMMA:ph-ge-2m m a q r hm hdom hp hmax) (LEMMA:ph-le-3m m a q r hm (LEMMA:ph-ge-2m m a q r hm hdom hp hmax) hp) hp"
+ ]
+}

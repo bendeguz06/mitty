@@ -1,0 +1,17 @@
+{
+  "id": "qdef-int-normsq-sum",
+  "problem": "q-deformed-commutator-traceless-bound",
+  "revision": 1,
+  "original": "Intermediate lemma for q-deformed-commutator-traceless-bound (not a claim of the source). For every integer 3x3 matrix X and every complex 3x3 matrix M equal to the entrywise cast of X (Int.castRingHom ℂ), the squared Frobenius norm sum_{i,j} |M_ij|^2 equals the real cast of the integer sum of squared entries of X.",
+  "literature": [
+    "D. Chruscinski, G. Kimura, H. Ohno, T. Singal, 'Bounding the Frobenius norm of a q-deformed commutator', Linear Algebra Appl. 646 (2022) 95-106, arXiv:2202.11520v2: eq. (2) ([A,B]_q := AB - qBA, q in R, A,B in M_n(C)), eqs. (3)-(4) (sharp constant c(n) as a sup), eq. (7), eq. (24) (g(n)), Conjecture 2 / eq. (26) (Sect. 3), [Case 2-1] (Sect. 1).",
+    "D. Patil, Gemini, Claude, 'The q-deformed Boettcher-Wenzel inequality fails for traceless matrices', Zenodo 10.5281/zenodo.24736702 (2 Dec 2026, unrefereed): family A_s=[[0,s,0],[0,-1,0],[0,0,1]], B_b=[[-q,0,0],[b,1,0],[0,0,0]] (stated for q>0; Conjecture 1).",
+    "Mitty problem record problems/q-deformed-commutator-traceless-bound/ (statement.md, lit_check.md): lit-checker extension of the Patil family to q<0 (Conjecture 2, n=3). Witness used in the planned proof (lab computation, recomputed exactly by the formalizer 2026-12-10): q=-1, A=[[0,2,0],[0,-1,0],[0,0,1]] (tr A = 0), B=[[1,0,0],[-1,1,0],[0,0,0]]: ||AB+BA||_F^2 = 37 > 36 = max[g(3)*4, 2]*6*3. Alternative q=-2, A=[[0,5,0],[0,-1,0],[0,0,1]], B=[[2,0,0],[-1,1,0],[0,0,0]]: 820 > 810 = 5*27*6."
+  ],
+  "statement": "∀ (X : Matrix (Fin 3) (Fin 3) ℤ) (M : Matrix (Fin 3) (Fin 3) ℂ), X.map (Int.castRingHom ℂ) = M → ∑ i : Fin 3, ∑ j : Fin 3, Complex.normSq (M i j) = ((∑ i : Fin 3, ∑ j : Fin 3, X i j * X i j : ℤ) : ℝ)",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.Trace",
+    "Mathlib.Data.Complex.Basic"
+  ],
+  "assumptions": []
+}

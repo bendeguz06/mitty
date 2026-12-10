@@ -1,0 +1,182 @@
+{
+  "fingerprint": "b423d8381416f0a39e1d152df6c08baea6f1a440494707e71d2fe4d0ee13325c",
+  "target": {
+    "id": "kn-size-x",
+    "problem": "kerr-newman-polar-view-size-inequalities",
+    "revision": 1,
+    "original": "Intermediate lemma for kerr-newman-polar-view-size-inequalities (not a claim of the source). X >= 1 (Feng-Lu (2.33), (4.7)) written literally, for a root r of (4.5) with 2m <= r <= 3m. From kn-size-x-poly, kn-size-x-final (A = N, d = r - m) and N > 0, which follows from kn-size-y-poly (N >= 3(r^2 + a^2)(r - m) > 0).",
+    "literature": [
+      "X.-H. Feng, H. Lu, 'On the Size of Rotating Black Holes', Eur. Phys. J. C 80 (2020) 551, arXiv:1911.12368 (v1 only): eq. (2.26) (polar shadow radius sqrt(a^2+eta) at xi=0), eq. (2.33) (X, Y, Z), Sec. 4 eqs. (4.2)-(4.4) (Kerr-Newman X, Delta, R_+, r_+, xi, eta), Sec. 4.1 eqs. (4.5) (cubic, largest root), (4.6), (4.7) (R_sh), (4.8)-(4.11) (lambda, sigma; closed forms; numerical claim).",
+      "Mitty problem record problems/kerr-newman-polar-view-size-inequalities/ (statement.md, lit_check.md)."
+    ],
+    "statement": "∀ m a q r : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → 2 * m ≤ r → r ≤ 3 * m → r ^ 3 - 3 * m * r ^ 2 + (a ^ 2 + 2 * q ^ 2) * r + a ^ 2 * m = 0 → 3 * Real.sqrt 3 * m / Real.sqrt ((6 * m * r ^ 2 - 4 * q ^ 2 * r - 2 * a ^ 2 * m) / (r - m)) ≥ 1",
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+    ],
+    "assumptions": []
+  },
+  "goal": "(∀ m a q r : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → 2 * m ≤ r → r ≤ 3 * m → r ^ 3 - 3 * m * r ^ 2 + (a ^ 2 + 2 * q ^ 2) * r + a ^ 2 * m = 0 → 3 * Real.sqrt 3 * m / Real.sqrt ((6 * m * r ^ 2 - 4 * q ^ 2 * r - 2 * a ^ 2 * m) / (r - m)) ≥ 1)",
+  "offer": "abd8191e627002f1d0f18a34d4d4148a6601f9d1a66f84ae95b4dea4a7177f1e",
+  "premises": [
+    {
+      "name": "Mitty_174693f96cbf7b4066d6212328707d9e7c75fc366a9ae894bf040a96ed8f16a4.result",
+      "module": "Mitty_174693f96cbf7b4066d6212328707d9e7c75fc366a9ae894bf040a96ed8f16a4",
+      "id": "174693f96cbf7b4066d6212328707d9e7c75fc366a9ae894bf040a96ed8f16a4",
+      "statement": "(∀ m a q r : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → 2 * m ≤ r → r ≤ 3 * m → r ^ 3 - 3 * m * r ^ 2 + (a ^ 2 + 2 * q ^ 2) * r + a ^ 2 * m = 0 → 6 * m * r ^ 2 - 4 * q ^ 2 * r - 2 * a ^ 2 * m ≤ 27 * m ^ 2 * (r - m))",
+      "problem": "kerr-newman-polar-view-size-inequalities",
+      "source": "Mitty",
+      "score": 50,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_811c990da631e7658c5ff548be1c1ab3ba3773126efbbfe52f47655c8f17cb30.result",
+      "module": "Mitty_811c990da631e7658c5ff548be1c1ab3ba3773126efbbfe52f47655c8f17cb30",
+      "id": "811c990da631e7658c5ff548be1c1ab3ba3773126efbbfe52f47655c8f17cb30",
+      "statement": "(∀ m a q r : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → 2 * m ≤ r → r ≤ 3 * m → r ^ 3 - 3 * m * r ^ 2 + (a ^ 2 + 2 * q ^ 2) * r + a ^ 2 * m = 0 → 3 * (r ^ 2 + a ^ 2) * (r - m) ≤ 6 * m * r ^ 2 - 4 * q ^ 2 * r - 2 * a ^ 2 * m)",
+      "problem": "kerr-newman-polar-view-size-inequalities",
+      "source": "Mitty",
+      "score": 47,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_55636b0d8abd4afef1ba457072b00ccf0d0cf09e577bf606229682325b6e9e27.result",
+      "module": "Mitty_55636b0d8abd4afef1ba457072b00ccf0d0cf09e577bf606229682325b6e9e27",
+      "id": "55636b0d8abd4afef1ba457072b00ccf0d0cf09e577bf606229682325b6e9e27",
+      "statement": "(∀ m a q r : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → 2 * m ≤ r → r ≤ 3 * m → r ^ 3 - 3 * m * r ^ 2 + (a ^ 2 + 2 * q ^ 2) * r + a ^ 2 * m = 0 → Real.sqrt ((6 * m * r ^ 2 - 4 * q ^ 2 * r - 2 * a ^ 2 * m) / (r - m)) / (Real.sqrt 3 * Real.sqrt (r ^ 2 + a ^ 2)) ≥ 1)",
+      "problem": "kerr-newman-polar-view-size-inequalities",
+      "source": "Mitty",
+      "score": 44,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_02ab009d42107d0c181492c4cff16c644d87804de21ee0885a8f4349998fed33.result",
+      "module": "Mitty_02ab009d42107d0c181492c4cff16c644d87804de21ee0885a8f4349998fed33",
+      "id": "02ab009d42107d0c181492c4cff16c644d87804de21ee0885a8f4349998fed33",
+      "statement": "(∀ m a q r : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → 2 * m ≤ r → r ≤ 3 * m → r ^ 3 - 3 * m * r ^ 2 + (a ^ 2 + 2 * q ^ 2) * r + a ^ 2 * m = 0 → 324 * m ^ 2 * (m ^ 2 - a ^ 2 - q ^ 2) ≤ (4 * (r ^ 2 + a ^ 2) - 9 * (2 * m ^ 2 - q ^ 2)) ^ 2)",
+      "problem": "kerr-newman-polar-view-size-inequalities",
+      "source": "Mitty",
+      "score": 40,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_3e6d62a365817a0f4d47efaca2dbb172b269544f81190afcce1bdd9f421e88f3.result",
+      "module": "Mitty_3e6d62a365817a0f4d47efaca2dbb172b269544f81190afcce1bdd9f421e88f3",
+      "id": "3e6d62a365817a0f4d47efaca2dbb172b269544f81190afcce1bdd9f421e88f3",
+      "statement": "(∀ m a q r : ℝ, 2 * r * (r + m) ^ 2 * ((4 * (r ^ 2 + a ^ 2) - 9 * (2 * m ^ 2 - q ^ 2)) ^ 2 - 324 * m ^ 2 * (m ^ 2 - a ^ 2 - q ^ 2)) = (2 * m * r - q ^ 2) * (r ^ 2 * (3 * m - r) * (51 * m ^ 2 + 50 * m * r - r ^ 2) + a ^ 2 * (r + m) * (r + 9 * m) ^ 2) + (r + m) * (32 * a ^ 2 * r + 198 * m ^ 2 * r + 81 * m * q ^ 2 + 126 * m * r ^ 2 + 81 * q ^ 2 * r + 32 * r ^ 3) * (r ^ 3 - 3 * m * r ^ 2 + (a ^ 2 + 2 * q ^ 2) * r + a ^ 2 * m))",
+      "problem": "kerr-newman-polar-view-size-inequalities",
+      "source": "Mitty",
+      "score": 39,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_759c0e9dc76fb8220ae785dd6552b61dd10a2659e3548d4faea9ab67162a1b02.result",
+      "module": "Mitty_759c0e9dc76fb8220ae785dd6552b61dd10a2659e3548d4faea9ab67162a1b02",
+      "id": "759c0e9dc76fb8220ae785dd6552b61dd10a2659e3548d4faea9ab67162a1b02",
+      "statement": "(∀ m a q r : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → 2 * m ≤ r → r ≤ 3 * m → r ^ 3 - 3 * m * r ^ 2 + (a ^ 2 + 2 * q ^ 2) * r + a ^ 2 * m = 0 → 0 ≤ 4 * (r ^ 2 + a ^ 2) - 9 * (2 * m ^ 2 - q ^ 2))",
+      "problem": "kerr-newman-polar-view-size-inequalities",
+      "source": "Mitty",
+      "score": 39,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_fbced8636e506e223fd7e3e99110848a7008057d136b2b1f837ced5c52dca5ad.result",
+      "module": "Mitty_fbced8636e506e223fd7e3e99110848a7008057d136b2b1f837ced5c52dca5ad",
+      "id": "fbced8636e506e223fd7e3e99110848a7008057d136b2b1f837ced5c52dca5ad",
+      "statement": "(∀ m a q r : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → 2 * m ≤ r → r ≤ 3 * m → r ^ 3 - 3 * m * r ^ 2 + (a ^ 2 + 2 * q ^ 2) * r + a ^ 2 * m = 0 → 2 * Real.sqrt (r ^ 2 + a ^ 2) / (3 * Real.sqrt ((m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2)) ^ 2 + a ^ 2)) ≥ 1)",
+      "problem": "kerr-newman-polar-view-size-inequalities",
+      "source": "Mitty",
+      "score": 39,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_85d961fecc2f26bdf65dd011d65b2d07c5b6f092a1c6dd17d63f6e7e4dfb9019.result",
+      "module": "Mitty_85d961fecc2f26bdf65dd011d65b2d07c5b6f092a1c6dd17d63f6e7e4dfb9019",
+      "id": "85d961fecc2f26bdf65dd011d65b2d07c5b6f092a1c6dd17d63f6e7e4dfb9019",
+      "statement": "(∀ m A d : ℝ, 0 < m → 0 < d → 0 < A → A ≤ 27 * m ^ 2 * d → 3 * Real.sqrt 3 * m / Real.sqrt (A / d) ≥ 1)",
+      "problem": "kerr-newman-polar-view-size-inequalities",
+      "source": "Mitty",
+      "score": 38,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_98ba2b64c2b27114c5a2ae88ea790d149efb0cc5a5c461a2172ec4b7f1024d87.result",
+      "module": "Mitty_98ba2b64c2b27114c5a2ae88ea790d149efb0cc5a5c461a2172ec4b7f1024d87",
+      "id": "98ba2b64c2b27114c5a2ae88ea790d149efb0cc5a5c461a2172ec4b7f1024d87",
+      "statement": "(∀ m a q r0 : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2) < r0 → r0 ^ 2 - 3 * m * r0 + 2 * q ^ 2 - 2 * |a| * Real.sqrt (m * r0 - q ^ 2) = 0 → (m - r0) ^ 2 * (4 * q ^ 2 - 3 * m * r0) / ((q ^ 2 - m * r0) * (r0 * (3 * m + r0) - 2 * q ^ 2) ^ 2) ≤ 4 * Real.pi / (27 * (Real.pi * ((m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2)) ^ 2 + a ^ 2))))",
+      "problem": "kerr-newman-lyapunov-entropy-bound",
+      "source": "Mitty",
+      "score": 38,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_c23e1ae17519d32b462bfdf4e17fec72f06894c8fae7ecb5a2f5577970a04ae6.result",
+      "module": "Mitty_c23e1ae17519d32b462bfdf4e17fec72f06894c8fae7ecb5a2f5577970a04ae6",
+      "id": "c23e1ae17519d32b462bfdf4e17fec72f06894c8fae7ecb5a2f5577970a04ae6",
+      "statement": "(∀ m r q : ℝ, 0 < m → m ≤ r → q ^ 2 ≤ m ^ 2 → 27 * (4 * m ^ 2 - 2 * q ^ 2) * ((r - m) ^ 2 * (4 * (m * r - q ^ 2) - m * r)) ≤ 4 * ((m * r - q ^ 2) * (r ^ 2 + m * r + 2 * (m * r - q ^ 2)) ^ 2))",
+      "problem": "kerr-newman-lyapunov-entropy-bound",
+      "source": "Mitty",
+      "score": 38,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_df77c2435007bdf0ff02cdae1f5d168b25c629045b973d50d0d8d02d6d6b4c20.result",
+      "module": "Mitty_df77c2435007bdf0ff02cdae1f5d168b25c629045b973d50d0d8d02d6d6b4c20",
+      "id": "df77c2435007bdf0ff02cdae1f5d168b25c629045b973d50d0d8d02d6d6b4c20",
+      "statement": "(∀ m a q B : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → 0 ≤ 4 * B - 9 * (2 * m ^ 2 - q ^ 2) → 324 * m ^ 2 * (m ^ 2 - a ^ 2 - q ^ 2) ≤ (4 * B - 9 * (2 * m ^ 2 - q ^ 2)) ^ 2 → 9 * ((m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2)) ^ 2 + a ^ 2) ≤ 4 * B)",
+      "problem": "kerr-newman-polar-view-size-inequalities",
+      "source": "Mitty",
+      "score": 37,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_2b0628dceeaed1173dc20a19e52a490c79850aba07a1fb1cae428ae5f6c2a25c.result",
+      "module": "Mitty_2b0628dceeaed1173dc20a19e52a490c79850aba07a1fb1cae428ae5f6c2a25c",
+      "id": "2b0628dceeaed1173dc20a19e52a490c79850aba07a1fb1cae428ae5f6c2a25c",
+      "statement": "(∀ M a Q p : ℝ, 0 < M → 0 < p → a ^ 2 + Q ^ 2 ≤ M ^ 2 → ∃ r0 T0 : ℝ, M + Real.sqrt (M ^ 2 - a ^ 2 - Q ^ 2) ≤ r0 ∧ 0 < T0 ∧ 0 ≤ r0 ^ 2 * (T0 ^ 2 - 4 * p ^ 2 * (r0 ^ 2 + a ^ 2)) - (2 * M * r0 - Q ^ 2) * (T0 - 2 * p * a) ^ 2 ∧ ∀ r T : ℝ, M + Real.sqrt (M ^ 2 - a ^ 2 - Q ^ 2) ≤ r → 0 < T → 0 ≤ r ^ 2 * (T ^ 2 - 4 * p ^ 2 * (r ^ 2 + a ^ 2)) - (2 * M * r - Q ^ 2) * (T - 2 * p * a) ^ 2 → T0 ≤ T)",
+      "problem": "kerr-newman-hod-orbital-period-bound",
+      "source": "Mitty",
+      "score": 36,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_553dc75f303db7db4743a2a31055335e7c439f18b58248cb9874f3e0f25fa815.result",
+      "module": "Mitty_553dc75f303db7db4743a2a31055335e7c439f18b58248cb9874f3e0f25fa815",
+      "id": "553dc75f303db7db4743a2a31055335e7c439f18b58248cb9874f3e0f25fa815",
+      "statement": "(∀ U V : ℝ, 0 < U → 9 * U ≤ 4 * V → 2 * Real.sqrt V / (3 * Real.sqrt U) ≥ 1)",
+      "problem": "kerr-newman-polar-view-size-inequalities",
+      "source": "Mitty",
+      "score": 35,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_c0b7fa4723460b1996d67c5ba919c340a9daeffa1ef03bc81804c003c859a158.result",
+      "module": "Mitty_c0b7fa4723460b1996d67c5ba919c340a9daeffa1ef03bc81804c003c859a158",
+      "id": "c0b7fa4723460b1996d67c5ba919c340a9daeffa1ef03bc81804c003c859a158",
+      "statement": "(∀ m a q r : ℝ, (r + m) * (27 * m ^ 2 * (r - m) - (6 * m * r ^ 2 - 4 * q ^ 2 * r - 2 * a ^ 2 * m)) = m * (3 * m - r) * (8 * r ^ 2 - 3 * m * r - 9 * m ^ 2) + 4 * q ^ 2 * r ^ 2 + 2 * m * (r ^ 3 - 3 * m * r ^ 2 + (a ^ 2 + 2 * q ^ 2) * r + a ^ 2 * m))",
+      "problem": "kerr-newman-polar-view-size-inequalities",
+      "source": "Mitty",
+      "score": 35,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_f220bd69f7ef0acf51daa21c139da9a0cbffe6f151abd2c8c8e6d07a8cbd62f1.result",
+      "module": "Mitty_f220bd69f7ef0acf51daa21c139da9a0cbffe6f151abd2c8c8e6d07a8cbd62f1",
+      "id": "f220bd69f7ef0acf51daa21c139da9a0cbffe6f151abd2c8c8e6d07a8cbd62f1",
+      "statement": "(∀ m a q r0 : ℝ, 0 < m → a ^ 2 + q ^ 2 ≤ m ^ 2 → m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2) < r0 → r0 ^ 2 - 3 * m * r0 + 2 * q ^ 2 - 2 * |a| * Real.sqrt (m * r0 - q ^ 2) = 0 → (m - r0) ^ 2 * (4 * q ^ 2 - 3 * m * r0) / ((q ^ 2 - m * r0) * (r0 * (3 * m + r0) - 2 * q ^ 2) ^ 2) ≤ Real.pi / (4 * (Real.pi * ((m + Real.sqrt (m ^ 2 - a ^ 2 - q ^ 2)) ^ 2 + a ^ 2))))",
+      "problem": "kerr-newman-lyapunov-entropy-bound",
+      "source": "Mitty",
+      "score": 35,
+      "status": "verified locally"
+    },
+    {
+      "name": "Mitty_fb3fcb97c5339b2d5e09369aeb21d9aac624fa50c571543179db36a02f3e3672.result",
+      "module": "Mitty_fb3fcb97c5339b2d5e09369aeb21d9aac624fa50c571543179db36a02f3e3672",
+      "id": "fb3fcb97c5339b2d5e09369aeb21d9aac624fa50c571543179db36a02f3e3672",
+      "statement": "(∀ A B d : ℝ, 0 < d → 0 < B → 3 * B * d ≤ A → Real.sqrt (A / d) / (Real.sqrt 3 * Real.sqrt B) ≥ 1)",
+      "problem": "kerr-newman-polar-view-size-inequalities",
+      "source": "Mitty",
+      "score": 35,
+      "status": "verified locally"
+    }
+  ]
+}

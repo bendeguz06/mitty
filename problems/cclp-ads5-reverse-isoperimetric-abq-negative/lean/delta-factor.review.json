@@ -1,0 +1,9 @@
+{
+  "fingerprint": "e1a2ef19dd057aa3f4b181d0ff9e52c5aee233ebf44aea21c5865082a4763eaf",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "All of r rp a b q g real, no hypotheses; pure polynomial identity (no division).",
+  "quantifiers": "Universal; identity y P(x) - x P(y) = (x-y) B(x) with x=r^2, y=rp^2.",
+  "assumptions": "None. Intermediate lemma, problem field = parent id, id differs from problem, so it cannot promote the parent. Reviewer scripts lean/scratch/review_firstlaw.py(.out), review_targets.py(.out).",
+  "conclusion": "TRUE: sympy expand(lhs-rhs) == 0 (independent re-check). Correctly scoped as a helper for the horizon reduction."
+}

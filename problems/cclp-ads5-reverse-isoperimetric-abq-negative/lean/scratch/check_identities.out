@@ -1,0 +1,12 @@
+(0) A == 4 S: True
+(1) first law with T CCLP eq.(8) [2 r+^2]: 12/12 points
+(1) first law with T CGKP (3.37) as printed [r+^2]: 0/12 points
+(2) y P(x) - x P(y) == (x - y) B(x): True
+(3) B(x)-B(y) == y(x-y)(1+g^2(x+2y+a^2+b^2)): True
+(4) B(y)|_{y=rp^2} == corrected T numerator: True
+    Delta_5(r) == (r^2-rp^2) B(r^2)|_{y=rp^2} / (r^2 rp^2): True
+(5a) 2V/pi^2 == W/(3 Xa^2 Xb^2 rp^2): True
+(5b) A/(2pi^2) == N/(Xa Xb rp): True
+(5c) (2V/pi^2)^3 - (A/2pi^2)^4 == F/(27 Xa^6 Xb^6 rp^6): True
+(5d) F(rp=1, g^2=G) == compute/poly.py F: True
+(6) F(q=0) factored: (a**2 + rp**2)**3*(b**2 + rp**2)**3*(g**2*rp**2 + 1)**2*(a**6*b**6*g**8*rp**2 - 8*a**6*b**6*g**6 - 6*a**6*b**4*g**6*rp**2 + 12*a**6*b**4*g**4 + 12*a**6*b**2*g**4*rp**2 - 6*a**6*b**2*g**2 - 8*a**6*g**2*rp**2 + a**6 - 6*a**4*b**6*g**6*rp**2 + 12*a**4*b**6*g**4 + 6*a**4*b**4*g**4*rp**2 - 12*a**4*b**4*g**2 - 6*a**4*b**2*g**2*rp**2 + 3*a**4*b**2 + 9*a**4*rp**2 + 12*a**2*b**6*g**4*rp**2 - 6*a**2*b**6*g**2 - 6*a**2*b**4*g**2*rp**2 + 3*a**2*b**4 - 9*a**2*b**2*rp**2 - 8*b**6*g**2*rp**2 + b**6 + 9*b**4*rp**2)

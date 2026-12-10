@@ -1,0 +1,9 @@
+{
+  "fingerprint": "e671e78f6110a933bc0dbb987be947288520064732882d8e749dabed184fd17e",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "Real variables exactly as in the statement; hypotheses as written (m>0 and a^2+q^2<=m^2 where present). Any Real.sqrt / division in the statement has nonnegative radicand and nonzero denominator under its own hypotheses, or the lemma is a pure ring identity.",
+  "quantifiers": "Universal over all listed real variables (existential only where stated). Generic: x^2+bx+c <= 0 -> exists s >= x with s^2+bs+c = 0. True (larger root (-b+sqrt(b^2-4c))/2 >= x; numerically spot-checked).",
+  "assumptions": "No external assumptions; no axioms beyond the Lean core three. Intermediate lemma (problem field = parent id kerr-newman-polar-view-size-inequalities; not a claim of the source). It cannot promote the parent by itself: its conclusion is not the parent's conclusion under the parent's hypotheses; the parent needs x, y, z AND ph-ge-2m, ph-le-3m.",
+  "conclusion": "Generic: x^2+bx+c <= 0 -> exists s >= x with s^2+bs+c = 0. True (larger root (-b+sqrt(b^2-4c))/2 >= x; numerically spot-checked). Approved as a true intermediate lemma."
+}

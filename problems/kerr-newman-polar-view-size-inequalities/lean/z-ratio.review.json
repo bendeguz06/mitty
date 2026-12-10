@@ -1,0 +1,9 @@
+{
+  "fingerprint": "553dc75f303db7db4743a2a31055335e7c439f18b58248cb9874f3e0f25fa815",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "Real variables exactly as in the statement; hypotheses as written (m>0 and a^2+q^2<=m^2 where present). Any Real.sqrt / division in the statement has nonnegative radicand and nonzero denominator under its own hypotheses, or the lemma is a pure ring identity.",
+  "quantifiers": "Universal over all listed real variables (existential only where stated). Generic: 0<U, 9U <= 4V -> 2 sqrt V/(3 sqrt U) >= 1. True (V > 0, sqrt(9U) <= sqrt(4V)); numerically checked with Lean semantics.",
+  "assumptions": "No external assumptions; no axioms beyond the Lean core three. Intermediate lemma (problem field = parent id kerr-newman-polar-view-size-inequalities; not a claim of the source). It cannot promote the parent by itself: its conclusion is not the parent's conclusion under the parent's hypotheses; the parent needs x, y, z AND ph-ge-2m, ph-le-3m.",
+  "conclusion": "Generic: 0<U, 9U <= 4V -> 2 sqrt V/(3 sqrt U) >= 1. True (V > 0, sqrt(9U) <= sqrt(4V)); numerically checked with Lean semantics. Approved as a true intermediate lemma."
+}

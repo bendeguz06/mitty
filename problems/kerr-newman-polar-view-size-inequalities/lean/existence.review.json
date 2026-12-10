@@ -1,0 +1,9 @@
+{
+  "fingerprint": "13d116c87fdb0bec643708a7441026bc803710b8986a56ffd792b5babf65da67",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "m, a, q real; 0 < m, a^2+q^2 <= m^2: identical to the parent's domain.",
+  "quantifiers": "For every domain point there exists r with p(r) = 0 and (forall s, p(s) = 0 -> s <= r), the cubic p written character-for-character as in the parent (4.5). This is exactly the satisfiability of the parent's two root hypotheses at every domain point (non-vacuity). True: p(2m) <= 0 <= p(3m), IVT, and p strictly increasing on [2m, inf) (checked numerically and algebraically).",
+  "assumptions": "No external assumptions; imports Pow.Real and Topology.Order.IntermediateValue (needed for IVT; no axioms). problem field = parent id. Not a source claim; it cannot promote the parent (its conclusion is an existence statement, the parent's is X, Y, Z >= 1), and the parent cannot promote it.",
+  "conclusion": "Exists r, p(r) = 0 /\\ forall s, p(s) = 0 -> s <= r: 'p has a largest real root'. Correct non-vacuity companion."
+}

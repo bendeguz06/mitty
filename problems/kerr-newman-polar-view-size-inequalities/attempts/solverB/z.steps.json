@@ -1,0 +1,14 @@
+[
+ "intro m a q r hm hdom h2 h3 hp",
+ "apply LEMMA:kn-size-z-ratio",
+ "apply add_pos_of_pos_of_nonneg",
+ "apply pow_pos",
+ "apply add_pos_of_pos_of_nonneg hm",
+ "apply Real.sqrt_nonneg",
+ "apply sq_nonneg",
+ "apply LEMMA:kn-size-z-horizon m a q",
+ "exact hm",
+ "exact hdom",
+ "exact LEMMA:kn-size-w-pos m a q r hm hdom h2 h3 hp",
+ "exact LEMMA:kn-size-z-poly m a q r hm hdom h2 h3 hp"
+]

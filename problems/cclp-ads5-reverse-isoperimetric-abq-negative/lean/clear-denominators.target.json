@@ -1,0 +1,17 @@
+{
+  "id": "cclp-rii-clear-denominators",
+  "problem": "cclp-ads5-reverse-isoperimetric-abq-negative",
+  "revision": 1,
+  "original": "Intermediate lemma for cclp-ads5-reverse-isoperimetric-abq-negative (not a claim of the source). Clearing denominators: for rp > 0, a^2 g^2 < 1, b^2 g^2 < 1 and F >= 0 (F as in cclp-rii-core-poly), (A/(2 pi^2))^4 <= (2V/pi^2)^3 with A and V the literal expressions of the parent. Based on the identity (2V/pi^2)^3 - (A/(2 pi^2))^4 = F/(27 Xi_a^6 Xi_b^6 rp^6).",
+  "literature": [
+    "M. Cvetic, G.W. Gibbons, D. Kubiznak, C.N. Pope, 'Black Hole Enthalpy and an Entropy Inequality for the Thermodynamic Volume', PRD 84 (2011) 024037, arXiv:1012.2888: eq. (4.2) (R), Sec. 4.2 (conjecture R >= 1), Sec. 3.3 eqs. (3.37)-(3.39) (CCLP thermodynamics; the printed T has g^2(r+^2+a^2+b^2), a typo), Sec. 4.2.3 (abq >= 0 claimed proved, abq < 0 numerical only), eq. (1.11) (Theta = -(D-2)V/(16 pi)).",
+    "Z.W. Chong, M. Cvetic, H. Lu, C.N. Pope, 'General non-extremal rotating black holes in minimal five-dimensional gauged supergravity', PRL 95 (2005) 161301, arXiv:hep-th/0506029: eq. (3) (Delta_r), text after eq. (6) (r+ = 'the largest positive root of Delta_r = 0'), eq. (8) (kappa with g^2(2r+^2+a^2+b^2)), eq. (9) (S).",
+    "M. Amo, A.M. Frassino, R.A. Hennigar, 'Entropy Bounds for Rotating AdS Black Holes', arXiv:2307.03011, Supplement Sec. E, eqs. (39)-(44) (A, V written out; r+ must be the largest root of Delta_5).",
+    "Mitty problem record problems/cclp-ads5-reverse-isoperimetric-abq-negative/ (statement.md, lit_check.md, compute/report.md, lean/scratch/check_identities.out, lean/scratch/check_AV_positive.out, lean/scratch/check_W_disc*.out)."
+  ],
+  "statement": "∀ rp a b q g : ℝ, 0 < rp → a ^ 2 * g ^ 2 < 1 → b ^ 2 * g ^ 2 < 1 → 0 ≤ (((rp ^ 2 + a ^ 2) * (rp ^ 2 + b ^ 2) * (3 * rp ^ 2 + (a ^ 2 + b ^ 2) * (1 - 2 * g ^ 2 * rp ^ 2) + a ^ 2 * b ^ 2 * g ^ 2 * (g ^ 2 * rp ^ 2 - 2)) - 2 * a * b * q * (-2 * rp ^ 2 + (a ^ 2 + b ^ 2) * (g ^ 2 * rp ^ 2 - 1) + 2 * a ^ 2 * b ^ 2 * g ^ 2) + q ^ 2 * (a ^ 2 + b ^ 2 - 2 * a ^ 2 * b ^ 2 * g ^ 2)) ^ 3 - 27 * rp ^ 2 * ((rp ^ 2 + a ^ 2) * (rp ^ 2 + b ^ 2) + a * b * q) ^ 4 * (1 - a ^ 2 * g ^ 2) ^ 2 * (1 - b ^ 2 * g ^ 2) ^ 2) → ((2 * Real.pi ^ 2 * ((rp ^ 2 + a ^ 2) * (rp ^ 2 + b ^ 2) + a * b * q) / ((1 - a ^ 2 * g ^ 2) * (1 - b ^ 2 * g ^ 2) * rp)) / (2 * Real.pi ^ 2)) ^ 4 ≤ (2 * (Real.pi ^ 2 * (rp ^ 2 + a ^ 2) * (rp ^ 2 + b ^ 2) * (3 * rp ^ 2 + (a ^ 2 + b ^ 2) * (1 - 2 * g ^ 2 * rp ^ 2) + a ^ 2 * b ^ 2 * g ^ 2 * (g ^ 2 * rp ^ 2 - 2)) / (6 * (1 - a ^ 2 * g ^ 2) ^ 2 * (1 - b ^ 2 * g ^ 2) ^ 2 * rp ^ 2) - Real.pi ^ 2 * a * b * q * (-2 * rp ^ 2 + (a ^ 2 + b ^ 2) * (g ^ 2 * rp ^ 2 - 1) + 2 * a ^ 2 * b ^ 2 * g ^ 2) / (3 * (1 - a ^ 2 * g ^ 2) ^ 2 * (1 - b ^ 2 * g ^ 2) ^ 2 * rp ^ 2) + Real.pi ^ 2 * q ^ 2 * (a ^ 2 + b ^ 2 - 2 * a ^ 2 * b ^ 2 * g ^ 2) / (6 * (1 - a ^ 2 * g ^ 2) ^ 2 * (1 - b ^ 2 * g ^ 2) ^ 2 * rp ^ 2)) / Real.pi ^ 2) ^ 3",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+  ],
+  "assumptions": []
+}

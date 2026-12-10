@@ -1,0 +1,46 @@
+float point: {'a': 6.453103047055971e-81, 'b': 6.453038081263806e-81, 'q': -2.1914698775848446e+80, 'g': 1.549626579194663e+80, 'R': 0.0002689270318370328, 'obj': -98.65284566724841, 'Tnum': 1.4484553137315145e+156}
+
+ g=1.550e+80  a=6.453e-81 b=6.453e-81
+ t= 1e-30  admissible=True  R^12-1 = 337487.19  R=2.88860537306  T_num=9.605e+130
+ t= 1e-10  admissible=True  R^12-1 = 337487.19  R=2.88860537297  T_num=9.605e+150
+ t=  1e-3  admissible=True  R^12-1 = 336139.73  R=2.88764251756  T_num=9.601e+157
+ t=   0.1  admissible=True  R^12-1 = 224801.54  R=2.7924373218  T_num=9.125e+159
+ t=   0.5  admissible=True  R^12-1 = 42186.711  R=2.42902600003  T_num=3.602e+160
+ t=   0.9  admissible=True  R^12-1 = 13264.666  R=2.20577268374  T_num=4.755e+160
+ t= 0.999  admissible=True  R^12-1 = 12499.638  R=2.194881174  T_num=4.803e+160
+
+ g=1.000e+03  a=1.000e-03 b=1.000e-03
+ t= 1e-30  admissible=True  R^12-1 = 338443.28  R=2.88928643497  T_num=4.000e-24
+ t= 1e-10  admissible=True  R^12-1 = 338443.28  R=2.88928643487  T_num=4.000e-04
+ t=  1e-3  admissible=True  R^12-1 = 337089.78  R=2.8883217625  T_num=3.998e+03
+ t=   0.1  admissible=True  R^12-1 = 225291.31  R=2.79294380405  T_num=3.800e+05
+ t=   0.5  admissible=True  R^12-1 = 42186.676  R=2.42902583129  T_num=1.500e+06
+ t=   0.9  admissible=True  R^12-1 = 13261.146  R=2.20572390918  T_num=1.980e+06
+ t= 0.999  admissible=True  R^12-1 = 12499.615  R=2.1948808396  T_num=2.000e+06
+
+ g=1.000e+20  a=1.000e-20 b=1.000e-20
+ t= 1e-30  admissible=True  R^12-1 = 337487.19  R=2.88860537306  T_num=4.000e+10
+ t= 1e-10  admissible=True  R^12-1 = 337487.19  R=2.88860537297  T_num=4.000e+30
+ t=  1e-3  admissible=True  R^12-1 = 336139.73  R=2.88764251756  T_num=3.998e+37
+ t=   0.1  admissible=True  R^12-1 = 224801.54  R=2.7924373218  T_num=3.800e+39
+ t=   0.5  admissible=True  R^12-1 = 42186.711  R=2.42902600003  T_num=1.500e+40
+ t=   0.9  admissible=True  R^12-1 = 13264.666  R=2.20577268374  T_num=1.980e+40
+ t= 0.999  admissible=True  R^12-1 = 12499.638  R=2.194881174  T_num=2.000e+40
+
+ g=1.000e+80  a=1.000e-80 b=1.000e-80
+ t= 1e-30  admissible=True  R^12-1 = 337487.19  R=2.88860537306  T_num=4.000e+130
+ t= 1e-10  admissible=True  R^12-1 = 337487.19  R=2.88860537297  T_num=4.000e+150
+ t=  1e-3  admissible=True  R^12-1 = 336139.73  R=2.88764251756  T_num=3.998e+157
+ t=   0.1  admissible=True  R^12-1 = 224801.54  R=2.7924373218  T_num=3.800e+159
+ t=   0.5  admissible=True  R^12-1 = 42186.711  R=2.42902600003  T_num=1.500e+160
+ t=   0.9  admissible=True  R^12-1 = 13264.666  R=2.20577268374  T_num=1.980e+160
+ t= 0.999  admissible=True  R^12-1 = 12499.638  R=2.194881174  T_num=2.000e+160
+
+ g=1.550e+80  a=6.452e-81 b=6.451e-81
+ t= 1e-30  admissible=True  R^12-1 = 337487.19  R=2.88860537306  T_num=9.610e+130
+ t= 1e-10  admissible=True  R^12-1 = 337487.19  R=2.88860537297  T_num=9.610e+150
+ t=  1e-3  admissible=True  R^12-1 = 336139.73  R=2.88764251756  T_num=9.605e+157
+ t=   0.1  admissible=True  R^12-1 = 224801.54  R=2.7924373218  T_num=9.129e+159
+ t=   0.5  admissible=True  R^12-1 = 42186.711  R=2.42902600003  T_num=3.604e+160
+ t=   0.9  admissible=True  R^12-1 = 13264.666  R=2.20577268374  T_num=4.757e+160
+ t= 0.999  admissible=True  R^12-1 = 12499.638  R=2.194881174  T_num=4.805e+160
