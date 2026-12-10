@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T18:28+00:00
+# STATUS — regenerated 2026-12-10T18:31+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -10,7 +10,8 @@
 |---|---|
 | SOLVED_FORMAL | 3 |
 | PARTIAL | 1 |
-| OPEN | 5 |
+| UNVERIFIED | 1 |
+| OPEN | 4 |
 | CANDIDATE | 9 |
 | KNOWN_RESULT | 1 |
 | ALREADY_SOLVED | 10 |
@@ -28,7 +29,7 @@
 
 | slug | status | N | T | prio | tokens | title | source |
 |---|---|---|---|---|---|---|---|
-| kerr-newman-polar-view-size-inequalities | OPEN | 2 | 0.6 | 1.2 | 504085 | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
+| kerr-newman-polar-view-size-inequalities | UNVERIFIED | 2 | 0.6 | 1.2 | 553137 | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
 | depolarizing-output-majorization | OPEN | 3 | 0.35 | 1.05 | 161773 | depolarizing-output-majorization | arXiv paper conjecture (quant-ph) |
 | cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 | 161132 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
 | refined-bmv-lower-bound | OPEN | 3 | 0.2 | 0.6 |  | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
@@ -47,7 +48,8 @@
 | verifier | target-review | opus | 1 | 77295 | 0 | 0 |
 | verifier | external-claim | opus | 1 | 63067 | 0 | 0 |
 | solver | round1-C-prose | opus | 1 | 52043 | 0 | 0 |
-| **total** | | | 34 | 2228687 | 0 | 0 |
+| solver | round1-D-assembly | opus | 1 | 49052 | 0 | 0 |
+| **total** | | | 35 | 2277739 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
