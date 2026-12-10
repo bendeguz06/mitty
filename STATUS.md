@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T16:57+00:00
+# STATUS — regenerated 2026-12-10T17:06+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -16,8 +16,7 @@
 | OPEN | 4 |
 | CANDIDATE | 10 |
 | KNOWN_RESULT | 1 |
-| ALREADY_SOLVED | 9 |
-| AMBIGUOUS | 1 |
+| ALREADY_SOLVED | 10 |
 | SKIPPED | 7 |
 | POLICY | 1 |
 
@@ -46,7 +45,8 @@
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
 | verifier | target-review | opus | 1 | 77295 | 0 | 0 |
-| **total** | | | 29 | 1700161 | 0 | 0 |
+| verifier | external-claim | opus | 1 | 63067 | 0 | 0 |
+| **total** | | | 30 | 1763228 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
@@ -72,7 +72,7 @@
 | milne-steering-ellipsoid-fef-bound | ALREADY_SOLVED | milne-steering-ellipsoid-fef-bound | 2026-12-10 heavy novelty pass: Conjecture 2 of arXiv:1404.3951 (f <= 1 - c/2) proved via rho <= (2-c)(1 x rho_B) (top-eigenpair argument on the canonical state, |
 | planar-keplerian-distance-at-most-10-critical-points | ALREADY_SOLVED | planar-keplerian-distance-at-most-10-critical-points | 2026-12-10 triage lit-check: REFUTED in the literature. GBG 2023 (arXiv:2305.13900 Sect. 7) prove <=12 and only informally believe 10 is the max; Goel gives an  |
 | q-deformed-bw-f-function-cq | ALREADY_SOLVED | q-deformed-bw-f-function-cq | 2026-12-10 heavy novelty pass: conjecture of arXiv:2208.10005 (Re<[B,A],[B,A]_q> <= c(q)||A||^2||B||^2, all n, complex, all real q) proved in Lean; lit-checker  |
-| spin-alignment-conjecture-n3 | AMBIGUOUS | spin-alignment-conjecture-n3 | Novelty (opus) 2026-12-10: AMBIGUOUS. Unresolved in refereed literature (high confidence), but a public unrefereed argument claims n=3 (and qudits); lit-checker |
+| spin-alignment-conjecture-n3 | ALREADY_SOLVED | spin-alignment-conjecture-n3 | 2026-12-10: one heavy adversarial verifier (external_claim_review.md) found the external argument CORRECT for n=3 (~85%), minor presentation issues only, numeri |
 | acs-nbody-problems-10-11-13-14-16 | SKIPPED | acs-nbody-problems-10-11-13-14-16 | scout flagged as apparently solved: P10: claimed proved arXiv:2609.35632 (Sep 2026). P11: claimed answered arXiv:2611.06465 (Nov 2026). P13: Moczurad-Zgliczyńsk |
 | albouy-moeckel-pfaffian-collinear-cc | SKIPPED | albouy-moeckel-pfaffian-collinear-cc | scout flagged as apparently solved: Ferrario (v2 Sep 2026): proved for even n ≤ 14 for decreasing log-convex V. W. Johnson, arXiv:2610.24371 (Oct 2026) 'Pfaffia |
 | benguria-loss-ovals | SKIPPED | benguria-loss-ovals | scout flagged as apparently solved: Open per Linde (May 2025; bound 0.81). Claimed solved: Chitour-Denzler-Jean-Trélat 'Solution of the Ovals problem' arXiv:250 |
