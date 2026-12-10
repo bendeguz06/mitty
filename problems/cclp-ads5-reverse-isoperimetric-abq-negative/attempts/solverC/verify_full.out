@@ -1,0 +1,7 @@
+F == W^3-27 rp^2 N^4 Xa^2 Xb^2: True
+(I1) W == T1+T2+T3: True
+(I2) (rp^2+a^2)(rp^2+b^2) x2 y2 == N^4 + D: True
+(I3) T1 T2 T3 == rp^2 Xa^2 Xb^2 (N^4+D): True
+(I4) F == [S^3-27 T1T2T3] + 27 rp^2 Xa^2 Xb^2 D: True
+(I5) (x+y+z)^3-27xyz == (x+y+z)*sum(x-y)^2/2 + 3*sum x(y-z)^2: True
+300 random rational points (any sign of abq, no horizon cond): all F>=0
