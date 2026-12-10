@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T15:45+00:00
+# STATUS — regenerated 2026-12-10T15:50+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -31,7 +31,7 @@
 |---|---|---|---|---|---|---|---|
 | q-deformed-commutator-traceless-bound | UNVERIFIED | 2 | 0.9 | 1.8 | 73468 | q-deformed-commutator-traceless-bound | arXiv paper, Conjecture 1 (Sect. 3) and Case 2-1 conjecture  |
 | kerr-newman-polar-view-size-inequalities | OPEN | 2 | 0.6 | 1.2 |  | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
-| cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 |  | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
+| cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 | 83837 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
 | refined-bmv-lower-bound | OPEN | 3 | 0.2 | 0.6 |  | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 
 ## Token use by role/model
@@ -40,7 +40,8 @@
 |---|---|---|---|---|---|---|
 | lit-checker | triage | sonnet | 6 | 254322 | 0 | 0 |
 | lit-checker | novelty | opus | 2 | 181025 | 0 | 0 |
-| **total** | | | 8 | 435347 | 0 | 0 |
+| computer | exploratory | sonnet | 1 | 83837 | 0 | 0 |
+| **total** | | | 9 | 519184 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 

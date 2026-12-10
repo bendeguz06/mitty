@@ -1,0 +1,10 @@
+points=40
+A = 4S matches: 40/40
+V(statement) == dM/dP|S,J,Q : 40/40
+T(statement, coefficient g^2(r^2+a^2+b^2)) == dM/dS : 0/40
+T(corrected, coefficient g^2(2r^2+a^2+b^2)) == dM/dS : 40/40
+Delta factorisation identity: 120/120
+
+real	0m0.813s
+user	0m0.182s
+sys	0m0.027s
