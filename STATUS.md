@@ -40,11 +40,11 @@
 | agent | pass | model | dispatches | tokens | escalations | shadow |
 |---|---|---|---|---|---|---|
 | lit-checker | novelty | opus | 4 | 431204 | 0 | 0 |
+| lit-checker | triage | sonnet | 15 | 366316 | 0 | 0 |
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
-| lit-checker | triage | sonnet | 14 | 345471 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
 | verifier | target-review | opus | 1 | 77295 | 0 | 0 |
-| **total** | | | 23 | 1286924 | 0 | 0 |
+| **total** | | | 24 | 1307769 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
@@ -53,7 +53,7 @@
 | appt-max-purity-4xn | CANDIDATE | appt-max-purity-4xn | Triage (sonnet) 2026-12-10: SURVIVES TRIAGE (low-med confidence; Semantic Scholar 429, no forward citations, abstract only). Source Tran arXiv:2611.01492, m=4 o |
 | centered-cocircular-cc-newtonian-n7 | CANDIDATE | centered-cocircular-cc-newtonian-n7 | Triage (sonnet) 2026-12-10: SURVIVES TRIAGE, needs heavy novelty pass. Weak check: Semantic Scholar unreachable from container, forward citations not traced. li |
 | cqc-conjecture-2x3 | CANDIDATE | cqc-conjecture-2x3 | 2026-12-10 triage OPEN-CANDIDATE (med), DEPRIORITIZED (heavy novelty pass deferred). arXiv:2608.14806 latest version (2026-12-05) says 2x3 open. Partial: Zenodo |
-| depolarizing-output-majorization | CANDIDATE | depolarizing-output-majorization | discovered by scout |
+| depolarizing-output-majorization | CANDIDATE | depolarizing-output-majorization | Triage (sonnet) 2026-12-10: PARTIALLY SOLVED; general conjecture survives. Known: n=2 (FH02); qubit n=3, q in [0,1] reportedly Song-Chen JMP 67 112202 (2026) ar |
 | emd-black-hole-entropy-bound-z3 | CANDIDATE | emd-black-hole-entropy-bound-Z3 | discovered by scout |
 | keplerian-distance-max-12-stationary-points-3d | CANDIDATE | keplerian-distance-max-12-stationary-points-3d | Triage (sonnet) 2026-12-10: SURVIVES TRIAGE, needs heavy novelty pass. Weak check: arxiv.org and Semantic Scholar unreachable from container. Statement bundles  |
 | kerr-de-sitter-entropy-specific-heat-y4 | CANDIDATE | kerr-de-sitter-entropy-specific-heat-Y4 | discovered by scout |
