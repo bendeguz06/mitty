@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T19:00+00:00
+# STATUS — regenerated 2026-12-10T19:03+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -55,7 +55,10 @@
 | solver | round1-C-prose | opus | 1 | 52043 | 0 | 0 |
 | solver | round1-D-assembly | opus | 1 | 49052 | 0 | 0 |
 | verifier | 6.3-V2 | opus | 1 | 31508 | 0 | 0 |
-| **total** | | | 42 | 2772696 | 0 | 0 |
+| solver | round1-A-aux | opus | 1 | 0 | 0 | 0 |
+| solver | round1-B-certificate | opus | 1 | 0 | 0 | 0 |
+| lit-checker | novelty-method | opus | 1 | 0 | 0 | 0 |
+| **total** | | | 45 | 2772696 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
