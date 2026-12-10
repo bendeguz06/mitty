@@ -1,7 +1,10 @@
-# STATUS — regenerated 2026-12-10T16:39+00:00
+# STATUS — regenerated 2026-12-10T16:40+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
+- **cclp-ads5-reverse-isoperimetric-abq-negative**: Solving needs the Lean/PhysLean checker and .venv, which this cloud container lacks (agents may not install them), and the frozen targets reviewed after 2026-12-05 are only in your local .mitty store. Either run python3 -m mitty setup plus the Lean build here and push a fresh store backup, or continue solving on your local machine.
+- **kerr-newman-polar-view-size-inequalities**: Solving needs the Lean/PhysLean checker and .venv, which this cloud container lacks (agents may not install them), and the frozen targets reviewed after 2026-12-05 are only in your local .mitty store. Either run python3 -m mitty setup plus the Lean build here and push a fresh store backup, or continue solving on your local machine.
+- **refined-bmv-lower-bound**: Solving needs the Lean/PhysLean checker and .venv, which this cloud container lacks (agents may not install them), and the frozen targets reviewed after 2026-12-05 are only in your local .mitty store. Either run python3 -m mitty setup plus the Lean build here and push a fresh store backup, or continue solving on your local machine.
 - **horak-rosa-extended-petersen-class-1**: Please read Horak-Rosa, Discrete Math. 299 (2005) 129-140 (doi:10.1016/j.disc.2005.03.023): does its definition of the extended Petersen graphs match arXiv:2411.10046, and does it already settle small k? The automated download was blocked by the permission classifier.
 
 ## Counts per status
