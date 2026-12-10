@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T15:23+00:00
+# STATUS — regenerated 2026-12-10T15:29+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -29,7 +29,7 @@
 
 | slug | status | N | T | prio | tokens | title | source |
 |---|---|---|---|---|---|---|---|
-| q-deformed-commutator-traceless-bound | UNVERIFIED | 2 | 0.9 | 1.8 | 70955 | q-deformed-commutator-traceless-bound | arXiv paper, Conjecture 1 (Sect. 3) and Case 2-1 conjecture  |
+| q-deformed-commutator-traceless-bound | UNVERIFIED | 2 | 0.9 | 1.8 | 73468 | q-deformed-commutator-traceless-bound | arXiv paper, Conjecture 1 (Sect. 3) and Case 2-1 conjecture  |
 | kerr-newman-polar-view-size-inequalities | OPEN | 2 | 0.6 | 1.2 |  | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
 | cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 |  | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
 | refined-bmv-lower-bound | OPEN | 3 | 0.2 | 0.6 |  | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
@@ -38,8 +38,8 @@
 
 | agent | pass | model | dispatches | tokens | escalations | shadow |
 |---|---|---|---|---|---|---|
-| lit-checker | triage | sonnet | 4 | 192833 | 0 | 0 |
-| **total** | | | 4 | 192833 | 0 | 0 |
+| lit-checker | triage | sonnet | 4 | 195346 | 0 | 0 |
+| **total** | | | 4 | 195346 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
