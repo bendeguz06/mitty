@@ -1,0 +1,9 @@
+{
+  "fingerprint": "3e6d62a365817a0f4d47efaca2dbb172b269544f81190afcce1bdd9f421e88f3",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "Real variables exactly as in the statement; hypotheses as written (m>0 and a^2+q^2<=m^2 where present). Any Real.sqrt / division in the statement has nonnegative radicand and nonzero denominator under its own hypotheses, or the lemma is a pure ring identity.",
+  "quantifiers": "Universal over all listed real variables (existential only where stated). Degree-7 ring identity 2r(r+m)^2(W^2 - 324m^2(m^2-a^2-q^2)) = (2mr-q^2)[r^2(3m-r)(51m^2+50mr-r^2) + a^2(r+m)(r+9m)^2] + (r+m)(32a^2r+198m^2r+81mq^2+126mr^2+81q^2r+32r^3) p(r); expands to 0 exactly (sympy, literal Lean string).",
+  "assumptions": "No external assumptions; no axioms beyond the Lean core three. Intermediate lemma (problem field = parent id kerr-newman-polar-view-size-inequalities; not a claim of the source). It cannot promote the parent by itself: its conclusion is not the parent's conclusion under the parent's hypotheses; the parent needs x, y, z AND ph-ge-2m, ph-le-3m.",
+  "conclusion": "Degree-7 ring identity 2r(r+m)^2(W^2 - 324m^2(m^2-a^2-q^2)) = (2mr-q^2)[r^2(3m-r)(51m^2+50mr-r^2) + a^2(r+m)(r+9m)^2] + (r+m)(32a^2r+198m^2r+81mq^2+126mr^2+81q^2r+32r^3) p(r); expands to 0 exactly (sympy, literal Lean string). Approved as a true intermediate lemma."
+}

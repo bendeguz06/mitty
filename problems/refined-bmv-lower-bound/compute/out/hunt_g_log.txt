@@ -1,0 +1,110 @@
+L (3,3) d=4 c: 125 runs, time 82s
+  mode g: min objective 2.998e-01
+    val 2.998e-01 f 1.053e+01 regime nearcomm comm 9.65048573609573
+    val 2.998e-01 f 1.044e+01 regime random comm 7.953115962142013
+    val 3.000e-01 f 1.240e+01 regime large comm 21.36553523258725
+  runs with f<-1e-9: 0
+  regime random min f 10.437914061220749
+  regime nearcomm min f 5.464429131407655e-09
+  regime rank1 min f 13.390424126247993
+  regime wide min f 12.935816081352183
+  regime large min f 12.395598279716712
+L (3,3) d=4 r: 125 runs, time 52s
+  mode g: min objective 2.999e-01
+    val 2.999e-01 f 1.078e+01 regime nearcomm comm 6.924454234420936
+    val 2.999e-01 f 1.220e+01 regime wide comm 34.0468103053279
+    val 2.999e-01 f 1.077e+01 regime nearcomm comm 4.576700111912245
+  runs with f<-1e-9: 0
+  regime random min f 8.812297950679964
+  regime nearcomm min f 8.415773633529966e-09
+  regime rank1 min f 10.284789704274015
+  regime wide min f 10.098470945500416
+  regime large min f 14.089808891900608
+E (3,3) d=4 c: 125 runs, time 68s
+  mode g: min objective 2.997e-01
+    val 2.997e-01 f 8.330e+00 regime nearcomm comm 10.184868957035032
+    val 2.999e-01 f 1.041e+01 regime nearcomm comm 28.623733730384277
+    val 3.000e-01 f 2.726e+01 regime random comm 44.19349777716506
+  runs with f<-1e-9: 0
+  regime random min f 12.202347163503825
+  regime nearcomm min f 3.5033587081040284e-09
+  regime rank1 min f 12.89915976627107
+  regime wide min f 9.867686014364557
+  regime large min f 13.278701380641806
+L (5,3) d=3 c: 125 runs, time 46s
+  mode g: min objective 1.394e-01
+    val 1.394e-01 f 8.970e+00 regime nearcomm comm 16.927222787587702
+    val 1.405e-01 f 1.191e+01 regime nearcomm comm 12.464018424100697
+    val 1.416e-01 f 6.791e+00 regime random comm 9.055395369666321
+  runs with f<-1e-9: 0
+  regime random min f 6.791327681605948
+  regime nearcomm min f 3.5843032608617875e-07
+  regime rank1 min f 11.819113630951858
+  regime wide min f 7.657907246191336
+  regime large min f 10.89225629406441
+L (4,4) d=3 c: 125 runs, time 78s
+  mode g: min objective 1.081e-01
+    val 1.081e-01 f 9.826e+00 regime nearcomm comm 19.390385004079107
+    val 1.100e-01 f 7.625e+00 regime nearcomm comm 8.159608649473734
+    val 1.100e-01 f 7.617e+00 regime nearcomm comm 6.276326474626915
+  runs with f<-1e-9: 0
+  regime random min f 6.3468435047196206
+  regime nearcomm min f 7.616979564148904
+  regime rank1 min f 17.92619028576204
+  regime wide min f 7.09394007670079
+  regime large min f 9.573982404617789
+E (5,3) d=3 c: 125 runs, time 45s
+  mode g: min objective 1.393e-01
+    val 1.393e-01 f 6.217e+00 regime nearcomm comm 11.587813857018938
+    val 1.415e-01 f 5.789e+00 regime random comm 17.019398233991897
+    val 1.423e-01 f 5.885e+00 regime nearcomm comm 6.025128935678935
+  runs with f<-1e-9: 0
+  regime random min f 5.788820292198771
+  regime nearcomm min f 5.884535251199441
+  regime rank1 min f 9.780813701197212
+  regime wide min f 1.6600373849489491
+  regime large min f 7.190596559756309
+E (4,4) d=3 c: 125 runs, time 93s
+  mode g: min objective 1.094e-01
+    val 1.094e-01 f 5.881e+00 regime nearcomm comm 10.525634443502996
+    val 1.118e-01 f 9.637e+00 regime random comm 9.205619955421135
+    val 1.121e-01 f 9.167e+00 regime nearcomm comm 9.382144073967558
+  runs with f<-1e-9: 0
+  regime random min f 9.636928151593933
+  regime nearcomm min f 5.880512801452166
+  regime rank1 min f 19.98567198308947
+  regime wide min f 14.550582292923878
+  regime large min f 10.239250087546653
+L (3,3) d=5 c: 75 runs, time 11s
+  mode g: min objective 2.999e-01
+    val 2.999e-01 f 1.232e+01 regime wide comm 46.202280499091074
+    val 3.000e-01 f 1.550e+01 regime nearcomm comm 48.22985740708711
+    val 3.000e-01 f 1.691e+01 regime nearcomm comm 7.688225650875874
+  runs with f<-1e-9: 0
+  regime random min f 11.985790467658747
+  regime nearcomm min f 1.7674686603186274e-08
+  regime rank1 min f 11.124078079985992
+  regime wide min f 12.32246000736724
+  regime large min f 12.023797447282362
+L (3,3) d=6 c: 50 runs, time 11s
+  mode g: min objective 2.999e-01
+    val 2.999e-01 f 1.116e+01 regime nearcomm comm 15.300106273669112
+    val 2.999e-01 f 1.331e+01 regime nearcomm comm 4.562943396215399
+    val 3.000e-01 f 4.831e+01 regime random comm 56.71825924859609
+  runs with f<-1e-9: 0
+  regime random min f 13.272716756980891
+  regime nearcomm min f 8.384502314662257e-08
+  regime rank1 min f 12.830039652396696
+  regime wide min f 18.368280246898987
+  regime large min f 17.148291206793917
+E (3,3) d=4 r: 125 runs, time 6s
+  mode g: min objective 3.000e-01
+    val 3.000e-01 f 9.607e+00 regime random comm 6.506877170451967
+    val 3.000e-01 f 1.217e+01 regime random comm 11.03846964342117
+    val 3.000e-01 f 1.260e+01 regime wide comm 63.24611064270527
+  runs with f<-1e-9: 0
+  regime random min f 9.607194067034973
+  regime nearcomm min f 7.051766479198879e-09
+  regime rank1 min f 9.742539700707162
+  regime wide min f 7.991576850620304
+  regime large min f 10.657364207006422

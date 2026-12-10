@@ -1,0 +1,17 @@
+{
+  "id": "cclp-rii-horizon-forward",
+  "problem": "cclp-ads5-reverse-isoperimetric-abq-negative",
+  "revision": 1,
+  "original": "Intermediate lemma for cclp-ads5-reverse-isoperimetric-abq-negative (not a claim of the source). If rp > 0 is the largest positive root of CCLP's Delta_r (eq. (3)) with m fixed by the horizon condition CGKP (3.38) (hypotheses written exactly as in the parent target), then the numerator of the CCLP surface gravity eq. (8), rp^4 [1 + g^2 (2 rp^2 + a^2 + b^2)] - (ab+q)^2, is >= 0. (Proof idea: B(x) of cclp-rii-delta-factor equals that numerator at x = rp^2 and tends to +infinity; if it were negative there would be a root x* > rp^2, i.e. a root r = sqrt(x*) > rp of Delta_r.) Variables real; no hypothesis on g, a, b, q.",
+  "literature": [
+    "M. Cvetic, G.W. Gibbons, D. Kubiznak, C.N. Pope, 'Black Hole Enthalpy and an Entropy Inequality for the Thermodynamic Volume', PRD 84 (2011) 024037, arXiv:1012.2888: eq. (4.2) (R), Sec. 4.2 (conjecture R >= 1), Sec. 3.3 eqs. (3.37)-(3.39) (CCLP thermodynamics; the printed T has g^2(r+^2+a^2+b^2), a typo), Sec. 4.2.3 (abq >= 0 claimed proved, abq < 0 numerical only), eq. (1.11) (Theta = -(D-2)V/(16 pi)).",
+    "Z.W. Chong, M. Cvetic, H. Lu, C.N. Pope, 'General non-extremal rotating black holes in minimal five-dimensional gauged supergravity', PRL 95 (2005) 161301, arXiv:hep-th/0506029: eq. (3) (Delta_r), text after eq. (6) (r+ = 'the largest positive root of Delta_r = 0'), eq. (8) (kappa with g^2(2r+^2+a^2+b^2)), eq. (9) (S).",
+    "M. Amo, A.M. Frassino, R.A. Hennigar, 'Entropy Bounds for Rotating AdS Black Holes', arXiv:2307.03011, Supplement Sec. E, eqs. (39)-(44) (A, V written out; r+ must be the largest root of Delta_5).",
+    "Mitty problem record problems/cclp-ads5-reverse-isoperimetric-abq-negative/ (statement.md, lit_check.md, compute/report.md, lean/scratch/check_identities.out, lean/scratch/check_AV_positive.out, lean/scratch/check_W_disc*.out)."
+  ],
+  "statement": "∀ rp a b q g m : ℝ, 0 < rp → 2 * m = ((rp ^ 2 + a ^ 2) * (rp ^ 2 + b ^ 2) * (1 + g ^ 2 * rp ^ 2) + q ^ 2 + 2 * a * b * q) / rp ^ 2 → (∀ r : ℝ, 0 < r → ((r ^ 2 + a ^ 2) * (r ^ 2 + b ^ 2) * (1 + g ^ 2 * r ^ 2) + q ^ 2 + 2 * a * b * q) / r ^ 2 - 2 * m = 0 → r ≤ rp) → 0 ≤ (rp ^ 4 * (1 + g ^ 2 * (2 * rp ^ 2 + a ^ 2 + b ^ 2)) - (a * b + q) ^ 2)",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+  ],
+  "assumptions": []
+}

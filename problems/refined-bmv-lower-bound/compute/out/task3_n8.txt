@@ -1,0 +1,6 @@
+n 8 P divisible, deg R 140 nnz 9443
+omega0 22 omega1 8
+chart II positive boxes 1 unresolved 0 min coeff 1440.0 time 7.0
+chart III positive boxes 1 unresolved 0 min coeff 0.002346533944709749 time 11.4
+chart I positive boxes 1 unresolved 0 min coeff 223.42141565397762 time 14.8
+CERTIFIED n= 8

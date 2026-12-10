@@ -1,0 +1,17 @@
+{
+  "id": "cclp-rii-rpow-reduction",
+  "problem": "cclp-ads5-reverse-isoperimetric-abq-negative",
+  "revision": 1,
+  "original": "Intermediate lemma for cclp-ads5-reverse-isoperimetric-abq-negative (not a claim of the source). Power-free form of R >= 1 at D = 5: for real A > 0 and V > 0, (A/(2 pi^2))^4 <= (2V/pi^2)^3 implies 1 <= (4V/(2 pi^2))^{1/4} (2 pi^2/A)^{1/3} (Real.rpow). Since R^12 = (4V/(2pi^2))^3 (2pi^2/A)^4 = (2V/pi^2)^3/(A/(2pi^2))^4 for A, V > 0, the two forms are equivalent there; only the needed direction is stated.",
+  "literature": [
+    "M. Cvetic, G.W. Gibbons, D. Kubiznak, C.N. Pope, 'Black Hole Enthalpy and an Entropy Inequality for the Thermodynamic Volume', PRD 84 (2011) 024037, arXiv:1012.2888: eq. (4.2) (R), Sec. 4.2 (conjecture R >= 1), Sec. 3.3 eqs. (3.37)-(3.39) (CCLP thermodynamics; the printed T has g^2(r+^2+a^2+b^2), a typo), Sec. 4.2.3 (abq >= 0 claimed proved, abq < 0 numerical only), eq. (1.11) (Theta = -(D-2)V/(16 pi)).",
+    "Z.W. Chong, M. Cvetic, H. Lu, C.N. Pope, 'General non-extremal rotating black holes in minimal five-dimensional gauged supergravity', PRL 95 (2005) 161301, arXiv:hep-th/0506029: eq. (3) (Delta_r), text after eq. (6) (r+ = 'the largest positive root of Delta_r = 0'), eq. (8) (kappa with g^2(2r+^2+a^2+b^2)), eq. (9) (S).",
+    "M. Amo, A.M. Frassino, R.A. Hennigar, 'Entropy Bounds for Rotating AdS Black Holes', arXiv:2307.03011, Supplement Sec. E, eqs. (39)-(44) (A, V written out; r+ must be the largest root of Delta_5).",
+    "Mitty problem record problems/cclp-ads5-reverse-isoperimetric-abq-negative/ (statement.md, lit_check.md, compute/report.md, lean/scratch/check_identities.out, lean/scratch/check_AV_positive.out, lean/scratch/check_W_disc*.out)."
+  ],
+  "statement": "∀ A V : ℝ, 0 < A → 0 < V → (A / (2 * Real.pi ^ 2)) ^ 4 ≤ (2 * V / Real.pi ^ 2) ^ 3 → 1 ≤ (4 * V / (2 * Real.pi ^ 2)) ^ ((1:ℝ) / 4) * (2 * Real.pi ^ 2 / A) ^ ((1:ℝ) / 3)",
+  "imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+  ],
+  "assumptions": []
+}

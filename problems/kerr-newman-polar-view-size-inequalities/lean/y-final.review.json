@@ -1,0 +1,9 @@
+{
+  "fingerprint": "fb3fcb97c5339b2d5e09369aeb21d9aac624fa50c571543179db36a02f3e3672",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "Real variables exactly as in the statement; hypotheses as written (m>0 and a^2+q^2<=m^2 where present). Any Real.sqrt / division in the statement has nonnegative radicand and nonzero denominator under its own hypotheses, or the lemma is a pure ring identity.",
+  "quantifiers": "Universal over all listed real variables (existential only where stated). Generic: 0<d, 0<B, 3Bd <= A -> sqrt(A/d)/(sqrt3 sqrt B) >= 1. True (A/d >= 3B > 0, sqrt3 sqrt B = sqrt(3B) > 0); numerically checked with Lean semantics.",
+  "assumptions": "No external assumptions; no axioms beyond the Lean core three. Intermediate lemma (problem field = parent id kerr-newman-polar-view-size-inequalities; not a claim of the source). It cannot promote the parent by itself: its conclusion is not the parent's conclusion under the parent's hypotheses; the parent needs x, y, z AND ph-ge-2m, ph-le-3m.",
+  "conclusion": "Generic: 0<d, 0<B, 3Bd <= A -> sqrt(A/d)/(sqrt3 sqrt B) >= 1. True (A/d >= 3B > 0, sqrt3 sqrt B = sqrt(3B) > 0); numerically checked with Lean semantics. Approved as a true intermediate lemma."
+}

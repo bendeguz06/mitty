@@ -1,0 +1,3 @@
+num cyclic classes in Gram products 180  f classes 4  f classes not in cons []
+SCS optimal residual t = 0.00034133741115451423 time 7.1
+Gram min eig [np.float64(-0.0007393781215973853), np.float64(-0.0015020747175132874)] rank(>1e-6) [16, 12] trace [np.float64(3.0383134424044123), np.float64(0.9173868888811373)]

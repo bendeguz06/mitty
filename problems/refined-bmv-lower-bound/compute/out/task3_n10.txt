@@ -1,0 +1,6 @@
+n 10 P divisible, deg R 176 nnz 14852
+omega0 28 omega1 8
+chart II positive boxes 1 unresolved 0 min coeff 2112.0 time 11.4
+chart III positive boxes 1 unresolved 0 min coeff 5.4379187447679214e-05 time 22.1
+chart I positive boxes 1 unresolved 0 min coeff 9.404482967472697 time 32.6
+CERTIFIED n= 10

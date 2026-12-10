@@ -1,0 +1,6 @@
+3 max rel err of identity 1.6827734261914711e-13
+4 max rel err of identity 5.827996651638702e-13
+5 max rel err of identity 3.46080790273409e-13
+6 max rel err of identity 6.465781628050162e-14
+7 max rel err of identity 3.426879981748163e-14
+8 max rel err of identity 1.2094314535019105e-13

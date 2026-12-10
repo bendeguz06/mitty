@@ -1,0 +1,19 @@
+AREA == A(statement.md): True
+VOL == V(statement.md): True
+(2V/pi^2)^3-(A/2pi^2)^4 == FF/(27 Xa^6 Xb^6 rp^6): True
+F0 == FF at q=0: True
+delta-factor identity: True
+Delta_r with 2m=TWOM == (r^2-rp^2) BX/(r^2 rp^2): True
+TNUM == BX at r=rp: True
+R^12 == (2V/pi^2)^3/(A/2pi^2)^4: True
+wrote parent 1068
+wrote delta-factor 321
+wrote horizon-forward 340
+wrote horizon-converse 338
+wrote area-pos 269
+wrote volume-pos 617
+wrote core-poly 600
+wrote clear-denominators 1212
+wrote rpow-reduction 168
+wrote q0-sanity 337
+wrote scratch/Elab.lean

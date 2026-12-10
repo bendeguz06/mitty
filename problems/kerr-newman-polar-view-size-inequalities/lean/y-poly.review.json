@@ -1,0 +1,9 @@
+{
+  "fingerprint": "811c990da631e7658c5ff548be1c1ab3ba3773126efbbfe52f47655c8f17cb30",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "Real variables exactly as in the statement; hypotheses as written (m>0 and a^2+q^2<=m^2 where present). Any Real.sqrt / division in the statement has nonnegative radicand and nonzero denominator under its own hypotheses, or the lemma is a pure ring identity.",
+  "quantifiers": "Universal over all listed real variables (existential only where stated). 3(r^2+a^2)(r-m) <= N for a root r in [2m,3m] on the domain. True via y-id; numerically checked (200000 random points).",
+  "assumptions": "No external assumptions; no axioms beyond the Lean core three. Intermediate lemma (problem field = parent id kerr-newman-polar-view-size-inequalities; not a claim of the source). It cannot promote the parent by itself: its conclusion is not the parent's conclusion under the parent's hypotheses; the parent needs x, y, z AND ph-ge-2m, ph-le-3m.",
+  "conclusion": "3(r^2+a^2)(r-m) <= N for a root r in [2m,3m] on the domain. True via y-id; numerically checked (200000 random points). Approved as a true intermediate lemma."
+}

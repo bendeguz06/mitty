@@ -1,0 +1,9 @@
+{
+  "fingerprint": "512d9769dbba6048655fa914d9bf29a6c99db02cfbfed2746b24b6dea73bd66d",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "Real variables exactly as in the statement; hypotheses as written (m>0 and a^2+q^2<=m^2 where present). Any Real.sqrt / division in the statement has nonnegative radicand and nonzero denominator under its own hypotheses, or the lemma is a pure ring identity.",
+  "quantifiers": "Universal over all listed real variables (existential only where stated). 0<m, 2m<=r<s -> p(r) < p(s). True: g = s(s-2m) + r(r-2m) + (s-m)(r-m) - m^2 + a^2 + 2q^2 > 0 since (s-m)(r-m) > m^2. Existence helper only; numerically checked.",
+  "assumptions": "No external assumptions; no axioms beyond the Lean core three. Intermediate lemma (problem field = parent id kerr-newman-polar-view-size-inequalities; not a claim of the source). It cannot promote the parent by itself: its conclusion is not the parent's conclusion under the parent's hypotheses; the parent needs x, y, z AND ph-ge-2m, ph-le-3m.",
+  "conclusion": "0<m, 2m<=r<s -> p(r) < p(s). True: g = s(s-2m) + r(r-2m) + (s-m)(r-m) - m^2 + a^2 + 2q^2 > 0 since (s-m)(r-m) > m^2. Existence helper only; numerically checked. Approved as a true intermediate lemma."
+}

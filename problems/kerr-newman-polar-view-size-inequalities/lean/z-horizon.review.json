@@ -1,0 +1,9 @@
+{
+  "fingerprint": "df77c2435007bdf0ff02cdae1f5d168b25c629045b973d50d0d8d02d6d6b4c20",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "Real variables exactly as in the statement; hypotheses as written (m>0 and a^2+q^2<=m^2 where present). Any Real.sqrt / division in the statement has nonnegative radicand and nonzero denominator under its own hypotheses, or the lemma is a pure ring identity.",
+  "quantifiers": "Universal over all listed real variables (existential only where stated). 0<m, domain, V := 4B - 9(2m^2-q^2) >= 0, 324m^2(m^2-a^2-q^2) <= V^2 -> 9((m+sqrt(m^2-a^2-q^2))^2+a^2) <= 4B. True (18 m d <= V from squares of nonnegatives, then horizon-id); numerically checked for arbitrary B.",
+  "assumptions": "No external assumptions; no axioms beyond the Lean core three. Intermediate lemma (problem field = parent id kerr-newman-polar-view-size-inequalities; not a claim of the source). It cannot promote the parent by itself: its conclusion is not the parent's conclusion under the parent's hypotheses; the parent needs x, y, z AND ph-ge-2m, ph-le-3m.",
+  "conclusion": "0<m, domain, V := 4B - 9(2m^2-q^2) >= 0, 324m^2(m^2-a^2-q^2) <= V^2 -> 9((m+sqrt(m^2-a^2-q^2))^2+a^2) <= 4B. True (18 m d <= V from squares of nonnegatives, then horizon-id); numerically checked for arbitrary B. Approved as a true intermediate lemma."
+}
