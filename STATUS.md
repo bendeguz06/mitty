@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T15:55+00:00
+# STATUS — regenerated 2026-12-10T15:56+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -38,10 +38,10 @@
 | agent | pass | model | dispatches | tokens | escalations | shadow |
 |---|---|---|---|---|---|---|
 | lit-checker | novelty | opus | 4 | 431204 | 0 | 0 |
+| formalizer | targets | opus | 2 | 349117 | 0 | 0 |
 | lit-checker | triage | sonnet | 6 | 254322 | 0 | 0 |
-| formalizer | targets | opus | 1 | 179554 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
-| **total** | | | 13 | 948917 | 0 | 0 |
+| **total** | | | 14 | 1118480 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 

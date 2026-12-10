@@ -71,3 +71,11 @@ Not done: Google Scholar (no API), zbMATH, MathOverflow, blogs (Tao etc.) not se
   the sharp constant for n>=4/q<0 or Patil's Question 1.7 (both traceless, n=3,4), but novelty risk is high (the
   active BW community will follow up) and the objects are no longer "the listed conjecture".
 - Statement drift: the scout's "Case 2-1" = Conjecture 2 (Sect. 3) / [Case 2-1] (Sect. 1); the scout wrote "Conjecture 1 in Sect. 3" correctly.
+
+## ERRATUM (orchestrator, 2026-12-10, from formalizer and heavy novelty reports)
+The family identity displayed above is mis-transcribed (it gives 0 instead of 2 at Patil's q=2 example). For
+A_s=[[0,s,0],[0,-1,0],[0,0,1]], B_b=[[-q,0,0],[b,1,0],[0,0,0]]:
+||AB - qBA||^2 - (1+q^2)||A||^2||B||^2 = 2q(1-q)bs - (1+2q^2)b^2 - (2q^4+3q^2+2q+1).
+The q=-2, s=5, b=-1 instance (820 > 810) was recomputed exactly by the formalizer and the novelty checker.
+The claim "Conjecture 2 remains open for n>=4 in the g(n)-window" is WRONG: A=diag(n-1,-1,...,-1), B=E_11
+refutes it there too (see novelty_check.md). Status: KNOWN_RESULT.

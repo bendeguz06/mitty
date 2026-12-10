@@ -1,0 +1,113 @@
+[
+ {
+  "target": "qdef-int-normsq-sum",
+  "premises": [],
+  "steps": [
+   "intro X M h",
+   "apply Eq.subst h",
+   "apply Eq.symm",
+   "apply Eq.trans",
+   "apply Int.cast_sum",
+   "apply Finset.sum_congr rfl",
+   "intro i hi",
+   "apply Eq.trans",
+   "apply Int.cast_sum",
+   "apply Finset.sum_congr rfl",
+   "intro j hj",
+   "apply Eq.trans",
+   "apply Int.cast_mul",
+   "exact Eq.symm (Complex.normSq_intCast (X i j))"
+  ]
+ },
+ {
+  "target": "qdef-n3-rhs-numeric",
+  "premises": [],
+  "steps": [
+   "apply lt_of_eq_of_lt",
+   "apply congr",
+   "apply congrArg",
+   "apply congr",
+   "apply congrArg",
+   "apply max_eq_right",
+   "apply le_of_eq",
+   "apply Eq.trans",
+   "apply div_mul_eq_mul_div",
+   "apply Iff.mpr",
+   "apply div_eq_iff",
+   "apply ne_of_gt",
+   "apply mul_pos",
+   "exact Nat.ofNat_pos",
+   "apply Iff.mpr sub_pos",
+   "exact Nat.one_lt_ofNat",
+   "apply Eq.trans",
+   "exact Eq.symm (Lean.Grind.CommRing.Expr.denote_toPoly (Lean.RArray.leaf 0) (Lean.Grind.CommRing.Expr.mul (Lean.Grind.CommRing.Expr.add (Lean.Grind.CommRing.Expr.sub (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.num 3) 2) (Lean.Grind.CommRing.Expr.mul (Lean.Grind.CommRing.Expr.num 3) (Lean.Grind.CommRing.Expr.num 3))) (Lean.Grind.CommRing.Expr.num 3)) (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.sub (Lean.Grind.CommRing.Expr.num 1) (Lean.Grind.CommRing.Expr.neg (Lean.Grind.CommRing.Expr.num 1))) 2)))",
+   "exact Lean.Grind.CommRing.Expr.denote_toPoly (Lean.RArray.leaf 0) (Lean.Grind.CommRing.Expr.mul (Lean.Grind.CommRing.Expr.add (Lean.Grind.CommRing.Expr.num 1) (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.neg (Lean.Grind.CommRing.Expr.num 1)) 2)) (Lean.Grind.CommRing.Expr.mul (Lean.Grind.CommRing.Expr.num 3) (Lean.Grind.CommRing.Expr.sub (Lean.Grind.CommRing.Expr.num 3) (Lean.Grind.CommRing.Expr.num 1))))",
+   "rfl",
+   "rfl",
+   "apply lt_of_eq_of_lt",
+   "exact Eq.symm (Lean.Grind.CommRing.Expr.denote_toPoly (Lean.RArray.leaf 0) (Lean.Grind.CommRing.Expr.mul (Lean.Grind.CommRing.Expr.mul (Lean.Grind.CommRing.Expr.add (Lean.Grind.CommRing.Expr.num 1) (Lean.Grind.CommRing.Expr.pow (Lean.Grind.CommRing.Expr.neg (Lean.Grind.CommRing.Expr.num 1)) 2)) (Lean.Grind.CommRing.Expr.intCast 6)) (Lean.Grind.CommRing.Expr.intCast 3)))",
+   "apply Iff.mpr Int.cast_lt",
+   "decide"
+  ]
+ },
+ {
+  "target": "qdef-n3-witness",
+  "premises": [
+   "qdef-n3-int-certificate",
+   "qdef-int-normsq-sum",
+   "qdef-anticommutator-cast",
+   "qdef-n3-rhs-numeric"
+  ],
+  "steps": [
+   "constructor",
+   "apply Or.inl",
+   "apply Eq.trans",
+   "apply Eq.symm",
+   "apply AddMonoidHom.map_trace",
+   "apply Eq.trans",
+   "apply congrArg",
+   "exact And.left Mitty_<FP:qdef-n3-int-certificate>.result",
+   "apply map_zero",
+   "apply Iff.mpr not_le",
+   "apply lt_of_eq_of_lt'",
+   "apply Eq.symm",
+   "apply Eq.trans",
+   "apply Mitty_<FP:qdef-int-normsq-sum>.result",
+   "apply Eq.symm",
+   "apply Mitty_<FP:qdef-anticommutator-cast>.result",
+   "apply congrArg",
+   "exact And.right (And.right (And.right Mitty_<FP:qdef-n3-int-certificate>.result))",
+   "apply lt_of_eq_of_lt",
+   "apply congr",
+   "apply congrArg",
+   "apply congr",
+   "rfl",
+   "apply Eq.trans",
+   "apply Mitty_<FP:qdef-int-normsq-sum>.result",
+   "rfl",
+   "apply congrArg",
+   "exact And.left (And.right Mitty_<FP:qdef-n3-int-certificate>.result)",
+   "apply Eq.trans",
+   "apply Mitty_<FP:qdef-int-normsq-sum>.result",
+   "rfl",
+   "apply congrArg",
+   "exact And.left (And.right (And.right Mitty_<FP:qdef-n3-int-certificate>.result))",
+   "exact Mitty_<FP:qdef-n3-rhs-numeric>.result"
+  ]
+ },
+ {
+  "target": "q-deformed-commutator-traceless-bound",
+  "premises": [
+   "qdef-n3-witness"
+  ],
+  "steps": [
+   "apply Exists.intro (Neg.neg 1)",
+   "constructor",
+   "apply Iff.mpr neg_nonpos",
+   "exact zero_le_one",
+   "apply Exists.intro",
+   "apply Exists.intro",
+   "exact Mitty_<FP:qdef-n3-witness>.result"
+  ]
+ }
+]
