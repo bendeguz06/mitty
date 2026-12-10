@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T16:27+00:00
+# STATUS — regenerated 2026-12-10T16:39+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -38,21 +38,21 @@
 |---|---|---|---|---|---|---|
 | lit-checker | novelty | opus | 4 | 431204 | 0 | 0 |
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
-| lit-checker | triage | sonnet | 6 | 254322 | 0 | 0 |
+| lit-checker | triage | sonnet | 12 | 299788 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
 | verifier | target-review | opus | 1 | 77295 | 0 | 0 |
-| **total** | | | 15 | 1195775 | 0 | 0 |
+| **total** | | | 21 | 1241241 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
 | slug | status | title | note |
 |---|---|---|---|
 | appt-max-purity-4xn | CANDIDATE | appt-max-purity-4xn | discovered by scout |
-| centered-cocircular-cc-newtonian-n7 | CANDIDATE | centered-cocircular-cc-newtonian-n7 | discovered by scout |
+| centered-cocircular-cc-newtonian-n7 | CANDIDATE | centered-cocircular-cc-newtonian-n7 | Triage (sonnet) 2026-12-10: SURVIVES TRIAGE, needs heavy novelty pass. Weak check: Semantic Scholar unreachable from container, forward citations not traced. li |
 | cqc-conjecture-2x3 | CANDIDATE | cqc-conjecture-2x3 | 2026-12-10 triage OPEN-CANDIDATE (med), DEPRIORITIZED (heavy novelty pass deferred). arXiv:2608.14806 latest version (2026-12-05) says 2x3 open. Partial: Zenodo |
 | depolarizing-output-majorization | CANDIDATE | depolarizing-output-majorization | discovered by scout |
 | emd-black-hole-entropy-bound-z3 | CANDIDATE | emd-black-hole-entropy-bound-Z3 | discovered by scout |
-| keplerian-distance-max-12-stationary-points-3d | CANDIDATE | keplerian-distance-max-12-stationary-points-3d | 2026-12-10 (from planar-keplerian triage, unverified): Problem 8 second question (circle + confocal ellipse in R^3, max 10) claimed solved by Mishra-Senthilkuma |
+| keplerian-distance-max-12-stationary-points-3d | CANDIDATE | keplerian-distance-max-12-stationary-points-3d | Triage (sonnet) 2026-12-10: SURVIVES TRIAGE, needs heavy novelty pass. Weak check: arxiv.org and Semantic Scholar unreachable from container. Statement bundles  |
 | kerr-de-sitter-entropy-specific-heat-y4 | CANDIDATE | kerr-de-sitter-entropy-specific-heat-Y4 | discovered by scout |
 | kerr-lyapunov-surface-gravity-overall-bound | CANDIDATE | kerr-lyapunov-surface-gravity-overall-bound | discovered by scout |
 | krenn-gu-ghz-graph-conjecture | CANDIDATE | krenn-gu-ghz-graph-conjecture | discovered by scout |
