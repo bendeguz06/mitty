@@ -1,0 +1,17 @@
+{
+  "id": "qdef-n3-every-negative-q",
+  "problem": "q-deformed-commutator-traceless-bound",
+  "revision": 1,
+  "original": "OPTIONAL stronger companion of the parent target (not needed to refute the conjecture; not a claim of the source). Statement of Conjecture 2 and all encoding decisions exactly as in the parent record q-deformed-commutator-traceless-bound (n = 3, Frobenius norm as sum of Complex.normSq of entries, [A,B]_q = A*B - (q:ℂ)•(B*A), literal max and literal g(3)). Claim: for EVERY real q < 0 (not just one) there are complex 3x3 matrices A, B, one of them traceless, violating eq. (26) at n = 3. Hence Conjecture 2 fails at n = 3 for every negative q. Planned witness (formalizer, verified symbolically and in exact arithmetic at q = -1/1000, -1/10, -1/2, -1, -2, -7/3, -10, -1000): A = diag-type [[0, 2q^4+5q^2+2q+3, 0],[0, 2q(1-q), 0],[0, 0, -2q(1-q)]] (tr A = 0), B = [[-q,0,0],[-1,1,0],[0,0,0]]; then ||AB-qBA||_F^2 - (1+q^2)||A||_F^2||B||_F^2 = 4 q^2 (1-q)^2 > 0, and g(3)(1-q)^2 - (1+q^2) = -(1+q)^2/2 <= 0 so the max is 1+q^2. Quantifier choice: q < 0 strictly (at q = 0 the inequality is true by submultiplicativity).",
+  "literature": [
+    "D. Chruscinski, G. Kimura, H. Ohno, T. Singal, 'Bounding the Frobenius norm of a q-deformed commutator', Linear Algebra Appl. 646 (2022) 95-106, arXiv:2202.11520v2: eq. (2) ([A,B]_q := AB - qBA, q in R, A,B in M_n(C)), eqs. (3)-(4) (sharp constant c(n) as a sup), eq. (7), eq. (24) (g(n)), Conjecture 2 / eq. (26) (Sect. 3), [Case 2-1] (Sect. 1).",
+    "D. Patil, Gemini, Claude, 'The q-deformed Boettcher-Wenzel inequality fails for traceless matrices', Zenodo 10.5281/zenodo.24736702 (2 Dec 2026, unrefereed): family A_s=[[0,s,0],[0,-1,0],[0,0,1]], B_b=[[-q,0,0],[b,1,0],[0,0,0]] (stated for q>0; Conjecture 1).",
+    "Mitty problem record problems/q-deformed-commutator-traceless-bound/ (statement.md, lit_check.md): lit-checker extension of the Patil family to q<0 (Conjecture 2, n=3). Witness used in the planned proof (lab computation, recomputed exactly by the formalizer 2026-12-10): q=-1, A=[[0,2,0],[0,-1,0],[0,0,1]] (tr A = 0), B=[[1,0,0],[-1,1,0],[0,0,0]]: ||AB+BA||_F^2 = 37 > 36 = max[g(3)*4, 2]*6*3. Alternative q=-2, A=[[0,5,0],[0,-1,0],[0,0,1]], B=[[2,0,0],[-1,1,0],[0,0,0]]: 820 > 810 = 5*27*6."
+  ],
+  "statement": "∀ q : ℝ, q < 0 → ∃ A B : Matrix (Fin 3) (Fin 3) ℂ, (Matrix.trace A = 0 ∨ Matrix.trace B = 0) ∧ ¬ (∑ i : Fin 3, ∑ j : Fin 3, Complex.normSq ((A * B - (q : ℂ) • (B * A)) i j) ≤ max (((3:ℝ) ^ 2 - 3 * 3 + 3) / (3 * (3 - 1)) * (1 - q) ^ 2) (1 + q ^ 2) * (∑ i : Fin 3, ∑ j : Fin 3, Complex.normSq (A i j)) * (∑ i : Fin 3, ∑ j : Fin 3, Complex.normSq (B i j)))",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.Trace",
+    "Mathlib.Data.Complex.Basic"
+  ],
+  "assumptions": []
+}
