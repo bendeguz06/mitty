@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T18:14+00:00
+# STATUS — regenerated 2026-12-10T18:25+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -28,7 +28,7 @@
 
 | slug | status | N | T | prio | tokens | title | source |
 |---|---|---|---|---|---|---|---|
-| kerr-newman-polar-view-size-inequalities | OPEN | 2 | 0.6 | 1.2 | 231597 | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
+| kerr-newman-polar-view-size-inequalities | OPEN | 2 | 0.6 | 1.2 | 357296 | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
 | depolarizing-output-majorization | OPEN | 3 | 0.35 | 1.05 | 161773 | depolarizing-output-majorization | arXiv paper conjecture (quant-ph) |
 | cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 | 161132 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
 | refined-bmv-lower-bound | OPEN | 3 | 0.2 | 0.6 |  | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
@@ -41,11 +41,12 @@
 | lit-checker | novelty | opus | 9 | 942149 | 0 | 0 |
 | lit-checker | triage | sonnet | 16 | 388691 | 0 | 0 |
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
+| solver | round1-B-zchain | opus | 1 | 125699 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
 | verifier | target-review | opus | 1 | 77295 | 0 | 0 |
 | verifier | external-claim | opus | 1 | 63067 | 0 | 0 |
 | solver | round1-C-prose | opus | 1 | 52043 | 0 | 0 |
-| **total** | | | 32 | 1956199 | 0 | 0 |
+| **total** | | | 33 | 2081898 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 

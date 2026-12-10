@@ -136,19 +136,20 @@ def render(e, idx):
 RNAME = {"add": "HAdd.hAdd", "sub": "HSub.hSub", "mul": "HMul.hMul"}
 
 
-def real(e):
+def real(e, vm=None):
     """Render as a plain Lean term in the restricted token language."""
+    vm = vm or {}
     tag = e[0]
     if tag == "num":
-        return str(e[1])
+        return f"(Nat.cast {e[1]})" if e[1] >= 2 else str(e[1])
     if tag == "var":
-        return e[1]
+        return vm.get(e[1], e[1])
     if tag == "neg":
-        return f"(Neg.neg {real(e[1])})"
+        return f"(Neg.neg {real(e[1], vm)})"
     if tag in RNAME:
-        return f"({RNAME[tag]} {real(e[1])} {real(e[2])})"
+        return f"({RNAME[tag]} {real(e[1], vm)} {real(e[2], vm)})"
     if tag == "pow":
-        return f"(HPow.hPow {real(e[1])} {e[2]})"
+        return f"(HPow.hPow {real(e[1], vm)} {e[2]})"
     raise ValueError(e)
 
 

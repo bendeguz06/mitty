@@ -6,6 +6,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 PY = os.path.join(ROOT, ".venv/bin/python")
 name, query = sys.argv[1:3]
+if query.startswith("@"):
+    LD = os.path.join(ROOT, "problems/kerr-newman-polar-view-size-inequalities/lean")
+    want = query[1:].split(",")
+    parts = []
+    for f in os.listdir(LD):
+        if f.endswith(".target.json"):
+            t = json.load(open(os.path.join(LD, f)))
+            if t["id"] in want:
+                parts.append(t["original"] + " " + t["statement"])
+    query = " ".join(parts)
 limit = sys.argv[3] if len(sys.argv) > 3 else "8"
 tid = json.load(open(os.path.join(ROOT, "problems/kerr-newman-polar-view-size-inequalities/lean", name + ".target.json")))["id"]
 def show(t):

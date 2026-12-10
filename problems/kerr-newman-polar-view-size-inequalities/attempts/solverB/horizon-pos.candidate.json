@@ -1,0 +1,13 @@
+{
+ "fingerprint": "2d60d8ba7d5e630708c78bf3bf40e3ce75e28972bb870328ab42b43bf6e1da17",
+ "offer": "7cb145e8c74d406fb9fe404c93d1817840361645639b78954c516a85492c3437",
+ "premises": [],
+ "steps": [
+  "intro m a q hm",
+  "apply add_pos_of_pos_of_nonneg",
+  "apply pow_pos",
+  "apply add_pos_of_pos_of_nonneg hm",
+  "apply Real.sqrt_nonneg",
+  "apply sq_nonneg"
+ ]
+}

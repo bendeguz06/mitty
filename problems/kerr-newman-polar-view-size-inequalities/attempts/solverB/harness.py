@@ -25,6 +25,7 @@ def fingerprint(tid):
 def check(name, steps):
     tgt = json.load(open(os.path.join(LEAN, name + ".target.json")))
     src = ["import Mathlib.Analysis.SpecialFunctions.Pow.Real", "set_option autoImplicit false", ""]
+    steps = [re.sub(r"LEMMA:([a-z0-9-]+)", lambda mm: "Mitty_%s.result" % fingerprint(mm.group(1)), x) for x in steps]
     body = "\n".join(steps)
     for p in sorted(set(re.findall(r"Mitty_([0-9a-f]{64})\.result", body))):
         for tid, t in FP.items():
