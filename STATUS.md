@@ -41,10 +41,10 @@
 |---|---|---|---|---|---|---|
 | lit-checker | novelty | opus | 4 | 431204 | 0 | 0 |
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
-| lit-checker | triage | sonnet | 13 | 323121 | 0 | 0 |
+| lit-checker | triage | sonnet | 14 | 345471 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
 | verifier | target-review | opus | 1 | 77295 | 0 | 0 |
-| **total** | | | 22 | 1264574 | 0 | 0 |
+| **total** | | | 23 | 1286924 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
@@ -63,7 +63,7 @@
 | max-stabilizer-renyi-entropy-two-qudits | CANDIDATE | max-stabilizer-renyi-entropy-two-qudits | 2026-12-10 triage OPEN-CANDIDATE (med), DEPRIORITIZED (heavy novelty pass deferred). d=3 claim Pi2 >= 17/81: best rigorous bound 0.203065 via degree-14 exact ra |
 | quantum-w2-monotonicity-qutrit | CANDIDATE | quantum-w2-monotonicity-qutrit | discovered by scout |
 | real-3qubit-cz-count | CANDIDATE | real-3qubit-cz-count | discovered by scout |
-| spin-alignment-conjecture-n3 | CANDIDATE | spin-alignment-conjecture-n3 | discovered by scout |
+| spin-alignment-conjecture-n3 | CANDIDATE | spin-alignment-conjecture-n3 | Triage (sonnet) 2026-12-10: SURVIVES TRIAGE. Forward citations of arXiv:2202.08380 traced (~35, to 2026-11-30). Song-Chen 2603.25410: strong majorization versio |
 | q-deformed-commutator-traceless-bound | KNOWN_RESULT | q-deformed-commutator-traceless-bound | 2026-12-10 6.2 novelty re-check (heavy): the Mitty Conj-2 refutation is correct (820>810 at q=-2 confirmed) but an EASY COROLLARY / elementary: a diagonal pair  |
 | euclid-infinitude-of-primes | ALREADY_SOLVED | Infinitude of primes | Euclid, Elements IX.20 proves the exact statement. Attack concluded at the literature check. |
 | euclid-infinitude-of-primes-claude | ALREADY_SOLVED | Infinitude of primes (Claude Code backend run) | Claude Code backend rerun of euclid-infinitude-of-primes for backend comparison. Attack concluded at the literature check. |
