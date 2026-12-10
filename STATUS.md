@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T16:54+00:00
+# STATUS — regenerated 2026-12-10T16:57+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -14,9 +14,10 @@
 | SOLVED_FORMAL | 3 |
 | PARTIAL | 1 |
 | OPEN | 4 |
-| CANDIDATE | 11 |
+| CANDIDATE | 10 |
 | KNOWN_RESULT | 1 |
 | ALREADY_SOLVED | 9 |
+| AMBIGUOUS | 1 |
 | SKIPPED | 7 |
 | POLICY | 1 |
 
@@ -40,12 +41,12 @@
 
 | agent | pass | model | dispatches | tokens | escalations | shadow |
 |---|---|---|---|---|---|---|
-| lit-checker | novelty | opus | 7 | 675166 | 0 | 0 |
+| lit-checker | novelty | opus | 8 | 801221 | 0 | 0 |
 | lit-checker | triage | sonnet | 16 | 388691 | 0 | 0 |
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
 | verifier | target-review | opus | 1 | 77295 | 0 | 0 |
-| **total** | | | 28 | 1574106 | 0 | 0 |
+| **total** | | | 29 | 1700161 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
@@ -61,7 +62,6 @@
 | max-stabilizer-renyi-entropy-two-qudits | CANDIDATE | max-stabilizer-renyi-entropy-two-qudits | 2026-12-10 triage OPEN-CANDIDATE (med), DEPRIORITIZED (heavy novelty pass deferred). d=3 claim Pi2 >= 17/81: best rigorous bound 0.203065 via degree-14 exact ra |
 | quantum-w2-monotonicity-qutrit | CANDIDATE | quantum-w2-monotonicity-qutrit | Triage (sonnet) 2026-12-10: PARTIALLY SOLVED. General conjecture (all N) disproved by Muller-Hermes arXiv:2211.11713 (missed by scout); qutrit N=3 (and N=4) cas |
 | real-3qubit-cz-count | CANDIDATE | real-3qubit-cz-count | discovered by scout |
-| spin-alignment-conjecture-n3 | CANDIDATE | spin-alignment-conjecture-n3 | Triage (sonnet) 2026-12-10: SURVIVES TRIAGE. Forward citations of arXiv:2202.08380 traced (~35, to 2026-11-30). Song-Chen 2603.25410: strong majorization versio |
 | q-deformed-commutator-traceless-bound | KNOWN_RESULT | q-deformed-commutator-traceless-bound | 2026-12-10 6.2 novelty re-check (heavy): the Mitty Conj-2 refutation is correct (820>810 at q=-2 confirmed) but an EASY COROLLARY / elementary: a diagonal pair  |
 | appt-max-purity-4xn | ALREADY_SOLVED | appt-max-purity-4xn | Novelty (opus) 2026-12-10: SOLVED (high). Lit-checker independently re-derived the 4 cuts and 225 extreme rays in exact arithmetic and confirmed the max for n=4 |
 | centered-cocircular-cc-newtonian-n7 | ALREADY_SOLVED | centered-cocircular-cc-newtonian-n7 | Novelty (opus) 2026-12-10: SOLVED (claimed, formally verified by third party, unrefereed, AI-assisted). Not on arXiv; found via GitHub code search. Statement.le |
@@ -72,6 +72,7 @@
 | milne-steering-ellipsoid-fef-bound | ALREADY_SOLVED | milne-steering-ellipsoid-fef-bound | 2026-12-10 heavy novelty pass: Conjecture 2 of arXiv:1404.3951 (f <= 1 - c/2) proved via rho <= (2-c)(1 x rho_B) (top-eigenpair argument on the canonical state, |
 | planar-keplerian-distance-at-most-10-critical-points | ALREADY_SOLVED | planar-keplerian-distance-at-most-10-critical-points | 2026-12-10 triage lit-check: REFUTED in the literature. GBG 2023 (arXiv:2305.13900 Sect. 7) prove <=12 and only informally believe 10 is the max; Goel gives an  |
 | q-deformed-bw-f-function-cq | ALREADY_SOLVED | q-deformed-bw-f-function-cq | 2026-12-10 heavy novelty pass: conjecture of arXiv:2208.10005 (Re<[B,A],[B,A]_q> <= c(q)||A||^2||B||^2, all n, complex, all real q) proved in Lean; lit-checker  |
+| spin-alignment-conjecture-n3 | AMBIGUOUS | spin-alignment-conjecture-n3 | Novelty (opus) 2026-12-10: AMBIGUOUS. Unresolved in refereed literature (high confidence), but a public unrefereed argument claims n=3 (and qudits); lit-checker |
 | acs-nbody-problems-10-11-13-14-16 | SKIPPED | acs-nbody-problems-10-11-13-14-16 | scout flagged as apparently solved: P10: claimed proved arXiv:2609.35632 (Sep 2026). P11: claimed answered arXiv:2611.06465 (Nov 2026). P13: Moczurad-Zgliczyńsk |
 | albouy-moeckel-pfaffian-collinear-cc | SKIPPED | albouy-moeckel-pfaffian-collinear-cc | scout flagged as apparently solved: Ferrario (v2 Sep 2026): proved for even n ≤ 14 for decreasing log-convex V. W. Johnson, arXiv:2610.24371 (Oct 2026) 'Pfaffia |
 | benguria-loss-ovals | SKIPPED | benguria-loss-ovals | scout flagged as apparently solved: Open per Linde (May 2025; bound 0.81). Claimed solved: Chitour-Denzler-Jean-Trélat 'Solution of the Ovals problem' arXiv:250 |
