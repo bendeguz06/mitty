@@ -57,7 +57,7 @@ For each candidate, the scout records: exact statement (verbatim, all quantifier
 
 ## 3. Literature check (before any solving)
 
-For each shortlisted problem, dispatch a `lit-checker` (heavy tier) to establish whether it is still open. Minimum procedure:
+For each shortlisted problem, dispatch a `lit-checker` (standard-tier triage, then heavy novelty pass for survivors, Section 7) to establish whether it is still open. Minimum procedure:
 
 - Search arXiv, Google Scholar, Semantic Scholar, zbMATH Open, and the web under: the problem's name(s), original author + key terms, exact formula/statement, alternate phrasings.
 - Trace **forward citations** of the source paper and of the most recent partial results.
@@ -119,9 +119,15 @@ Role prompts: `plugin/agents/*.md`. Their `model:` frontmatter line must match t
 
 `plugin/models.json` is the single source for models. Each role has a default tier (`heavy`, `standard`, `light`), and the Claude Code backend maps each tier to a concrete model (opus / sonnet / haiku).
 
-- **Heavy:** solver, verifier, formalizer, lit-checker. The following never run below heavy: verification and critic passes (Section 6, the round critic), literature and novelty checks (Sections 3, 6.2), statement-fidelity and target reviews, and any computation that is the primary evidence for a claimed result.
+- **Heavy:** solver, verifier, formalizer, lit-checker. The following never run below heavy: verification and critic passes (Section 6, the round critic), the Section 3 novelty pass and the Section 6.2 re-check, statement-fidelity and target reviews, and any computation that is the primary evidence for a claimed result.
 - **Standard:** computer (exploratory small cases, pattern search, testing lemmas) and scout. Raise a computer dispatch to heavy when its output will be the evidence for a claim.
 - **Light:** mechanical work with no new mathematics, as listed in `light_tasks` in `plugin/models.json`. Examples: re-running a documented command, regenerating gitignored artifacts, file moves and `.gitignore` notes, transcribing finished reports into ledger notes, fixing LaTeX build errors. Dispatch the closest role with the light model (Claude Code: pass `model: haiku` to the Agent call). Don't spend the orchestrator's context on these chores.
+
+- **Passes (`passes` in `plugin/models.json`):** the Section 3 lit-check runs first as a standard-tier *triage* pass (pass `model: sonnet`). Triage may only reject or deprioritize: it can return SOLVED or AMBIGUOUS (with citation) or lower N/T. Every problem it would leave OPEN goes to the heavy *novelty* pass, which alone sets OPEN. Section 6.2 is always heavy. Cheaper models may reject, never promote.
+- **Escalation:** a run below heavy that errors, returns an incomplete report, or misses its required output format is re-dispatched once on heavy. Record the retry with `"escalated": true`. A second failure is handled under Section 9.
+- **Consistency:** use one model per role per round, so the round critic does not compare across model styles. The model never changes what a verifier is shown (Section 6.3).
+- **Token ledger:** after every subagent returns, record one dispatch: `ledger.py upsert '{"slug":S,"agent":ROLE,"pass":P,"model_used":M,"tokens":N,"verdict":V}'`. Use `tokens_in`/`tokens_out` when they are known, otherwise the Agent result's total. `ledger.py cost [slug]` and the STATUS.md token table show the spend. Several dispatch records can go in one `upsert` call.
+- **Shadow runs (optional, before lowering a role's tier):** re-run a decided problem's role on the cheaper model with `"shadow": true`, and never act on its verdict. `ledger.py shadow` reports agreement with the heavy verdict. Lower a tier only at ≥95% agreement with zero promotions. Shadow runs cost tokens, so run them once per proposed change and never in the loop.
 
 Raise a tier whenever a task is harder than its role's default. Lower one only for light tasks. Cheaper models never weaken the honesty rules of Section 0: a status still needs the full Section 6 evidence.
 

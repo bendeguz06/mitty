@@ -10,7 +10,7 @@
  },
  "never_below_heavy": [
   "verification and critic passes (ORCHESTRATOR section 6 and the round critic)",
-  "literature and novelty checks (sections 3 and 6.2)",
+  "the section 3 novelty pass (anything that leaves a problem OPEN) and the section 6.2 re-check",
   "statement-fidelity and target reviews",
   "any computation that is the primary evidence for a claimed result"
  ],
@@ -33,5 +33,12 @@
     "model": "haiku"
    }
   }
- }
+ },
+ "passes": {
+  "lit-checker/triage": "standard",
+  "lit-checker/novelty": "heavy",
+  "computer/evidence": "heavy",
+  "report/writeup/regeneration": "light"
+ },
+ "cheap_may_only_reject": "A pass below heavy may reject or deprioritize (ALREADY_SOLVED, AMBIGUOUS, lower N/T) but never promote: setting OPEN, accepting a result or a novelty verdict needs a heavy pass."
 }

@@ -16,7 +16,8 @@ Run the lab on exactly one user-supplied problem. Read `ORCHESTRATOR.md` first; 
      ```
      .venv/bin/python scripts/new_problem.py <slug> --title "<title>" --source "<source>" --statement-file <tmpfile> --N <1-5> --T <0-1>
      ```
-2. **Lit-check (§3).** Dispatch `lit-checker` with `problems/<slug>/statement.md`; save its report as `problems/<slug>/lit_check.md`. If `SOLVED`: upsert status `ALREADY_SOLVED` with the citation, tell the user, stop. If `AMBIGUOUS`: upsert `AMBIGUOUS`, tell the user what is unclear, stop.
+2. **Lit-check (§3, §7 passes).** Dispatch `lit-checker` with `problems/<slug>/statement.md`, first as triage with `model: sonnet`, then on its default heavy model only if triage would leave it open; save its report as `problems/<slug>/lit_check.md`. If `SOLVED`: upsert status `ALREADY_SOLVED` with the citation, tell the user, stop. If `AMBIGUOUS`: upsert `AMBIGUOUS`, tell the user what is unclear, stop.
+   Record every dispatch with its tokens (§7, token ledger).
 3. **Score (§4)** and upsert `OPEN` with the revised `N`, `T`.
 4. **Freeze and solve (§5).** Use the formalizer and a separate fidelity reviewer as described in `docs/RESEARCH.md`. Only dispatch with a successful frozen context. Solve under the §9 budget: one `computer` plus up to three `solver`s with different strategies, then a fresh critic. Attempts go to `problems/<slug>/attempts/`, code and outputs to `problems/<slug>/compute/` with a `report.md`.
 5. **Verify (§6)** anything claimed: 6.1 statement fidelity, 6.2 novelty re-check, 6.3 three adversarial `verifier`s who never saw the solving process, 6.4 mandatory frozen-target kernel verification. Reports go to `problems/<slug>/verification.md`.

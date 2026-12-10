@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-05T21:22+00:00
+# STATUS — regenerated 2026-12-10T14:13+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -26,11 +26,11 @@
 
 ## Active queue (priority = N×T)
 
-| slug | status | N | T | prio | title | source |
-|---|---|---|---|---|---|---|
-| kerr-newman-polar-view-size-inequalities | OPEN | 2 | 0.6 | 1.2 | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
-| cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
-| refined-bmv-lower-bound | OPEN | 3 | 0.2 | 0.6 | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
+| slug | status | N | T | prio | tokens | title | source |
+|---|---|---|---|---|---|---|---|
+| kerr-newman-polar-view-size-inequalities | OPEN | 2 | 0.6 | 1.2 |  | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
+| cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 |  | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
+| refined-bmv-lower-bound | OPEN | 3 | 0.2 | 0.6 |  | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 

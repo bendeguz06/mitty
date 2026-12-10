@@ -8,6 +8,14 @@ Usage:
   ledger.py list [STATUS]
   ledger.py scoreboard                # markdown table of SOLVED_*/PARTIAL results
   ledger.py readme                    # rewrite the scoreboard block in README.md
+  ledger.py cost [slug]               # token use by role/model (all problems, or one)
+  ledger.py shadow                    # cheap-vs-heavy verdict agreement from shadow dispatches
+
+A dispatch record is an upsert carrying `agent` and `model_used`, plus optional
+`tokens_in`, `tokens_out` (or `tokens` when only a total is known), `pass`, `verdict`,
+`escalated` (re-dispatch after a failed cheaper run) and `shadow` (comparison run whose
+verdict is never acted on). Dispatch records accumulate in `dispatches`; they never
+overwrite problem fields.
 """
 import json, sys, os, datetime
 from pathlib import Path
@@ -19,6 +27,11 @@ LEDGER = os.path.join(ROOT, 'ledger.jsonl')
 STATUS = os.path.join(ROOT, 'STATUS.md')
 ORDER = ['SOLVED_FORMAL','SOLVED_INFORMAL','PARTIAL','UNVERIFIED','IN_PROGRESS','OPEN','CANDIDATE',
          'STALLED','REJECTED','KNOWN_RESULT','ALREADY_SOLVED','AMBIGUOUS','SKIPPED']
+DISPATCH = ('agent','model_used','tokens_in','tokens_out','tokens','pass','verdict','escalated','shadow')
+POSITIVE = {'OPEN','NOVEL','ACCEPT','PASS','CORRECT'}  # verdicts that promote a problem or a result
+
+def tokens(d):
+    return d.get('tokens') or (d.get('tokens_in') or 0) + (d.get('tokens_out') or 0)
 
 def load():
     recs = {}
@@ -31,8 +44,10 @@ def load():
             cur=recs.get(slug,{})
             # history is append-only
             hist=cur.get('history',[])
+            d={k:r[k] for k in DISPATCH if k in r}
+            if d: cur.setdefault('dispatches',[]).append({**d,'t':r.get('t')})
             for k,v in r.items():
-                if k=='history': continue
+                if k=='history' or k in DISPATCH: continue
                 if k=='note' and v:
                     hist.append({'t':r.get('t'),'note':v})
                 else:
@@ -68,6 +83,8 @@ def upsert(obj):
         raise ValueError("Unknown ledger status")
     if status == 'SOLVED_INFORMAL':
         raise ValueError("New solved claims require Lean verification")
+    if any(k in obj for k in DISPATCH) and not (obj.get('agent') and obj.get('model_used')):
+        raise ValueError("A dispatch record needs agent and model_used")
     if 'frozen_fingerprint' in obj or status in ('SOLVED_FORMAL', 'IN_PROGRESS'):
         checked_target(obj['slug'], obj.get('frozen_fingerprint'), solved=status != 'IN_PROGRESS')
     obj['t']=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
@@ -100,10 +117,14 @@ def status():
     q=[r for r in recs.values() if r.get('status') in ('OPEN','IN_PROGRESS','UNVERIFIED')]
     q.sort(key=lambda r: -(r.get('N',0)*r.get('T',0)))
     out.append("## Active queue (priority = N×T)\n")
-    out.append("| slug | status | N | T | prio | title | source |\n|---|---|---|---|---|---|---|")
+    out.append("| slug | status | N | T | prio | tokens | title | source |\n|---|---|---|---|---|---|---|---|")
     for r in q:
-        out.append(f"| {r['slug']} | {r['status']} | {r.get('N','')} | {r.get('T','')} | {round(r.get('N',0)*r.get('T',0),2)} | {r.get('title','')} | {r.get('source_short','')} |")
+        out.append(f"| {r['slug']} | {r['status']} | {r.get('N','')} | {r.get('T','')} | {round(r.get('N',0)*r.get('T',0),2)} | {sum(map(tokens,r.get('dispatches',[]))) or ''} | {r.get('title','')} | {r.get('source_short','')} |")
     out.append("")
+    if any(r.get('dispatches') for r in recs.values()):
+        out.append("## Token use by role/model\n")
+        out.append(cost_table([d for r in recs.values() for d in r.get('dispatches',[])]))
+        out.append("")
     other=[r for r in recs.values() if r.get('status') not in ('OPEN','IN_PROGRESS','UNVERIFIED','SOLVED_FORMAL','SOLVED_INFORMAL','PARTIAL')]
     out.append("## Other (stalled / rejected / already solved / candidates / skipped)\n")
     out.append("| slug | status | title | note |\n|---|---|---|---|")
@@ -112,6 +133,49 @@ def status():
         out.append(f"| {r['slug']} | {r['status']} | {r.get('title','')} | {last[:160]} |")
     open(STATUS,'w').write('\n'.join(out)+'\n')
     print(f"STATUS.md written: {len(recs)} records, {counts}")
+
+def cost_table(ds):
+    agg={}
+    for d in ds:
+        a=agg.setdefault((d['agent'],d.get('pass',''),d['model_used']),[0,0,0,0])
+        a[0]+=1; a[1]+=tokens(d); a[2]+=bool(d.get('escalated')); a[3]+=bool(d.get('shadow'))
+    out=["| agent | pass | model | dispatches | tokens | escalations | shadow |","|---|---|---|---|---|---|---|"]
+    for (ag,ps,m),(n,t,e,sh) in sorted(agg.items(),key=lambda kv:-kv[1][1]):
+        out.append(f"| {ag} | {ps} | {m} | {n} | {t} | {e} | {sh} |")
+    out.append(f"| **total** | | | {sum(a[0] for a in agg.values())} | {sum(a[1] for a in agg.values())} | {sum(a[2] for a in agg.values())} | {sum(a[3] for a in agg.values())} |")
+    return '\n'.join(out)
+
+def cost(slug=None):
+    recs=load()
+    rs=[recs[slug]] if slug else list(recs.values())
+    out=[cost_table([d for r in rs for d in r.get('dispatches',[])])]
+    if not slug:
+        per=sorted(((sum(map(tokens,r.get('dispatches',[]))),r['slug']) for r in rs if r.get('dispatches')),reverse=True)
+        out+=["","| slug | tokens |","|---|---|"]+[f"| {s} | {t} |" for t,s in per]
+    return '\n'.join(out)
+
+def shadow():
+    """Agreement of shadow (cheaper-model) verdicts with the latest non-shadow verdict for the
+    same slug/agent/pass. A promotion is a shadow verdict in POSITIVE where the reference is not."""
+    agg={}
+    for r in load().values():
+        ref={}
+        for d in r.get('dispatches',[]):
+            if d.get('verdict') and not d.get('shadow'): ref[(d['agent'],d.get('pass',''))]=d['verdict']
+        for d in r.get('dispatches',[]):
+            k=(d['agent'],d.get('pass',''))
+            if not (d.get('shadow') and d.get('verdict') and k in ref): continue
+            a=agg.setdefault(k+(d['model_used'],),[0,0,0,[]])
+            a[0]+=1
+            if d['verdict']==ref[k]: a[1]+=1
+            else: a[3].append(f"{r['slug']}: {d['verdict']} vs {ref[k]}")
+            if d['verdict'] in POSITIVE and ref[k] not in POSITIVE: a[2]+=1
+    out=["| agent | pass | model | n | agree | promotions | adopt? |","|---|---|---|---|---|---|---|"]
+    for (ag,ps,m),(n,ok,pr,_) in sorted(agg.items()):
+        out.append(f"| {ag} | {ps} | {m} | {n} | {ok/n:.0%} | {pr} | {'yes' if ok/n>=0.95 and pr==0 else 'no'} |")
+    dis=[x for a in agg.values() for x in a[3]]
+    if dis: out+=["","Disagreements:"]+[f"- {x}" for x in dis]
+    return '\n'.join(out)
 
 def scoreboard():
     """Markdown table of SOLVED_* / PARTIAL results, for README.md."""
@@ -142,6 +206,8 @@ if __name__=='__main__':
         status()
     elif cmd=='status': status()
     elif cmd=='scoreboard': print(scoreboard())
+    elif cmd=='cost': print(cost(sys.argv[2] if len(sys.argv)>2 else None))
+    elif cmd=='shadow': print(shadow())
     elif cmd=='readme': update_readme(os.path.join(ROOT,'README.md')); print('README.md scoreboard updated')
     elif cmd=='show': print(json.dumps(load()[sys.argv[2]],indent=1,ensure_ascii=False))
     elif cmd=='list':
