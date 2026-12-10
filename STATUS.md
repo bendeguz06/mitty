@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T15:29+00:00
+# STATUS — regenerated 2026-12-10T15:40+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -12,8 +12,8 @@
 | PARTIAL | 2 |
 | UNVERIFIED | 1 |
 | OPEN | 3 |
-| CANDIDATE | 17 |
-| ALREADY_SOLVED | 3 |
+| CANDIDATE | 15 |
+| ALREADY_SOLVED | 5 |
 | SKIPPED | 7 |
 | POLICY | 1 |
 
@@ -56,14 +56,14 @@
 | krenn-gu-ghz-graph-conjecture | CANDIDATE | krenn-gu-ghz-graph-conjecture | discovered by scout |
 | lee-yang-first-zero-covering-conjecture | CANDIDATE | lee-yang-first-zero-covering-conjecture | discovered by scout |
 | max-stabilizer-renyi-entropy-two-qudits | CANDIDATE | max-stabilizer-renyi-entropy-two-qudits | discovered by scout |
-| milne-steering-ellipsoid-chsh-bound | CANDIDATE | milne-steering-ellipsoid-chsh-bound | 2026-12-10: triage lit-check (standard) dispatched together with milne-steering-ellipsoid-fef-bound. |
-| milne-steering-ellipsoid-fef-bound | CANDIDATE | milne-steering-ellipsoid-fef-bound | 2026-12-10: triage lit-check (standard) dispatched together with milne-steering-ellipsoid-chsh-bound. |
 | q-deformed-bw-f-function-cq | CANDIDATE | q-deformed-bw-f-function-cq | 2026-12-10 triage: OPEN-CANDIDATE (med). Suzuki 2611.28196 and Patil refutation do not treat f(A,B;q)=Re<[B,A],[B,A]_q>; 8 OpenAlex citers of 2208.10005 do not  |
 | quantum-w2-monotonicity-qutrit | CANDIDATE | quantum-w2-monotonicity-qutrit | discovered by scout |
 | real-3qubit-cz-count | CANDIDATE | real-3qubit-cz-count | discovered by scout |
 | spin-alignment-conjecture-n3 | CANDIDATE | spin-alignment-conjecture-n3 | discovered by scout |
 | euclid-infinitude-of-primes | ALREADY_SOLVED | Infinitude of primes | Euclid, Elements IX.20 proves the exact statement. Attack concluded at the literature check. |
 | euclid-infinitude-of-primes-claude | ALREADY_SOLVED | Infinitude of primes (Claude Code backend run) | Claude Code backend rerun of euclid-infinitude-of-primes for backend comparison. Attack concluded at the literature check. |
+| milne-steering-ellipsoid-chsh-bound | ALREADY_SOLVED | milne-steering-ellipsoid-chsh-bound | 2026-12-10 heavy novelty pass: Conjecture 1 of arXiv:1404.3951 (beta <= max(2 sqrt(2(1-c)),2)) proved via s1^2+s2^2 <= 1+2 delta, delta(rho) = (1-b^2) delta(can |
+| milne-steering-ellipsoid-fef-bound | ALREADY_SOLVED | milne-steering-ellipsoid-fef-bound | 2026-12-10 heavy novelty pass: Conjecture 2 of arXiv:1404.3951 (f <= 1 - c/2) proved via rho <= (2-c)(1 x rho_B) (top-eigenpair argument on the canonical state, |
 | planar-keplerian-distance-at-most-10-critical-points | ALREADY_SOLVED | planar-keplerian-distance-at-most-10-critical-points | 2026-12-10 triage lit-check: REFUTED in the literature. GBG 2023 (arXiv:2305.13900 Sect. 7) prove <=12 and only informally believe 10 is the max; Goel gives an  |
 | acs-nbody-problems-10-11-13-14-16 | SKIPPED | acs-nbody-problems-10-11-13-14-16 | scout flagged as apparently solved: P10: claimed proved arXiv:2609.35632 (Sep 2026). P11: claimed answered arXiv:2611.06465 (Nov 2026). P13: Moczurad-Zgliczyńsk |
 | albouy-moeckel-pfaffian-collinear-cc | SKIPPED | albouy-moeckel-pfaffian-collinear-cc | scout flagged as apparently solved: Ferrario (v2 Sep 2026): proved for even n ≤ 14 for decreasing log-convex V. W. Johnson, arXiv:2610.24371 (Oct 2026) 'Pfaffia |
