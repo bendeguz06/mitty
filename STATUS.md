@@ -1,12 +1,9 @@
-# STATUS — regenerated 2026-12-10T17:13+00:00
+# STATUS — regenerated 2026-12-10T17:46+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
-- **cclp-ads5-reverse-isoperimetric-abq-negative**: Solving needs the Lean/PhysLean checker and .venv, which this cloud container lacks (agents may not install them), and the frozen targets reviewed after 2026-12-05 are only in your local .mitty store. Either run python3 -m mitty setup plus the Lean build here and push a fresh store backup, or continue solving on your local machine.
-- **kerr-newman-polar-view-size-inequalities**: Solving needs the Lean/PhysLean checker and .venv, which this cloud container lacks (agents may not install them), and the frozen targets reviewed after 2026-12-05 are only in your local .mitty store. Either run python3 -m mitty setup plus the Lean build here and push a fresh store backup, or continue solving on your local machine.
-- **keplerian-distance-max-12-stationary-points-3d**: Solving needs the Lean checker and .venv (scipy/sympy for computation), which this cloud container lacks (agents may not install them). Run python3 -m mitty setup plus the Lean build here, or continue on your local machine.
-- **refined-bmv-lower-bound**: Solving needs the Lean/PhysLean checker and .venv, which this cloud container lacks (agents may not install them), and the frozen targets reviewed after 2026-12-05 are only in your local .mitty store. Either run python3 -m mitty setup plus the Lean build here and push a fresh store backup, or continue solving on your local machine.
-- **depolarizing-output-majorization**: Solving needs the Lean/PhysLean checker and .venv, which this cloud container lacks (agents may not install them). Run python3 -m mitty setup plus the Lean build here, or continue on your local machine. Also: allow aqora.io if you want the unverified (4,2) claim checked.
+- **cclp-ads5-reverse-isoperimetric-abq-negative**: Toolchain now works in the cloud container, but this problem's fidelity-approved targets (after 2026-12-05) live only in your local .mitty store. Push a fresh store backup (backups/research-store-*.sql.xz) or approve redoing the target reviews here.
+- **kerr-newman-polar-view-size-inequalities**: Toolchain now works in the cloud container, but this problem's fidelity-approved targets (after 2026-12-05) live only in your local .mitty store. Push a fresh store backup (backups/research-store-*.sql.xz) or approve redoing the target reviews here.
 - **horak-rosa-extended-petersen-class-1**: Please read Horak-Rosa, Discrete Math. 299 (2005) 129-140 (doi:10.1016/j.disc.2005.03.023): does its definition of the extended Petersen graphs match arXiv:2411.10046, and does it already settle small k? The automated download was blocked by the permission classifier.
 
 ## Counts per status
