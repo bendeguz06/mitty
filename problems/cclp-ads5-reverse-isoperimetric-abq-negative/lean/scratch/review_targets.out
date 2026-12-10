@@ -1,0 +1,20 @@
+parent id cclp-ads5-reverse-isoperimetric-abq-negative problem ok assumptions [] imports ['Mathlib.Analysis.SpecialFunctions.Pow.Real']
+delta-factor id cclp-rii-delta-factor problem ok assumptions [] imports ['Mathlib.Analysis.SpecialFunctions.Pow.Real']
+horizon-forward id cclp-rii-horizon-forward problem ok assumptions [] imports ['Mathlib.Analysis.SpecialFunctions.Pow.Real']
+horizon-converse id cclp-rii-horizon-converse problem ok assumptions [] imports ['Mathlib.Analysis.SpecialFunctions.Pow.Real']
+area-pos id cclp-rii-area-pos problem ok assumptions [] imports ['Mathlib.Analysis.SpecialFunctions.Pow.Real']
+volume-pos id cclp-rii-volume-pos problem ok assumptions [] imports ['Mathlib.Analysis.SpecialFunctions.Pow.Real']
+core-poly id cclp-rii-core-poly problem ok assumptions [] imports ['Mathlib.Analysis.SpecialFunctions.Pow.Real']
+clear-denominators id cclp-rii-clear-denominators problem ok assumptions [] imports ['Mathlib.Analysis.SpecialFunctions.Pow.Real']
+rpow-reduction id cclp-rii-rpow-reduction problem ok assumptions [] imports ['Mathlib.Analysis.SpecialFunctions.Pow.Real']
+q0-sanity id cclp-rii-q0-sanity problem ok assumptions [] imports ['Mathlib.Analysis.SpecialFunctions.Pow.Real']
+core-poly F string == clear-denominators F string: True
+max discrepancy of Lean-string expressions vs independent formulas: 1.3746e-38
+delta-factor identity: True
+B(x)-B(y) = y(x-y)(1+g^2(x+2y+s)): True
+B(rp^2,rp^2) = T-numerator: True
+witness {'rp': 1, 'a': 1/2, 'b': 1/3, 'q': -1/5, 'g': 1} pos roots r of Delta_r: [0.0216908847371889264323255068881, 1.00000000000000000000000000000] Tnum 3.36
+ abq -1/30 A 40.13639123109672504992693006616301461694 V 12.98766831002610784174775797131850554954 R 1.005377510827990741558558459485256883922 Lean-string conclusion 1.005377510827990741558558459485256883922
+excluded pt {'rp': 1, 'a': 9/10, 'b': 9/10, 'q': -3, 'g': 1/2} pos roots [1.00000000000000000000000000000, 1.47649464264237267690893378053] Tnum -2.8911
+counts {'area': 20112, 'vol': 60000, 'hf': 0, 'q0': 60000, 'core': 10320} failures {'area': 0, 'vol': 0, 'hf': 0, 'q0': 0, 'core': 0} min R on parent domain sample 1.00000000000237 ['4.50049', '-0.000885533', '4.34436e-6', '0.00404556', '-3.42393']
+largest-root <=> Tnum>=0 agreement 400 / 400

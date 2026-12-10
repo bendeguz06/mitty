@@ -1,0 +1,9 @@
+{
+  "fingerprint": "0e40e7e1d168c33319cdd105af0ba16a4e27a481c0d2966257df17ebddcdbb4b",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "rp a b q g m real; 0<rp; 2m given by CGKP (3.38); the literal largest-positive-root hypothesis (string-identical to the parent's hypothesis (6)). No Xi or sign conditions (none are needed).",
+  "quantifiers": "Universal; the hypothesis is the parent's forall r>0 clause verbatim; conclusion is CCLP eq. (8) numerator >= 0.",
+  "assumptions": "None. Intermediate (problem = parent id). Reviewer scripts lean/scratch/review_firstlaw.py(.out), review_targets.py(.out).",
+  "conclusion": "TRUE: Delta_r(r) = (r^2-rp^2) B(r^2)/(r^2 rp^2), B(rp^2) = numerator (sympy), and B(x) -> +infinity as x -> infinity (leading coefficient g^2 rp^2 >= 0, and slope rp^2 > 0 when g = 0), so B(rp^2)<0 forces a root x*>rp^2 and r=sqrt(x*)>rp violates the hypothesis. Numerically consistent (400/400 agreement test)."
+}

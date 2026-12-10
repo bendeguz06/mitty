@@ -1,0 +1,9 @@
+{
+  "fingerprint": "eefcc3a61854ed5adb353876eec6aa5f084bced53777dd8a0a7aa3380d45d34c",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "Same as parent with hypothesis (6) replaced by CCLP (8) numerator >= 0 (equivalent given (3.38), by horizon-forward/converse); m eliminated.",
+  "quantifiers": "Universal over rp a b q g.",
+  "assumptions": "None. Intermediate (problem = parent id). Its F string is character-identical to the F hypothesis of clear-denominators. Reviewer scripts lean/scratch/review_firstlaw.py(.out), review_targets.py(.out).",
+  "conclusion": "0 <= F = W^3 - 27 rp^2 N^4 Xi_a^2 Xi_b^2. Identity (2V/pi^2)^3 - (A/(2pi^2))^4 = F/(27 Xi_a^6 Xi_b^6 rp^6) re-checked numerically (300 pts). NOTE: this lemma is EQUIVALENT to the parent (parent + horizon-converse + area/volume-pos give it back), i.e. it is the open conjecture itself; its truth is NOT established, only numerically supported (10320 admissible abq<0 samples, 0 failures, min R 1.0000000000024). Approved as a faithful, correctly scoped reformulation, not as a known-true fact; proving it does not promote the parent by itself."
+}

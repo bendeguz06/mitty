@@ -1,0 +1,9 @@
+{
+  "fingerprint": "ab5b71960eb0ec7c138cfb10a397d5485802dba2968018645720e7ad1a4cf0cb",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "rp a b q g real; 0<rp, 0<g, a^2 g^2<1, b^2 g^2<1; any q, a, b.",
+  "quantifiers": "Universal.",
+  "assumptions": "None. Intermediate (problem = parent id). Reviewer scripts lean/scratch/review_firstlaw.py(.out), review_targets.py(.out).",
+  "conclusion": "0 < V, V evaluates identically to the parent's V. TRUE as far as checked: 60000 adversarial samples (Xi down to 1e-8, g in [0.01,10], |q|/rp^2 in [1e-4,1e2]) 0 failures; a=b=0 gives pi^2 rp^4/2; a=0 gives W = rp^2(rp^2+b^2)(3rp^2+b^2-2g^2b^2rp^2)+q^2b^2 > 0. Not independently proved by the reviewer (discriminant argument is the formalizer's)."
+}

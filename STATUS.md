@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T15:56+00:00
+# STATUS — regenerated 2026-12-10T16:27+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -9,11 +9,11 @@
 | status | count |
 |---|---|
 | SOLVED_FORMAL | 3 |
-| PARTIAL | 2 |
+| PARTIAL | 1 |
 | OPEN | 3 |
 | CANDIDATE | 14 |
 | KNOWN_RESULT | 1 |
-| ALREADY_SOLVED | 6 |
+| ALREADY_SOLVED | 7 |
 | SKIPPED | 7 |
 | POLICY | 1 |
 
@@ -22,7 +22,6 @@
 - **[SOLVED_FORMAL] kerr-newman-hod-orbital-period-bound** — Hod's lower bound T >= 4πM on light-speed orbital periods, conjectured for Kerr–Newman by Peng (arXiv:2503.21218, numerical evidence only), holds for every Kerr–Newman black hole and every positive root of Peng's period equation. Kernel-verified: the source claim (a >= 0, r > r_+); the sharper T >= 2π(r+M) for all real a and r > M, strict unless a=M, Q=0 (attained there); and Peng's companion claim that T_min (infimum over r > r_+) is strictly decreasing in |Q| at fixed a and in a >= 0 at fixed Q (fixed M). Prose only: the infimum 4πM is approached only as (a,Q,r) -> (M,0,M); the T_min/M rescaling. (verification: LEAN KERNEL for the source claim: frozen parent 75faafb1... + 13 lemmas; extensions: 5 frozen tops (sharp-period 0fba50c0, -strict e2d6e77f, -attained ebfc7479, tmin-mono-charge 81153952, tmin-mono-spin 36094c85) + 28 lemmas, all verified, axioms [propext, Classical.choice, Quot.sound]; separate fidelity reviewers approved all 47 targets. 6.1 MATCHES (stronger). 6.2 KN bound NEW (medium); monotonicity NEW as a proof, trends known numerically. 6.3 V1/V2/V3 CORRECT. Writeup writeup.tex (not compiled).) — `problems/kerr-newman-hod-orbital-period-bound/`
 - **[SOLVED_FORMAL] kerr-newman-lyapunov-entropy-bound** — The Giataganas–Kehagias–Riotto bound λ² <= π/(4S) for the outer photon ring (arXiv:2403.10605, numerical evidence only) holds for every Kerr–Newman black hole, and so does the sharp bound λ² <= 4π/(27S), saturated only by Schwarzschild. Both kernel-verified. Prose (3/3 verifiers): the sharp bound holds at every r0 > r_+; (5.6) also follows from the crude λ² <= 1/(16m²); 4λ²S/π is not monotone in |a| on the retrograde ring. (verification: LEAN KERNEL for the source claim and the sharp bound: frozen parent f220bd69... (+7 lemmas) and frozen sharp target 98ba2b64... (+10 lemmas kn-lyap-sharp-*) verified, axioms [propext, Classical.choice, Quot.sound]. Separate fidelity reviewers approved all targets (vs. arXiv:2403.10605 TeX). 6.1 MATCHES (stronger). 6.2 sharp bound NEW (medium-high). 6.3 V1/V2/V3 CORRECT. Writeup writeup.tex (not compiled). Equality case and all-r0 extension prose only.) — `problems/kerr-newman-lyapunov-entropy-bound/`
 - **[SOLVED_FORMAL] myers-perry-single-spin-thermo-volumetric-inequality** — The single-spin Myers–Perry thermo-volumetric bound in arXiv:2609.14108v1 fails at D=6, r₊=1, a=10, where 101⁵ < 2626³. Theorem B (prose, 3/3 verifiers): for D>=6 it holds iff a^2/r+^2 <= x_D, x_6 = 26+6sqrt21, x_7 = 15, x_9 = 7; D=4,5 always hold; Result 2 (R_PII >= R_RII) fails too. All violations are ultraspinning (numerical), so the paper's instability speculation is not refuted. Near-corollary of Altamirano-Kubiznak-Mann-Sherkatghanad arXiv:1401.2586 (V unbounded at fixed M): a correction, not a substantial new theorem. (verification: 6.1 fidelity MATCHES (separate target reviewer + V1 against source TeX); 6.2 novelty NEW (med-high), credit arXiv:1401.2586; 6.3 three independent adversarial verifiers CORRECT (97%, 95%, 97%; V2 re-derived M, V, T from Kerr-AdS thermodynamics; V3 independent full-tactic Lean proof); 6.4 LEAN KERNEL: frozen negation target b74b1a51... verified via mitty research verify in restricted step language, axioms propext/Classical.choice/Quot.sound, 6 intermediate lemma targets verified (integer certificate axiom-free), exported modules replayed fresh by orchestrator. NOT formally verified: Theorem B, physical interpretation (horizon by parametrisation, T formula). writeup.tex not compiled (no TeX on machine).) — `problems/myers-perry-single-spin-thermo-volumetric-inequality/`
-- **[PARTIAL] kamatchi-arumugam-distance-antimagic** — Kamatchi-Arumugam distance antimagic conjecture (graph distance antimagic iff no two vertices share an open neighbourhood) verified for every twin-free graph of order <= 10 (10,014,882 at n=10, counts = OEIS A004110) and every twin-free tree of order <= 26 (totals = A000055, twin-free = A002988). New frontier: order 10 and the tree census; order <= 8 published (Simanjuntak et al., Symmetry 13 (2021) 2071), order 9 public but unrefereed (GitHub zach7036, Aug 2026) - credit both. (verification: computation-only. 6.1 fidelity MATCHES (twin-free = conjecture hypothesis; disconnected graphs included, a superset). 6.2 novelty NEW for n=10 and trees<=26, PARTIALLY KNOWN for n<=9 (credited). 6.3 one independent verifier, own code (own C labeller, separate pure-Python checker, own gentreeg decoding, re-proved leaf lemma, brute force over labelled graphs n<=6): CORRECT 98%. Relies on nauty generating each isomorphism class exactly once (cross-checked with OEIS totals). Not formalized.) — `problems/kamatchi-arumugam-distance-antimagic/`
 - **[PARTIAL] horak-rosa-extended-petersen-class-1** — Horak-Rosa (as restated in arXiv:2411.10046, problem hahn1): every extended Petersen graph XP(4k+1,S), S any k-subset of {1..2k}, is Class 1 - verified for all k = 2..11 (every S; explicit (2k+1)-edge-colouring certificates for all orbit representatives under units x layer swap: 1,3,7,23,52,128,659,1367,4654,29520 orbits; 705,432 subsets at k=11). k >= 12 open. (verification: computation-only. 6.1 fidelity MATCHES the 2024 restatement; original Horak-Rosa 2005 NOT READ. 6.2 novelty NEW (medium). 6.3 k=2..9: independent verifier, CORRECT 99%; k=10,11: second independent verifier with its own fresh streaming checker, all 4654 + 29520 certificates proper and every subset (184,756 / 705,432) covered with its transported colouring re-checked, 12/12 mutants caught, CORRECT 99%. k=11 certificates gitignored (31 MB; regeneration in compute/run3/report.md). Not formalized.) — `problems/horak-rosa-extended-petersen-class-1/`
 
 ## Active queue (priority = N×T)
@@ -30,7 +29,7 @@
 | slug | status | N | T | prio | tokens | title | source |
 |---|---|---|---|---|---|---|---|
 | kerr-newman-polar-view-size-inequalities | OPEN | 2 | 0.6 | 1.2 | 179554 | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
-| cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 | 83837 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
+| cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 | 161132 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
 | refined-bmv-lower-bound | OPEN | 3 | 0.2 | 0.6 |  | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 
 ## Token use by role/model
@@ -41,7 +40,8 @@
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
 | lit-checker | triage | sonnet | 6 | 254322 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
-| **total** | | | 14 | 1118480 | 0 | 0 |
+| verifier | target-review | opus | 1 | 77295 | 0 | 0 |
+| **total** | | | 15 | 1195775 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
@@ -64,6 +64,7 @@
 | q-deformed-commutator-traceless-bound | KNOWN_RESULT | q-deformed-commutator-traceless-bound | 2026-12-10 6.2 novelty re-check (heavy): the Mitty Conj-2 refutation is correct (820>810 at q=-2 confirmed) but an EASY COROLLARY / elementary: a diagonal pair  |
 | euclid-infinitude-of-primes | ALREADY_SOLVED | Infinitude of primes | Euclid, Elements IX.20 proves the exact statement. Attack concluded at the literature check. |
 | euclid-infinitude-of-primes-claude | ALREADY_SOLVED | Infinitude of primes (Claude Code backend run) | Claude Code backend rerun of euclid-infinitude-of-primes for backend comparison. Attack concluded at the literature check. |
+| kamatchi-arumugam-distance-antimagic | ALREADY_SOLVED |  | PARTIAL -> ALREADY_SOLVED (refuted): AI-venue sweep 2026-12-10 (problems/_sweeps/ai-venue-sweep-2026-12-10.md) found a public disproof of the conjecture as stat |
 | milne-steering-ellipsoid-chsh-bound | ALREADY_SOLVED | milne-steering-ellipsoid-chsh-bound | 2026-12-10 heavy novelty pass: Conjecture 1 of arXiv:1404.3951 (beta <= max(2 sqrt(2(1-c)),2)) proved via s1^2+s2^2 <= 1+2 delta, delta(rho) = (1-b^2) delta(can |
 | milne-steering-ellipsoid-fef-bound | ALREADY_SOLVED | milne-steering-ellipsoid-fef-bound | 2026-12-10 heavy novelty pass: Conjecture 2 of arXiv:1404.3951 (f <= 1 - c/2) proved via rho <= (2-c)(1 x rho_B) (top-eigenpair argument on the canonical state, |
 | planar-keplerian-distance-at-most-10-critical-points | ALREADY_SOLVED | planar-keplerian-distance-at-most-10-critical-points | 2026-12-10 triage lit-check: REFUTED in the literature. GBG 2023 (arXiv:2305.13900 Sect. 7) prove <=12 and only informally believe 10 is the max; Goel gives an  |

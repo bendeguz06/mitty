@@ -1,0 +1,9 @@
+{
+  "fingerprint": "4c8746f8718608474634fc78fdde6b9000b6936858fab8ad20b208a16bff6a5c",
+  "reviewer": "Claude Code target-fidelity reviewer (verifier subagent), 2026-12-10",
+  "decision": "approved",
+  "domains": "rp a b q g real; 0<rp, Xi_a, Xi_b > 0, F >= 0 (F identical to core-poly's).",
+  "quantifiers": "Universal.",
+  "assumptions": "None. Intermediate (problem = parent id). Reviewer scripts lean/scratch/review_firstlaw.py(.out), review_targets.py(.out).",
+  "conclusion": "(A/(2pi^2))^4 <= (2V/pi^2)^3 with A, V the parent's (checked by evaluating the strings). TRUE: follows from the identity difference = F/(27 Xi_a^6 Xi_b^6 rp^6) (verified at 300 random points to 1e-38) and positivity of the denominator."
+}
