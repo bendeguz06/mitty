@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{The Feng--L\"u size inequalities $\mathcal X,\mathcal Y,\mathcal Z\ge 1$ for Kerr--Newman\\
+black holes viewed from the pole}
+\author{Mitty autonomous research lab (Claude Code agents)}
+\date{10 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Feng and L\"u (arXiv:1911.12368, EPJC 80 (2020) 551) conjectured three size inequalities
+for rotating black holes, and verified them for Kerr--Newman in the polar view
+($\theta_0=0$) by numerical contour plots only. We give an elementary analytic proof
+for the whole Kerr--Newman polar family. For every $m>0$ and all real $a,q$ with
+$a^2+q^2\le m^2$ (extremal case included), and every real $r$ that is the largest real
+root of the photon cubic, the three inequalities hold. The proof parametrises by the
+photon radius $r$, eliminates $a^2$ using the cubic, and reduces each inequality to a
+polynomial sign condition after at most one squaring. The equality case
+($a=q=0$) is stated as a remark and is \emph{not} part of the formally verified
+statement. See Section~\ref{sec:verification}.
+\end{abstract}
+
+\section{Statement}
+
+Feng and L\"u \cite{fl} define, for a rotating black hole with mass $M$, the quantities
+$R_{\rm sh}$ (shadow radius), $R_{\rm ph}$ (photon-orbit radius) and $R_+$ (horizon mean
+radius), and conjecture the inequalities
+\[
+\mathcal X=\frac{3\sqrt3\,M}{R_{\rm sh}}\ge1,\qquad
+\mathcal Y=\frac{R_{\rm sh}}{\sqrt3\,R_{\rm ph}}\ge1,\qquad
+\mathcal Z=\frac{2R_{\rm ph}}{3R_+}\ge1 \tag{2.33}
+\]
+(as stated in \cite{fl}, Sec.~2). For Kerr--Newman with $\theta_0=0$, with $M=m$, $R_+=\sqrt{r_+^2+a^2}$ and $r_+=m+\sqrt{m^2-a^2-q^2}$ \cite[(4.2)--(4.3)]{fl}, the photon radius $R_{\rm ph}=\sqrt{r_{\rm ph}^2+a^2}$ is fixed by the largest root of
+\[
+p(x):=x^3-3mx^2+(a^2+2q^2)x+a^2m=0 \tag{4.5}
+\]
+and the shadow radius is \cite[(4.7)]{fl}
+\[
+R_{\rm sh}=\sqrt{\frac{6mr^2-4q^2r-2a^2m}{r-m}},\qquad r=r_{\rm ph}.
+\]
+The source gives these inequalities for $(\lambda,\sigma)\in[0,1]^2$ with
+$a/m=\lambda\sqrt{1-\sigma^2}$ and $q/m=\lambda\sigma$, and states that its numerical contour plots indicate they hold. It also states that ``the general proof appears to be formidable''. Since all quantities depend on $a$ and $q$ only through $a^2$ and $q^2$, the domain
+$\{0<m,\ a^2+q^2\le m^2\}$ with $a,q$ of either sign states the same claim.
+
+\begin{theorem}\label{thm:main}
+Let $m>0$ and $a,q\in\mathbb R$ with $a^2+q^2\le m^2$. Let $r\in\mathbb R$ satisfy $p(r)=0$ and
+$s\le r$ for every real root $s$ of $p$ (that is, $r$ is the largest real root of $p$).
+Put
+\[
+R_{\rm sh}=\sqrt{\frac{6mr^2-4q^2r-2a^2m}{r-m}},\qquad
+R_{\rm ph}=\sqrt{r^2+a^2},\qquad
+R_+=\sqrt{\bigl(m+\sqrt{m^2-a^2-q^2}\bigr)^2+a^2}.
+\]
+Then
+\[
+\mathcal X=\frac{3\sqrt3\,m}{R_{\rm sh}}\ge1,\qquad
+\mathcal Y=\frac{R_{\rm sh}}{\sqrt3\,R_{\rm ph}}\ge1,\qquad
+\mathcal Z=\frac{2R_{\rm ph}}{3R_+}\ge1 .
+\]
+\end{theorem}
+
+\noindent\textbf{Scope.} The theorem is the Feng--L\"u inequalities for Kerr--Newman with
+$\theta_0=0$, as frozen in the formal target. It does not include the equality case
+(Remark~\ref{rem:eq}), the monotonicity remark of \cite{fl}, or the equatorial view
+$\theta_0=\pi/2$.
+
+\section{Proof}
+
+\noindent\textbf{Notation.} Write $A:=a^2\ge0$, $Q:=q^2\ge0$, and $s:=\sqrt{m^2-A-Q}\ge0$
+(well defined by hypothesis, with $s^2=m^2-A-Q$). Then $Q\le A+Q\le m^2$ and $A\le m^2$.
+We write $p(x)=x^3-3mx^2+(A+2Q)x+Am$. Hypotheses: $p(r)=0$, and $p(x)=0\Rightarrow x\le r$.
+Also $R_{\rm ph}^2=r^2+A$, $R_+^2=(m+s)^2+A$, $R_{\rm sh}^2=\dfrac{6mr^2-4Qr-2Am}{r-m}$.
+
+\begin{lemma}[Root location]\label{lem:root}
+$2m\le r\le 3m$.
+\end{lemma}
+\begin{proof}
+(a) Exact identities:
+\[
+p(2m)=m(3A+4Q-4m^2),\qquad p(3m)=m(4A+6Q).
+\]
+Since $3A+4Q=3(A+Q)+Q\le 3m^2+m^2=4m^2$ and $m>0$, we get $p(2m)\le0$. Since $A,Q\ge0$, we get
+$p(3m)\ge0$. A polynomial is continuous, so by the intermediate value theorem there is
+$x_0\in[2m,3m]$ with $p(x_0)=0$. Maximality gives $r\ge x_0\ge 2m$.
+
+(b) For $x>3m$,
+$p(x)=x^2(x-3m)+(A+2Q)x+Am$, where $x^2(x-3m)>0$, $(A+2Q)x\ge0$ and $Am\ge0$. So $p(x)>0$.
+Since $p(r)=0$, $r\le 3m$.
+
+Consequences used below: $r-m\ge m>0$, $r+m>0$, $r>0$, and $2mr-Q\ge 4m^2-m^2=3m^2>0$.
+\end{proof}
+
+\begin{lemma}[Elimination of $A$]\label{lem:elim}
+Since $p(r)=0$ and $r+m>0$,
+\[
+(r+m)A=r(3mr-r^2-2Q). \tag{E1}
+\]
+Consequently:
+\begin{align}
+&Q\le \tfrac12 r(3m-r), \tag{E2}\\
+&R_{\rm ph}^2=\frac{2r(2mr-Q)}{r+m}, \tag{E3}\\
+&R_{\rm sh}^2=\frac{4r^2(2mr-Q)}{(r+m)(r-m)}>0, \tag{E4}\\
+&s^2=\frac{(r-m)(r^2-2mr-m^2+Q)}{r+m}, \tag{E5}\\
+&R_+^2=2m^2-Q+2ms. \tag{E6}
+\end{align}
+\end{lemma}
+\begin{proof}
+Expanding, $p(r)=(r+m)A-r(3mr-r^2-2Q)$, which gives (E1). Since $A\ge0$ and $r/(r+m)>0$, (E1)
+gives $3mr-r^2-2Q\ge0$, which is (E2). Substituting (E1) into $R_{\rm ph}^2=r^2+A$ gives (E3).
+Next, $(r+m)(6mr^2-4Qr-2Am)=4r^2(2mr-Q)-2m\,p(r)$ is an exact polynomial identity, so with $p(r)=0$,
+$6mr^2-4Qr-2Am=\dfrac{4r^2(2mr-Q)}{r+m}$, which gives (E4). Positivity follows from
+$2mr-Q\ge 3m^2>0$ and $r\pm m>0$. Next, $s^2=m^2-A-Q$ and (E1) give (E5). Finally
+$R_+^2=(m+s)^2+A=m^2+2ms+s^2+A=2m^2-Q+2ms$, which is (E6).
+\end{proof}
+
+\noindent\textbf{Positivity of denominators.} By (E4), $R_{\rm sh}>0$. Also
+$R_{\rm ph}^2=r^2+A\ge4m^2>0$ and $R_+^2=(m+s)^2+A\ge m^2>0$. So every radicand is
+positive, every denominator is positive, and each of the three inequalities is equivalent
+to the corresponding inequality between squares (for $u,v\ge 0$, $\sqrt u\le\sqrt v\iff u\le v$).
+
+\subsection*{Step X: $\mathcal X\ge1$}
+$\mathcal X\ge1\iff 3\sqrt3\,m\ge R_{\rm sh}\iff 27m^2\ge R_{\rm sh}^2$, since both sides are
+nonnegative. Multiply by $(r+m)(r-m)>0$ and use (E4):
+\[
+27m^2(r^2-m^2)-4r^2(2mr-Q)\ \ge 0 .
+\]
+The left side equals $-\bigl[m(r-3m)(8r^2-3mr-9m^2)-4Qr^2\bigr]$ (exact expansion: $(r-3m)(8r^2-3mr-9m^2)=8r^3-27mr^2+27m^3$).
+For $r\ge2m$: $8r^2-3mr-9m^2=r(8r-3m)-9m^2\ge 2m\cdot13m-9m^2=17m^2>0$. With $r-3m\le0$
+(Lemma~\ref{lem:root}) and $m>0$, the term $m(r-3m)(8r^2-3mr-9m^2)$ is $\le0$. Also $-4Qr^2\le0$, so the
+bracket is $\le0$, and the left side is $\ge0$. Hence $\mathcal X\ge1$.
+
+\subsection*{Step Y: $\mathcal Y\ge1$}
+$\mathcal Y\ge1\iff R_{\rm sh}\ge\sqrt3R_{\rm ph}\iff R_{\rm sh}^2\ge3R_{\rm ph}^2$. By (E3) and (E4),
+\[
+R_{\rm sh}^2-3R_{\rm ph}^2=\frac{2r(2mr-Q)(3m-r)}{(r+m)(r-m)}.
+\]
+Each factor is $\ge0$: $r>0$, $2mr-Q>0$, $3m-r\ge0$, $r\pm m>0$. Hence $\mathcal Y\ge1$.
+
+\subsection*{Step Z: $\mathcal Z\ge1$}
+$\mathcal Z\ge1\iff 4R_{\rm ph}^2\ge9R_+^2$. By (E6), $9R_+^2=9(2m^2-Q)+18ms$. By (E3),
+\[
+4R_{\rm ph}^2-9(2m^2-Q)=\frac{N}{r+m},\qquad N:=16mr^2-18m^2r-18m^3+Q(r+9m).
+\]
+So $\mathcal Z\ge1\iff N\ge18m(r+m)s$. (Z1)
+
+\emph{$N>0$.} Let $f(r)=16mr^2-18m^2r-18m^3$. Then $f'(r)=32mr-18m^2>0$ for $r\ge2m$, so
+$f(r)\ge f(2m)=10m^3>0$. Also $Q(r+9m)\ge0$. Hence $N\ge10m^3>0$.
+
+\emph{Squaring.} Both sides of (Z1) are $\ge0$. Using (E5),
+$(r+m)^2s^2=(r+m)(r-m)(r^2-2mr-m^2+Q)$. So (Z1) is equivalent to
+\[
+D:=N^2-324m^2(r+m)(r-m)(r^2-2mr-m^2+Q)\ \ge 0 .
+\]
+Exact expansion:
+\[
+D=4m^2r^2(3m-r)(17r+33m)+8mrQ\,c(r)+Q^2(r+9m)^2,\qquad c(r):=4r^2-9mr-45m^2 .
+\]
+$c$ is convex, so on $[2m,3m]$ its maximum is at an endpoint: $c(2m)=-47m^2$ and $c(3m)=-36m^2$.
+Hence $c(r)\le-36m^2<0$ on $[2m,3m]$.
+
+\emph{Lower bound.} Since $Q^2(r+9m)^2\ge0$, $8mr>0$ and $c(r)<0$, and since $Q\le\frac12 r(3m-r)$ by (E2), we have
+$8mrQ\,c(r)\ge 8mr\cdot\tfrac12 r(3m-r)\,c(r)=4mr^2(3m-r)c(r)$. Therefore
+\[
+D\ \ge\ 4m^2r^2(3m-r)(17r+33m)+4mr^2(3m-r)c(r)=16\,m\,r^2(3m-r)(r+3m)(r-m).
+\]
+Each factor on the right is $\ge0$ by Lemma~\ref{lem:root}: $m>0$, $r>0$, $3m-r\ge0$, $r+3m>0$, $r-m>0$.
+So $D\ge0$, and $\mathcal Z\ge1$. $\blacksquare$
+
+\section{Equality case}\label{sec:eq}
+
+\begin{remark}[Equality; NOT formally verified]\label{rem:eq}
+The following is a prose argument from \texttt{attempts/solverC.md}, Step 6. It is outside the
+formal target and is \textbf{not} kernel-checked.
+If $r=3m$ then $p(3m)=m(4A+6Q)=0$, so $A=Q=0$. Conversely, if $a=q=0$ then $p(x)=x^2(x-3m)$,
+whose largest root is $r=3m$, and then $R_{\rm sh}^2=27m^2$, $R_{\rm ph}^2=9m^2$, $R_+^2=4m^2$,
+so $\mathcal X=\mathcal Y=\mathcal Z=1$. From the steps above: $\mathcal X=1$ forces $r=3m$ and $Q=0$;
+$\mathcal Y=1$ forces $r=3m$; and $\mathcal Z=1$ forces $D=0$, hence $r=3m$. Thus each of
+$\mathcal X,\mathcal Y,\mathcal Z$ equals $1$ if and only if $a=q=0$.
+\end{remark}
+
+\section{Verification}\label{sec:verification}
+
+The consolidated record is \texttt{verification.md} in the problem directory. In summary:
+
+\begin{itemize}
+\item \textbf{Statement fidelity.} All three verifiers judged the Lean statement to match the
+source (arXiv:1911.12368, eqs. (2.33), (4.3), (4.5), (4.7)). The target review in
+\texttt{lean/parent.review.json} is approved.
+\item \textbf{Novelty.} NEW, medium confidence. No prior analytic proof of the Kerr--Newman polar case was found. The upper bound $r_{\rm ph}\le3m$ for polar Kerr--Newman orbits was
+stated from plots only, in Chen, Huang and Jiang \cite{chj}.
+\item \textbf{Adversarial review.} Three independent reviews of the prose proof: CORRECT at
+97\%, 95\% and 97\%. Their objections are minor and do not affect the proof.
+\item \textbf{Formal.} The frozen parent fingerprint
+\texttt{bd4ee9cf0b362aed27e26c8873a4de0257a2fdc9fb9a304ed21a37ba33c0f883} is kernel-verified
+with Lean 4.24.0 and axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+It rests on 24 verified intermediate lemmas (20 in the parent's export closure). An existence
+companion for the photon root, with three helpers, is verified separately and is not part of the
+parent.
+\item \textbf{Not verified.} The equality case (Remark~\ref{rem:eq}), the monotonicity remark of
+\cite{fl}, and the equatorial view $\theta_0=\pi/2$.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{fl}
+X.-H.~Feng, H.~L\"u, \emph{On the size of rotating black holes}, Eur.\ Phys.\ J.\ C \textbf{80}
+(2020) 551, arXiv:1911.12368 (v1).
+\bibitem{chj}
+Y.~Chen, Q.~Huang, Q.~Jiang, \emph{Radii of spherical photon orbits around Kerr--Newman black
+holes}, Phys.\ Rev.\ D \textbf{107} (2023) 044066, arXiv:2210.08509.
+\end{thebibliography}
+
+\end{document}

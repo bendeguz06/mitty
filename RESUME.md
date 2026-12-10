@@ -1,4 +1,4 @@
-> **Newest checkpoint (2026-12-05):** see `CHECKPOINT-2026-12-05.md` (two Kerr–Newman bounds kernel-verified, new research-store backup `backups/research-store-2026-12-05.sql.xz`).
+> **Newest store backup (2026-12-10):** `backups/research-store-2026-12-10.sql.xz` (adds kerr-newman-polar-view-size-inequalities SOLVED_FORMAL, CCLP targets frozen). Restore with `python3 scripts/restore_research_store.py backups/research-store-2026-12-10.sql.xz` on a fresh checkout.
 # Resume Mitty research
 
 Read [Mitty’s current queue](STATUS.md) and the [physics checkpoint](CHECKPOINT-2026-12-04.md). At that checkpoint Mitty had settled the single-spin Myers–Perry question. Two Kerr–Newman problems passed literature review and are ready for target review and freezing.
