@@ -30,6 +30,56 @@ That request is one of the results in the [scoreboard](#research-scoreboard). Pe
 
 Both entry points follow [`ORCHESTRATOR.md`](ORCHESTRATOR.md). The orchestrating session plans, dispatches and keeps the ledger. It never does the mathematics itself.
 
+## Architecture
+
+One Claude Code session acts as the orchestrator. Every piece of research work goes to a subagent on the cheapest model tier that can do it safely. Two stores hold the state: the ledger, which records what happened and what it cost, and the research store, which holds frozen Lean targets and kernel-checked proofs. Dashed parts are planned and not built yet ([commons spec](docs/superpowers/specs/2026-12-10-commons-design.md)).
+
+```mermaid
+flowchart TD
+    U(["You"]) -->|"/attack or /hunt"| O
+
+    subgraph CC["Claude Code session"]
+        O["Orchestrator<br/>ORCHESTRATOR.md<br/>plans, dispatches, adjudicates"]
+    end
+
+    subgraph AG["Subagents (plugin/agents, tiers in plugin/models.json)"]
+        SC["scout<br/>standard"]
+        LC["lit-checker<br/>standard triage, then heavy novelty"]
+        FO["formalizer + fidelity reviewer<br/>heavy"]
+        CO["computer<br/>standard, heavy when it is evidence"]
+        SO["solvers + critic<br/>heavy"]
+        VE["3 adversarial verifiers<br/>heavy"]
+    end
+
+    O --> SC & LC & FO & CO & SO & VE
+
+    SC --> PD[("problems/slug/<br/>statement, lit_check, attempts,<br/>compute, verification, writeup")]
+    LC --> PD
+    CO --> PD
+    VE --> PD
+
+    FO -->|"freeze reviewed target"| RS[("Research store<br/>.mitty/research.sqlite3")]
+    RS -->|"ranked premises + receipt"| SO
+    SO -->|"candidate proof"| K{{"Lean kernel<br/>Mathlib + Physlib"}}
+    K -->|"accepted declaration,<br/>axiom audit, dependencies"| RS
+
+    O -->|"status + per-dispatch tokens"| L[("ledger.jsonl")]
+    RS -->|"SOLVED_FORMAL needs a<br/>matching declaration"| L
+    L --> OUT["STATUS.md, scoreboard,<br/>ledger.py cost"]
+    L -->|"reuse verdicts, known source keys"| O
+
+    subgraph FUT["Planned: commons between labs"]
+        F[("Signed feeds<br/>from other labs")]
+    end
+    F -.->|"negative verdicts, candidates,<br/>coverage, claims"| O
+    F -.->|"proof bundles, replayed<br/>by the local kernel"| RS
+```
+
+The design keeps two rules fixed:
+
+- **The kernel decides proofs, not a model.** A problem becomes `SOLVED_FORMAL` only when the research store holds a kernel-accepted proof of its own frozen target.
+- **Cheaper means "may reject, never promote".** A cheaper model, or a reused verdict, can stop or deprioritize a problem. Marking it open, accepting a result or judging novelty always takes the heavy tier.
+
 ## The pipeline
 
 Each problem gets a directory under `problems/<slug>/`. Every stage writes its evidence there, and the outcome of each stage is appended to [`ledger.jsonl`](ledger.jsonl).
@@ -41,8 +91,8 @@ Each problem gets a directory under `problems/<slug>/`. Every stage writes its e
 
 | # | Stage | Who does it | What it produces |
 | --- | --- | --- | --- |
-| 1 | **Intake.** `/attack` takes your statement. `/hunt` sends `scout`s to arXiv, problem lists and survey papers. | `scout` | `statement.md` with the verbatim statement, its source and known partial results |
-| 2 | **Literature check.** Searches arXiv, Scholar, zbMATH, forward citations and recent AI-assisted claims. A problem that is already solved stops here. | `lit-checker` | `lit_check.md` with every query logged and a verdict of OPEN, SOLVED, PARTIAL or AMBIGUOUS |
+| 1 | **Intake.** `/attack` takes your statement. `/hunt` sends `scout`s to arXiv, problem lists and survey papers, telling each one which `source_key`s (such as `erdos:123`) the ledger already has so they are skipped. | `scout` | `statement.md` with the verbatim statement, its source, its `source_key` and known partial results |
+| 2 | **Literature check.** First `ledger.py reuse` looks for a recent cited negative verdict on the same `source_key`; if one exists, no agent runs. Otherwise a Sonnet triage pass can reject the problem, and only problems it would leave open go to the Opus novelty pass. The search covers arXiv, Scholar, zbMATH, forward citations and recent AI-assisted claims. A problem that is already solved stops here. | `lit-checker` | `lit_check.md` with every query logged and a verdict of OPEN, SOLVED, PARTIAL or AMBIGUOUS |
 | 3 | **Score.** Notability × tractability decides what gets solving effort. | orchestrator | Priority in the ledger |
 | 4 | **Formalize and review.** The formalizer writes a Lean target, choosing the Physlib or Mathlib imports and stating each physical assumption as a hypothesis. A separate reviewer compares it with the original text: domain, quantifiers, hypotheses and conclusion. | `formalizer`, reviewer | `lean/*.target.json` and `lean/*.review.json` |
 | 5 | **Freeze.** The reviewed target gets a fingerprint tied to its statement, assumptions, imports and Lean environment. A failed review blocks every later stage. | `mitty research freeze` | A frozen target in the research store |
@@ -55,17 +105,55 @@ Each problem gets a directory under `problems/<slug>/`. Every stage writes its e
 
 A status is never higher than its evidence. `SOLVED_FORMAL` requires stage 8 in full, including a kernel-checked proof of the problem's own frozen target. A verified intermediate lemma cannot promote its parent. A special case or a weakened statement is `PARTIAL`. A result that turns out to be in the literature is `KNOWN_RESULT` or `ALREADY_SOLVED`. A problem that makes no progress after its budget becomes `STALLED`. The rules are in [ORCHESTRATOR.md §0](ORCHESTRATOR.md) and the budget in §9.
 
-### Agents and models
+### Agents, models and token cost
 
 The roles live in [`plugin/agents/`](plugin/agents/), and [`plugin/models.json`](plugin/models.json) maps them to model tiers:
 
 | Tier | Claude model | Roles |
 | --- | --- | --- |
-| heavy | Opus | `solver`, `verifier`, `formalizer`, `lit-checker`, plus every critic, fidelity review and novelty check |
-| standard | Sonnet | `computer` for exploration, `scout` |
+| heavy | Opus | `solver`, `verifier`, `formalizer`, the lit-check novelty pass, plus every critic, fidelity review and §6.2 re-check |
+| standard | Sonnet | `scout`, the lit-check triage pass, `computer` for exploration |
 | light | Haiku | Mechanical chores only, such as re-running documented commands and moving files |
 
+A run below heavy that fails or comes back incomplete is re-run once on Opus, and the retry is logged as an escalation. Each round uses one model per role. After every subagent returns, the orchestrator records which agent and model ran and how many tokens it used, so the cost of each problem and each role is visible ([ORCHESTRATOR §7](ORCHESTRATOR.md)).
+
 The agents and the `/attack`, `/hunt` and `/setup` skills also ship as the `mitty` Claude Code plugin ([`.claude-plugin/`](.claude-plugin/)).
+
+## Using the ledger
+
+The ledger is append-only JSON lines. `scripts/ledger.py` reads it and never rewrites old lines.
+
+```sh
+py=.venv/bin/python
+
+# Where things stand
+$py scripts/ledger.py status                 # regenerate STATUS.md: counts, results, queue with token use
+$py scripts/ledger.py list OPEN              # slug, status, N, T, title
+$py scripts/ledger.py show kerr-newman-hod-orbital-period-bound
+
+# Record events (the orchestrator does this; each call regenerates STATUS.md)
+$py scripts/ledger.py upsert '{"slug":"erdos-64","status":"OPEN","N":4,"T":0.2,"note":"lit-check: open"}'
+$py scripts/ledger.py upsert '{"slug":"erdos-64","agent":"lit-checker","pass":"triage","model_used":"sonnet","tokens":41200,"verdict":"OPEN"}'
+
+# Spend less
+$py scripts/ledger.py keys erdos:             # source keys already known, for a scout prompt (max 4 kB)
+$py scripts/ledger.py reuse erdos-64          # adopt a recent cited negative verdict; exit 1 means run the lit-check
+$py scripts/ledger.py cost                    # tokens by agent, pass and model, then by problem
+$py scripts/ledger.py cost erdos-64
+$py scripts/ledger.py shadow                  # agreement of cheaper-model trial runs with Opus verdicts
+
+# Publish
+$py scripts/ledger.py readme                  # rewrite the scoreboard below
+```
+
+A shadow run re-runs a role on a cheaper model for a problem that is already decided, and its verdict is never acted on. `ledger.py shadow` recommends moving a role down a tier only at 95% agreement or better, with no case where the cheaper model upgraded a negative verdict.
+
+To add your own problem without starting the full `/attack` flow:
+
+```sh
+$py scripts/new_problem.py erdos-64 --title "Erdős #64" --source "https://www.erdosproblems.com/64" \
+    --statement-file statement.txt --N 4 --T 0.2 --source-key erdos:64
+```
 
 ## Try the verifier without a model
 
@@ -100,6 +188,11 @@ python3 -m mitty research --store .mitty/demo/research.sqlite3 show empty-payloa
 ```
 
 The first worker proves a cancellation lemma. The second retrieves it and uses it to prove a statement about packet lengths. Dependencies are written to `.mitty/demo/evidence.json`, and the Lean source is exported under `.mitty/demo/lean/`.
+
+## Roadmap
+
+- **Commons** ([spec](docs/superpowers/specs/2026-12-10-commons-design.md)). Labs share work through signed, pull-only feeds instead of repeating it. Phase 1, reusing verdicts within one lab by `source_key`, is done. Next are shared negative verdicts, candidates and source coverage, then proof bundles that another lab's kernel replays without trusting the sender, then advisory claims.
+- **Theorem library and premise retrieval.** See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Further reading
 

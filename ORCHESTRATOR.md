@@ -51,13 +51,17 @@ Dispatch `scout` subagents in parallel, each assigned to different sources. Sour
 
 **Exclude:** auto-generated conjectures (TxGraffiti, Graffiti, Ramanujan-Machine, auto OEIS comments) unless a human expert has since studied them publicly; homework-style or ill-posed questions; problems whose statement can't be pinned down precisely; problems whose only "openness" is that nobody bothered.
 
-For each candidate, the scout records: exact statement (verbatim, all quantifiers and definitions), original source with citation, prominence, last known status and date, known partial results.
+Give each scout the keys already in the ledger for its source (`ledger.py keys <prefix>`, e.g. `keys erdos:`), so it skips them. `merge_discovery.py` also drops records whose `source_key` is already known.
+
+For each candidate, the scout records: `source_key`, exact statement (verbatim, all quantifiers and definitions), original source with citation, prominence, last known status and date, known partial results.
 
 ---
 
 ## 3. Literature check (before any solving)
 
-For each shortlisted problem, dispatch a `lit-checker` (standard-tier triage, then heavy novelty pass for survivors, Section 7) to establish whether it is still open. Minimum procedure:
+First run `ledger.py reuse <slug>`. If another record with the same `source_key` has a cited `ALREADY_SOLVED` or `KNOWN_RESULT` verdict from the last 180 days, or a cited `AMBIGUOUS` verdict from the last 90, it adopts that verdict, records a zero-token skipped dispatch, and you move on. Exit 1 means no verdict can be reused.
+
+For each remaining shortlisted problem, dispatch a `lit-checker` (standard-tier triage, then heavy novelty pass for survivors, Section 7) to establish whether it is still open. Minimum procedure:
 
 - Search arXiv, Google Scholar, Semantic Scholar, zbMATH Open, and the web under: the problem's name(s), original author + key terms, exact formula/statement, alternate phrasings.
 - Trace **forward citations** of the source paper and of the most recent partial results.

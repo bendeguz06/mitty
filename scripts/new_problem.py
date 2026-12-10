@@ -3,7 +3,7 @@
 
 Usage:
   new_problem.py <slug> --title T --source S (--statement "..." | --statement-file F)
-                 [--N n] [--T t] [--root DIR]
+                 [--N n] [--T t] [--source-key K] [--root DIR]
 
 Creates problems/<slug>/{statement.md,attempts/,compute/}, appends a CANDIDATE
 record to ledger.jsonl and regenerates STATUS.md. Exit 2 with no changes if the
@@ -57,6 +57,7 @@ def main():
     g.add_argument("--statement-file")
     ap.add_argument("--N", type=int, default=2, help="notability 1-5")
     ap.add_argument("--T", type=float, default=0.1, help="tractability 0-1")
+    ap.add_argument("--source-key", help="stable source id, e.g. erdos:64 or arxiv:1404.3951#conjecture-1")
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     a = ap.parse_args()
 
@@ -75,13 +76,15 @@ def main():
     ledger.LEDGER = os.path.join(root, "ledger.jsonl")
     ledger.STATUS = os.path.join(root, "STATUS.md")
 
+    if a.source_key and not ledger.KEY_RE.match(a.source_key):
+        die("--source-key must look like erdos:64 or arxiv:1404.3951#conjecture-1")
     os.makedirs(os.path.join(pdir, "attempts"))
     os.makedirs(os.path.join(pdir, "compute"))
     with open(os.path.join(pdir, "statement.md"), "w") as f:
         f.write(TEMPLATE.format(slug=a.slug, source=a.source, statement=statement, N=a.N, T=a.T,
                                 date=datetime.date.today().isoformat()))
     ledger.upsert({"slug": a.slug, "title": a.title, "source_short": a.source[:60], "source": a.source,
-                   "status": "CANDIDATE", "N": a.N, "T": a.T,
+                   "status": "CANDIDATE", "N": a.N, "T": a.T, **({"source_key": a.source_key} if a.source_key else {}),
                    "note": "intake via new_problem.py (/attack); lit-check pending"})
     ledger.status()
     print(f"created problems/{a.slug}/statement.md and ledger CANDIDATE record")

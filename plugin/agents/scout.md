@@ -12,6 +12,7 @@ For each candidate problem, output a JSON record with these fields:
 - `statement`: the EXACT statement, copied verbatim from the source, including every definition, quantifier, and range. Do NOT paraphrase. If the source uses a formula, reproduce it in LaTeX.
 - `source`: citation (author, title, year) + URL
 - `source_type`: e.g. "erdosproblems.com #123", "Kourovka 19.37", "Green #42", "MO question", "arXiv survey open problems section"
+- `source_key`: stable id of the exact item in its own source, or null. Forms: `erdos:123`, `kourovka:19.37`, `dniester:<n>`, `green:42`, `mo:<question id>`, `opg:<page slug>`, `arxiv:<id>#conjecture-<n>` (also `problem-`, `question-`), using the numbering of the paper whose id you give. If a problem is numbered in a different list than the paper you cite, key it by that list or use null. Never guess a number. If you are given a list of known keys, skip those problems.
 - `notability_evidence`: why this is recognized (prize, Wikipedia page, survey citations, age, number of papers)
 - `N_estimate`: notability 1–5 per the rubric (5 famous/prize ≥$500/Wikipedia page; 4 named+surveys or Erdős with prize; 3 curated list with literature; 2 single well-cited paper or high-vote MO; 1 obscure)
 - `partial_results`: known partial results with citations
