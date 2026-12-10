@@ -43,7 +43,7 @@ CA = "(Add.add (Monoid.npow 2 a) (Mul.mul 2 (Monoid.npow 2 q)))"
 CC = "(Mul.mul (Monoid.npow 2 a) m)"
 CONT = (f"(Continuous.comp (continuous_add_right {CC}) (Continuous.add (Continuous.sub (continuous_pow 3) "
         f"(Continuous.comp (continuous_mul_left {C3m}) (continuous_pow 2))) (continuous_mul_left {CA})))")
-HAB = os.environ.get("HAB", "(le_of_lt (mul_lt_mul_of_pos_right two_lt_three hm))")
+HAB = "(mul_le_mul_of_nonneg_right (Iff.mpr Nat.ofNat_le (Nat.le_succ 2)) (le_of_lt hm))"
 S["root-ivt"] = [
     "intro m a q hm hdom",
     f"apply Exists.elim (intermediate_value_Icc {HAB} (Continuous.continuousOn {CONT}) "
