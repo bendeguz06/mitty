@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T15:16+00:00
+# STATUS — regenerated 2026-12-10T15:22+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -10,8 +10,9 @@
 |---|---|
 | SOLVED_FORMAL | 3 |
 | PARTIAL | 2 |
+| UNVERIFIED | 1 |
 | OPEN | 3 |
-| CANDIDATE | 18 |
+| CANDIDATE | 17 |
 | ALREADY_SOLVED | 3 |
 | SKIPPED | 7 |
 | POLICY | 1 |
@@ -28,6 +29,7 @@
 
 | slug | status | N | T | prio | tokens | title | source |
 |---|---|---|---|---|---|---|---|
+| q-deformed-commutator-traceless-bound | UNVERIFIED | 2 | 0.9 | 1.8 |  | q-deformed-commutator-traceless-bound | arXiv paper, Conjecture 1 (Sect. 3) and Case 2-1 conjecture  |
 | kerr-newman-polar-view-size-inequalities | OPEN | 2 | 0.6 | 1.2 |  | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
 | cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 |  | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
 | refined-bmv-lower-bound | OPEN | 3 | 0.2 | 0.6 |  | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
@@ -56,8 +58,7 @@
 | max-stabilizer-renyi-entropy-two-qudits | CANDIDATE | max-stabilizer-renyi-entropy-two-qudits | discovered by scout |
 | milne-steering-ellipsoid-chsh-bound | CANDIDATE | milne-steering-ellipsoid-chsh-bound | 2026-12-10: triage lit-check (standard) dispatched together with milne-steering-ellipsoid-fef-bound. |
 | milne-steering-ellipsoid-fef-bound | CANDIDATE | milne-steering-ellipsoid-fef-bound | 2026-12-10: triage lit-check (standard) dispatched together with milne-steering-ellipsoid-chsh-bound. |
-| q-deformed-bw-f-function-cq | CANDIDATE | q-deformed-bw-f-function-cq | 2026-12-10: triage lit-check (standard) dispatched together with q-deformed-commutator-traceless-bound. |
-| q-deformed-commutator-traceless-bound | CANDIDATE | q-deformed-commutator-traceless-bound | 2026-12-10: triage lit-check (standard) dispatched together with q-deformed-bw-f-function-cq; checking overlap with Suzuki arXiv:2611.28196. |
+| q-deformed-bw-f-function-cq | CANDIDATE | q-deformed-bw-f-function-cq | 2026-12-10 triage: OPEN-CANDIDATE (med). Suzuki 2611.28196 and Patil refutation do not treat f(A,B;q)=Re<[B,A],[B,A]_q>; 8 OpenAlex citers of 2208.10005 do not  |
 | quantum-w2-monotonicity-qutrit | CANDIDATE | quantum-w2-monotonicity-qutrit | discovered by scout |
 | real-3qubit-cz-count | CANDIDATE | real-3qubit-cz-count | discovered by scout |
 | spin-alignment-conjecture-n3 | CANDIDATE | spin-alignment-conjecture-n3 | discovered by scout |
