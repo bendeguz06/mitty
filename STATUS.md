@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T16:41+00:00
+# STATUS — regenerated 2026-12-10T16:42+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -40,11 +40,11 @@
 | agent | pass | model | dispatches | tokens | escalations | shadow |
 |---|---|---|---|---|---|---|
 | lit-checker | novelty | opus | 4 | 431204 | 0 | 0 |
-| lit-checker | triage | sonnet | 15 | 366316 | 0 | 0 |
+| lit-checker | triage | sonnet | 16 | 388691 | 0 | 0 |
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
 | verifier | target-review | opus | 1 | 77295 | 0 | 0 |
-| **total** | | | 24 | 1307769 | 0 | 0 |
+| **total** | | | 25 | 1330144 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
@@ -61,7 +61,7 @@
 | krenn-gu-ghz-graph-conjecture | CANDIDATE | krenn-gu-ghz-graph-conjecture | discovered by scout |
 | lee-yang-first-zero-covering-conjecture | CANDIDATE | lee-yang-first-zero-covering-conjecture | discovered by scout |
 | max-stabilizer-renyi-entropy-two-qudits | CANDIDATE | max-stabilizer-renyi-entropy-two-qudits | 2026-12-10 triage OPEN-CANDIDATE (med), DEPRIORITIZED (heavy novelty pass deferred). d=3 claim Pi2 >= 17/81: best rigorous bound 0.203065 via degree-14 exact ra |
-| quantum-w2-monotonicity-qutrit | CANDIDATE | quantum-w2-monotonicity-qutrit | discovered by scout |
+| quantum-w2-monotonicity-qutrit | CANDIDATE | quantum-w2-monotonicity-qutrit | Triage (sonnet) 2026-12-10: PARTIALLY SOLVED. General conjecture (all N) disproved by Muller-Hermes arXiv:2211.11713 (missed by scout); qutrit N=3 (and N=4) cas |
 | real-3qubit-cz-count | CANDIDATE | real-3qubit-cz-count | discovered by scout |
 | spin-alignment-conjecture-n3 | CANDIDATE | spin-alignment-conjecture-n3 | Triage (sonnet) 2026-12-10: SURVIVES TRIAGE. Forward citations of arXiv:2202.08380 traced (~35, to 2026-11-30). Song-Chen 2603.25410: strong majorization versio |
 | q-deformed-commutator-traceless-bound | KNOWN_RESULT | q-deformed-commutator-traceless-bound | 2026-12-10 6.2 novelty re-check (heavy): the Mitty Conj-2 refutation is correct (820>810 at q=-2 confirmed) but an EASY COROLLARY / elementary: a diagonal pair  |
