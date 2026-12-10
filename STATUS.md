@@ -1,10 +1,11 @@
-# STATUS — regenerated 2026-12-10T17:06+00:00
+# STATUS — regenerated 2026-12-10T17:13+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
 - **cclp-ads5-reverse-isoperimetric-abq-negative**: Solving needs the Lean/PhysLean checker and .venv, which this cloud container lacks (agents may not install them), and the frozen targets reviewed after 2026-12-05 are only in your local .mitty store. Either run python3 -m mitty setup plus the Lean build here and push a fresh store backup, or continue solving on your local machine.
 - **kerr-newman-polar-view-size-inequalities**: Solving needs the Lean/PhysLean checker and .venv, which this cloud container lacks (agents may not install them), and the frozen targets reviewed after 2026-12-05 are only in your local .mitty store. Either run python3 -m mitty setup plus the Lean build here and push a fresh store backup, or continue solving on your local machine.
 - **refined-bmv-lower-bound**: Solving needs the Lean/PhysLean checker and .venv, which this cloud container lacks (agents may not install them), and the frozen targets reviewed after 2026-12-05 are only in your local .mitty store. Either run python3 -m mitty setup plus the Lean build here and push a fresh store backup, or continue solving on your local machine.
+- **depolarizing-output-majorization**: Solving needs the Lean/PhysLean checker and .venv, which this cloud container lacks (agents may not install them). Run python3 -m mitty setup plus the Lean build here, or continue on your local machine. Also: allow aqora.io if you want the unverified (4,2) claim checked.
 - **horak-rosa-extended-petersen-class-1**: Please read Horak-Rosa, Discrete Math. 299 (2005) 129-140 (doi:10.1016/j.disc.2005.03.023): does its definition of the extended Petersen graphs match arXiv:2411.10046, and does it already settle small k? The automated download was blocked by the permission classifier.
 
 ## Counts per status
@@ -13,8 +14,8 @@
 |---|---|
 | SOLVED_FORMAL | 3 |
 | PARTIAL | 1 |
-| OPEN | 4 |
-| CANDIDATE | 10 |
+| OPEN | 5 |
+| CANDIDATE | 9 |
 | KNOWN_RESULT | 1 |
 | ALREADY_SOLVED | 10 |
 | SKIPPED | 7 |
@@ -32,6 +33,7 @@
 | slug | status | N | T | prio | tokens | title | source |
 |---|---|---|---|---|---|---|---|
 | kerr-newman-polar-view-size-inequalities | OPEN | 2 | 0.6 | 1.2 | 179554 | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
+| depolarizing-output-majorization | OPEN | 3 | 0.35 | 1.05 | 161773 | depolarizing-output-majorization | arXiv paper conjecture (quant-ph) |
 | cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 | 161132 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
 | refined-bmv-lower-bound | OPEN | 3 | 0.2 | 0.6 |  | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 | keplerian-distance-max-12-stationary-points-3d | OPEN | 3 | 0.15 | 0.45 | 102211 | keplerian-distance-max-12-stationary-points-3d | Albouy-Cabral-Santos list, Problem 8 (math-ph) |
@@ -40,20 +42,19 @@
 
 | agent | pass | model | dispatches | tokens | escalations | shadow |
 |---|---|---|---|---|---|---|
-| lit-checker | novelty | opus | 8 | 801221 | 0 | 0 |
+| lit-checker | novelty | opus | 9 | 942149 | 0 | 0 |
 | lit-checker | triage | sonnet | 16 | 388691 | 0 | 0 |
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
 | verifier | target-review | opus | 1 | 77295 | 0 | 0 |
 | verifier | external-claim | opus | 1 | 63067 | 0 | 0 |
-| **total** | | | 30 | 1763228 | 0 | 0 |
+| **total** | | | 31 | 1904156 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
 | slug | status | title | note |
 |---|---|---|---|
 | cqc-conjecture-2x3 | CANDIDATE | cqc-conjecture-2x3 | 2026-12-10 triage OPEN-CANDIDATE (med), DEPRIORITIZED (heavy novelty pass deferred). arXiv:2608.14806 latest version (2026-12-05) says 2x3 open. Partial: Zenodo |
-| depolarizing-output-majorization | CANDIDATE | depolarizing-output-majorization | Triage (sonnet) 2026-12-10: PARTIALLY SOLVED; general conjecture survives. Known: n=2 (FH02); qubit n=3, q in [0,1] reportedly Song-Chen JMP 67 112202 (2026) ar |
 | emd-black-hole-entropy-bound-z3 | CANDIDATE | emd-black-hole-entropy-bound-Z3 | discovered by scout |
 | kerr-de-sitter-entropy-specific-heat-y4 | CANDIDATE | kerr-de-sitter-entropy-specific-heat-Y4 | discovered by scout |
 | kerr-lyapunov-surface-gravity-overall-bound | CANDIDATE | kerr-lyapunov-surface-gravity-overall-bound | discovered by scout |

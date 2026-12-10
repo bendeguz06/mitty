@@ -17,3 +17,10 @@ Open for n>=3 (and presumably for p in (1, p_max] beyond n=2) as of v2, 13 Nov 2
 ## Known partial results (scout)
 
 n=2, 0<=p<=1 proved (ref [FH02] of the source). Approximate version with defect κ/√n proved (Theorem 1); exact log-determinant ordering ln det(tI+D^{⊗n}(ρ)) >= ln det(tI+D^{⊗n}(|0^n><0^n|)) for all t>0 proved. Song–Chen (2603.25410) Prop. 3 proves a three-qubit compatible-marginal majorization when Q=I/2 and μ supported on 2-subsets — closely related special case.
+
+## Scope (orchestrator, 2026-12-10, after heavy novelty pass)
+
+The full conjecture (all n, d, p) is OPEN, but these cases are settled or claimed: n=2 for all d and p (FH02; Fannes et al. quant-ph/0410195 §3 for p>1); (n,d)=(3,2) for p in [0,4/3] (corollary of Song–Chen arXiv:2603.25410 Prop. 3 plus the qubit spin-flip p -> 2-p; unrefereed notes state it). Candidate narrow targets for fidelity review (pick one; record which):
+- (4,2) 3-body layer: for every 4-qubit state rho, Tr((T1(rho) - I_16)_+) <= 3, T1(rho) = sum_i (Tr_i rho) (x) I_i. Settles (4,2) only together with an unrefereed 2-body-layer result that must be checked independently.
+- (3,3), p in [0,1]: three qutrits, Tr((T1(rho) - I_27)_+) <= 2 (independent of unrefereed work).
+Layer inequalities are sufficient, not necessary: a counterexample to one does not refute the conjecture.
