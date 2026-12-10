@@ -1,0 +1,10 @@
+{
+ "fingerprint": "eefcc3a61854ed5adb353876eec6aa5f084bced53777dd8a0a7aa3380d45d34c",
+ "offer": "84861ea3c963bdf6d7dbce2bc94e1b4570b1cee254ce9b0c616bbda0a2d2427d",
+ "premises": [],
+ "note": "Offered premises (8 Kerr-Newman/other Mitty results) unused. The proof needs `ring`/`positivity`/`linarith`, which the restricted step language of mitty/kernel.py proof_body does not accept; full tactic proof compiled with Lean v4.24.0 + pinned Mathlib in lean/CorePoly.lean (axioms: propext, Classical.choice, Quot.sound). Steps below are the tactic script for the target theorem, assuming the two auxiliary lemmas amgm3 and core_poly_general from CorePoly.lean are available.",
+ "steps": [
+  "intro rp a b q g _hrp _hg ha hb _habq _hT",
+  "exact core_poly_general rp a b q g ha.le hb.le"
+ ]
+}
