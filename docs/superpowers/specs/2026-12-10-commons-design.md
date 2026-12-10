@@ -62,8 +62,11 @@ deprioritize, never promote.**
 ### `source_key`
 
 Stable ids such as `erdos:64`, `kourovka:20.37`, `arxiv:2307.03011#conj4.2`, `opg:<page>`.
-`merge_discovery.py` derives the key from the scout record's existing fields. Records with no
-derivable key stay local, because deduplicating by statement text is unreliable.
+The scout supplies the key. `ledger.source_key` derives one only when `source_type` is
+exactly a known pattern (`erdosproblems.com #123`, `Kourovka 19.37`, `Green #42`). Free text
+often names a different list than the cited paper (seen in the existing arXiv records). Records
+with no key stay local, because deduplicating by statement text is unreliable, and a wrong
+match would hide a problem.
 
 ### Statement check (no model)
 

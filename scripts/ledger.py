@@ -10,6 +10,8 @@ Usage:
   ledger.py readme                    # rewrite the scoreboard block in README.md
   ledger.py cost [slug]               # token use by role/model (all problems, or one)
   ledger.py shadow                    # cheap-vs-heavy verdict agreement from shadow dispatches
+  ledger.py reuse <slug>              # adopt a recent local negative verdict for the same source_key (exit 1: none)
+  ledger.py keys [prefix]             # known source_keys (<= 4 kB), e.g. `keys erdos:` for a scout prompt
 
 A dispatch record is an upsert carrying `agent` and `model_used`, plus optional
 `tokens_in`, `tokens_out` (or `tokens` when only a total is known), `pass`, `verdict`,
@@ -17,7 +19,7 @@ A dispatch record is an upsert carrying `agent` and `model_used`, plus optional
 verdict is never acted on). Dispatch records accumulate in `dispatches`; they never
 overwrite problem fields.
 """
-import json, sys, os, datetime
+import json, sys, os, datetime, re
 from pathlib import Path
 import sqlite3
 from contextlib import closing
@@ -29,6 +31,47 @@ ORDER = ['SOLVED_FORMAL','SOLVED_INFORMAL','PARTIAL','UNVERIFIED','IN_PROGRESS',
          'STALLED','REJECTED','KNOWN_RESULT','ALREADY_SOLVED','AMBIGUOUS','SKIPPED']
 DISPATCH = ('agent','model_used','tokens_in','tokens_out','tokens','pass','verdict','escalated','shadow')
 POSITIVE = {'OPEN','NOVEL','ACCEPT','PASS','CORRECT'}  # verdicts that promote a problem or a result
+
+# Negative lit-check verdicts a later problem with the same source_key may reuse, with their age window in days.
+REUSABLE = {'ALREADY_SOLVED': 180, 'KNOWN_RESULT': 180, 'AMBIGUOUS': 90}
+KEY_RE = re.compile(r'^[a-z]+:[A-Za-z0-9._/-]+(#[a-z0-9.-]+)?$')
+
+def source_key(rec):
+    """Stable id of a problem's source (erdos:64, kourovka:20.37, arxiv:1404.3951#conjecture-1), or None."""
+    s = rec.get('scout_record') or rec
+    for k in (rec.get('source_key'), s.get('source_key')):
+        if k and KEY_RE.match(k): return k
+    # Derive only from an unambiguous leading pattern; free text elsewhere often names a different source.
+    st = str(s.get('source_type', '')).strip()
+    if m := re.match(r'erdosproblems(?:\.com)?\s*#\s*(\d+)\s*$', st, re.I): return f'erdos:{m[1]}'
+    if m := re.match(r'(kourovka|dniester)(?:\s+notebook)?\s*(?:problem\s*)?(\d+\.\d+)\s*$', st, re.I): return f'{m[1].lower()}:{m[2]}'
+    if m := re.match(r'green\s*#\s*(\d+)\s*$', st, re.I): return f'green:{m[1]}'
+    return None
+
+def prior(slug, recs=None, now=None):
+    """Newest other record with the same source_key whose negative verdict has a citation and is in its window."""
+    recs = recs or load()
+    key = source_key(recs[slug])
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    best = None
+    for r in recs.values():
+        days = REUSABLE.get(r.get('status'))
+        if r['slug'] == slug or not key or source_key(r) != key or not days or not r.get('citation'): continue
+        at = datetime.datetime.fromisoformat(r.get('status_t') or r['t'])
+        if (now - at).days <= days and (not best or r['status_t'] > best['status_t']): best = r
+    return best
+
+def reuse(slug):
+    p = prior(slug)
+    if not p: return None
+    upsert({'slug': slug, 'status': p['status'], 'citation': p['citation'], 'lit_verdict_source': f"local:{p['slug']}",
+            'note': f"lit-check skipped: reused {p['status']} verdict of {p['slug']} (same source_key)"})
+    upsert({'slug': slug, 'agent': 'lit-checker', 'pass': 'skipped-reuse', 'model_used': 'none', 'tokens': 0})
+    return p
+
+def keys(prefix=''):
+    out = ' '.join(sorted({k for r in load().values() if (k := source_key(r)) and k.startswith(prefix)}))
+    return out if len(out) <= 4000 else out[:out.rfind(' ', 0, 4000)] + ' ...'
 
 def tokens(d):
     return d.get('tokens') or (d.get('tokens_in') or 0) + (d.get('tokens_out') or 0)
@@ -44,6 +87,7 @@ def load():
             cur=recs.get(slug,{})
             # history is append-only
             hist=cur.get('history',[])
+            if 'status' in r: cur['status_t']=r.get('t')
             d={k:r[k] for k in DISPATCH if k in r}
             if d: cur.setdefault('dispatches',[]).append({**d,'t':r.get('t')})
             for k,v in r.items():
@@ -208,6 +252,11 @@ if __name__=='__main__':
     elif cmd=='scoreboard': print(scoreboard())
     elif cmd=='cost': print(cost(sys.argv[2] if len(sys.argv)>2 else None))
     elif cmd=='shadow': print(shadow())
+    elif cmd=='keys': print(keys(sys.argv[2] if len(sys.argv)>2 else ''))
+    elif cmd=='reuse':
+        p=reuse(sys.argv[2])
+        if not p: print('no reusable verdict; run the lit-check'); sys.exit(1)
+        print(f"reused {p['status']} from {p['slug']}: {p['citation']}"); status()
     elif cmd=='readme': update_readme(os.path.join(ROOT,'README.md')); print('README.md scoreboard updated')
     elif cmd=='show': print(json.dumps(load()[sys.argv[2]],indent=1,ensure_ascii=False))
     elif cmd=='list':

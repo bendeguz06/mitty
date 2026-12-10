@@ -4,7 +4,8 @@ import json, glob, os, sys, re
 sys.path.insert(0, os.path.dirname(__file__))
 import ledger
 existing = ledger.load()
-n_new = n_skip = 0
+n_new = n_skip = n_dup = 0
+known = {k for r in existing.values() if (k := ledger.source_key(r))}
 for f in sorted(glob.glob(os.path.join(ledger.ROOT, 'discovery', '*.json'))):
     try: data = json.load(open(f))
     except Exception as e: print('BAD', f, e); continue
@@ -12,6 +13,8 @@ for f in sorted(glob.glob(os.path.join(ledger.ROOT, 'discovery', '*.json'))):
     for r in data:
         slug = re.sub(r'[^a-z0-9-]', '-', r['slug'].lower()).strip('-')
         if slug in existing: continue
+        key = ledger.source_key({'scout_record': r})
+        if key in known: n_dup += 1; continue
         N = r.get('N_estimate'); T = r.get('T_estimate')
         try: N = int(N)
         except: N = 2
@@ -22,10 +25,11 @@ for f in sorted(glob.glob(os.path.join(ledger.ROOT, 'discovery', '*.json'))):
         title = (r.get('title') or r['slug']).replace('|', '/')[:90]
         rec = dict(slug=slug, status=status, N=N, T=T, title=title,
                    source_short=(r.get('source_type') or '')[:60].replace('|','/'),
-                   discovery_file=src, scout_record=r,
+                   discovery_file=src, scout_record=r, **({'source_key': key} if key else {}),
                    note=('scout flagged as apparently solved: ' + str(r.get('last_known_status',''))[:200]) if flagged else 'discovered by scout')
         ledger.upsert(rec); existing[slug] = rec
+        if key: known.add(key)
         if flagged: n_skip += 1
         else: n_new += 1
-print(f'merged: {n_new} new candidates, {n_skip} skipped-as-solved')
+print(f'merged: {n_new} new candidates, {n_skip} skipped-as-solved, {n_dup} duplicate source_keys')
 ledger.status()
