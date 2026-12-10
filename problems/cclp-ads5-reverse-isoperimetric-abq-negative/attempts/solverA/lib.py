@@ -144,3 +144,13 @@ def harness(name, extra=""):
 
 if __name__ == "__main__":
     harness(sys.argv[1])
+
+
+def HAVE(T, proof, name):
+    """Goal-directed 'have name : T' (proof steps first)."""
+    return [f"apply Or.elim (Classical.em (Not {T}))", "intro hn_" + name, "apply False.elim", "apply hn_" + name] + \
+        proof + ["intro hnn_" + name, f"apply Iff.mp (imp_iff_right (Iff.mp Classical.not_not hnn_{name}))", "intro " + name]
+
+
+def NAME(term, name):
+    return [f"apply Exists.elim (Exists.intro {term} (Eq.refl {term}))", f"intro {name} h{name}"]
