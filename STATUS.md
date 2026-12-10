@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T16:40+00:00
+# STATUS — regenerated 2026-12-10T16:41+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -41,16 +41,16 @@
 |---|---|---|---|---|---|---|
 | lit-checker | novelty | opus | 4 | 431204 | 0 | 0 |
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
-| lit-checker | triage | sonnet | 12 | 299788 | 0 | 0 |
+| lit-checker | triage | sonnet | 13 | 323121 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
 | verifier | target-review | opus | 1 | 77295 | 0 | 0 |
-| **total** | | | 21 | 1241241 | 0 | 0 |
+| **total** | | | 22 | 1264574 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
 | slug | status | title | note |
 |---|---|---|---|
-| appt-max-purity-4xn | CANDIDATE | appt-max-purity-4xn | discovered by scout |
+| appt-max-purity-4xn | CANDIDATE | appt-max-purity-4xn | Triage (sonnet) 2026-12-10: SURVIVES TRIAGE (low-med confidence; Semantic Scholar 429, no forward citations, abstract only). Source Tran arXiv:2611.01492, m=4 o |
 | centered-cocircular-cc-newtonian-n7 | CANDIDATE | centered-cocircular-cc-newtonian-n7 | Triage (sonnet) 2026-12-10: SURVIVES TRIAGE, needs heavy novelty pass. Weak check: Semantic Scholar unreachable from container, forward citations not traced. li |
 | cqc-conjecture-2x3 | CANDIDATE | cqc-conjecture-2x3 | 2026-12-10 triage OPEN-CANDIDATE (med), DEPRIORITIZED (heavy novelty pass deferred). arXiv:2608.14806 latest version (2026-12-05) says 2x3 open. Partial: Zenodo |
 | depolarizing-output-majorization | CANDIDATE | depolarizing-output-majorization | discovered by scout |
