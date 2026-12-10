@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T15:41+00:00
+# STATUS — regenerated 2026-12-10T15:45+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -48,7 +48,7 @@
 |---|---|---|---|
 | appt-max-purity-4xn | CANDIDATE | appt-max-purity-4xn | discovered by scout |
 | centered-cocircular-cc-newtonian-n7 | CANDIDATE | centered-cocircular-cc-newtonian-n7 | discovered by scout |
-| cqc-conjecture-2x3 | CANDIDATE | cqc-conjecture-2x3 | 2026-12-10: triage lit-check (standard) dispatched with max-stabilizer-renyi-entropy-two-qudits. |
+| cqc-conjecture-2x3 | CANDIDATE | cqc-conjecture-2x3 | 2026-12-10 triage OPEN-CANDIDATE (med), DEPRIORITIZED (heavy novelty pass deferred). arXiv:2608.14806 latest version (2026-12-05) says 2x3 open. Partial: Zenodo |
 | depolarizing-output-majorization | CANDIDATE | depolarizing-output-majorization | discovered by scout |
 | emd-black-hole-entropy-bound-z3 | CANDIDATE | emd-black-hole-entropy-bound-Z3 | discovered by scout |
 | keplerian-distance-max-12-stationary-points-3d | CANDIDATE | keplerian-distance-max-12-stationary-points-3d | 2026-12-10 (from planar-keplerian triage, unverified): Problem 8 second question (circle + confocal ellipse in R^3, max 10) claimed solved by Mishra-Senthilkuma |
@@ -56,7 +56,7 @@
 | kerr-lyapunov-surface-gravity-overall-bound | CANDIDATE | kerr-lyapunov-surface-gravity-overall-bound | discovered by scout |
 | krenn-gu-ghz-graph-conjecture | CANDIDATE | krenn-gu-ghz-graph-conjecture | discovered by scout |
 | lee-yang-first-zero-covering-conjecture | CANDIDATE | lee-yang-first-zero-covering-conjecture | discovered by scout |
-| max-stabilizer-renyi-entropy-two-qudits | CANDIDATE | max-stabilizer-renyi-entropy-two-qudits | 2026-12-10: triage lit-check (standard) dispatched with cqc-conjecture-2x3; instructed to search AI-agent venues (GitHub Lean repos, Zenodo, hexagon). |
+| max-stabilizer-renyi-entropy-two-qudits | CANDIDATE | max-stabilizer-renyi-entropy-two-qudits | 2026-12-10 triage OPEN-CANDIDATE (med), DEPRIORITIZED (heavy novelty pass deferred). d=3 claim Pi2 >= 17/81: best rigorous bound 0.203065 via degree-14 exact ra |
 | q-deformed-bw-f-function-cq | CANDIDATE | q-deformed-bw-f-function-cq | 2026-12-10 triage: OPEN-CANDIDATE (med). Suzuki 2611.28196 and Patil refutation do not treat f(A,B;q)=Re<[B,A],[B,A]_q>; 8 OpenAlex citers of 2208.10005 do not  |
 | quantum-w2-monotonicity-qutrit | CANDIDATE | quantum-w2-monotonicity-qutrit | discovered by scout |
 | real-3qubit-cz-count | CANDIDATE | real-3qubit-cz-count | discovered by scout |
