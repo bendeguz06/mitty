@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T14:13+00:00
+# STATUS — regenerated 2026-12-10T15:10+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -47,9 +47,9 @@
 | krenn-gu-ghz-graph-conjecture | CANDIDATE | krenn-gu-ghz-graph-conjecture | discovered by scout |
 | lee-yang-first-zero-covering-conjecture | CANDIDATE | lee-yang-first-zero-covering-conjecture | discovered by scout |
 | max-stabilizer-renyi-entropy-two-qudits | CANDIDATE | max-stabilizer-renyi-entropy-two-qudits | discovered by scout |
-| milne-steering-ellipsoid-chsh-bound | CANDIDATE | milne-steering-ellipsoid-chsh-bound | discovered by scout |
-| milne-steering-ellipsoid-fef-bound | CANDIDATE | milne-steering-ellipsoid-fef-bound | discovered by scout |
-| planar-keplerian-distance-at-most-10-critical-points | CANDIDATE | planar-keplerian-distance-at-most-10-critical-points | discovered by scout |
+| milne-steering-ellipsoid-chsh-bound | CANDIDATE | milne-steering-ellipsoid-chsh-bound | 2026-12-10: triage lit-check (standard) dispatched together with milne-steering-ellipsoid-fef-bound. |
+| milne-steering-ellipsoid-fef-bound | CANDIDATE | milne-steering-ellipsoid-fef-bound | 2026-12-10: triage lit-check (standard) dispatched together with milne-steering-ellipsoid-chsh-bound. |
+| planar-keplerian-distance-at-most-10-critical-points | CANDIDATE | planar-keplerian-distance-at-most-10-critical-points | 2026-12-10: triage lit-check (standard) dispatched. |
 | q-deformed-bw-f-function-cq | CANDIDATE | q-deformed-bw-f-function-cq | discovered by scout |
 | q-deformed-commutator-traceless-bound | CANDIDATE | q-deformed-commutator-traceless-bound | discovered by scout |
 | quantum-w2-monotonicity-qutrit | CANDIDATE | quantum-w2-monotonicity-qutrit | discovered by scout |
