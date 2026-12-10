@@ -1,9 +1,7 @@
-# STATUS — regenerated 2026-12-10T17:46+00:00
+# STATUS — regenerated 2026-12-10T18:10+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
-- **cclp-ads5-reverse-isoperimetric-abq-negative**: Toolchain now works in the cloud container, but this problem's fidelity-approved targets (after 2026-12-05) live only in your local .mitty store. Push a fresh store backup (backups/research-store-*.sql.xz) or approve redoing the target reviews here.
-- **kerr-newman-polar-view-size-inequalities**: Toolchain now works in the cloud container, but this problem's fidelity-approved targets (after 2026-12-05) live only in your local .mitty store. Push a fresh store backup (backups/research-store-*.sql.xz) or approve redoing the target reviews here.
 - **horak-rosa-extended-petersen-class-1**: Please read Horak-Rosa, Discrete Math. 299 (2005) 129-140 (doi:10.1016/j.disc.2005.03.023): does its definition of the extended Petersen graphs match arXiv:2411.10046, and does it already settle small k? The automated download was blocked by the permission classifier.
 
 ## Counts per status
