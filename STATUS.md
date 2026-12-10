@@ -38,9 +38,9 @@
 
 | agent | pass | model | dispatches | tokens | escalations | shadow |
 |---|---|---|---|---|---|---|
-| lit-checker | triage | sonnet | 4 | 195346 | 0 | 0 |
+| lit-checker | triage | sonnet | 6 | 254322 | 0 | 0 |
 | lit-checker | novelty | opus | 2 | 181025 | 0 | 0 |
-| **total** | | | 6 | 376371 | 0 | 0 |
+| **total** | | | 8 | 435347 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
