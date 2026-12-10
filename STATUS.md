@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-10T16:48+00:00
+# STATUS — regenerated 2026-12-10T16:54+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -14,9 +14,9 @@
 | SOLVED_FORMAL | 3 |
 | PARTIAL | 1 |
 | OPEN | 4 |
-| CANDIDATE | 12 |
+| CANDIDATE | 11 |
 | KNOWN_RESULT | 1 |
-| ALREADY_SOLVED | 8 |
+| ALREADY_SOLVED | 9 |
 | SKIPPED | 7 |
 | POLICY | 1 |
 
@@ -40,18 +40,17 @@
 
 | agent | pass | model | dispatches | tokens | escalations | shadow |
 |---|---|---|---|---|---|---|
-| lit-checker | novelty | opus | 6 | 584482 | 0 | 0 |
+| lit-checker | novelty | opus | 7 | 675166 | 0 | 0 |
 | lit-checker | triage | sonnet | 16 | 388691 | 0 | 0 |
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
 | verifier | target-review | opus | 1 | 77295 | 0 | 0 |
-| **total** | | | 27 | 1483422 | 0 | 0 |
+| **total** | | | 28 | 1574106 | 0 | 0 |
 
 ## Other (stalled / rejected / already solved / candidates / skipped)
 
 | slug | status | title | note |
 |---|---|---|---|
-| appt-max-purity-4xn | CANDIDATE | appt-max-purity-4xn | Triage (sonnet) 2026-12-10: SURVIVES TRIAGE (low-med confidence; Semantic Scholar 429, no forward citations, abstract only). Source Tran arXiv:2611.01492, m=4 o |
 | cqc-conjecture-2x3 | CANDIDATE | cqc-conjecture-2x3 | 2026-12-10 triage OPEN-CANDIDATE (med), DEPRIORITIZED (heavy novelty pass deferred). arXiv:2608.14806 latest version (2026-12-05) says 2x3 open. Partial: Zenodo |
 | depolarizing-output-majorization | CANDIDATE | depolarizing-output-majorization | Triage (sonnet) 2026-12-10: PARTIALLY SOLVED; general conjecture survives. Known: n=2 (FH02); qubit n=3, q in [0,1] reportedly Song-Chen JMP 67 112202 (2026) ar |
 | emd-black-hole-entropy-bound-z3 | CANDIDATE | emd-black-hole-entropy-bound-Z3 | discovered by scout |
@@ -64,6 +63,7 @@
 | real-3qubit-cz-count | CANDIDATE | real-3qubit-cz-count | discovered by scout |
 | spin-alignment-conjecture-n3 | CANDIDATE | spin-alignment-conjecture-n3 | Triage (sonnet) 2026-12-10: SURVIVES TRIAGE. Forward citations of arXiv:2202.08380 traced (~35, to 2026-11-30). Song-Chen 2603.25410: strong majorization versio |
 | q-deformed-commutator-traceless-bound | KNOWN_RESULT | q-deformed-commutator-traceless-bound | 2026-12-10 6.2 novelty re-check (heavy): the Mitty Conj-2 refutation is correct (820>810 at q=-2 confirmed) but an EASY COROLLARY / elementary: a diagonal pair  |
+| appt-max-purity-4xn | ALREADY_SOLVED | appt-max-purity-4xn | Novelty (opus) 2026-12-10: SOLVED (high). Lit-checker independently re-derived the 4 cuts and 225 extreme rays in exact arithmetic and confirmed the max for n=4 |
 | centered-cocircular-cc-newtonian-n7 | ALREADY_SOLVED | centered-cocircular-cc-newtonian-n7 | Novelty (opus) 2026-12-10: SOLVED (claimed, formally verified by third party, unrefereed, AI-assisted). Not on arXiv; found via GitHub code search. Statement.le |
 | euclid-infinitude-of-primes | ALREADY_SOLVED | Infinitude of primes | Euclid, Elements IX.20 proves the exact statement. Attack concluded at the literature check. |
 | euclid-infinitude-of-primes-claude | ALREADY_SOLVED | Infinitude of primes (Claude Code backend run) | Claude Code backend rerun of euclid-infinitude-of-primes for backend comparison. Attack concluded at the literature check. |
