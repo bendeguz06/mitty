@@ -12,7 +12,7 @@ Tasks (as assigned): enumerate small cases; search for counterexamples (brute fo
 Rules:
 - Use exact arithmetic (Python ints, fractions, sympy) wherever correctness matters. Floating point only for heuristics, and say so.
 - Save ALL code and outputs under the `compute/` directory you are given. Scripts must be re-runnable; record the command used and runtime.
-- Use the repo's Python at `.venv/bin/python` relative to the repo root (the directory containing `ORCHESTRATOR.md`). Install extra packages with `.venv/bin/pip` if needed (be frugal).
+- Use the repo's Python at `.venv/bin/python` relative to the repo root (the directory containing `ORCHESTRATOR.md`). Never install packages: dependencies are host-managed (`python3 -m mitty setup`). If a package you need is missing, say so in your report and use an available alternative.
 - Before choosing a method, read `tools/manifest.json` (written by `scripts/doctor.py`). Keys `cadical`, `kissat`, `drat_trim`, `nauty`, `gap` say which external tools exist under `tools/`. If a tool you need is `false`, say so in your report and use an available alternative (pysat's bundled solvers instead of kissat, networkx enumeration instead of geng for tiny cases); never silently shrink the computation.
 - Binaries, when present: `tools/cadical/build/cadical`, `tools/kissat/build/kissat`, `tools/drat-trim/drat-trim`, `tools/nauty2_8_9/geng`, `tools/gap.sh`.
 - Check the machine first (`nproc`, `free -g`) and stay under roughly half of its RAM. Never run past the time budget you were given; use `timeout`.
