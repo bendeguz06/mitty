@@ -5,6 +5,8 @@ Rules (the honesty rules, mechanised):
 - every line is JSON with a kebab-case slug and a status from ledger.ORDER
 - status >= OPEN needs problems/<slug>/statement.md
 - PARTIAL / SOLVED_* needs a verification*.md report, writeup.tex, result_summary, verification_level
+- SOLVED_INFORMAL needs 3 CORRECT verifier dispatches and a 6.2 'recheck' lit-checker dispatch
+- TRIVIAL needs the probe's sketch in problems/<slug>/probe.md
 - SOLVED_FORMAL needs a lean/ directory or a certificate (DRAT / 'certificate') named in verification_level
 - no record may carry a status above what those files support
 """
@@ -17,7 +19,7 @@ import ledger  # noqa: E402
 SLUG = re.compile(r"_?[a-z0-9]+(-[a-z0-9]+)*")  # leading underscore = meta record (e.g. _policy)
 TRANSIENT = {"LITCHECK", "POLICY"}  # statuses that appear mid-pipeline or on meta records
 RESULT = {"SOLVED_FORMAL", "SOLVED_INFORMAL", "PARTIAL"}
-NEEDS_STATEMENT = RESULT | {"UNVERIFIED", "IN_PROGRESS", "OPEN", "STALLED", "REJECTED", "KNOWN_RESULT"}
+NEEDS_STATEMENT = RESULT | {"UNVERIFIED", "IN_PROGRESS", "OPEN", "STALLED", "REJECTED", "KNOWN_RESULT", "TRIVIAL"}
 
 
 def main(root=ROOT):
@@ -37,7 +39,8 @@ def main(root=ROOT):
             errors.append(f"line {n}: unknown status {r['status']!r}")
     ledger.ROOT = root
     ledger.LEDGER = path
-    for slug, r in ledger.load().items():
+    recs = ledger.load()
+    for slug, r in recs.items():
         st = r.get("status")
         pdir = os.path.join(root, "problems", slug)
         has = lambda f: os.path.exists(os.path.join(pdir, f))
@@ -52,6 +55,12 @@ def main(root=ROOT):
             for k in ("result_summary", "verification_level"):
                 if not r.get(k):
                     errors.append(f"{slug}: status {st} but ledger record has no {k}")
+        if st == "TRIVIAL" and not has("probe.md"):
+            errors.append(f"{slug}: status TRIVIAL but no problems/{slug}/probe.md")
+        if st == "SOLVED_INFORMAL":
+            for m in ledger.informal_evidence(slug, recs, root):
+                if "verification" not in m and "writeup" not in m:  # file checks reported above
+                    errors.append(f"{slug}: SOLVED_INFORMAL but no {m}")
         if st == "SOLVED_FORMAL":
             v = (r.get("verification_level") or "").lower()
             if not (has("lean") or "drat" in v or "certificate" in v or "lean" in v):

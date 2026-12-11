@@ -7,7 +7,7 @@ description: Bring one conjecture or open problem (plain statement, URL, or arXi
 
 **Where:** Run from the Mitty checkout containing `mitty/research.py` and `ORCHESTRATOR.md`.
 
-Run the lab on exactly one user-supplied problem. Read `ORCHESTRATOR.md` first; §0 (honesty), §3, §5, §6 and §9 apply verbatim. Run `./setup.sh --check` so `tools/manifest.json` is fresh.
+Run the lab on exactly one user-supplied problem. Read `ORCHESTRATOR.md` first; §0 (honesty), §3, §5, §6 and §9 apply verbatim. This is the paper-first pipeline: no Lean during the attack (Lean is `/formalize`, §10). Run `./setup.sh --check` so `tools/manifest.json` is fresh.
 
 1. **Intake.**
    - URL or arXiv id: dispatch a `scout` to fetch it and return the verbatim statement, source citation, and known partial results. Do not paraphrase.
@@ -16,11 +16,11 @@ Run the lab on exactly one user-supplied problem. Read `ORCHESTRATOR.md` first; 
      ```
      .venv/bin/python scripts/new_problem.py <slug> --title "<title>" --source "<source>" --statement-file <tmpfile> --N <1-5> --T <0-1> [--source-key erdos:123]
      ```
-2. **Lit-check (§3, §7 passes).** If the source has a stable id, pass `--source-key` at intake. Run `.venv/bin/python scripts/ledger.py reuse <slug>` first; if it reuses a verdict, tell the user and stop. Otherwise dispatch `lit-checker` with `problems/<slug>/statement.md`, first as triage with `model: sonnet`, then on its default heavy model only if triage would leave it open; save its report as `problems/<slug>/lit_check.md`. If `SOLVED`: upsert status `ALREADY_SOLVED` with the citation, tell the user, stop. If `AMBIGUOUS`: upsert `AMBIGUOUS`, tell the user what is unclear, stop.
+2. **Triage (§3a).** If the source has a stable id, pass `--source-key` at intake. Run `.venv/bin/python scripts/ledger.py reuse <slug>` first; if it reuses a verdict, tell the user and stop. Otherwise dispatch `lit-checker` with `problems/<slug>/statement.md` as triage with `model: sonnet` (it runs the mandatory GitHub sweep, `scripts/github_search.py`); save its report as `problems/<slug>/lit_check.md`. If `SOLVED`: upsert status `ALREADY_SOLVED` with the citation, tell the user, stop. If `AMBIGUOUS`: upsert `AMBIGUOUS`, tell the user what is unclear, stop.
    Record every dispatch with its tokens (§7, token ledger).
-3. **Score (§4)** and upsert `OPEN` with the revised `N`, `T`.
-4. **Freeze and solve (§5).** Use the formalizer and a separate fidelity reviewer as described in `docs/RESEARCH.md`. Only dispatch with a successful frozen context. Solve under the §9 budget: one `computer` plus up to three `solver`s with different strategies, then a fresh critic. Attempts go to `problems/<slug>/attempts/`, code and outputs to `problems/<slug>/compute/` with a `report.md`.
-5. **Verify (§6)** anything claimed: 6.1 statement fidelity, 6.2 novelty re-check, 6.3 three adversarial `verifier`s who never saw the solving process, 6.4 mandatory frozen-target kernel verification. Reports go to `problems/<slug>/verification.md`.
-6. **Record.** Include the current verified fingerprint in any solved promotion. Upsert the final status with `result_summary` and `verification_level`. If the status is PARTIAL or higher, write `problems/<slug>/writeup.tex`. Commit. Tell the user the status and exactly what was and was not verified.
-
-Keep intermediate lemmas under their own target IDs.
+3. **Probe (§3b).** Dispatch `prober` with the statement and the triage report; it writes `problems/<slug>/probe.md`. `TRIVIAL`: upsert `TRIVIAL`, show the user the sketch, stop (the user may still ask for more). `ILL_POSED`: upsert `AMBIGUOUS`, stop. Otherwise continue.
+4. **Novelty (§3c).** Dispatch `lit-checker` on its default heavy model; append to `lit_check.md`. Handle `SOLVED` / `AMBIGUOUS` as in step 2.
+5. **Score (§4)** with the probe's `T_ESTIMATE` and upsert `OPEN` with `N`, `T`.
+6. **Solve on paper (§5).** Under the §9 budget: one `computer` plus up to three `solver`s with different strategies (seeded from `probe.md`), then a fresh critic. Attempts go to `problems/<slug>/attempts/`, code and outputs to `problems/<slug>/compute/` with a `report.md`. Do not dispatch the formalizer.
+7. **Verify (§6)** anything claimed: 6.1 statement fidelity, 6.2 novelty re-check (`"pass":"recheck"`), 6.3 three adversarial `verifier`s who never saw the solving process. Reports go to `problems/<slug>/verification.md`.
+8. **Record.** Upsert the final status with `result_summary` and `verification_level` (`SOLVED_INFORMAL` is refused without the §6 evidence). If the status is PARTIAL or higher, write `problems/<slug>/writeup.tex`. Commit. Tell the user the status, exactly what was and was not verified, and that `/formalize <slug>` can attempt a Lean proof.

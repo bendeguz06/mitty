@@ -5,12 +5,14 @@
   "verifier": "heavy",
   "formalizer": "heavy",
   "lit-checker": "heavy",
+  "prober": "heavy",
   "computer": "standard",
   "scout": "standard"
  },
  "never_below_heavy": [
   "verification and critic passes (ORCHESTRATOR section 6 and the round critic)",
   "the section 3 novelty pass (anything that leaves a problem OPEN) and the section 6.2 re-check",
+  "the section 3b probe (its TRIVIAL verdict skips a problem)",
   "statement-fidelity and target reviews",
   "any computation that is the primary evidence for a claimed result"
  ],

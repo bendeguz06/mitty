@@ -1,5 +1,7 @@
 # Running a verified research session
 
+> **Paper-first branch:** this frozen-target flow runs only under the manual `/formalize <slug>` step (ORCHESTRATOR §10), on a result already verified on paper. Solvers do not need a frozen context.
+
 From the root of this checkout, use Python 3.10+ and elan with `lean` on PATH. The research commands and demo use Python's standard library. The inherited Kogaion compute environment additionally expects Python 3.12+.
 
 ```sh
@@ -13,12 +15,12 @@ Read `.mitty/demo/evidence.json` or the [checked example](../examples/reuse/veri
 
 ## Agent workflow
 
-Start `claude` in this checkout. Use `/attack` for one problem or `/hunt` for discovery. Preserve the original statement and literature report under `problems/<slug>/`. The formalizer prepares a target JSON file. See the [packet target](../examples/reuse/empty-payload.target.json) for all fields. The parent target uses the same `id` and `problem`. Give intermediate targets their own ID and the parent's `problem` value.
+Start `claude` in this checkout. Use `/attack` for one problem or `/hunt` for discovery; both stop at a paper result. Run `/formalize <slug>` to formalize it. Preserve the original statement and literature report under `problems/<slug>/`. The formalizer prepares a target JSON file. See the [packet target](../examples/reuse/empty-payload.target.json) for all fields. The parent target uses the same `id` and `problem`. Give intermediate targets their own ID and the parent's `problem` value.
 
 1. Choose imports before review. For mathematics use a relevant Mathlib module, such as `Mathlib.Data.Nat.Basic`. `Init` is sufficient for the offline demo. Each explicit assumption is a Lean proposition prepended as an implication. Use binders inside the statement for hypotheses depending on quantified variables.
 2. Compute the proposed fingerprint. A separate reviewer compares the original text, domain, quantifiers, hypotheses and conclusion, and records an approval tied to that exact fingerprint. See the [review example](../examples/reuse/empty-payload.review.json). Record unresolved interpretations as blocked. The kernel checks elaboration and axioms independently of this semantic review.
-3. Freeze the record, obtain a context for its exact fingerprint, and pass that context to a solver. A failed freeze of the proposed next revision blocks context and verification until a valid review and freeze succeed. Submit corrections at the next revision. Earlier accepted declarations retain their mathematical identity in the library.
-4. The solver returns a JSON candidate with the frozen fingerprint, context receipt in `offer`, an array of local premise IDs in `premises`, and Lean steps in `steps`. For pinned Mathlib hits, reference the name directly in a step. The target already contains the import. Keep the attempt and any failure diagnostics in the problem directory.
+3. Freeze the record, obtain a context for its exact fingerprint, and use it to translate the verified paper proof. A failed freeze of the proposed next revision blocks context and verification until a valid review and freeze succeed. Submit corrections at the next revision. Earlier accepted declarations retain their mathematical identity in the library.
+4. The formalizer returns a JSON candidate with the frozen fingerprint, context receipt in `offer`, an array of local premise IDs in `premises`, and Lean steps in `steps`. For pinned Mathlib hits, reference the name directly in a step. The target already contains the import. Keep the attempt and any failure diagnostics in the problem directory.
 5. Verify the candidate. The result records the full axiom audit, direct proof constants, transitive dependencies, offered premises and used premises. Use `export` to save the exact reusable modules alongside research records. Only the target's own proof marks it verified. For a new `SOLVED_FORMAL` ledger update, include the slug and `frozen_fingerprint` from the default store with the existing writeup, verification report and summary. An intermediate proof cannot promote its parent.
 
 ```sh

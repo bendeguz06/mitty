@@ -1,3 +1,5 @@
+> **Branch `experimental/paper-first` (2026-12-11):** the pipeline is now triage, then probe, then novelty check, then paper solve, then paper verify. Lean moved to the manual `/formalize <slug>` step (ORCHESTRATOR §10). OPEN problems with frozen Lean targets (`cclp-ads5-reverse-isoperimetric-abq-negative`) keep them for a later `/formalize`; their next step is the §3b probe, then paper solving.
+
 > **Newest store backup (2026-12-10):** `backups/research-store-2026-12-10.sql.xz` (adds kerr-newman-polar-view-size-inequalities SOLVED_FORMAL, CCLP targets frozen). Restore with `python3 scripts/restore_research_store.py backups/research-store-2026-12-10.sql.xz` on a fresh checkout.
 # Resume Mitty research
 

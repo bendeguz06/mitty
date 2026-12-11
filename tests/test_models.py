@@ -27,6 +27,6 @@ def test_every_role_has_a_tier_and_matches_claude_frontmatter():
 
 def test_judgement_roles_stay_heavy():
     roles = tiers.load(ROOT)["roles"]
-    for role in ("solver", "verifier", "formalizer", "lit-checker"):
+    for role in ("solver", "verifier", "formalizer", "lit-checker", "prober"):
         assert roles[role] == "heavy"
 

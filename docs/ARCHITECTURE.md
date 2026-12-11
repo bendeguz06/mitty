@@ -7,7 +7,7 @@ Commit `f1f5313` joins the independent Mitty history at `ebb561b` to Kogaion at 
 | Component | Decision and ownership |
 | --- | --- |
 | `plugin/agents`, `plugin/skills`, `.claude` | Keep Claude Code for discovery, literature, formalization, fidelity review, solver attempts and independent review. |
-| `ORCHESTRATOR.md`, `scripts/new_problem.py`, `scripts/ledger.py` | Keep intake, priority, histories and Markdown status. Require a current frozen target at solver handoff and authoritative proof evidence for new solved claims. |
+| `ORCHESTRATOR.md`, `scripts/new_problem.py`, `scripts/ledger.py` | Keep intake, priority, histories and Markdown status. `SOLVED_INFORMAL` requires paper evidence (verification report, writeup, three CORRECT verifiers, novelty re-check); `SOLVED_FORMAL` requires authoritative proof evidence from `/formalize`. |
 | `problems/`, `discovery/`, `ledger.jsonl` | The root ledger and discovery inputs track Mitty research. The imported Kogaion ledger, discovery inputs and handoff are in `archive/kogaion/`. Historical problem evidence retains its original paths. |
 | `mitty/lab.py`, `mitty/runner.py`, `mitty/lean.py` | Keep the CLI for draft sheet formalization, review and small certificate traces. The research library accepts results through a separate frozen-target check. |
 | `mitty/environment`, `lean/OpenProblems` | Use the shared Mathlib and PhysLean environment for research. Replay inherited Lean projects with their own lockfile. |
@@ -20,7 +20,7 @@ The [Myers–Perry counterexample](../problems/myers-perry-single-spin-thermo-vo
 
 ## Research path
 
-The Claude Code orchestrator delegates to fresh workers that read the role files in `plugin/agents/` through `.claude/agents/`. A formalizer submits its Lean proposition and explicit assumptions. A separate fidelity review covers the original domain, quantifiers, hypotheses and conclusion. Freezing requires successful Lean elaboration. The solver receives the frozen fingerprint and retrieved premises. The verifier constructs the theorem from that snapshot, checks it with the pinned kernel and audits axiom and constant dependencies. Intermediate lemmas go through the same procedure with their own target and originating problem. Indexing such a lemma leaves the parent open.
+The Claude Code orchestrator delegates to fresh workers that read the role files in `plugin/agents/` through `.claude/agents/`. On the paper-first branch the loop is triage, verbal probe, novelty check, paper solving and paper verification. The Lean path below runs only under the manual `/formalize` step, after a paper result exists. A formalizer submits its Lean proposition and explicit assumptions. A separate fidelity review covers the original domain, quantifiers, hypotheses and conclusion. Freezing requires successful Lean elaboration. The formalizer receives the frozen fingerprint and retrieved premises. The verifier constructs the theorem from that snapshot, checks it with the pinned kernel and audits axiom and constant dependencies. Intermediate lemmas go through the same procedure with their own target and originating problem. Indexing such a lemma leaves the parent open.
 
 See [the roadmap](ROADMAP.md) for deferred phases and [the compatibility report](COMPATIBILITY.md) for library environments.
 

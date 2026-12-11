@@ -28,7 +28,7 @@ sys.path.insert(0, ROOT)
 LEDGER = os.path.join(ROOT, 'ledger.jsonl')
 STATUS = os.path.join(ROOT, 'STATUS.md')
 ORDER = ['SOLVED_FORMAL','SOLVED_INFORMAL','PARTIAL','UNVERIFIED','IN_PROGRESS','OPEN','CANDIDATE',
-         'STALLED','REJECTED','KNOWN_RESULT','ALREADY_SOLVED','AMBIGUOUS','SKIPPED']
+         'STALLED','REJECTED','KNOWN_RESULT','TRIVIAL','ALREADY_SOLVED','AMBIGUOUS','SKIPPED']
 DISPATCH = ('agent','model_used','tokens_in','tokens_out','tokens','pass','verdict','escalated','shadow')
 POSITIVE = {'OPEN','NOVEL','ACCEPT','PASS','CORRECT'}  # verdicts that promote a problem or a result
 
@@ -121,12 +121,28 @@ def checked_target(slug, fingerprint, solved):
         if solved:
             declaration(db, fp)
 
+def informal_evidence(slug, recs=None, root=None):
+    """Missing paper evidence for SOLVED_INFORMAL (ORCHESTRATOR section 6): empty list means enough."""
+    root = root or ROOT
+    r = (recs or load()).get(slug, {})
+    pdir = os.path.join(root, 'problems', slug)
+    files = os.listdir(pdir) if os.path.isdir(pdir) else []
+    ds = [d for d in r.get('dispatches', []) if not d.get('shadow')]
+    correct = [d for d in ds if d['agent'] == 'verifier' and str(d.get('verdict', '')).upper().startswith('CORRECT')]
+    missing = []
+    if not any(f.startswith('verification') and f.endswith('.md') for f in files): missing.append('a verification*.md report')
+    if 'writeup.tex' not in files: missing.append('writeup.tex')
+    if len(correct) < 3: missing.append(f'3 independent verifier dispatches with verdict CORRECT (have {len(correct)})')
+    if not any(d['agent'] == 'lit-checker' and d.get('pass') == 'recheck' for d in ds):
+        missing.append("a section 6.2 lit-checker dispatch with pass 'recheck'")
+    return missing
+
 def upsert(obj):
     status = obj.get('status')
     if status is not None and status not in ORDER + ['LITCHECK', 'POLICY']:
         raise ValueError("Unknown ledger status")
-    if status == 'SOLVED_INFORMAL':
-        raise ValueError("New solved claims require Lean verification")
+    if status == 'SOLVED_INFORMAL' and (missing := informal_evidence(obj['slug'])):
+        raise ValueError("SOLVED_INFORMAL needs " + "; ".join(missing))
     if any(k in obj for k in DISPATCH) and not (obj.get('agent') and obj.get('model_used')):
         raise ValueError("A dispatch record needs agent and model_used")
     if 'frozen_fingerprint' in obj or status in ('SOLVED_FORMAL', 'IN_PROGRESS'):
@@ -158,6 +174,11 @@ def status():
     for r in sorted(res,key=lambda r: ORDER.index(r['status'])):
         out.append(f"- **[{r['status']}] {r['slug']}** — {r.get('result_summary','')} (verification: {r.get('verification_level','none')}) — `problems/{r['slug']}/`")
     out.append("")
+    todo=[r for r in recs.values() if r.get('status') in ('SOLVED_INFORMAL','PARTIAL') and not r.get('frozen_fingerprint')]
+    if todo:
+        out.append("## Awaiting formalization (manual: `/formalize <slug>`)\n")
+        for r in sorted(todo,key=lambda r: (ORDER.index(r['status']),r['slug'])): out.append(f"- {r['slug']} ({r['status']})")
+        out.append("")
     q=[r for r in recs.values() if r.get('status') in ('OPEN','IN_PROGRESS','UNVERIFIED')]
     q.sort(key=lambda r: -(r.get('N',0)*r.get('T',0)))
     out.append("## Active queue (priority = N×T)\n")
@@ -170,7 +191,7 @@ def status():
         out.append(cost_table([d for r in recs.values() for d in r.get('dispatches',[])]))
         out.append("")
     other=[r for r in recs.values() if r.get('status') not in ('OPEN','IN_PROGRESS','UNVERIFIED','SOLVED_FORMAL','SOLVED_INFORMAL','PARTIAL')]
-    out.append("## Other (stalled / rejected / already solved / candidates / skipped)\n")
+    out.append("## Other (stalled / rejected / trivial / already solved / candidates / skipped)\n")
     out.append("| slug | status | title | note |\n|---|---|---|---|")
     for r in sorted(other,key=lambda r: (ORDER.index(r.get('status')) if r.get('status') in ORDER else 99, r['slug'])):
         last=r['history'][-1]['note'] if r.get('history') else ''
