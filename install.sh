@@ -61,5 +61,5 @@ fi
 say "Done. Next:"
 echo "  cd $DIR"
 echo "  codex login         # choose ChatGPT"
-echo "  python3 -m mitty hunt --dry-run --budget 20000"
+echo "  python3 -m mitty hunt --mode local --limit 3"
 echo "  See README.md for usage controls and docs/RESEARCH.md for optional Lean."

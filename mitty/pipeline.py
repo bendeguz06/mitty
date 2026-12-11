@@ -6,12 +6,12 @@ from contextlib import closing
 from pathlib import Path
 
 from . import evidence, identities, premises, publication, research, tasks, tiers
-from .budget import Paused
+from .budget import Paused, STARTUP
 from .kernel import digest
 
 SUCCESS = {"SOLVED_INFORMAL", "SOLVED_FORMAL", "PARTIAL"}
 REJECT = {"KNOWN_RESULT", "ALREADY_SOLVED", "AMBIGUOUS", "STALLED", "REJECTED"}
-ROLES = {"screen": "lit-checker", "recheck": "lit-checker", "lean": "formalizer",
+ROLES = {"explore": "solver", "screen": "lit-checker", "recheck": "lit-checker", "lean": "formalizer",
          "solve-1": "solver", "solve-2": "solver"}
 
 
@@ -64,18 +64,58 @@ class Pipeline:
                                 "pass": stage, "model_used": row["model"], "tokens_in": row["input"],
                                 "tokens_out": row["output"], "verdict": answer["verdict"]})
             self.logged.add(call)
+        self.last_call = call
         artifact = {"call_id": call, "input_hash": digest(context), **answer}
         write_json(self.artifacts / f"{stage}.json", artifact)
         if stage in tasks.REVIEWS:
             self.reviews[stage] = digest(artifact)
         return answer
 
-    def run(self):
+    def solver_thread(self):
+        row = self.budget.db.execute("SELECT thread FROM sessions WHERE call_id=?", (self.last_call,)).fetchone()
+        return row[0] if row else None
+
+    def draft(self, tex, results):
+        fingerprint = digest([self.raw, tex])
+        write_json(self.artifacts / "candidate-checks.json",
+                   {"fingerprint": fingerprint, "identities": list(results)})
+        save(self.artifacts / "candidate.tex", tex)
+        return self.change("UNVERIFIED", note="Draft saved for independent review " + fingerprint)
+
+    def explore(self, context, continuing):
+        # A single combined search/solve turn. Only a later explicit resume can refine it.
+        answer = self.ask("explore", context, web=True, persistent=True)
+        if answer["verdict"] == "KNOWN":
+            return self.change("ALREADY_SOLVED", citation="\n".join(answer["sources"]), note=answer["report"])
+        if answer["verdict"] == "UNCERTAIN":
+            return self.change("AMBIGUOUS", note=answer["report"])
+        if answer["verdict"] == "PROGRESS" and continuing and self.budget.invocation.remaining:
+            thread = self.solver_thread()
+            followup = {"next": "Continue the same problem. Address the remaining obstacle."}
+            if not thread:
+                followup.update(context, previous=answer["report"], lemmas=answer["lemmas"])
+            answer = self.ask("solve-2", followup, persistent=True, thread=thread)
+        if answer["verdict"] == "PROOF":
+            checks = identities.check(answer["identities"])
+            write_json(self.artifacts / "explore-checks.json", checks)
+            if all(v == "identity" for v in checks.values()):
+                return self.draft(answer["manuscript"], checks)
+            return self.change("STALLED", note="Failed algebra checks in codex/explore-checks.json")
+        if answer["verdict"] == "PROGRESS":
+            self.budget.progress("progress", answer["report"][:160])
+            return "PROGRESS"
+        return self.change("STALLED", note=answer["report"])
+
+    def run(self, hints="", economical=False, continuing=False):
         prior = self.ledger.prior(self.slug)
         if prior:
             return self.change(prior["status"], citation=prior["citation"],
                                note="Reused cited verdict from " + prior["slug"])
         context = {"original": self.statement}
+        if hints:
+            context["local_evidence"] = hints
+        if economical:
+            return self.explore(context, continuing)
         screen = self.ask("screen", context, web=True)
         if screen["verdict"] == "KNOWN":
             return self.change("ALREADY_SOLVED", citation="\n".join(screen["sources"]), note=screen["report"])
@@ -87,8 +127,12 @@ class Pipeline:
                        local_notes=context_notes(self.problem))
         if self.record.get("residual"):
             context["residual"] = self.record["residual"]
+        thread = None
         for attempt in (1, 2):
-            answer = self.ask(f"solve-{attempt}", context, reserve=5000 if attempt == 2 else 0)
+            packet = {"next": context["previous"]} if thread else context
+            answer = self.ask(f"solve-{attempt}", packet, reserve=5*STARTUP if attempt == 2 else 0,
+                              persistent=True, thread=thread)
+            thread = self.solver_thread()
             if answer["verdict"] == "STALLED":
                 return self.change("STALLED", note=answer["report"])
             feedback = answer["report"]

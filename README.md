@@ -1,54 +1,106 @@
 # Mitty for Codex
 
-Mitty runs a local mathematics and physics research queue using OpenAI Codex with your ChatGPT login. Python schedules the work, checks costs, tests polynomial identities and builds the manuscript. Codex searches the literature, proposes proofs and reviews them in separate sessions.
+Mitty explores mathematics and physics problems locally. **`attack`, `hunt` and `resume` use zero Codex calls by default**, even if you pass a token budget. Select a live mode explicitly to use your ChatGPT login. No API key fallback is enabled.
 
-## Start here
+## Start locally
 
-Run from the checkout root on Linux, macOS or WSL with Python 3.10+, Codex CLI and pdflatex. This branch was developed against Codex CLI 0.177.1. The scientific toolchain and Lean are optional for paper research. See [installation](INSTALL.md) for the full setup.
+Run from the checkout root on Linux, macOS or WSL. Use `source .venv/bin/activate` after [setup](INSTALL.md), or use `python3 -m mitty` in place of `mitty`. The controller needs Python 3.10+ and the algebra worker needs SymPy. Full setup uses Python 3.12+. Live modes need Codex CLI (tested interface 0.177.1) and ChatGPT login. Manuscript builds use pdflatex. Lean is optional.
 
 ```sh
-codex login status
-python3 -m mitty status
-python3 -m mitty hunt --dry-run --budget 20000
-python3 -m mitty benchmark
+mitty status
+mitty hunt --mode local --limit 3
+mitty benchmark
 ```
 
-These commands make no model calls. If needed, run `codex login` and choose ChatGPT.
-Use `python3 -m mitty` in place of `mitty` below, or install the CLI with `python3 -m pip install -e .` in your virtual environment.
+Open `.mitty/local/programme.md` for the shortlist and `.mitty/local/SLUG/report.md` for each calculation. Local checks are conditional on the encoded expressions and assumptions. They do not certify the transcription, novelty or full theorem.
 
-On a fresh clone, restore historical proof evidence before writing the ledger. Skip this if the local research store already exists.
+On a fresh clone, restore historical proof evidence before writing the ledger. Skip this if the research store already exists.
 
 ```sh
 python3 scripts/restore_research_store.py backups/research-store-2026-12-10.sql.xz
 ```
 
-## Run research
+## Choose a mode
+
+| Flag | What runs | Where it stops |
+|---|---|---|
+| `--mode local` (default) | Rank the queue, retrieve related work, test encoded algebra | Local report, zero Codex calls |
+| `--mode economical` | Local work plus a combined literature search and proof attempt | At most one new Codex turn per invocation. A draft stays UNVERIFIED |
+| `--mode publication` | Screening, solving, fidelity and novelty checks, three independent reviews and a PDF build | Verified local package, an objection, a blocker or a spending limit |
+
+For a first run, start local. Read the report before choosing a live mode. Each command below is an example. Running all live examples will spend allowance.
+
+### Attack one problem
 
 ```sh
-mitty hunt --limit 2 --budget 20000
-mitty attack - --slug my-problem --budget 10000 < statement.md
-mitty cost my-problem
-mitty resume my-problem --budget 15000
-mitty verify my-problem
-mitty paper my-problem
+mitty attack 'x**2 - 2*x*y + y**2 >= 0' --slug square-demo
+mitty resume square-demo
 ```
 
-- `hunt` ranks the existing local queue, including unmaterialized scout records. Filter with `--match TEXT`. Each new hunt starts a separate shared budget. Resume an existing job by slug.
-- `attack` also accepts a quoted statement. Include the exact claim and source. An optional `--source-key erdos:123` enables cited negative verdict reuse. Omit `--slug` for a stable identifier.
-- `--budget` sets an **absolute account ceiling**. Raising 10,000 to 15,000 adds 5,000. A new research account requires an explicit limit. Resuming without the flag keeps the existing limit. Use `--model NAME` to select an available OpenAI model for new calls.
-- Codex reports usage after each turn. A single turn can overshoot. Tokens are a research metric and cannot predict subscription usage exactly. The controller starts no further calls once the estimate exceeds the allowance. No API key fallback is enabled.
-- On missing telemetry, inspect `mitty cost`. Reconcile the interrupted job with `mitty resume SLUG --account-unknown TOKENS` using the actual charge or a conservative allowance. This resumes work immediately if the remaining ceiling permits it. Back up `.mitty/codex.sqlite3` with the checkout to retain accounting and cached work.
-- `verify` checks `problems/SLUG/codex/candidate.tex` or an existing `writeup.tex`. After an objection, revise the candidate before retrying. Changed inputs receive new reviews. A differing writeup is preserved.
-- `paper` compiles an already verified manuscript and collects evidence under `.mitty/publications/SLUG/`. Check proofs, citations, authorship and venue requirements yourself. Nothing is submitted externally.
+`attack` registers a new candidate. Use `-` to read an exact statement and source from stdin. Omit `--slug` for a stable generated identifier. An optional `--source-key erdos:123` enables cited negative verdict reuse. Choose one of these alternatives for a new problem.
+
+```sh
+mitty attack - --slug my-problem --mode local < statement.md
+mitty attack - --slug my-problem --mode economical --budget 20000 < statement.md
+mitty attack - --slug my-problem --mode publication --budget 40000 --max-calls 2 < statement.md
+```
+
+### Hunt across the queue
+
+`hunt` ranks existing OPEN and CANDIDATE problems, including scout records. It skips human blockers and existing live jobs. Filter by title or slug with `--match`. A live hunt shares its budget across selected problems. Economical hunts stop after the first selected problem. Repeat a local hunt to refresh the shortlist.
+
+```sh
+mitty hunt --match entropy --limit 3
+mitty hunt --mode economical --limit 1 --budget 20000
+mitty hunt --mode publication --limit 2 --budget 45000 --problem-budget 30000 --max-calls 2
+```
+
+### Resume without repeating completed stages
+
+`resume` takes the exact slug from `mitty status`. A plain resume runs local analysis only. An economical resume can continue a prior PROGRESS result in its saved solver thread. Publication mode picks up a saved candidate at verification. If only an economical sketch exists, publication starts its own screening and solving workflow.
+
+```sh
+mitty resume my-problem
+mitty resume my-problem --mode economical --budget 20000
+mitty cost my-problem
+mitty resume my-problem --mode publication --budget 45000 --max-calls 1
+```
+
+### Control usage
+
+- Run `codex login status` before live work. Sign in with `codex login` if necessary. Add `--dry-run` to preview selection and limits without registering work.
+- `--budget` sets the **absolute account ceiling**. Raising 20,000 to 30,000 adds 10,000. New live accounts require a budget. Existing jobs keep their saved ceiling unless you change it. A new live hunt starts a separate account.
+- `--max-calls` limits new turns per invocation. The default is eight for publication and one for economical. Cache hits cost no calls. `--problem-budget` sets a persistent per-slug ceiling. `--daily-budget` sets the research limit across accounts in this checkout for the current UTC day (default 50,000). Every applicable limit must allow the next turn.
+- **A single turn can overshoot.** A minimal live response consumed 10,156 tokens. Mitty includes that observation in its estimates and stops scheduling further turns after an overrun. Reported tokens do not map directly to subscription quota. Session reuse can still incur input tokens.
+- Inspect `mitty cost` after an interruption. To reconcile missing usage, pass `--account-unknown TOKENS` to the affected live resume, verify or formalize command using the actual charge or a conservative allowance. This can resume live work immediately. Keep `.mitty/codex.sqlite3` to retain costs and cached evidence.
+
+### Check and package a manuscript
+
+- `mitty verify SLUG --budget TOTAL` explicitly starts live review of `problems/SLUG/codex/candidate.tex` or an existing `writeup.tex`. After an objection, revise the candidate before retrying. Changed inputs receive new reviews.
+- `mitty paper SLUG` compiles a verified manuscript locally and collects evidence under `.mitty/publications/SLUG/`. Check proofs, citations, authorship and venue requirements yourself. Nothing is submitted externally.
 - For optional Lean verification, [freeze a reviewed target](docs/RESEARCH.md) and run `mitty formalize SLUG --budget TOTAL`. Supply `--candidate FILE` to verify local proof steps without a Codex turn.
 
-The standalone legacy sheet command `mitty run --budget TOTAL` uses the same ChatGPT-only transport. Its allowance applies to one sheet run, separately from the persistent research queue.
+### Give the local engine a precise claim
+
+Single-line polynomial equalities and `>=` claims use real variables by default. For explicit assumptions, use `mitty resume SLUG --algebra FILE` with a JSON list such as the following.
+
+```json
+[
+  {"lhs": "x*(1-x)", "domain": "unit"},
+  {"lhs": "a**2+b**2+c**2", "rhs": "a*b+b*c+c*a", "domain": "real"},
+  {"lhs": "x**2-y**2", "relation": "=", "equalities": ["x-y"]}
+]
+```
+
+Use integer coefficients, `+`, `-`, `*` and `**` with small integer exponents. Domains are `real`, `nonnegative` or `unit` (the closed unit box). Defaults are `rhs=0` and `relation=>=`. An optional `denominator` divides the whole difference and must be nonzero. `derivative` differentiates the left side by the named variable. `scale` reports a homogeneous normalization conditional on a positive scale variable. See [three worked reductions](examples/algebra). Mitty never executes model-generated Python.
+
+The legacy sheet command `mitty run --budget TOTAL` uses the same ChatGPT-only transport. Its allowance applies to one sheet run separately from the research queue.
 
 ## What counts as a result
 
 A complete claim needs a fidelity match, a fresh novelty search and three independent correct reviews. Narrower results are PARTIAL. The Lean kernel alone can authorize SOLVED_FORMAL for the current whole-problem target. See [the workflow](ORCHESTRATOR.md) and [the ledger](ledger.jsonl).
 
-The **100× target** for the CCLP paper stages is at most 5,205 tokens against 520,577 recorded tokens. This excludes exploratory computation and earlier Lean target review. The historical Kerr–Newman result mixed formal and paper work. `mitty benchmark` reports each baseline separately, plus observed spending per result on new submissions and existing work. A cached rerun or simulated test does not establish a speedup.
+The **100× target** for the CCLP paper stages is at most 5,205 tokens against 520,577 recorded tokens. This excludes exploratory computation and earlier Lean target review. The historical Kerr–Newman result mixed formal and paper work. `mitty benchmark` reports each baseline separately, plus observed spending per result on new submissions and existing work. One measured CLI turn already exceeded that target. Zero-token algebra checks, cached reruns and simulated tests do not establish a 100× improvement per verified result.
 
 ## Try the verifier without a model
 

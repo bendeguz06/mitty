@@ -55,7 +55,7 @@ all tests pass.
 
 ```sh
 source .venv/bin/activate
-mitty hunt --dry-run --budget 20000
+mitty hunt --mode local --limit 3
 mitty benchmark
 ```
 

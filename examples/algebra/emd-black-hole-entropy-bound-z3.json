@@ -1,0 +1,8 @@
+{
+  "statement_hash": "a1d145c4f1c249cf90278f6aacc390a4a1de4cb08fa9a1b3066c79013d72af6d",
+  "argument": "Put b=beta>0, d=1-N/4 in (0,1/4), u=b/(1+b). Divide Z3 by (1+b)^(1-d) to get (b-2+4d)u^(1-d)+2b+4d. When b-2+4d>=0 this is positive. Otherwise weighted AM-GM gives u^(1-d)<=d+(1-d)u=(b+d)/(1+b). Multiplying by the negative coefficient reverses the inequality. After multiplying by 1+b the lower bound is 3b^2+9bd+2d+4d^2>0. Check the source formula independently.",
+  "goals": [
+    {"name":"cleared lower bound","lhs":"(b-2+4*d)*(b+d)+(2*b+4*d)*(1+b)","rhs":"3*b**2+9*b*d+2*d+4*d**2","relation":"="},
+    {"name":"nonnegative lower bound","lhs":"3*b**2+9*b*d+2*d+4*d**2","domain":"nonnegative"}
+  ]
+}

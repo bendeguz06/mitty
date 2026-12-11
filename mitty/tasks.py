@@ -45,6 +45,12 @@ TASKS = {
              "apply with named term applications only. No sorry. STALLED if unsupported.",
              {"steps": LIST, "premises": LIST}),
 }
+TASKS["explore"] = (
+    ["KNOWN", "UNCERTAIN", "PROOF", "PROGRESS", "STALLED"],
+    SEARCH + "First reject known results with evidence. If open, use the local hints only after checking "
+    "their hypotheses against the source. " + TASKS["solve"][1],
+    {**TASKS["solve"][2], "sources": LIST, "queries": LIST},
+)
 REVIEWS = ("fidelity", "recheck", "review-1", "review-2", "review-3")
 
 
@@ -76,7 +82,7 @@ def contract(stage, context):
         if "sources" in data and data["verdict"] != "UNCERTAIN":
             if not data["queries"] or not any(re.search(r"https?://[^\s]+", s) for s in data["sources"]):
                 raise ValueError("Missing search queries or source URLs")
-        if name == "solve" and data["verdict"] == "PROOF":
+        if name in ("solve", "explore") and data["verdict"] == "PROOF":
             tex = data["manuscript"]
             if not all(tag in tex for tag in (r"\documentclass", r"\begin{document}",
                                               r"\begin{thebibliography}", r"\bibitem", r"\end{document}")):

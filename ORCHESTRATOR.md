@@ -12,16 +12,16 @@ The Python controller owns scheduling and the append-only ledger. Run it from th
 
 ## Scheduling and accounting
 
-The controller ranks unstarted OPEN and CANDIDATE problems by N × T, skipping human blockers.
+Local mode is the default. The controller ranks unstarted OPEN and CANDIDATE problems by N × T plus bonuses for prepared reductions and sourced numerical conjectures, skipping human blockers.
 A hunt shares one account across its selections and stops on a result, an unresolved review or a pause.
 The database in `.mitty/codex.sqlite3` stores jobs, calls, full structured responses and costs.
 A checkout lock serializes writers. Every call is reserved durably before launch.
 Spend equals reported input plus output. Cached input and reasoning are subsets.
-The estimate counts prompt and schema bytes divided by three plus 1,000 for overhead and generation,
+The estimate includes the 10,156-token smoke observation, prompt and schema bytes divided by three, 1,000 for overhead and generation,
 plus 1,500 for search. It uses an observed higher cost for the same stage and model when available.
-The second solve keeps an additional 5,000 tokens in reserve for verification. The reserve does not guarantee completion.
+The second solve keeps an additional 50,780 tokens in reserve for verification. The reserve does not guarantee completion.
 
-Workers use ephemeral read-only Codex sessions in temporary directories with shell and delegation disabled.
+Economical mode combines search and a proof attempt into one metered turn. Solvers can continue by explicit thread ID. Only a solver can receive prior solver history. Reviewers use fresh ephemeral sessions. All workers use read-only temporary directories with shell and delegation disabled.
 The active model policy is in `plugin/models.json`. The default model comes from Codex with user configuration ignored.
 Validated answers are cached by problem, stage, instructions, evidence, schema, effort and search mode.
 Changing the model does not invalidate existing evidence. Web results expire after 30 days for pending jobs.

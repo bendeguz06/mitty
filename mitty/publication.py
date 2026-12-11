@@ -53,6 +53,17 @@ def package(problem, status, source=None, pdf=None):
         if (target / "compute/identities.json").exists():
             shutil.copyfile(Path(__file__).with_name("identities.py"), target / "identities.py")
             replay = "Replay the exact identities with `python3 identities.py compute/identities.json`.\n"
+        if (target / "codex/local.json").is_file():
+            report = json.loads((target / "codex/local.json").read_text())
+            replay_dir = target / "replay"
+            replay_dir.mkdir()
+            (replay_dir / "__init__.py").touch()
+            for name in ("algebra.py", "identities.py"):
+                shutil.copyfile(Path(__file__).with_name(name), replay_dir / name)
+            (replay_dir / "goals.json").write_text(json.dumps([item["goal"] for item in report["checks"]]))
+            replay += ("Replay the conditional algebra with SymPy 1.14.0 on Linux or macOS using "
+                       "`python3 -m replay.algebra < replay/goals.json`. Compare with codex/local.json. "
+                       "Check all encodings and domain assumptions against the source.\n")
         (target / "REPRODUCE.md").write_text(
             f"# {problem.name}\n\nLedger status at packaging time is {status}. "
             "This is a local research draft. Check all proofs and citations before submission.\n\n"

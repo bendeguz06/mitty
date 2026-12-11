@@ -15,6 +15,7 @@ class Result:
     usage: dict | None
     error: str = ""
     searched: bool = False
+    thread: str | None = None
 
 
 def environment():
@@ -47,6 +48,7 @@ def usage_counts(raw):
 def parse_events(events, text, error=""):
     usage = None
     searched = False
+    thread = None
     for line in events.splitlines():
         if not line.strip():
             continue
@@ -57,6 +59,8 @@ def parse_events(events, text, error=""):
         if not isinstance(event, dict):
             return Result("", None, "Invalid Codex event")
         kind = event.get("type")
+        if kind == "thread.started" and re.fullmatch(r"[0-9a-fA-F-]{36}", str(event.get("thread_id"))):
+            thread = event["thread_id"]
         if kind == "turn.completed":
             if usage is not None:
                 return Result("", None, "Unexpected additional Codex turn")
@@ -71,14 +75,14 @@ def parse_events(events, text, error=""):
                 searched = True
     if not usage or not text.strip():
         error = error or "Missing usage or final answer"
-    return Result(text, usage, error, searched)
+    return Result(text, usage, error, searched, thread)
 
 
-def execute(prompt, *, schema=None, model=None, effort="medium", web=False, timeout=300):
+def execute(prompt, *, schema=None, model=None, effort="medium", web=False, timeout=300, persistent=False, thread=None):
     with tempfile.TemporaryDirectory(prefix="mitty-") as tmp:
         last = Path(tmp) / "answer"
         command = ["codex", "--ask-for-approval", "never", "exec", "--ignore-user-config",
-                   "--skip-git-repo-check", "--ephemeral", "--json", "--sandbox", "read-only",
+                   "--skip-git-repo-check", "--json", "--sandbox", "read-only",
                    "--output-last-message", str(last), "-c", 'model_provider="openai"',
                    "-c", 'forced_login_method="chatgpt"', "-c", "project_doc_max_bytes=0",
                    "-c", "model_reasoning_effort=" + json.dumps(effort),
@@ -87,12 +91,18 @@ def execute(prompt, *, schema=None, model=None, effort="medium", web=False, time
                         "image_generation", "computer_use", "multi_agent_v2"):
             command.extend(["--disable", feature])
         command.extend(["--enable", "skip_host_skill_discovery"])
+        if not persistent:
+            command.append("--ephemeral")
         if model:
             command.extend(["--model", model])
         if schema:
             path = Path(tmp) / "schema.json"
             path.write_text(json.dumps(schema))
             command.extend(["--output-schema", str(path)])
+        if thread:
+            if not persistent or not re.fullmatch(r"[0-9a-fA-F-]{36}", thread):
+                raise ValueError("Expected an explicit solver thread ID")
+            command.extend(["--cd", tmp, "resume", thread])
         proc = subprocess.Popen([*command, "-"], cwd=tmp, env=environment(), stdin=subprocess.PIPE,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
         try:

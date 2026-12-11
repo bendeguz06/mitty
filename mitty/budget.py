@@ -2,10 +2,25 @@
 import json
 import sqlite3
 import uuid
+from dataclasses import dataclass
 from datetime import datetime, timezone
 
 from . import codex
 from .kernel import digest
+
+
+# Measured in a real CLI turn with a two-character answer (10,141 in, 15 out).
+# This is a planning baseline, not a bound on the service.
+STARTUP = 10_156
+DEFAULT_DAILY = 50_000
+
+
+@dataclass
+class Invocation:
+    remaining: int
+    daily: int | None = None
+    problem: int | None = None
+    suspended: bool = False
 
 
 class Paused(ValueError):
@@ -26,6 +41,9 @@ def open_store(path):
         model TEXT NOT NULL, estimate INTEGER NOT NULL, started TEXT NOT NULL,
         input INTEGER, output INTEGER, cached INTEGER, reasoning INTEGER, adjusted INTEGER,
         answer TEXT, error TEXT);
+    CREATE TABLE IF NOT EXISTS daily(day TEXT PRIMARY KEY, ceiling INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS problem_limits(slug TEXT PRIMARY KEY, ceiling INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS sessions(call_id TEXT PRIMARY KEY, thread TEXT NOT NULL);
     CREATE INDEX IF NOT EXISTS by_input ON calls(slug,stage,key);
     """)
     return db
@@ -50,13 +68,14 @@ def account_usage(db, account):
 def estimate(prompt, schema, web):
     # Leave space for CLI scaffolding and generation, then calibrate from real turns.
     size = len(prompt.encode()) + len(json.dumps(schema))
-    return 1000 + (size + 2) // 3 + (1500 if web else 0)
+    return STARTUP + 1000 + (size + 2) // 3 + (1500 if web else 0)
 
 
 class Budget:
-    def __init__(self, db, slug, ceiling=None, account=None, origin="existing", model=None):
+    def __init__(self, db, slug, ceiling=None, account=None, origin="existing", model=None, invocation=None):
         self.db, self.slug, self.model = db, slug, model
         self.authenticated = False
+        self.invocation = invocation or Invocation(8)
         job = db.execute("SELECT * FROM jobs WHERE slug=?", (slug,)).fetchone()
         self.account = job["account"] if job else account or uuid.uuid4().hex
         with db:
@@ -66,6 +85,11 @@ class Budget:
                 if not account:
                     db.execute("INSERT INTO accounts VALUES (?,?)", (self.account, ceiling))
                 db.execute("INSERT INTO jobs VALUES (?,?,'start','',?)", (slug, self.account, origin))
+            if self.invocation.daily is not None:
+                db.execute("INSERT OR REPLACE INTO daily VALUES (?,?)",
+                           (now().date().isoformat(), self.invocation.daily))
+            if self.invocation.problem is not None:
+                db.execute("INSERT OR REPLACE INTO problem_limits VALUES (?,?)", (slug, self.invocation.problem))
             if ceiling is not None:
                 db.execute("UPDATE accounts SET ceiling=? WHERE id=?", (ceiling, self.account))
         self.limit = db.execute("SELECT ceiling FROM accounts WHERE id=?", (self.account,)).fetchone()[0]
@@ -86,8 +110,28 @@ class Budget:
             self.db.execute("UPDATE calls SET adjusted=?,error='manually accounted' WHERE id=?",
                             (amount, row["id"]))
 
-    def ask(self, stage, prompt, schema, validate, *, web=False, effort="high", reserve=0):
-        key = digest([prompt, schema, web, effort])
+    def guard(self, need):
+        if self.invocation.suspended:
+            raise Paused("Actual usage exceeded the prior estimate. Review mitty cost before resuming.")
+        if self.invocation.remaining <= 0:
+            raise Paused("Reached --max-calls for this invocation.")
+        day = now().date().isoformat()
+        row = self.db.execute("SELECT ceiling FROM daily WHERE day=?", (day,)).fetchone()
+        daily = row[0] if row else DEFAULT_DAILY
+        problem = self.db.execute("SELECT ceiling FROM problem_limits WHERE slug=?", (self.slug,)).fetchone()
+        for label, cap, condition, param in (
+                ("daily", daily, "substr(started,1,10)=?", day),
+                ("problem", problem[0] if problem else self.limit, "slug=?", self.slug)):
+            amounts = [total(r) for r in self.db.execute("SELECT * FROM calls WHERE " + condition, (param,))]
+            if None in amounts:
+                raise Paused("Unmetered turn. Reconcile the affected job before continuing.")
+            if sum(amounts)+need > cap:
+                raise Paused(f"Estimated usage exceeds {label} ceiling {cap} (spent {sum(amounts)}).")
+
+    def ask(self, stage, prompt, schema, validate, *, web=False, effort="high", reserve=0,
+            persistent=False, thread=None):
+        fields = [prompt, schema, web, effort]
+        key = digest(fields + [thread] if thread else fields)
         row = self.db.execute("SELECT * FROM calls WHERE slug=? AND stage=? AND key=? "
                               "AND answer IS NOT NULL ORDER BY rowid DESC LIMIT 1",
                               (self.slug, stage, key)).fetchone()
@@ -102,7 +146,8 @@ class Budget:
             raise Paused("Unmetered or interrupted turn. Inspect mitty cost and use --account-unknown TOKENS.")
         if spent + need + reserve > self.limit:
             raise Paused(f"Next {stage} needs an estimated total ceiling of {spent+need+reserve}. "
-                         f"Resume with mitty resume {self.slug} --budget TOTAL.")
+                         f"Repeat your live mode with --budget TOTAL for {self.slug}.")
+        self.guard(need + reserve)
         if not self.authenticated:
             codex.check_login()
             self.authenticated = True
@@ -111,11 +156,18 @@ class Budget:
             self.db.execute("INSERT INTO calls(id,slug,stage,key,model,estimate,started) "
                             "VALUES (?,?,?,?,?,?,?)", (call, self.slug, stage, key,
                                                      self.model or "codex-default", need, now().isoformat()))
-        result = codex.execute(prompt, schema=schema, model=self.model, effort=effort, web=web)
+        self.invocation.remaining -= 1
+        result = codex.execute(prompt, schema=schema, model=self.model, effort=effort, web=web,
+                               persistent=persistent, thread=thread)
         if not result.usage:
             raise Paused((result.error or "No usage") + ". Turn remains unmetered.")
         u = result.usage
+        if u["input_tokens"] + u["output_tokens"] > need:
+            self.invocation.suspended = True
+            print("Estimate exceeded. No more Codex turns will start in this invocation.", flush=True)
         with self.db:
+            if persistent and result.thread:
+                self.db.execute("INSERT INTO sessions VALUES (?,?)", (call, result.thread))
             self.db.execute("UPDATE calls SET input=?,output=?,cached=?,reasoning=? WHERE id=?",
                             (u["input_tokens"], u["output_tokens"], u["cached_input_tokens"],
                              u["reasoning_output_tokens"], call))

@@ -2,10 +2,15 @@
 import json
 from collections import Counter
 
-from .budget import account_usage, total
+from .budget import account_usage, total, DEFAULT_DAILY, now, STARTUP
 
 
 def costs(db, slug=None):
+    day = now().date().isoformat()
+    daily = db.execute("SELECT ceiling FROM daily WHERE day=?", (day,)).fetchone()
+    amounts = [total(row) for row in db.execute("SELECT * FROM calls WHERE substr(started,1,10)=?", (day,))]
+    print(f"UTC {day} research usage {sum(v or 0 for v in amounts)}/{daily[0] if daily else DEFAULT_DAILY}, "
+          f"{amounts.count(None)} unknown")
     print("problem | stage | input (cached) | output (reasoning) | total | outcome")
     amounts = []
     for row in db.execute("SELECT * FROM calls WHERE ? IS NULL OR slug=? ORDER BY rowid", (slug, slug)):
@@ -64,6 +69,7 @@ def baseline(ledger):
 
 
 def benchmark(db, ledger, records):
+    print(f"CLI smoke observation {STARTUP} tokens for OK. A single such turn exceeds the 100x paper target.")
     print("Historical recorded dispatches through first solved status (mixed workflows, no retrospective probes)")
     for slug, stages in baseline(ledger).items():
         if not stages:

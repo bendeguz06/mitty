@@ -62,7 +62,7 @@ def lab(tmp_path, monkeypatch):
     return run, calls, answers, workflow.script(tmp_path, "ledger")
 
 
-ATTACK = ("attack", "Show x+0=x.", "--slug", "toy", "--budget")
+ATTACK = ("attack", "--mode", "publication", "Show x+0=x.", "--slug", "toy", "--budget")
 
 
 def test_budget_resume_publication_and_independent_reviews(lab, tmp_path, capsys):
@@ -71,10 +71,10 @@ def test_budget_resume_publication_and_independent_reviews(lab, tmp_path, capsys
         run(*ATTACK, "1")
     assert not calls
     with pytest.raises(budget.Paused, match="ceiling"):
-        run("resume", "toy", "--budget", "5300")
+        run("resume", "toy", "--mode", "publication", "--budget", "15400")
     assert 2 <= len(calls) < 7
     assert ledger.load()["toy"]["status"] == "UNVERIFIED"
-    assert run("resume", "toy", "--budget", "18000") == 0
+    assert run("resume", "toy", "--mode", "publication", "--budget", "30000") == 0
     record = ledger.load()["toy"]
     assert record["status"] == "SOLVED_INFORMAL"
     assert len(record["dispatches"]) == len(calls) == 7
@@ -82,7 +82,7 @@ def test_budget_resume_publication_and_independent_reviews(lab, tmp_path, capsys
     for prompt in calls[2:]:
         assert "clue" not in prompt and "private lemma" not in prompt and "independent 0" not in prompt
         assert "Offline test fixture" in prompt
-    run("resume", "toy")
+    run("resume", "toy", "--mode", "publication")
     run("paper", "toy")
     assert len(calls) == 7
     output = next((tmp_path / ".mitty/publications/toy").iterdir())
@@ -105,7 +105,7 @@ def test_uncertain_or_missing_search_cannot_promote(lab):
         run(*ATTACK, "50000")
     assert len(calls) == 1 and ledger.load()["toy"]["status"] == "CANDIDATE"
     answers[0] = dict(SCREEN, verdict="UNCERTAIN", sources=[])
-    run("resume", "toy")
+    run("resume", "toy", "--mode", "publication")
     assert len(calls) == 2 and ledger.load()["toy"]["status"] == "AMBIGUOUS"
 
 
@@ -115,10 +115,10 @@ def test_interruption_blocks_restart_and_reconciles(lab):
     with pytest.raises(budget.Paused):
         run(*ATTACK, "20000")
     with pytest.raises(budget.Paused, match="Unmetered"):
-        run("resume", "toy")
+        run("resume", "toy", "--mode", "publication")
     assert len(calls) == 1
     answers[0] = dict(SCREEN, verdict="KNOWN")
-    run("resume", "toy", "--account-unknown", "500")
+    run("resume", "toy", "--mode", "publication", "--account-unknown", "500")
     assert ledger.load()["toy"]["status"] == "ALREADY_SOLVED"
     run("attack", "Other", "--slug", "other", "--budget", "10000", "--source-key", "erdos:1",
         "--dry-run")
@@ -145,7 +145,7 @@ def test_hunt_shared_limit_and_prior(lab):
     ledger.upsert(dict(slug="old", status="ALREADY_SOLVED", citation="test", source_key="erdos:0"))
     answers[0] = dict(SCREEN, verdict="KNOWN")
     with pytest.raises(budget.Paused, match="ceiling"):
-        run("hunt", "--budget", "4000")
+        run("hunt", "--mode", "publication", "--budget", "14000")
     assert len(calls) == 1
     assert "test problem 1" in calls[0]
     assert ledger.load()["test-0"]["status"] == "ALREADY_SOLVED"
@@ -201,20 +201,20 @@ def test_bounded_polynomials_and_historical_comparison():
 
 def test_overshoot_blocks_next_worker(lab, tmp_path):
     run, calls, answers, ledger = lab
-    answers[0] = codex.Result(json.dumps(SCREEN), dict(USAGE, input_tokens=7000), searched=True)
+    answers[0] = codex.Result(json.dumps(SCREEN), dict(USAGE, input_tokens=17000), searched=True)
     with pytest.raises(budget.Paused, match="ceiling"):
-        run(*ATTACK, "6000")
+        run(*ATTACK, "16000")
     assert len(calls) == 1
     assert ledger.load()["toy"]["status"] == "CANDIDATE"
     with pytest.raises(budget.Paused):
-        run("resume", "toy")
+        run("resume", "toy", "--mode", "publication")
     assert len(calls) == 1
 
 
 def test_identity_failure_prevents_promotion(lab):
     run, calls, answers, ledger = lab
     answers[1:3] = [dict(SOLVE, identities=["x=y"])] * 2
-    run(*ATTACK, "50000")
+    run(*ATTACK, "80000", "--daily-budget", "80000")
     assert len(calls) == 3
     assert "mismatch" in calls[-1]
     assert ledger.load()["toy"]["status"] == "STALLED"
@@ -252,3 +252,117 @@ def test_formalize_checked_target_without_new_model_call(lab, tmp_path):
     run("formalize", "toy", "--candidate", str(proof))
     assert ledger.load()["toy"]["status"] == "SOLVED_FORMAL"
     assert len(calls) == 7
+
+
+def test_no_implicit_spend_and_algebra_replay(lab, tmp_path):
+    run, calls, _, ledger = lab
+    run("attack", "x**2 - 2*x*y + y**2 >= 0", "--slug", "square", "--budget", "50000")
+    assert ledger.load()["square"]["status"] == "CANDIDATE"
+    path = tmp_path / ".mitty/local/square/report.json"
+    report = json.loads(path.read_text())
+    assert report["checks"][0]["result"] == "certified reduction"
+    run("resume", "square", "--budget", "20000")
+    run("hunt", "--budget", "20000")
+    assert not calls and json.loads(path.read_text()) == report
+    assert (tmp_path / ".mitty/local/programme.md").is_file()
+    with pytest.raises(budget.Paused, match="ceiling"):
+        run("resume", "square", "--mode", "economical", "--budget", "5205")
+    assert not calls
+
+
+def test_economical_and_review_handoff(lab, tmp_path):
+    run, calls, answers, ledger = lab
+    answers[:] = [{**SCREEN, **SOLVE}, *GOOD[2:]]
+    run("attack", "x+0=x", "--slug", "toy", "--mode", "economical", "--budget", "40000")
+    assert ledger.load()["toy"]["status"] == "UNVERIFIED"
+    assert len(calls) == 1 and (tmp_path / "problems/toy/codex/candidate.tex").is_file()
+    run("resume", "toy")
+    run("resume", "toy", "--mode", "economical")
+    assert len(calls) == 1
+    run("resume", "toy", "--mode", "publication")
+    assert ledger.load()["toy"]["status"] == "SOLVED_INFORMAL"
+    assert len(calls) == 6
+    bundle = next((tmp_path / ".mitty/publications/toy").iterdir())
+    output = subprocess.check_output([sys.executable, "-m", "replay.algebra"], cwd=bundle,
+                                     input=(bundle / "replay/goals.json").read_bytes())
+    assert json.loads(output) == json.loads((bundle / "codex/local.json").read_text())["checks"]
+
+
+def test_persistent_session_is_solver_only(lab, monkeypatch):
+    run, calls, answers, ledger = lab
+    thread = "01234567-0123-4567-8901-012345678901"
+    answers[0] = codex.Result(json.dumps({**SCREEN, **SOLVE, "verdict": "PROGRESS", "manuscript": ""}),
+                              USAGE, searched=True, thread=thread)
+    original = codex.execute
+    options = []
+
+    def observe(prompt, **kwargs):
+        options.append(kwargs)
+        return original(prompt, **kwargs)
+
+    monkeypatch.setattr(codex, "execute", observe)
+    run("attack", "Show x+0=x.", "--slug", "toy")
+    run("resume", "toy", "--mode", "economical", "--budget", "30000")
+    assert len(calls) == 1
+    run("resume", "toy", "--mode", "economical")
+    assert options[1]["thread"] == thread and len(calls) == 2
+    run("verify", "toy")
+    assert all(not o["thread"] and not o["persistent"] for o in options[2:])
+    assert ledger.load()["toy"]["status"] == "SOLVED_INFORMAL"
+
+
+def test_call_daily_and_problem_guards(lab):
+    run, calls, answers, _ = lab
+    with pytest.raises(budget.Paused, match="max-calls"):
+        run(*ATTACK, "40000", "--max-calls", "1")
+    assert len(calls) == 1
+    with pytest.raises(budget.Paused, match="daily ceiling"):
+        run("resume", "toy", "--mode", "publication", "--daily-budget", "12000")
+    with pytest.raises(budget.Paused, match="problem ceiling"):
+        run("resume", "toy", "--mode", "publication", "--daily-budget", "50000", "--problem-budget", "12000")
+    assert len(calls) == 1
+
+
+def test_suspension_even_when_larger_budget_remains(lab):
+    run, calls, answers, _ = lab
+    answers[0] = codex.Result(json.dumps(SCREEN), dict(USAGE, input_tokens=19000), searched=True)
+    with pytest.raises(budget.Paused, match="exceeded the prior estimate"):
+        run(*ATTACK, "50000")
+    assert len(calls) == 1
+
+
+def test_symbolic_methods_and_exact_witnesses():
+    from mitty.algebra import analyze
+    for expression, domain, method in [
+            ("x*(1-x)", "unit", "unit-box Bernstein"),
+            ("x**3+y**3+z**3-3*x*y*z", "nonnegative", "weighted AM-GM"),
+            ("x**2+y**2+z**2-x*y-y*z-z*x", "real", "weighted sum of squares")]:
+        assert analyze({"lhs": expression, "domain": domain})["certificate"]["method"] == method
+    assert analyze({"lhs": "x**2-y**2", "equalities": ["x-y"], "relation": "="})["reduced"] == "0"
+    assert analyze({"lhs": "x**2", "derivative": "x", "rhs": "2*x", "relation": "="})["reduced"] == "0"
+    assert analyze({"lhs": "x**2-y**2", "scale": "y"})["normalization"]["degree"] == 2
+    assert analyze({"lhs": "1", "denominator": "x"})["value"] == "-1"
+    assert analyze({"lhs": "x", "equalities": ["2*x+1"], "domain": "unit"})["result"] != "certified reduction"
+    assert analyze({"lhs": "x", "equalities": ["x","x-1"]})["result"] == "inconsistent equalities"
+    with pytest.raises(ValueError):
+        analyze({"lhs": "__import__('os').getcwd()"})
+
+
+def test_real_programme_reductions(tmp_path):
+    from mitty import local
+    from mitty.algebra import analyze_all
+    records = workflow.script(ROOT, "ledger").load()
+    count = 0
+    for path in (ROOT / "examples/algebra").glob("*.json"):
+        problem = ROOT / "problems" / path.stem
+        rec = records[path.stem]
+        text = workflow.script(ROOT, "statement_view").original(workflow.statement(problem, rec))
+        spec = local.read_goals(ROOT, problem, text, rec)
+        results = analyze_all(spec["goals"])
+        assert all(r["result"] == "certified reduction" for r in results)
+        count += len(results)
+        if path.stem.startswith("kerr-de-sitter"):
+            coeffs = results[-1]["certificate"]["coefficients"]
+            assert len(coeffs) == 23 and all((i,j) != (3,0) and c > 0 for i,j,c in coeffs)
+        assert not local.read_goals(ROOT, problem, "different statement", rec)["goals"]
+    assert count == 7

@@ -7,10 +7,10 @@ import sys
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from . import metrics, publication
-from .budget import Budget, Paused, open_store
+from . import local, metrics, publication
+from .budget import Budget, Invocation, Paused, STARTUP, open_store
 from .kernel import digest
-from .pipeline import Pipeline, SUCCESS, REJECT, save
+from .pipeline import Pipeline, SUCCESS, REJECT, save, write_json
 from .research import SLUG
 
 COMMANDS = {
@@ -47,7 +47,15 @@ def configure(commands):
             p.add_argument("--match", default="", help="filter queue by slug or title")
         elif name != "benchmark":
             p.add_argument("slug")
+        if name in ("attack", "hunt", "resume"):
+            p.add_argument("--mode", choices=("local", "economical", "publication"), default="local",
+                           help="local runs without Codex (default), economical drafts, publication reviews")
+            if name != "hunt":
+                p.add_argument("--algebra", type=Path, help="local JSON algebra goals")
         if name in ("attack", "hunt", "resume", "verify", "formalize"):
+            p.add_argument("--max-calls", type=positive, help="maximum new turns in this invocation")
+            p.add_argument("--daily-budget", type=positive, help="checkout-wide research ceiling for today (UTC)")
+            p.add_argument("--problem-budget", type=positive, help="persistent per-problem token ceiling")
             p.add_argument("--budget", type=positive, help="absolute shared token ceiling, required for a new account")
             p.add_argument("--model", help="OpenAI model accepted by ChatGPT Codex")
             p.add_argument("--dry-run", action="store_true", help="preview without dispatching workers")
@@ -75,12 +83,12 @@ def lock(root):
         yield
 
 
-def queue(db, records, match, limit):
+def queue(root, db, records, match, limit):
     active = {row[0] for row in db.execute("SELECT slug FROM jobs")}
     eligible = [r for r in records.values() if r.get("status") in ("OPEN", "CANDIDATE")
                 and not r.get("blocked_on_human") and r["slug"] not in active
                 and match.lower() in (r["slug"]+" "+r.get("title", "")).lower()]
-    eligible.sort(key=lambda r: (-r.get("N", 0)*r.get("T", 0), r["slug"]))
+    eligible.sort(key=lambda r: (-local.priority(root, r), r["slug"]))
     return [r["slug"] for r in eligible[:limit]]
 
 
@@ -115,9 +123,16 @@ def run(args, root=None):
 
 def dispatch(args, root, db, ledger, records):
     command = args.command
+    mode = getattr(args, "mode", "publication")
     fresh = None
+    reports = []
+    if command != "paper":
+        cap = 1 if mode == "economical" else (args.max_calls or 8)
+        invocation = Invocation(cap, args.daily_budget, args.problem_budget)
+        if mode != "local" and command in ("attack", "hunt") and not args.budget and not args.dry_run:
+            raise Paused("Set --budget TOKENS to authorize live work.")
     if command == "hunt":
-        slugs = queue(db, records, args.match, args.limit)
+        slugs = queue(root, db, records, args.match, args.limit)
         if not slugs:
             print("No new eligible problems. Use mitty status for existing jobs.")
             return 0
@@ -147,7 +162,7 @@ def dispatch(args, root, db, ledger, records):
                 raise ValueError(rec.get("evidence_error", "A verified result is required to package a paper"))
             publication.package(problem, rec["status"])
             return 0
-        if rec and rec["status"] in SUCCESS and command != "formalize":
+        if mode != "local" and rec and rec["status"] in SUCCESS and command != "formalize":
             print(f"{slug} already {rec['status']}. Use mitty paper {slug}.")
             return 0
         text = fresh or statement(problem, rec)
@@ -155,16 +170,31 @@ def dispatch(args, root, db, ledger, records):
         if not original.strip():
             raise ValueError("No original statement")
         if args.dry_run:
-            print(f"{slug} | {command} | {len(original)} statement characters | "
-                  f"ceiling {args.budget or 'existing'} | 0 tokens spent")
+            live = mode != "local" and not getattr(args, "candidate", None)
+            plan = (f"turn limit {cap} across invocation, observed smoke usage {STARTUP}, "
+                    f"ceiling {args.budget or 'existing'}" if live else "0 Codex calls")
+            print(f"{slug} | {command} | {mode} | {plan} | 0 tokens spent")
             continue
+        hints = ""
+        report = None
+        if command in ("attack", "hunt", "resume"):
+            report = local.prepare(db, root, records, problem, original, getattr(args, "algebra", None))
+            hints = local.brief(report)
+            if mode == "local":
+                if fresh:
+                    save(problem / "statement.md", text + "\n")
+                    ledger.upsert(dict(slug=slug, title=fresh.splitlines()[0][:120], status="CANDIDATE",
+                                       source_key=args.source_key, source_short="user", local_submission=True))
+                reports.append(report)
+                continue
         if command == "formalize" and rec["status"] not in {"SOLVED_INFORMAL", "SOLVED_FORMAL"}:
             raise ValueError("Verify the full paper before formalizing it")
         local_proof = command == "formalize" and args.candidate
         if local_proof and args.budget is None and not db.execute(
                 "SELECT 1 FROM jobs WHERE slug=?", (slug,)).fetchone():
             args.budget = 0
-        controller = Budget(db, slug, args.budget, account, "fresh" if fresh else "existing", args.model)
+        origin = "fresh" if fresh or rec.get("local_submission") else "existing"
+        controller = Budget(db, slug, args.budget, account, origin, args.model, invocation)
         account = controller.account
         if getattr(args, "account_unknown", None):
             controller.reconcile(args.account_unknown)
@@ -174,6 +204,8 @@ def dispatch(args, root, db, ledger, records):
             ledger.upsert(dict(slug=slug, title=fresh.splitlines()[0][:120], status="CANDIDATE",
                                source_key=args.source_key, source_short="user"))
         pipe = Pipeline(ledger, controller, original)
+        if report and report["checks"]:
+            write_json(pipe.artifacts / "local.json", report)
         try:
             if command == "formalize":
                 outcome = pipe.formalize(args.candidate)
@@ -182,17 +214,26 @@ def dispatch(args, root, db, ledger, records):
                 path = pipe.artifacts / "candidate.tex"
                 if not path.exists():
                     path = problem / "writeup.tex"
+                if mode == "economical":
+                    print(f"Draft already saved. Use mitty verify {slug} for independent review.")
+                    return 0
                 outcome = pipe.verify(path.read_text())
             else:
-                outcome = pipe.run()
+                outcome = pipe.run(hints, mode == "economical", command == "resume")
         except (ValueError, OSError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
             controller.progress("paused", str(exc)[:300])
             raise
         finally:
             ledger.status()
+        if mode == "economical":
+            if outcome == "UNVERIFIED":
+                print(f"Draft only. Use mitty verify {slug} --budget TOTAL to start independent review.")
+            break
         if outcome == "UNVERIFIED":
             print(f"Review {pipe.artifacts} before revising candidate.tex and running mitty verify {slug}.")
             return 2
-        if outcome not in REJECT:
+        if outcome not in REJECT or invocation.suspended or invocation.remaining == 0:
             break
+    if command == "hunt":
+        local.programme(root, reports)
     return 0
