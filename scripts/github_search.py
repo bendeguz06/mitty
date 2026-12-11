@@ -102,15 +102,29 @@ def suggest_repos(root=ROOT, threshold=2):
                   key=lambda x: (-len(x[1]), x[0]))
 
 
+def own_repo(root=ROOT):
+    """owner/name of this lab's own GitHub remote, whose hits are our own records, not literature."""
+    try:
+        url = subprocess.run(["git", "-C", root, "remote", "get-url", "origin"], capture_output=True, text=True).stdout
+    except OSError:
+        return None
+    m = re.search(r"github\.com[:/]([\w.-]+/[\w.-]+?)(?:\.git)?\s*$", url)
+    return m[1] if m else None
+
+
+def repo_of(h):
+    return h.get("fullName") or (h.get("repository") or {}).get("nameWithOwner", "")
+
+
 def line(kind, h):
-    repo = h.get("fullName") or (h.get("repository") or {}).get("nameWithOwner", "")
+    repo = repo_of(h)
     what = h.get("title") or h.get("path") or (h.get("description") or "")[:100]
     extra = " ".join(x for x in (h.get("state", ""), "PR" if h.get("isPullRequest") or kind == "prs" else "",
                                  (h.get("updatedAt") or "")[:10]) if x)
     return f"  - {repo} — {what} {f'({extra})' if extra else ''} {h.get('url', '')}".rstrip()
 
 
-def sweep(terms, arxiv=None, names=(), runner=run, zenodo_runner=zenodo):
+def sweep(terms, arxiv=None, names=(), runner=run, zenodo_runner=zenodo, own=None):
     """Markdown log and the number of queries that could not be run. zenodo_runner=None skips Zenodo."""
     today = datetime.date.today().isoformat()
     out = [f"## GitHub sweep ({today}, engine: gh search, limit {LIMIT} per query)", ""]
@@ -121,7 +135,9 @@ def sweep(terms, arxiv=None, names=(), runner=run, zenodo_runner=zenodo):
             missed += 1
             out.append(f"- {label}: **GitHub NOT SEARCHED** ({err})")
             continue
-        out.append(f"- {label}: {len(hits)} hit(s)")
+        mine = [h for h in hits if own and repo_of(h) == own]
+        hits = [h for h in hits if h not in mine]
+        out.append(f"- {label}: {len(hits)} hit(s)" + (f" (+{len(mine)} from this lab's own repo, excluded)" if mine else ""))
         out += [line(argv[2], h) for h in hits]
     out += ["", f"Known repos searched: {', '.join(KNOWN_REPOS)}"]
     if zenodo_runner:
@@ -154,7 +170,7 @@ def main(argv=None):
         return 0
     if not (a.terms or a.arxiv or a.names):
         ap.error("give at least one of --terms, --arxiv, --names")
-    log, missed = sweep(a.terms, a.arxiv, a.names, zenodo_runner=None if a.no_zenodo else zenodo)
+    log, missed = sweep(a.terms, a.arxiv, a.names, zenodo_runner=None if a.no_zenodo else zenodo, own=own_repo())
     if a.out:
         open(a.out, "w").write(log)
     print(log, end="")

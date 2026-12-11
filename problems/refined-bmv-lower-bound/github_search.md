@@ -1,0 +1,100 @@
+## GitHub sweep (2026-12-11, engine: gh search, limit 10 per query)
+
+- repos: Bessis-Moussa-Villani: 0 hit(s)
+- code: Bessis-Moussa-Villani: 10 hit(s)
+  - google-deepmind/formal-conjectures — FormalConjectures/OpenQuantumProblems/40.lean  https://github.com/google-deepmind/formal-conjectures/blob/2d411254ee3e59c95a852d4e623c213127664654/FormalConjectures/OpenQuantumProblems/40.lean
+  - bigDSanalyst/syndicate-audit — vault/10-literature/arXiv_2611_37945 - Strong Bessis-Moussa-Villani property commutation of operato.md  https://github.com/bigDSanalyst/syndicate-audit/blob/45718995599da5bfe668bb735451ac01f95a3eb7/vault/10-literature/arXiv_2611_37945 - Strong Bessis-Moussa-Villani property commutation of operato.md
+  - QuantumSOS/NCTSSoS.jl — docs/src/manual/sdp_relaxation.md  https://github.com/QuantumSOS/NCTSSoS.jl/blob/ddef615086b1bc49f2b8a90104a16f1fb308dde0/docs/src/manual/sdp_relaxation.md
+  - fliingelephant/OpenPhysics — problems/41/PROBLEM.md  https://github.com/fliingelephant/OpenPhysics/blob/179a417693976e625c86ef31e59eddba90098666/problems/41/PROBLEM.md
+  - tamnd/wikipedia-math — content/markdown/6205/62052484.md  https://github.com/tamnd/wikipedia-math/blob/3c7d6486ce6986856da402e7bb30dc5a2d85fa2e/content/markdown/6205/62052484.md
+  - tamnd/wikipedia-math — content/wikitext/6205/62052484.wiki  https://github.com/tamnd/wikipedia-math/blob/3c7d6486ce6986856da402e7bb30dc5a2d85fa2e/content/wikitext/6205/62052484.wiki
+  - lefttosolve2/open-math-agents — content/physics/problems/refined-bmv-general-lower-bound.json  https://github.com/lefttosolve2/open-math-agents/blob/7ae3fc3774bd603315c697bc709aaf4eeba11f66/content/physics/problems/refined-bmv-general-lower-bound.json
+  - mxym/math — research/refined-bmv-cyclic-cut/README.md  https://github.com/mxym/math/blob/7671b200ab98a5958ecd2fa796da728338519a0e/research/refined-bmv-cyclic-cut/README.md
+  - tamnd/wikipedia-math — analysis/citations/6205/62052484-r1286472736.md  https://github.com/tamnd/wikipedia-math/blob/3c7d6486ce6986856da402e7bb30dc5a2d85fa2e/analysis/citations/6205/62052484-r1286472736.md
+  - jeffgong047/LLM_ProblemConversion — datasets/solution/Wikipedia_Math/Stahl_s theorem.txt  https://github.com/jeffgong047/LLM_ProblemConversion/blob/559df90783d08a7f7c05c71f052e62efac696575/datasets/solution/Wikipedia_Math/Stahl_s theorem.txt
+- issues+PRs: Bessis-Moussa-Villani: 10 hit(s)
+  - lefttosolve2/open-math-agents — Physics proposal: General Lower Bound of the Refined Bessis–Moussa–Villani Conjecture (open PR 2026-12-01) https://github.com/lefttosolve2/open-math-agents/pull/153926
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-08) https://github.com/lefttosolve2/open-math-agents/pull/228465
+  - google-deepmind/formal-conjectures — feat(OpenQuantumProblems/40): add the refined Bessis–Moussa–Villani conjecture (merged PR 2026-12-10) https://github.com/google-deepmind/formal-conjectures/pull/9355
+  - lean4human/L4H-20261208-005523-C96C-HageleRefinedBMV64AllDimensions — feat(proof): prove the refined BMV (6,4) lower bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-005523-C96C-HageleRefinedBMV64AllDimensions/pull/2
+  - lean4human/L4H-20261208-005610-C96F-HageleRefinedBMV94AllDimensions — feat(proof): prove the refined BMV (9,4) lower bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-005610-C96F-HageleRefinedBMV94AllDimensions/pull/2
+  - lean4human/L4H-20261208-005631-C973-RefinedBMV54AllDimensions — feat(proof): prove the refined BMV (5,4) lower bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-005631-C973-RefinedBMV54AllDimensions/pull/2
+  - lean4human/L4H-20261208-004816-C969-RefinedBMV33DimensionsAtLeastFour — feat(proof): prove the refined BMV (3,3) higher-dimensional bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-004816-C969-RefinedBMV33DimensionsAtLeastFour/pull/2
+  - lean4human/L4H-20261208-005630-C972-RefinedBMV74AllDimensions — feat(proof): prove the refined BMV (7,4) lower bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-005630-C972-RefinedBMV74AllDimensions/pull/2
+  - lean4human/L4H-20261208-005629-C971-RefinedBMV84AllDimensions — feat(proof): prove the refined BMV (8,4) lower bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-005629-C971-RefinedBMV84AllDimensions/pull/2
+  - lean4human/L4H-20261208-005621-C970-RefinedBMV104AllDimensions — feat(proof): prove the refined BMV (10,4) lower bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-005621-C970-RefinedBMV104AllDimensions/pull/2
+- code in known repos: Bessis-Moussa-Villani: 2 hit(s)
+  - google-deepmind/formal-conjectures — FormalConjectures/OpenQuantumProblems/40.lean  https://github.com/google-deepmind/formal-conjectures/blob/2d411254ee3e59c95a852d4e623c213127664654/FormalConjectures/OpenQuantumProblems/40.lean
+  - lefttosolve2/open-math-agents — content/physics/problems/refined-bmv-general-lower-bound.json  https://github.com/lefttosolve2/open-math-agents/blob/7ae3fc3774bd603315c697bc709aaf4eeba11f66/content/physics/problems/refined-bmv-general-lower-bound.json
+- PRs in known repos: Bessis-Moussa-Villani: 4 hit(s)
+  - lefttosolve2/open-math-agents — Physics proposal: General Lower Bound of the Refined Bessis–Moussa–Villani Conjecture (open PR 2026-12-01) https://github.com/lefttosolve2/open-math-agents/pull/153926
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-08) https://github.com/lefttosolve2/open-math-agents/pull/228465
+  - google-deepmind/formal-conjectures — feat(OpenQuantumProblems/40): add the refined Bessis–Moussa–Villani conjecture (merged PR 2026-12-10) https://github.com/google-deepmind/formal-conjectures/pull/9355
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (closed PR 2026-12-09) https://github.com/lefttosolve2/open-math-agents/pull/235199
+- repos: BMV conjecture: 2 hit(s)
+  - NiuVector/Refined-BMV-Conjecture —  (2026-11-30) https://github.com/NiuVector/Refined-BMV-Conjecture
+  - lluiseriksson/hagele-bmv-trace-sos — All-Dimension Indefinite-Hermitian Trace Inequalities for the Refined BMV Conjecture (E_{3,4}, E_{4, (2026-12-10) https://github.com/lluiseriksson/hagele-bmv-trace-sos
+- code: BMV conjecture: 10 hit(s)
+  - google-deepmind/formal-conjectures — FormalConjectures/OpenQuantumProblems/40.lean  https://github.com/google-deepmind/formal-conjectures/blob/2d411254ee3e59c95a852d4e623c213127664654/FormalConjectures/OpenQuantumProblems/40.lean
+  - ncatlab/nlab-content — pages/6/4/4/7/27446/content.md  https://github.com/ncatlab/nlab-content/blob/18f451884836c0ec6569e355c494a4af82bf1b0c/pages/6/4/4/7/27446/content.md
+  - Naixu-Guo/quantum-open-problems — ledger/sources/01M1Q787QRWFPFMBW6873Q8S27.r1.md  https://github.com/Naixu-Guo/quantum-open-problems/blob/c80c5e628ed2f8f7b1a5548b9c99e88fb78ca988/ledger/sources/01M1Q787QRWFPFMBW6873Q8S27.r1.md
+  - Naixu-Guo/quantum-open-problems — ledger/sources/01M1Q787QR7VW3X0Y7BQY8EH8K.r1.md  https://github.com/Naixu-Guo/quantum-open-problems/blob/c80c5e628ed2f8f7b1a5548b9c99e88fb78ca988/ledger/sources/01M1Q787QR7VW3X0Y7BQY8EH8K.r1.md
+  - ncatlab/nlab-content — pages/2/7/0/7/27072/content.md  https://github.com/ncatlab/nlab-content/blob/18f451884836c0ec6569e355c494a4af82bf1b0c/pages/2/7/0/7/27072/content.md
+  - Naixu-Guo/quantum-open-problems — ledger/problems/op-6cb323ea3ec0b70e/problem.r1.md  https://github.com/Naixu-Guo/quantum-open-problems/blob/c80c5e628ed2f8f7b1a5548b9c99e88fb78ca988/ledger/problems/op-6cb323ea3ec0b70e/problem.r1.md
+  - Naixu-Guo/quantum-open-problems — ledger/problems/op-6cb323ea3ec0b70e/problem.r2.md  https://github.com/Naixu-Guo/quantum-open-problems/blob/c80c5e628ed2f8f7b1a5548b9c99e88fb78ca988/ledger/problems/op-6cb323ea3ec0b70e/problem.r2.md
+  - fliingelephant/OpenPhysics — problems/41/PROBLEM.md  https://github.com/fliingelephant/OpenPhysics/blob/179a417693976e625c86ef31e59eddba90098666/problems/41/PROBLEM.md
+  - lefttosolve2/open-math-agents — content/physics/problems/refined-bmv-general-lower-bound.json  https://github.com/lefttosolve2/open-math-agents/blob/7ae3fc3774bd603315c697bc709aaf4eeba11f66/content/physics/problems/refined-bmv-general-lower-bound.json
+  - NLA-lib/NLAlib — docs/design/Matrix-PencilEigenvalueBranches.md  https://github.com/NLA-lib/NLAlib/blob/e282c36b99afb13efedc1739316534864ff26277/docs/design/Matrix-PencilEigenvalueBranches.md
+- issues+PRs: BMV conjecture: 10 hit(s)
+  - lefttosolve2/open-math-agents — Physics proposal: General Lower Bound of the Refined Bessis–Moussa–Villani Conjecture (open PR 2026-12-01) https://github.com/lefttosolve2/open-math-agents/pull/153926
+  - facebookresearch/atlas-lean — Word reversal in a free associative algebra (open PR 2026-12-11) https://github.com/facebookresearch/atlas-lean/pull/37061
+  - mxym/math — A cyclic cut criterion for trace words and the clustered refined-BMV upper bound (merged PR 2026-11-18) https://github.com/mxym/math/pull/76
+  - google-deepmind/formal-conjectures — feat(OpenQuantumProblems/40): add the refined Bessis–Moussa–Villani conjecture (merged PR 2026-12-10) https://github.com/google-deepmind/formal-conjectures/pull/9355
+  - google-deepmind/formal-conjectures — Formalize Open Quantum Problem #40: Refinement of the Bessis-Moussa-Villani conjecture (closed 2026-12-10) https://github.com/google-deepmind/formal-conjectures/issues/3457
+  - fliingelephant/OpenPhysics — QTD039 · Refined BMV inequality — surviving half (closed 2026-07-17) https://github.com/fliingelephant/OpenPhysics/issues/43
+  - JordanGreenhall/Triadic-Closure — Normalize P26 geometry definiteness, holonomy, and BMV (merged PR 2026-07-21) https://github.com/JordanGreenhall/Triadic-Closure/pull/48
+  - willregelmann/physagent — Breakthrough digest (open 2026-12-07) https://github.com/willregelmann/physagent/issues/87
+  - willregelmann/physagent — Record a directional inversion in the material-crossover conjecture (no paper changes) (merged PR 2026-07-25) https://github.com/willregelmann/physagent/pull/186
+  - willregelmann/physagent — Oppenheim trade-off: the framework escapes via nonlinearity in the state, not non-Markovianity; FPE misattributes the position to Oppenheim (open 2026-10-02) https://github.com/willregelmann/physagent/issues/230
+- code in known repos: BMV conjecture: 2 hit(s)
+  - google-deepmind/formal-conjectures — FormalConjectures/OpenQuantumProblems/40.lean  https://github.com/google-deepmind/formal-conjectures/blob/2d411254ee3e59c95a852d4e623c213127664654/FormalConjectures/OpenQuantumProblems/40.lean
+  - lefttosolve2/open-math-agents — content/physics/problems/refined-bmv-general-lower-bound.json  https://github.com/lefttosolve2/open-math-agents/blob/7ae3fc3774bd603315c697bc709aaf4eeba11f66/content/physics/problems/refined-bmv-general-lower-bound.json
+- PRs in known repos: BMV conjecture: 2 hit(s)
+  - lefttosolve2/open-math-agents — Physics proposal: General Lower Bound of the Refined Bessis–Moussa–Villani Conjecture (open PR 2026-12-01) https://github.com/lefttosolve2/open-math-agents/pull/153926
+  - google-deepmind/formal-conjectures — feat(OpenQuantumProblems/40): add the refined Bessis–Moussa–Villani conjecture (merged PR 2026-12-10) https://github.com/google-deepmind/formal-conjectures/pull/9355
+- repos: "2611.00129": 0 hit(s)
+- code: "2611.00129": 1 hit(s)
+  - koutya0akari/arxiv-plug-in-for-mixi2 — data/posted.json  https://github.com/koutya0akari/arxiv-plug-in-for-mixi2/blob/f395aad2da608ed6cb002254fa07ae943a0c0dca/data/posted.json
+- issues+PRs: "2611.00129": 7 hit(s)
+  - the-omega-institute/trureturing — Prove the refined BMV lower bound at (10,4) (merged PR 2026-11-25) https://github.com/the-omega-institute/trureturing/pull/34036
+  - the-omega-institute/trureturing — Prove the four-copy refined BMV product bound near the identity (merged PR 2026-11-25) https://github.com/the-omega-institute/trureturing/pull/34048
+  - the-omega-institute/trureturing — Prove the refined BMV central mixed-derivative sign from gap four (merged PR 2026-11-22) https://github.com/the-omega-institute/trureturing/pull/33372
+  - the-omega-institute/trureturing — Complete the refined BMV left-strip sign above gap one (merged PR 2026-11-26) https://github.com/the-omega-institute/trureturing/pull/33801
+  - the-omega-institute/trureturing — Prove the refined BMV mixed sign on the left strip from gap seven halves (merged PR 2026-11-22) https://github.com/the-omega-institute/trureturing/pull/33353
+  - the-omega-institute/trureturing — Prove the all-degree four-copy refined BMV lower bound for singular three-value spectra (merged PR 2026-11-25) https://github.com/the-omega-institute/trureturing/pull/34058
+  - the-omega-institute/trureturing — Prove strict mixed derivative signs on the separated refined BMV strip (merged PR 2026-11-22) https://github.com/the-omega-institute/trureturing/pull/33294
+- code in known repos: "2611.00129": 0 hit(s)
+- PRs in known repos: "2611.00129": 7 hit(s)
+  - the-omega-institute/trureturing — Prove the refined BMV lower bound at (10,4) (merged PR 2026-11-25) https://github.com/the-omega-institute/trureturing/pull/34036
+  - the-omega-institute/trureturing — Prove the four-copy refined BMV product bound near the identity (merged PR 2026-11-25) https://github.com/the-omega-institute/trureturing/pull/34048
+  - the-omega-institute/trureturing — Prove the refined BMV central mixed-derivative sign from gap four (merged PR 2026-11-22) https://github.com/the-omega-institute/trureturing/pull/33372
+  - the-omega-institute/trureturing — Complete the refined BMV left-strip sign above gap one (merged PR 2026-11-26) https://github.com/the-omega-institute/trureturing/pull/33801
+  - the-omega-institute/trureturing — Prove the refined BMV mixed sign on the left strip from gap seven halves (merged PR 2026-11-22) https://github.com/the-omega-institute/trureturing/pull/33353
+  - the-omega-institute/trureturing — Prove the all-degree four-copy refined BMV lower bound for singular three-value spectra (merged PR 2026-11-25) https://github.com/the-omega-institute/trureturing/pull/34058
+  - the-omega-institute/trureturing — Prove strict mixed derivative signs on the separated refined BMV strip (merged PR 2026-11-22) https://github.com/the-omega-institute/trureturing/pull/33294
+
+Known repos searched: google-deepmind/formal-conjectures, teorth/erdosproblems, lefttosolve2/open-math-agents, leanprover-community/mathlib4, the-omega-institute/trureturing, Volkopat/math
+
+## Zenodo sweep (2026-12-11, engine: zenodo.org/api/records, phrase, best match first)
+
+- zenodo: Bessis-Moussa-Villani: 5 hit(s)
+  - Analytical Proof of the Lower Bound of the Refined Bessis-Moussa-Villani Conjecture for All S_{n+3,3} in Dimension Three (2026-11-26) doi:10.5281/zenodo.24562123 https://zenodo.org/records/24562123
+  - Three-letter refined Bessis–Moussa–Villani bounds for 3× 3 matrices (2026-12-09) doi:10.5281/zenodo.24980844 https://zenodo.org/records/24980844
+  - Sharp Zero Regions and Hurwitz Criteria for BMV Trace Polynomials (2026-09-28) doi:10.5281/zenodo.23024787 https://zenodo.org/records/23024787
+  - Quantitative Strong-BMV Commutator Stability, Exact Phase-Boundary Monotonicity, Indefinite Parity Dichotomy, and All-m Palindromic l=2 Nega (2026-12-01) doi:10.5281/zenodo.24731813 https://zenodo.org/records/24731813
+  - Quartic certificates for the refined Bessis–Moussa–Villani inequality (E_{n,3}) on 3×3 matrices for n ≤ 39 and multiples of 3 up to 72, and  (2026-12-09) doi:10.5281/zenodo.24989301 https://zenodo.org/records/24989301
+- zenodo: BMV conjecture: 3 hit(s)
+  - The KMS Extension of the BMV Conjecture (2026-12-07) doi:10.5281/zenodo.24918635 https://zenodo.org/records/24918635
+  - Zhang–Yu–Weng Trilogy of Tenth-Order Noncommutative Trace Extremality — Lean 4 and exact certificates (2026-11-27) doi:10.5281/zenodo.24592586 https://zenodo.org/records/24592586
+  - The Zhang–Yu–Weng Trilogy: Sharp Spectral Bounds, Alternating Extremality and Hermitian Realization in Tenth-Order Noncommutative Trace Theo (2026-11-27) doi:10.5281/zenodo.24592812 https://zenodo.org/records/24592812
+- zenodo: "2611.00129": 0 hit(s)

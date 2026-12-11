@@ -43,3 +43,10 @@ def test_suggest_repos(tmp_path):
             lines.append("  - once/only — z https://z")
         (d / "github_search.md").write_text("\n".join(lines) + "\n")
     assert github_search.suggest_repos(tmp_path) == [("new/agent-repo", ["p1", "p2", "p3"])]
+
+
+def test_own_repo_hits_excluded():
+    hits = [{"repository": {"nameWithOwner": "me/lab"}, "title": "our PR", "url": "u1"},
+            {"repository": {"nameWithOwner": "other/x"}, "title": "theirs", "url": "u2"}]
+    log, _ = github_search.sweep(["X"], runner=lambda argv: (hits, None), zenodo_runner=None, own="me/lab")
+    assert "our PR" not in log and "theirs" in log and "own repo, excluded" in log
