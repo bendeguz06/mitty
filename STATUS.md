@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-11T18:38+00:00
+# STATUS — regenerated 2026-12-11T18:39+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -37,7 +37,7 @@
 | depolarizing-output-majorization | OPEN | 3 | 0.35 | 1.05 | 161773 | depolarizing-output-majorization | arXiv paper conjecture (quant-ph) |
 | cclp-ads5-reverse-isoperimetric-abq-negative | UNVERIFIED | 3 | 0.25 | 0.75 | 472174 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
 | keplerian-distance-max-12-stationary-points-3d | OPEN | 3 | 0.15 | 0.45 | 102211 | keplerian-distance-max-12-stationary-points-3d | Albouy-Cabral-Santos list, Problem 8 (math-ph) |
-| refined-bmv-lower-bound | OPEN | 3 | 0.12 | 0.36 | 83936 | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
+| refined-bmv-lower-bound | OPEN | 3 | 0.05 | 0.15 | 329071 | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 
 ## Token use by role/model
 
@@ -45,11 +45,11 @@
 |---|---|---|---|---|---|---|
 | lit-checker | novelty | opus | 9 | 942149 | 0 | 0 |
 | lit-checker | triage | sonnet | 16 | 388691 | 0 | 0 |
+| lit-checker | recheck | opus | 2 | 361208 | 0 | 0 |
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
 | prober | probe | opus | 3 | 197298 | 0 | 0 |
 | solver | round1-A-roots-xy | opus | 1 | 146789 | 0 | 0 |
 | solver | round1-B-zchain | opus | 1 | 125699 | 0 | 0 |
-| lit-checker | recheck | opus | 1 | 116073 | 0 | 0 |
 | solver | writeup-transcription | haiku | 1 | 111409 | 0 | 0 |
 | computer | confirm-cas | opus | 1 | 83962 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
@@ -63,7 +63,7 @@
 | solver | round1-D-assembly | opus | 1 | 49052 | 0 | 0 |
 | verifier | confirm | opus | 1 | 48055 | 0 | 0 |
 | verifier | 6.3-V2 | opus | 1 | 31508 | 0 | 0 |
-| **total** | | | 47 | 3139852 | 0 | 0 |
+| **total** | | | 48 | 3384987 | 0 | 0 |
 
 ## Other (stalled / rejected / trivial / already solved / candidates / skipped)
 

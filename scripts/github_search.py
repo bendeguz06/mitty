@@ -30,6 +30,11 @@ KNOWN_REPOS = [
     "leanprover-community/mathlib4",       # formalizations that sometimes settle small open questions
     "the-omega-institute/trureturing",     # agent refutations/proofs of arXiv conjectures (found 2026-12-11)
     "Volkopat/math",                       # per-arXiv-id agent results (found 2026-12-11)
+    "anshM123/OQP-40",                     # Lean proofs for Open Quantum Problems #40 (found 2026-12-11)
+]
+# Organisations that publish one repo per result (gh ANDs --owner with --repo, so they get their own queries).
+KNOWN_OWNERS = [
+    "lean4human",                          # one kernel-checked receipt repo per proof (found 2026-12-11)
 ]
 LIMIT = 10
 FIELDS = {
@@ -43,6 +48,7 @@ FIELDS = {
 def battery(terms, arxiv=None, names=()):
     """(label, gh argv) for every query. Global repos/code/issues+PRs, then the known repos."""
     known = [a for r in KNOWN_REPOS for a in ("--repo", r)]
+    orgs = [a for o in KNOWN_OWNERS for a in ("--owner", o)]
     out = []
     for q in queries(terms, arxiv, names):
         out += [
@@ -51,6 +57,8 @@ def battery(terms, arxiv=None, names=()):
             (f"issues+PRs: {q}", ["gh", "search", "issues", q, "--include-prs"]),
             (f"code in known repos: {q}", ["gh", "search", "code", q, *known]),
             (f"PRs in known repos: {q}", ["gh", "search", "prs", q, *known]),
+            (f"code in known orgs: {q}", ["gh", "search", "code", q, *orgs]),
+            (f"PRs in known orgs: {q}", ["gh", "search", "prs", q, *orgs]),
         ]
     return [(label, argv + ["--limit", str(LIMIT), "--json", FIELDS[argv[2]]]) for label, argv in out]
 
@@ -98,7 +106,8 @@ def suggest_repos(root=ROOT, threshold=2):
         slug = os.path.basename(os.path.dirname(path))
         for m in re.finditer(r"^  - ([\w.-]+/[\w.-]+) — ", open(path).read(), re.M):
             seen[m[1]].add(slug)
-    return sorted(((r, sorted(s)) for r, s in seen.items() if len(s) >= threshold and r not in KNOWN_REPOS),
+    return sorted(((r, sorted(s)) for r, s in seen.items()
+                   if len(s) >= threshold and r not in KNOWN_REPOS and r.split("/")[0] not in KNOWN_OWNERS),
                   key=lambda x: (-len(x[1]), x[0]))
 
 
@@ -139,7 +148,7 @@ def sweep(terms, arxiv=None, names=(), runner=run, zenodo_runner=zenodo, own=Non
         hits = [h for h in hits if h not in mine]
         out.append(f"- {label}: {len(hits)} hit(s)" + (f" (+{len(mine)} from this lab's own repo, excluded)" if mine else ""))
         out += [line(argv[2], h) for h in hits]
-    out += ["", f"Known repos searched: {', '.join(KNOWN_REPOS)}"]
+    out += ["", f"Known repos searched: {', '.join(KNOWN_REPOS)}; known orgs: {', '.join(KNOWN_OWNERS)}"]
     if zenodo_runner:
         out += ["", f"## Zenodo sweep ({today}, engine: zenodo.org/api/records, phrase, best match first)", ""]
         for q in queries(terms, arxiv, names):
@@ -165,8 +174,13 @@ def main(argv=None):
     ap.add_argument("--suggest-repos", action="store_true", help="list repos worth adding to KNOWN_REPOS")
     a = ap.parse_args(argv)
     if a.suggest_repos:
-        for repo, slugs in suggest_repos():
+        if a.terms or a.arxiv or a.names or a.out or a.no_zenodo:
+            ap.error("--suggest-repos takes no other options: it reads the saved sweeps and searches nothing")
+        found = suggest_repos()
+        for repo, slugs in found:
             print(f"{repo}  ({len(slugs)} problems: {', '.join(slugs)})")
+        if not found:
+            print("no repo outside KNOWN_REPOS/KNOWN_OWNERS appears in >= 2 problems' sweeps")
         return 0
     if not (a.terms or a.arxiv or a.names):
         ap.error("give at least one of --terms, --arxiv, --names")

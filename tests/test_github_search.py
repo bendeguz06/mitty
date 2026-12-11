@@ -9,6 +9,9 @@ def test_battery_covers_arxiv_id_and_known_repos():
     cmds = [argv for _, argv in github_search.battery(["q-deformed commutator"], arxiv="2208.10005")]
     assert any('"2208.10005"' in argv for argv in cmds)
     known = [argv for argv in cmds if "--repo" in argv]
+    orgs = [argv for argv in cmds if "--owner" in argv]
+    assert orgs and all(o in argv for argv in orgs for o in github_search.KNOWN_OWNERS)
+    assert not any("--repo" in argv and "--owner" in argv for argv in cmds)  # gh ANDs them
     assert known and all(r in argv for argv in known for r in github_search.KNOWN_REPOS)
     assert {argv[2] for argv in cmds} == {"repos", "code", "issues", "prs"}
     assert all("--json" in argv for argv in cmds)
@@ -50,3 +53,9 @@ def test_own_repo_hits_excluded():
             {"repository": {"nameWithOwner": "other/x"}, "title": "theirs", "url": "u2"}]
     log, _ = github_search.sweep(["X"], runner=lambda argv: (hits, None), zenodo_runner=None, own="me/lab")
     assert "our PR" not in log and "theirs" in log and "own repo, excluded" in log
+
+
+def test_suggest_repos_refuses_other_flags(capsys):
+    import pytest
+    with pytest.raises(SystemExit):
+        github_search.main(["--suggest-repos", "--out", "x.md"])
