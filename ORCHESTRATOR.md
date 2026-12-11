@@ -70,12 +70,22 @@ For each remaining shortlisted problem, run three passes in this order:
 - **3a. Triage** (`lit-checker`, standard tier). Kills already-solved problems cheaply.
 - **3b. Probe** (`prober`, heavy). One verbal attempt, no web or code, capped at ~50k tokens, written to `probe.md`. The probe judges the *residual*: what remains open after the known results in `statement.md` and the triage report. Record the dispatch with `"pass":"probe"` and `"verdict":"<VERDICT> T=<estimate>"`; `ledger.py probe-calibration` compares these with outcomes.
   - `ALREADY_SETTLED`: the inputs already settle it. Upsert `KNOWN_RESULT` or `ALREADY_SOLVED` with the citation from the lit-check, never `TRIVIAL`.
-  - `TRIVIAL`: the whole residual fell to a short complete argument. Upsert status `TRIVIAL` with a note pointing at `probe.md`, then stop. No novelty pass, no verification, no formalization. TRIVIAL is a skip label, never a result; only the human may promote one.
+  - `TRIVIAL`: the whole residual fell to a short complete argument.
+    - If the triage says the residual is **still open in the literature** (a published conjecture or open case), go to **3b″ cheap confirm** below. A short proof of an open published question may be a real result (human decision, 2026-12-11).
+    - Otherwise upsert status `TRIVIAL` with a note pointing at `probe.md` and stop: no novelty pass, no verification, no formalization. TRIVIAL is a skip label, never a result; only the human may promote one.
   - `RESIDUAL_NARROWER: yes` (with TRACTABLE or HARD): before 3c, re-scope. Add the residual to `statement.md` as a new `## Residual (as of <date>)` section below the context marker, keeping the original verbatim, and upsert `"residual":"<one line>"`. `ledger.py` refuses `SOLVED_*` on a residual unless the record also has `"settles_original":true`. Section 6.1 then checks results against the residual *and* reports how it relates to the original. A result on the residual is labelled PARTIAL unless, together with the cited known results, it settles the original as stated.
   - `ILL_POSED`: upsert `AMBIGUOUS` with what is unclear.
   - `INTENDED_READING` other than `none` (with any verdict): the source probably meant a different statement. Open it as a new candidate with `scripts/new_problem.py <slug> --parent <this slug> --source "<original source>"`, with the probe's intended statement in `## Interpretation` and the original quoted verbatim. It enters at 3a like any candidate. The parent keeps its own verdict on the literal statement.
   - `TRACTABLE` or `HARD`: continue, recording the probe's `T_ESTIMATE` as `T`.
 - **3b′. Quick kill** (`computer`, standard, `"pass":"quick-kill"`). Only when the probe lists a finite counterexample search. Run at most three of its searches, each under `timeout 120`, against `scripts/statement_view.py <slug> --original` (plus the residual, if any). A counterexample that passes an independently written re-check → upsert `TRIVIAL`, note "quick-kill counterexample", save the certificate in `compute/quick_kill/`, dispatch verdict `COUNTEREXAMPLE`. Otherwise record `NONE up to <range>` and continue. This is a rejection, so a standard-tier run may make it.
+- **3b″. Cheap confirm** (TRIVIAL on an open published residual only). Run three heavy dispatches in parallel:
+  1. a `computer` exact-arithmetic/CAS check of every identity and inequality the argument uses, as `"pass":"confirm-cas"`;
+  2. one fresh `verifier` given only `statement_view.py --original`, the source and the probe's argument, as `"pass":"confirm"`;
+  3. the Section 6.2 `lit-checker` re-check on the *method*, as `"pass":"recheck"`.
+
+  If all three pass, copy the argument to `attempts/probe-proof.md` and go straight to Section 6. The confirm verifier counts as one of the three 6.3 verifiers, so dispatch two more fresh ones, plus 6.1 fidelity. Then record `SOLVED_INFORMAL` or `PARTIAL` as usual. Never auto-formalize.
+
+  If the CAS check or the verifier finds a real error, record the probe as a failed attempt and continue at 3c as `TRACTABLE`. If the re-check finds the result known, record `KNOWN_RESULT`.
 - **3c. Novelty** (`lit-checker`, heavy), only for problems that survived 3b. It alone can set `OPEN`.
 
 Lit-check minimum procedure (3a and 3c):
