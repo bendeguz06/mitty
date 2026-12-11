@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-11T18:39+00:00
+# STATUS — regenerated 2026-12-11T18:42+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -35,7 +35,7 @@
 | slug | status | N | T | prio | tokens | title | source |
 |---|---|---|---|---|---|---|---|
 | depolarizing-output-majorization | OPEN | 3 | 0.35 | 1.05 | 161773 | depolarizing-output-majorization | arXiv paper conjecture (quant-ph) |
-| cclp-ads5-reverse-isoperimetric-abq-negative | UNVERIFIED | 3 | 0.25 | 0.75 | 472174 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
+| cclp-ads5-reverse-isoperimetric-abq-negative | UNVERIFIED | 3 | 0.25 | 0.75 | 619905 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
 | keplerian-distance-max-12-stationary-points-3d | OPEN | 3 | 0.15 | 0.45 | 102211 | keplerian-distance-max-12-stationary-points-3d | Albouy-Cabral-Santos list, Problem 8 (math-ph) |
 | refined-bmv-lower-bound | OPEN | 3 | 0.05 | 0.15 | 329071 | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 
@@ -59,11 +59,14 @@
 | verifier | 6.1+6.3-V1 | opus | 1 | 63183 | 0 | 0 |
 | verifier | external-claim | opus | 1 | 63067 | 0 | 0 |
 | verifier | 6.3-V3-formal | opus | 1 | 62423 | 0 | 0 |
+| verifier | 6.1-fidelity | opus | 1 | 60500 | 0 | 0 |
 | solver | round1-C-prose | opus | 1 | 52043 | 0 | 0 |
 | solver | round1-D-assembly | opus | 1 | 49052 | 0 | 0 |
 | verifier | confirm | opus | 1 | 48055 | 0 | 0 |
+| verifier | 6.3-v2 | opus | 1 | 44993 | 0 | 0 |
+| verifier | 6.3-v3 | opus | 1 | 42238 | 0 | 0 |
 | verifier | 6.3-V2 | opus | 1 | 31508 | 0 | 0 |
-| **total** | | | 48 | 3384987 | 0 | 0 |
+| **total** | | | 51 | 3532718 | 0 | 0 |
 
 ## Other (stalled / rejected / trivial / already solved / candidates / skipped)
 
