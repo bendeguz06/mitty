@@ -34,7 +34,7 @@ LEDGER = os.path.join(ROOT, 'ledger.jsonl')
 STATUS = os.path.join(ROOT, 'STATUS.md')
 ORDER = ['SOLVED_FORMAL','SOLVED_INFORMAL','PARTIAL','UNVERIFIED','IN_PROGRESS','OPEN','CANDIDATE',
          'STALLED','REJECTED','KNOWN_RESULT','TRIVIAL','ALREADY_SOLVED','AMBIGUOUS','SKIPPED']
-DISPATCH = ('agent','model_used','tokens_in','tokens_out','tokens','pass','verdict','escalated','shadow')
+DISPATCH = ('call_id','agent','model_used','tokens_in','tokens_out','tokens','pass','verdict','escalated','shadow')
 POSITIVE = {'OPEN','NOVEL','ACCEPT','PASS','CORRECT'}  # verdicts that promote a problem or a result
 
 # Negative lit-check verdicts a later problem with the same source_key may reuse, with their age window in days.
@@ -104,6 +104,13 @@ def load():
             cur['history']=hist
             recs[slug]=cur
     for cur in recs.values():
+        if cur.get('paper_hash') and cur.get('status') in ('SOLVED_INFORMAL', 'SOLVED_FORMAL', 'PARTIAL'):
+            from mitty.evidence import check_paper
+            try:
+                check_paper(Path(ROOT) / 'problems' / cur['slug'], cur)
+            except (KeyError, TypeError, OSError, ValueError) as exc:
+                cur['status'] = 'UNVERIFIED'
+                cur['evidence_error'] = str(exc)
         if cur.get('status') == 'SOLVED_FORMAL' and cur.get('frozen_fingerprint'):
             try:
                 checked_target(cur['slug'], cur['frozen_fingerprint'], solved=True)
@@ -146,6 +153,9 @@ def upsert(obj):
     status = obj.get('status')
     if status is not None and status not in ORDER + ['LITCHECK', 'POLICY']:
         raise ValueError("Unknown ledger status")
+    if obj.get("paper_hash"):
+        from mitty.evidence import check_paper
+        check_paper(Path(ROOT) / 'problems' / obj['slug'], {**load().get(obj['slug'], {}), **obj})
     if status == 'SOLVED_INFORMAL' and (missing := informal_evidence(obj['slug'])):
         raise ValueError("SOLVED_INFORMAL needs " + "; ".join(missing))
     if any(k in obj for k in DISPATCH) and not (obj.get('agent') and obj.get('model_used')):
@@ -185,7 +195,7 @@ def status():
     out.append("")
     todo=[r for r in recs.values() if r.get('status') in ('SOLVED_INFORMAL','PARTIAL') and not r.get('frozen_fingerprint')]
     if todo:
-        out.append("## Awaiting formalization (manual: `/formalize <slug>`)\n")
+        out.append("## Awaiting formalization (manual `mitty formalize <slug>`)\n")
         for r in sorted(todo,key=lambda r: (ORDER.index(r['status']),r['slug'])): out.append(f"- {r['slug']} ({r['status']})")
         out.append("")
     q=[r for r in recs.values() if r.get('status') in ('OPEN','IN_PROGRESS','UNVERIFIED')]

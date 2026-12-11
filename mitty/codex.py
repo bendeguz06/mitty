@@ -1,0 +1,109 @@
+"""One isolated, metered Codex CLI turn. No fallback credentials or providers."""
+import json
+import os
+import re
+import signal
+import subprocess
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+
+
+@dataclass
+class Result:
+    text: str
+    usage: dict | None
+    error: str = ""
+    searched: bool = False
+
+
+def environment():
+    return {k: v for k, v in os.environ.items()
+            if not k.startswith(("OPENAI_", "CODEX_API_", "CODEX_THREAD_", "AZURE_OPENAI_"))}
+
+
+def check_login():
+    proc = subprocess.run(["codex", "login", "status"], env=environment(), capture_output=True,
+                          text=True, timeout=15)
+    if proc.returncode or not re.search(r"Logged in using ChatGPT\b", proc.stdout + proc.stderr, re.I):
+        raise ValueError("Sign in to Codex with ChatGPT using codex login. API keys are disabled.")
+
+
+def usage_counts(raw):
+    if not isinstance(raw, dict):
+        return None
+    counts = {key: raw.get(key, 0) for key in
+              ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_output_tokens")}
+    if not {"input_tokens", "output_tokens"} <= raw.keys() or any(
+            type(n) is not int or n < 0 for n in counts.values()):
+        return None
+    if (counts["cached_input_tokens"] > counts["input_tokens"]
+            or counts["reasoning_output_tokens"] > counts["output_tokens"]
+            or not counts["input_tokens"]):
+        return None
+    return counts
+
+
+def parse_events(events, text, error=""):
+    usage = None
+    searched = False
+    for line in events.splitlines():
+        if not line.strip():
+            continue
+        try:
+            event = json.loads(line)
+        except ValueError:
+            return Result("", None, "Malformed Codex telemetry")
+        if not isinstance(event, dict):
+            return Result("", None, "Invalid Codex event")
+        kind = event.get("type")
+        if kind == "turn.completed":
+            if usage is not None:
+                return Result("", None, "Unexpected additional Codex turn")
+            usage = usage_counts(event.get("usage"))
+            if usage is None:
+                return Result("", None, "Invalid Codex usage")
+        elif kind == "turn.failed":
+            error = str(event.get("error", "Turn failed"))[:500]
+        elif kind == "item.completed" and isinstance(event.get("item"), dict):
+            item = event["item"]
+            if item.get("type") == "web_search" and item.get("status", "completed") == "completed":
+                searched = True
+    if not usage or not text.strip():
+        error = error or "Missing usage or final answer"
+    return Result(text, usage, error, searched)
+
+
+def execute(prompt, *, schema=None, model=None, effort="medium", web=False, timeout=300):
+    with tempfile.TemporaryDirectory(prefix="mitty-") as tmp:
+        last = Path(tmp) / "answer"
+        command = ["codex", "--ask-for-approval", "never", "exec", "--ignore-user-config",
+                   "--skip-git-repo-check", "--ephemeral", "--json", "--sandbox", "read-only",
+                   "--output-last-message", str(last), "-c", 'model_provider="openai"',
+                   "-c", 'forced_login_method="chatgpt"', "-c", "project_doc_max_bytes=0",
+                   "-c", "model_reasoning_effort=" + json.dumps(effort),
+                   "-c", 'web_search="live"' if web else 'web_search="disabled"']
+        for feature in ("shell_tool", "multi_agent", "apps", "hooks", "browser_use",
+                        "image_generation", "computer_use", "multi_agent_v2"):
+            command.extend(["--disable", feature])
+        command.extend(["--enable", "skip_host_skill_discovery"])
+        if model:
+            command.extend(["--model", model])
+        if schema:
+            path = Path(tmp) / "schema.json"
+            path.write_text(json.dumps(schema))
+            command.extend(["--output-schema", str(path)])
+        proc = subprocess.Popen([*command, "-"], cwd=tmp, env=environment(), stdin=subprocess.PIPE,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
+        try:
+            out, err = proc.communicate(prompt.encode(), timeout=timeout)
+        except BaseException:
+            if proc.poll() is None:
+                if os.name == "posix":
+                    os.killpg(proc.pid, signal.SIGKILL)
+                else:
+                    proc.kill()
+            proc.wait()
+            raise
+        error = (f"Codex exit {proc.returncode}: " + err.decode(errors="replace")[-500:]) if proc.returncode else ""
+        return parse_events(out, last.read_text() if last.is_file() else "", error)

@@ -1,6 +1,6 @@
 # Running a verified research session
 
-> **Paper-first branch:** this frozen-target flow runs only under the manual `/formalize <slug>` step (ORCHESTRATOR §10), on a result already verified on paper. Solvers do not need a frozen context.
+> On `codex-experimental`, formalization is optional and follows paper verification.
 
 From the root of this checkout, use Python 3.10+ and elan with `lean` on PATH. The research commands and demo use Python's standard library. The inherited Kogaion compute environment additionally expects Python 3.12+.
 
@@ -15,7 +15,7 @@ Read `.mitty/demo/evidence.json` or the [checked example](../examples/reuse/veri
 
 ## Agent workflow
 
-Start `claude` in this checkout. Use `/attack` for one problem or `/hunt` for discovery; both stop at a paper result. Run `/formalize <slug>` to formalize it. Preserve the original statement and literature report under `problems/<slug>/`. The formalizer prepares a target JSON file. See the [packet target](../examples/reuse/empty-payload.target.json) for all fields. The parent target uses the same `id` and `problem`. Give intermediate targets their own ID and the parent's `problem` value.
+Use `mitty attack` or `mitty hunt` for paper research. Preserve the original statement and literature report under `problems/<slug>/`. Prepare a reviewed target before invoking `mitty formalize SLUG --budget TOTAL` or `mitty formalize SLUG --candidate candidate.json`. See the [packet target](../examples/reuse/empty-payload.target.json) for all fields. The parent target uses the same `id` and `problem`. Give intermediate targets their own ID and the parent's `problem` value.
 
 1. Choose imports before review. For mathematics use a relevant Mathlib module, such as `Mathlib.Data.Nat.Basic`. `Init` is sufficient for the offline demo. Each explicit assumption is a Lean proposition prepended as an implication. Use binders inside the statement for hypotheses depending on quantified variables.
 2. Compute the proposed fingerprint. A separate reviewer compares the original text, domain, quantifiers, hypotheses and conclusion, and records an approval tied to that exact fingerprint. See the [review example](../examples/reuse/empty-payload.review.json). Record unresolved interpretations as blocked. The kernel checks elaboration and axioms independently of this semantic review.
@@ -36,7 +36,7 @@ The default store is `.mitty/research.sqlite3` relative to the checkout. Use `re
 
 ## Pinned libraries
 
-Follow the [environment setup](COMPATIBILITY.md) to build the modules for a target. The research CLI searches the actual import closure for Mathlib and PhysLean theorems, checks allowed axioms, and returns each hit's source library and pinned revision. Use the [spring-force example](../README.md#verify-a-physics-result) to reproduce a physics proof. Local declarations are ranked together with imported hits. The context limit is 1–16 results.
+Follow the [environment setup](COMPATIBILITY.md) to build the modules for a target. The research CLI searches the actual import closure for Mathlib and PhysLean theorems, checks allowed axioms, and returns each hit's source library and pinned revision. Use the [spring-force example](../README.md#a-physics-proof) to reproduce a physics proof. Local declarations are ranked together with imported hits. The context limit is 1–16 results.
 
 The current proof format supports introductions, named term applications using `exact` and `apply`, constructors, assumption, reflexivity and decidable goals. Arbitrary tactic programs, embeddings and external publication remain deferred.
 

@@ -47,8 +47,8 @@ if git -C "$DIR" rev-parse --git-dir >/dev/null 2>&1 && [ -e "$DIR/.git" ]; then
   if git -C "$DIR" rev-parse --verify '@{upstream}' >/dev/null 2>&1; then git -C "$DIR" pull --ff-only; fi
 else
   say "Cloning Mitty into $DIR (lab files only)"
-  git clone --sparse "$REPO" "$DIR"
-  git -C "$DIR" sparse-checkout set .claude .claude-plugin plugin scripts tests tools lean problems discovery docs mitty formalizations examples skills
+  git clone --branch codex-experimental --sparse "$REPO" "$DIR"
+  git -C "$DIR" sparse-checkout set backups plugin scripts tests tools lean problems discovery docs mitty formalizations examples skills
 fi
 
 [ -f "$DIR/mitty/research.py" ] || { echo "The selected revision has no Mitty research implementation."; exit 1; }
@@ -60,11 +60,6 @@ fi
 
 say "Done. Next:"
 echo "  cd $DIR"
-if command -v claude >/dev/null 2>&1; then
-  echo "  claude              # then type /hunt, or /attack \"<your conjecture>\""
-else
-  echo "  npm install -g @anthropic-ai/claude-code   # Claude Code, the agent that runs the lab"
-  echo "  claude              # then type /hunt, or /attack \"<your conjecture>\""
-fi
-echo "  See docs/RESEARCH.md for the required pinned Lean checker and offline demo."
-echo "  ./setup.sh --gap    # optional: GAP, for group theory"
+echo "  codex login         # choose ChatGPT"
+echo "  python3 -m mitty hunt --dry-run --budget 20000"
+echo "  See README.md for usage controls and docs/RESEARCH.md for optional Lean."

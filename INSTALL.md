@@ -11,9 +11,9 @@
 
 Ask before running anything with `sudo`.
 
-## 2. Prepare the research checker
+## 2. Prepare Codex and optional Lean
 
-Start in the Mitty checkout containing `mitty/research.py`. Install elan if needed, then run `elan toolchain install "$(cat lean-toolchain)"`. Use [the research instructions](docs/RESEARCH.md) to prepare Mathlib and the physics library or run the offline demo. The checkout supplies the Claude Code skills.
+Start in the Mitty checkout containing `mitty/research.py`. Install Codex CLI and TeX Live with pdflatex. Run `codex login` and choose ChatGPT. For optional formalization, install elan if needed, then run `elan toolchain install "$(cat lean-toolchain)"`. Use [the research instructions](docs/RESEARCH.md) to prepare Mathlib and the physics library or run the offline demo. Use Linux, macOS or WSL for the local controller.
 
 ## 3. Build the tools
 
@@ -51,13 +51,12 @@ Expected: `venv OK`; `cadical`, `kissat`, `drat_trim`, `nauty` OK where a
 compiler was present; `lean`/`gap` OK only if those tiers were installed;
 all tests pass.
 
-## 5. Tell the user how to start
+## 5. Preview the queue
 
-```
-cd <mitty-checkout>
-claude            # or your coding agent, started inside the folder
-/hunt                                  # find and attack open problems on its own
-/attack "<a conjecture, URL, or arXiv id>"   # bring one problem
+```sh
+source .venv/bin/activate
+mitty hunt --dry-run --budget 20000
+mitty benchmark
 ```
 
-Report the doctor table verbatim and list anything that was skipped.
+See [the research commands](README.md) before spending your allowance.

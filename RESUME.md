@@ -1,10 +1,7 @@
-> **Branch `experimental/paper-first` (2026-12-11):** the pipeline is now triage, then probe, then novelty check, then paper solve, then paper verify. Lean moved to the manual `/formalize <slug>` step (ORCHESTRATOR §10). OPEN problems with frozen Lean targets (`cclp-ads5-reverse-isoperimetric-abq-negative`) keep them for a later `/formalize`; their next step is the §3b probe, then paper solving.
+# Resume Mitty on codex-experimental
 
-> **Newest store backup (2026-12-10):** `backups/research-store-2026-12-10.sql.xz` (adds kerr-newman-polar-view-size-inequalities SOLVED_FORMAL, CCLP targets frozen). Restore with `python3 scripts/restore_research_store.py backups/research-store-2026-12-10.sql.xz` on a fresh checkout.
-# Resume Mitty research
+Run `python3 -m mitty status` in the checkout. Use `python3 -m mitty cost SLUG` to inspect recorded usage, then `python3 -m mitty resume SLUG` to continue within the saved allowance. A job that has never run under Codex needs an explicit `--budget TOTAL`. A hunt shares its ceiling across its problems. Repeating `hunt` starts a new account.
 
-Read [Mitty’s current queue](STATUS.md) and the [physics checkpoint](CHECKPOINT-2026-12-04.md). At that checkpoint Mitty had settled the single-spin Myers–Perry question. Two Kerr–Newman problems passed literature review and are ready for target review and freezing.
+Keep both databases in `.mitty/`. The Codex database holds billing observations and stage checkpoints. The research database holds verified Lean declarations. On a fresh checkout without a research store, use the [restore command](README.md#start-here) before regenerating reports.
 
-On a fresh checkout, restore the [checkpoint research store](CHECKPOINT-2026-12-04.md#5-how-to-resume) before regenerating reports. The verifier uses it to confirm the whole-problem proof. Use the existing store when resuming a running lab.
-
-Run `python3 scripts/ledger.py list OPEN` to see the current queue.
+The CCLP result is SOLVED_INFORMAL. Rebuild the existing manuscript with `python3 -m mitty paper cclp-ads5-reverse-isoperimetric-abq-negative`. Its separate Lean work is still in progress. See [the ledger](ledger.jsonl) for the recorded history.

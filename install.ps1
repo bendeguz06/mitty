@@ -28,5 +28,5 @@ if ($LASTEXITCODE -ne 0) { Say "The Linux installer reported an error (see above
 Say "Done. To use the lab:"
 Write-Host "  wsl                         # open the Linux shell"
 Write-Host "  cd ~/mitty"
-Write-Host "  claude                      # then /hunt, or /attack ""<your conjecture>"""
-Write-Host "  (no claude yet?  npm install -g @anthropic-ai/claude-code   inside WSL)"
+Write-Host "  codex login"
+Write-Host "  python3 -m mitty hunt --dry-run --budget 20000"

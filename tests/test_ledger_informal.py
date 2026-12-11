@@ -63,7 +63,7 @@ def test_informal_accepted_with_full_evidence(lab):
     ledger.upsert(dict(SOLVED))
     assert ledger.load()["toy"]["status"] == "SOLVED_INFORMAL"
     ledger.status()
-    assert "/formalize" in (lab / "STATUS.md").read_text()
+    assert "mitty formalize" in (lab / "STATUS.md").read_text()
     (lab / "ORCHESTRATOR.md").write_text("x")
     assert subprocess.run([sys.executable, str(LINT), str(lab)], capture_output=True).returncode == 0
 

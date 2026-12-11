@@ -1,48 +1,15 @@
 {
- "about": "Model tiers. Roles map to a tier; the Claude Code backend maps each tier to a concrete model. ORCHESTRATOR.md section 7 states the dispatch rules. The `model:` line in plugin/agents/*.md must equal backends.claude-code[tier].model (tests/test_models.py checks this).",
- "roles": {
-  "solver": "heavy",
-  "verifier": "heavy",
-  "formalizer": "heavy",
-  "lit-checker": "heavy",
-  "prober": "heavy",
-  "computer": "standard",
-  "scout": "standard"
- },
- "never_below_heavy": [
-  "verification and critic passes (ORCHESTRATOR section 6 and the round critic)",
-  "the section 3 novelty pass (anything that leaves a problem OPEN) and the section 6.2 re-check",
-  "the section 3b probe (its TRIVIAL verdict skips a problem)",
-  "statement-fidelity and target reviews",
-  "any computation that is the primary evidence for a claimed result"
- ],
- "light_tasks": [
-  "re-running a documented command or script and reporting its output",
-  "regenerating gitignored artifacts from compute/report.md instructions",
-  "compressing, moving or listing files; .gitignore and regeneration notes",
-  "transcribing finished reports into ledger notes or writeup sections without new mathematics",
-  "fixing LaTeX build errors in a finished writeup"
- ],
- "backends": {
-  "claude-code": {
-   "heavy": {
-    "model": "opus"
-   },
-   "standard": {
-    "model": "sonnet"
-   },
-   "light": {
-    "model": "haiku"
-   }
+  "roles": {
+    "solver": "heavy",
+    "verifier": "heavy",
+    "formalizer": "heavy",
+    "lit-checker": "heavy"
+  },
+  "passes": {"screen": "standard"},
+  "backends": {
+    "codex": {
+      "heavy": {"reasoning_effort": "high"},
+      "standard": {"reasoning_effort": "medium"}
+    }
   }
- },
- "passes": {
-  "lit-checker/triage": "standard",
-  "lit-checker/novelty": "heavy",
-  "prober/probe": "heavy",
-  "computer/quick-kill": "standard",
-  "computer/evidence": "heavy",
-  "report/writeup/regeneration": "light"
- },
- "cheap_may_only_reject": "A pass below heavy may reject or deprioritize (ALREADY_SOLVED, AMBIGUOUS, lower N/T) but never promote: setting OPEN, accepting a result or a novelty verdict needs a heavy pass."
 }

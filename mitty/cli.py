@@ -1,4 +1,4 @@
-"""Create and run a local Mitty problem-sheet lab."""
+"""Run Mitty research workflows with OpenAI Codex."""
 import argparse
 import json
 import sqlite3
@@ -10,13 +10,14 @@ from pathlib import Path
 from .lab import create_lab
 from .providers import PROVIDERS
 from .runner import run
-from . import bootstrap, research_cli
+from . import bootstrap, research_cli, workflow
 
 
 def dispatch():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lab", type=Path, default=Path("mitty.lab"), help="local lab database")
     commands = parser.add_subparsers(dest="command", required=True)
+    workflow.configure(commands)
     research_cli.configure(commands)
     bootstrap.configure(commands)
     commands.add_parser("init").add_argument("sheet", type=Path)
@@ -27,12 +28,15 @@ def dispatch():
     add.add_argument("--role", required=True, help="formalizer, reviewer, retriever, or a custom purpose")
     commands.add_parser("show")
     run_command = commands.add_parser("run")
+    run_command.add_argument("--budget", type=workflow.positive, required=True, help="token allowance for this sheet run")
     run_command.add_argument("--profile", choices=["auto", "mathlib", "physlib"], default="auto")
     run_command.add_argument("--checks", choices=["checkpoint", "each"], default="checkpoint")
     commands.add_parser("trace").add_argument("run_id")
     results = commands.add_parser("results")
     results.add_argument("run_id")
     args = parser.parse_args()
+    if args.command in workflow.COMMANDS:
+        return workflow.run(args)
     if args.command == "setup":
         return bootstrap.run(args)
     if args.command == "research":
@@ -49,7 +53,7 @@ def dispatch():
                 db.execute("INSERT INTO agents(name,provider,model,role) VALUES (?,?,?,?)", fields)
             print(f"Added {args.name} to {args.lab}")
         elif args.command == "run":
-            return run(db, args.checks, profile=args.profile)
+            return run(db, args.checks, profile=args.profile, ceiling=args.budget)
         elif args.command == "trace":
             if not db.execute("SELECT 1 FROM sqlite_master WHERE name='traces'").fetchone():
                 raise ValueError("No traces recorded yet.")

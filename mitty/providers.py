@@ -1,17 +1,10 @@
-"""Provider requests and response normalization for lab agents."""
+"""Codex sheet workers and a decoder for historical SSE captures."""
 import json
-import os
-from urllib.error import HTTPError
-from urllib.request import Request, urlopen
 
+from . import codex
 from .agents import system_prompt
 
-PROVIDERS = {
-    "openai": ("OPENAI_API_KEY", "https://api.openai.com/v1/chat/completions"),
-    "anthropic": ("ANTHROPIC_API_KEY", "https://api.anthropic.com/v1/messages"),
-    "deepseek": ("DEEPSEEK_API_KEY", "https://api.deepseek.com/chat/completions"),
-}
-
+PROVIDERS = ("openai",)
 
 def read_stream(response, provider, on_text):
     """Consume public text deltas only. Require an explicit provider stop event."""
@@ -60,42 +53,18 @@ def read_stream(response, provider, on_text):
     return body, usage, "draft" if finished and not truncated else "partial"
 
 
-def agent_response(agent, sheet, previous, on_text=None):
-    provider = agent["provider"]
-    system = system_prompt(agent["role"], sheet.get("profile", "auto"))
+def sheet_prompt(agent, sheet, previous):
     context = json.dumps({"sheet": sheet, "previous_agents": previous}, ensure_ascii=False)
-    key_name, endpoint = PROVIDERS[provider]
-    key = os.environ.get(key_name)
-    if not key:
-        raise ValueError(f"Set {key_name} to run this agent.")
-    messages = [{"role": "user", "content": context}]
-    payload = {"model": agent["model"], "messages": messages}
-    headers = {"Content-Type": "application/json"}
-    if provider == "anthropic":
-        headers.update({"x-api-key": key, "anthropic-version": "2023-06-01"})
-        payload.update({"system": system, "max_tokens": 8192})
-    else:
-        headers["Authorization"] = f"Bearer {key}"
-        messages.insert(0, {"role": "system", "content": system})
-    if on_text is not None:
-        payload["stream"] = True
-        if provider != "anthropic":
-            payload["stream_options"] = {"include_usage": True}
-    request = Request(endpoint, data=json.dumps(payload).encode(), headers=headers)
-    try:
-        with urlopen(request, timeout=180) as response:
-            if on_text is not None:
-                return read_stream(response, provider, on_text)
-            result = json.load(response)
-    except HTTPError as exc:
-        raise ValueError(f"{provider} returned HTTP {exc.code}: {exc.reason}") from exc
-    if provider == "anthropic":
-        content = "\n".join(block["text"] for block in result["content"] if block["type"] == "text")
-        truncated = result.get("stop_reason") == "max_tokens"
-    else:
-        choice = result["choices"][0]
-        content = choice["message"]["content"]
-        truncated = choice.get("finish_reason") == "length"
-    if not isinstance(content, str) or not content.strip():
-        raise ValueError(f"{provider} returned no text.")
-    return content, result.get("usage", {}), "partial" if truncated else "draft"
+    return system_prompt(agent["role"], sheet.get("profile", "auto")) + "\n" + context
+
+
+def agent_response(agent, sheet, previous, on_text=None):
+    if agent["provider"] not in PROVIDERS:
+        raise ValueError("Only OpenAI through Codex is enabled.")
+    codex.check_login()
+    result = codex.execute(sheet_prompt(agent, sheet, previous), model=agent["model"])
+    if result.error or not result.usage:
+        raise ValueError(result.error or "No usage reported")
+    if on_text:
+        on_text(result.text)
+    return result.text, result.usage, "draft"

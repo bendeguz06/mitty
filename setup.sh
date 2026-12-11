@@ -48,9 +48,9 @@ core() {
     fi
   fi
   if [ "${PIP_VIA_UV:-0}" = 1 ]; then
-    run uv pip install -q --python "$VPY" -r requirements.txt
+    run uv pip install -q --python "$VPY" -r requirements.txt -e .
   else
-    run "$VPY" -m pip install -q -r requirements.txt
+    run "$VPY" -m pip install -q -r requirements.txt -e .
   fi
   # Stamp the requirements this venv satisfies; `python3 -m mitty setup` skips reinstalling when it matches.
   [ "$DRY" = 1 ] || "$VPY" -c "import hashlib; print(hashlib.sha256(open('requirements.txt','rb').read()).hexdigest())" > .venv/.mitty-requirements

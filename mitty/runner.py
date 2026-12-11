@@ -2,13 +2,13 @@
 import json
 import time
 import uuid
-from urllib.error import URLError
 
+from .budget import estimate
 from .lean import inspect_traces
-from .providers import agent_response
+from .providers import agent_response, PROVIDERS, sheet_prompt
 
 
-def run(db, policy="checkpoint", emit=None, profile="auto"):
+def run(db, policy="checkpoint", emit=None, profile="auto", ceiling=None):
     db.execute("CREATE TABLE IF NOT EXISTS traces(run TEXT, agent INTEGER, policy TEXT, records TEXT, PRIMARY KEY(run,agent))")
     agents = db.execute("SELECT * FROM agents ORDER BY id").fetchall()
     if not agents:
@@ -18,8 +18,16 @@ def run(db, policy="checkpoint", emit=None, profile="auto"):
     previous = []
     run_id = uuid.uuid4().hex
     print(f"Run {run_id}", flush=True)
-    success = True
+    if any(a["provider"] not in PROVIDERS for a in agents):
+        raise ValueError("This sheet contains a non-OpenAI agent")
+    spent = 0
     for agent in agents:
+        if ceiling is not None:
+            need = estimate(sheet_prompt(agent, sheet, previous), None, False)
+            print(f"Sheet usage {spent}/{ceiling}, estimated next turn {need}", flush=True)
+            if spent + need > ceiling:
+                print("Stopping before the next agent to preserve the token allowance.")
+                return 1
         start = time.monotonic()
         chunks = []
 
@@ -34,7 +42,7 @@ def run(db, policy="checkpoint", emit=None, profile="auto"):
         publish("agent-start", run=run_id)
         try:
             body, usage, status = agent_response(agent, sheet, previous, on_text if emit else None)
-        except (ValueError, OSError, URLError, KeyError, IndexError, TypeError) as exc:
+        except (ValueError, OSError, KeyError, IndexError, TypeError) as exc:
             if chunks:
                 body, usage, status = "".join(chunks), {}, "partial"
             else:
@@ -52,5 +60,9 @@ def run(db, policy="checkpoint", emit=None, profile="auto"):
         previous.append({"agent": agent["name"], "role": agent["role"], "status": status, "output": body, "kernel_reports": records})
         print(f'\n{agent["name"]} [{status}]\n{body}', flush=True)
         print("Lean trace:", json.dumps(records, ensure_ascii=False) if records else "no submitted certificate")
-        success = success and status == "draft"
-    return 0 if success else 1
+        if status != "draft":
+            return 1
+        if ceiling is not None:
+            spent += usage["input_tokens"] + usage["output_tokens"]
+            print(f"Sheet usage {spent}/{ceiling}", flush=True)
+    return 0
