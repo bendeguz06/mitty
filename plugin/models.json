@@ -39,6 +39,8 @@
  "passes": {
   "lit-checker/triage": "standard",
   "lit-checker/novelty": "heavy",
+  "prober/probe": "heavy",
+  "computer/quick-kill": "standard",
   "computer/evidence": "heavy",
   "report/writeup/regeneration": "light"
  },

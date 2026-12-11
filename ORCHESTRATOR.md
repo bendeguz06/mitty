@@ -68,12 +68,14 @@ First run `ledger.py reuse <slug>`. If another record with the same `source_key`
 For each remaining shortlisted problem, run three passes in this order:
 
 - **3a. Triage** (`lit-checker`, standard tier). Kills already-solved problems cheaply.
-- **3b. Probe** (`prober`, heavy). One verbal attempt, no web or code, written to `probe.md`. The probe judges the *residual*: what remains open after the known results in `statement.md` and the triage report.
+- **3b. Probe** (`prober`, heavy). One verbal attempt, no web or code, capped at ~50k tokens, written to `probe.md`. The probe judges the *residual*: what remains open after the known results in `statement.md` and the triage report. Record the dispatch with `"pass":"probe"` and `"verdict":"<VERDICT> T=<estimate>"`; `ledger.py probe-calibration` compares these with outcomes.
   - `ALREADY_SETTLED`: the inputs already settle it. Upsert `KNOWN_RESULT` or `ALREADY_SOLVED` with the citation from the lit-check, never `TRIVIAL`.
   - `TRIVIAL`: the whole residual fell to a short complete argument. Upsert status `TRIVIAL` with a note pointing at `probe.md`, then stop. No novelty pass, no verification, no formalization. TRIVIAL is a skip label, never a result; only the human may promote one.
-  - `RESIDUAL_NARROWER: yes` (with TRACTABLE or HARD): before 3c, re-scope. Add the residual to `statement.md` as a new "Residual (as of <date>)" section, keeping the original verbatim, and note it in the ledger. Section 6.1 then checks results against the residual *and* reports how it relates to the original. A result on the residual is labelled PARTIAL unless, together with the cited known results, it settles the original as stated.
+  - `RESIDUAL_NARROWER: yes` (with TRACTABLE or HARD): before 3c, re-scope. Add the residual to `statement.md` as a new `## Residual (as of <date>)` section below the context marker, keeping the original verbatim, and upsert `"residual":"<one line>"`. `ledger.py` refuses `SOLVED_*` on a residual unless the record also has `"settles_original":true`. Section 6.1 then checks results against the residual *and* reports how it relates to the original. A result on the residual is labelled PARTIAL unless, together with the cited known results, it settles the original as stated.
   - `ILL_POSED`: upsert `AMBIGUOUS` with what is unclear.
+  - `INTENDED_READING` other than `none` (with any verdict): the source probably meant a different statement. Open it as a new candidate with `scripts/new_problem.py <slug> --parent <this slug> --source "<original source>"`, with the probe's intended statement in `## Interpretation` and the original quoted verbatim. It enters at 3a like any candidate. The parent keeps its own verdict on the literal statement.
   - `TRACTABLE` or `HARD`: continue, recording the probe's `T_ESTIMATE` as `T`.
+- **3b′. Quick kill** (`computer`, standard, `"pass":"quick-kill"`). Only when the probe lists a finite counterexample search. Run at most three of its searches, each under `timeout 120`, against `scripts/statement_view.py <slug> --original` (plus the residual, if any). A counterexample that passes an independently written re-check → upsert `TRIVIAL`, note "quick-kill counterexample", save the certificate in `compute/quick_kill/`, dispatch verdict `COUNTEREXAMPLE`. Otherwise record `NONE up to <range>` and continue. This is a rejection, so a standard-tier run may make it.
 - **3c. Novelty** (`lit-checker`, heavy), only for problems that survived 3b. It alone can set `OPEN`.
 
 Lit-check minimum procedure (3a and 3c):
@@ -115,7 +117,7 @@ Solving is on paper. There is no Lean target, freeze or context step before disp
 ## 6. Verification (required before any status above UNVERIFIED)
 
 ### 6.1 Statement-fidelity check
-Fresh `verifier` compares proved theorem against ORIGINAL source statement word by word. Mismatch → PARTIAL or reject.
+Fresh `verifier` compares proved theorem against ORIGINAL source statement word by word. Give it `scripts/statement_view.py <slug> --original` (the problem as posed, without known results or residuals) and the source itself, plus the residual separately when there is one. Mismatch → PARTIAL or reject.
 
 ### 6.2 Novelty re-check
 Fresh `lit-checker` searches for the *method and key lemmas*, not just the problem name. Already known / easy corollary → `KNOWN_RESULT`.
@@ -141,12 +143,13 @@ Role prompts: `plugin/agents/*.md`. Their `model:` frontmatter line must match t
 `plugin/models.json` is the single source for models. Each role has a default tier (`heavy`, `standard`, `light`), and the Claude Code backend maps each tier to a concrete model (opus / sonnet / haiku).
 
 - **Heavy:** solver, verifier, formalizer, lit-checker, prober. The following never run below heavy: verification and critic passes (Section 6, the round critic), the Section 3b probe, the Section 3c novelty pass and the Section 6.2 re-check, statement-fidelity and target reviews, and any computation that is the primary evidence for a claimed result.
-- **Standard:** computer (exploratory small cases, pattern search, testing lemmas) and scout. Raise a computer dispatch to heavy when its output will be the evidence for a claim.
+- **Standard:** computer (exploratory small cases, pattern search, testing lemmas, the 3b′ quick kill) and scout. Raise a computer dispatch to heavy when its output will be the evidence for a claim.
 - **Light:** mechanical work with no new mathematics, as listed in `light_tasks` in `plugin/models.json`. Examples: re-running a documented command, regenerating gitignored artifacts, file moves and `.gitignore` notes, transcribing finished reports into ledger notes, fixing LaTeX build errors. Dispatch the closest role with the light model (Claude Code: pass `model: haiku` to the Agent call). Don't spend the orchestrator's context on these chores.
 
 - **Passes (`passes` in `plugin/models.json`):** the Section 3a lit-check runs first as a standard-tier *triage* pass (pass `model: sonnet`). Triage may only reject or deprioritize: it can return SOLVED or AMBIGUOUS (with citation) or lower N/T. Every problem it would leave OPEN goes to the heavy *novelty* pass, which alone sets OPEN. Section 6.2 is always heavy. Cheaper models may reject, never promote.
 - **Escalation:** a run below heavy that errors, returns an incomplete report, or misses its required output format is re-dispatched once on heavy. Record the retry with `"escalated": true`. A second failure is handled under Section 9.
 - **Consistency:** use one model per role per round, so the round critic does not compare across model styles. The model never changes what a verifier is shown (Section 6.3).
+- **Agent definitions load at session start.** An edit to `plugin/agents/*.md` reaches the matching agent type only in a new session. Within the session, dispatch `general-purpose` on the role's model and tell it to read the role file from disk and follow it exactly.
 - **Token ledger:** after every subagent returns, record one dispatch: `ledger.py upsert '{"slug":S,"agent":ROLE,"pass":P,"model_used":M,"tokens":N,"verdict":V}'`. Use `tokens_in`/`tokens_out` when they are known, otherwise the Agent result's total. `ledger.py cost [slug]` and the STATUS.md token table show the spend. Several dispatch records can go in one `upsert` call.
 - **Shadow runs (optional, before lowering a role's tier):** re-run a decided problem's role on the cheaper model with `"shadow": true`, and never act on its verdict. `ledger.py shadow` reports agreement with the heavy verdict. Lower a tier only at ≥95% agreement with zero promotions. Shadow runs cost tokens, so run them once per proposed change and never in the loop.
 

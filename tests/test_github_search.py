@@ -16,11 +16,30 @@ def test_battery_covers_arxiv_id_and_known_repos():
 
 def test_hits_are_logged():
     hit = {"repository": {"nameWithOwner": "a/b"}, "title": "proof of X", "url": "https://x", "state": "merged"}
-    log, missed = github_search.sweep(["X"], runner=lambda argv: ([hit], None))
+    log, missed = github_search.sweep(["X"], runner=lambda argv: ([hit], None), zenodo_runner=None)
     assert missed == 0 and "a/b — proof of X" in log and "https://x" in log
 
 
 def test_failure_is_reported_not_silent():
-    log, missed = github_search.sweep(["X"], arxiv="1234.5678", runner=lambda argv: (None, "gh: not logged in"))
-    assert missed == len(github_search.battery(["X"], "1234.5678"))
+    log, missed = github_search.sweep(["X"], arxiv="1234.5678", runner=lambda argv: (None, "gh: not logged in"),
+                                       zenodo_runner=lambda q: (None, "offline"))
+    assert missed == len(github_search.battery(["X"], "1234.5678")) + 2
+    assert "Zenodo NOT SEARCHED" in log
     assert "GitHub NOT SEARCHED" in log and "report this gap" in log
+
+
+def test_zenodo_hits_logged():
+    z = {"title": "Refutation of X", "date": "2026-12-02", "doi": "10.5281/zenodo.1", "url": "https://zenodo.org/records/1"}
+    log, missed = github_search.sweep(["X"], runner=lambda argv: ([], None), zenodo_runner=lambda q: ([z], None))
+    assert missed == 0 and "Zenodo sweep" in log and "Refutation of X (2026-12-02) doi:10.5281/zenodo.1" in log
+
+
+def test_suggest_repos(tmp_path):
+    for slug in ("p1", "p2", "p3"):
+        d = tmp_path / "problems" / slug
+        d.mkdir(parents=True)
+        lines = ["  - new/agent-repo — proof of something https://x", f"  - {github_search.KNOWN_REPOS[0]} — y https://y"]
+        if slug == "p1":
+            lines.append("  - once/only — z https://z")
+        (d / "github_search.md").write_text("\n".join(lines) + "\n")
+    assert github_search.suggest_repos(tmp_path) == [("new/agent-repo", ["p1", "p2", "p3"])]

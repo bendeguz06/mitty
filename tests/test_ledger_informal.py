@@ -75,3 +75,30 @@ def test_trivial_needs_probe(lab):
     assert r.returncode == 1 and "probe.md" in r.stdout
     (lab / "problems/toy/probe.md").write_text("VERDICT: TRIVIAL")
     assert subprocess.run([sys.executable, str(LINT), str(lab)], capture_output=True).returncode == 0
+
+
+def test_residual_result_needs_settles_original(lab):
+    files(lab); verifiers(3); recheck()
+    ledger.upsert({"slug": "toy", "residual": "the n >= 4 case"})
+    with pytest.raises(ValueError, match="settles_original"):
+        ledger.upsert(dict(SOLVED))
+    ledger.upsert(dict(SOLVED, settles_original=True))
+    assert ledger.load()["toy"]["status"] == "SOLVED_INFORMAL"
+
+
+def test_lint_residual_section_and_parent(lab):
+    (lab / "ORCHESTRATOR.md").write_text("x")
+    ledger.upsert({"slug": "toy", "residual": "the n >= 4 case", "parent": "ghost"})
+    r = subprocess.run([sys.executable, str(LINT), str(lab)], capture_output=True, text=True)
+    assert "## Residual" in r.stdout and "ghost" in r.stdout
+    (lab / "problems/toy/statement.md").write_text("s\n\n## Residual (as of 2026-12-11)\nn >= 4\n")
+    ledger.upsert({"slug": "toy", "parent": "toy"})
+    assert subprocess.run([sys.executable, str(LINT), str(lab)], capture_output=True).returncode == 0
+
+
+def test_probe_calibration(lab):
+    assert "no prober dispatches" in ledger.probe_calibration()
+    ledger.upsert({"slug": "toy", "agent": "prober", "pass": "probe", "model_used": "opus", "verdict": "TRIVIAL T=0.9"})
+    ledger.upsert({"slug": "toy", "status": "STALLED"})
+    out = ledger.probe_calibration()
+    assert "| TRIVIAL |" in out and "stalled 0.90" in out and "toy: now STALLED" in out

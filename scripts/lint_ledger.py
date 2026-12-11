@@ -7,6 +7,8 @@ Rules (the honesty rules, mechanised):
 - PARTIAL / SOLVED_* needs a verification*.md report, writeup.tex, result_summary, verification_level
 - SOLVED_INFORMAL needs 3 CORRECT verifier dispatches and a 6.2 'recheck' lit-checker dispatch
 - TRIVIAL needs the probe's sketch in problems/<slug>/probe.md
+- a `residual` needs a "## Residual" section in statement.md; SOLVED_* on a residual needs settles_original
+- a `parent` must be a slug in the ledger
 - SOLVED_FORMAL needs a lean/ directory or a certificate (DRAT / 'certificate') named in verification_level
 - no record may carry a status above what those files support
 """
@@ -55,6 +57,12 @@ def main(root=ROOT):
             for k in ("result_summary", "verification_level"):
                 if not r.get(k):
                     errors.append(f"{slug}: status {st} but ledger record has no {k}")
+        if r.get("residual") and has("statement.md") and "## Residual" not in open(os.path.join(pdir, "statement.md")).read():
+            errors.append(f"{slug}: residual recorded but statement.md has no '## Residual' section")
+        if st in ("SOLVED_INFORMAL", "SOLVED_FORMAL") and r.get("residual") and not r.get("settles_original"):
+            errors.append(f"{slug}: {st} on a narrowed residual without settles_original (must be PARTIAL)")
+        if r.get("parent") and r["parent"] not in recs:
+            errors.append(f"{slug}: parent {r['parent']!r} is not in the ledger")
         if st == "TRIVIAL" and not has("probe.md"):
             errors.append(f"{slug}: status TRIVIAL but no problems/{slug}/probe.md")
         if st == "SOLVED_INFORMAL":

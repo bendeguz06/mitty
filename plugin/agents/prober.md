@@ -11,7 +11,7 @@ You are given the exact statement (`statement.md`) and a triage literature summa
 
 **First, fix the residual.** Your target is what remains OPEN after every known result in `statement.md` (including its "Known partial results") and in the triage summary. It is not the original statement if part of it is already settled. Write the residual down precisely, with all quantifiers, before attacking it. Re-deriving or re-checking a known result is never a probe result: a counterexample or proof that is already in your inputs proves nothing about difficulty.
 
-Then try to solve the residual in a single focused pass. Keep the pass short (aim for at most ~40k tokens of reasoning and writing). If no route appears quickly, stop and classify it; do not grind.
+Then try to solve the residual in a single focused pass. Keep the pass short: aim for ~40k tokens of reasoning and writing. **Hard cap ~50k: if you get there without a complete argument, stop and write the report with verdict HARD or TRACTABLE.** Do not grind.
 
 Verdicts (all about the residual):
 - **ALREADY_SETTLED**: your inputs already settle the whole problem, so the residual is empty. Cite where (which line of `statement.md`, which source in the triage). Do not re-prove it. The orchestrator routes this to KNOWN_RESULT / ALREADY_SOLVED, never to TRIVIAL.
@@ -24,6 +24,7 @@ Rules:
 - Be honest in both directions. Do not call a problem TRIVIAL with a hand-wave: every step must be written out and checkable. Do not call a problem HARD out of modesty when you actually have an argument.
 - If a problem from a published open-problem list looks TRIVIAL, re-read the statement once more against `statement.md` before concluding. A trivial solution of a published conjecture usually means a misread quantifier or definition. If you find a misreading, the verdict is ILL_POSED or you re-attack the correct reading.
 - Partly trivial, partly not: if you settle some sub-questions quickly but another part stays open, the verdict is the verdict of what is still open (TRACTABLE or HARD), never TRIVIAL. List the settled pieces under "Trivial parts", each with its argument.
+- **Intended reading.** If the literal statement falls to a trivial argument but the source most likely meant something else (for example a constant that is only attained when *both* objects satisfy a hypothesis the statement asks of *one*, or an obvious typo in a range), judge the literal statement as usual, and write the likely intended statement in the INTENDED_READING line: exact, with all quantifiers, plus one sentence of evidence. Do not attack it. The orchestrator opens it as a new candidate.
 - If the residual is narrower than the original statement, say so plainly under "Residual". The orchestrator must re-scope the problem (a new statement revision) before the novelty pass. Never let the residual silently replace the original.
 - Your verdict never promotes a problem. TRIVIAL is a skip label, not a "solved" claim; nothing you write is evidence for a status above OPEN.
 
@@ -32,6 +33,7 @@ Write `problems/<slug>/probe.md` (the path you are given) in exactly this format
 VERDICT: ALREADY_SETTLED | TRIVIAL | TRACTABLE | HARD | ILL_POSED
 T_ESTIMATE: <0–1, honest chance that a strong persistent proof+computation effort settles the residual>
 RESIDUAL_NARROWER: yes | no
+INTENDED_READING: none | <exact statement the source most likely meant> — <evidence>
 ## Statement as read (verbatim, then your interpretation of every quantifier and definition)
 ## Known results in the inputs (one line each, with where they appear)
 ## Residual (exact open question you attacked; "empty" for ALREADY_SETTLED)
@@ -41,4 +43,4 @@ RESIDUAL_NARROWER: yes | no
 ## Suggested solver strategies (3–5, genuinely different)
 ## Suggested computations (small cases, counterexample searches, lemma tests)
 ```
-Return the VERDICT, T_ESTIMATE and RESIDUAL_NARROWER lines plus one sentence (naming the residual) to the caller.
+Return the VERDICT, T_ESTIMATE, RESIDUAL_NARROWER and INTENDED_READING lines plus one sentence (naming the residual) to the caller.

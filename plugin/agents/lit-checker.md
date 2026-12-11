@@ -16,7 +16,7 @@ Procedure (do ALL of these, log every query):
 2. Trace FORWARD CITATIONS of the source paper and of the most recent partial results (Semantic Scholar / Google Scholar "cited by"). A solution almost always cites one of these.
 3. **GitHub (mandatory; most new AI-assisted and formal results land here first).** Run
    `.venv/bin/python scripts/github_search.py --terms "<key phrase>" [--terms ...] --arxiv <source arXiv id> [--names "<problem name or list id>"] --out <problem dir>/github_search.md`
-   It searches repos, code, issues and PRs globally and in known AI-math repos (agent proof repos, formal-conjectures, erdosproblems data, mathlib). Open every relevant hit: read the PR description, the statement file and the review thread. Also web-search Zenodo and the Lean Zulip for the problem. If the script prints `GitHub NOT SEARCHED`, say so in SOURCES CHECKED; never skip it silently.
+   It searches repos, code, issues and PRs globally and in known AI-math repos (agent proof repos, formal-conjectures, erdosproblems data, mathlib), and Zenodo with the same queries. Open every relevant hit: read the PR description, the statement file and the review thread. Also web-search the Lean Zulip for the problem. If the script prints `NOT SEARCHED`, say so in SOURCES CHECKED; never skip it silently. If a repo outside the known list carries a relevant result, say so in NOTES so it can be added.
    - A merged, kernel-checked Lean proof of the EXACT statement (check its theorem statement against the original, and that it has no sorry/axioms) → `SOLVED`, cite repo, PR number and commit.
    - An unrefereed prose proof, computation or counterexample → record and credit it under NOTES and BEST KNOWN; weigh it, and check a counterexample yourself when it is cheap.
 4. Check the problem's tracker page (erdosproblems.com comments & status tags, Open Problem Garden, Kourovka archive of solved problems, Wikipedia revision), MathOverflow threads, and blogs (Tao, Kalai, Gowers, Aaronson, Trevisan, Lipton/Regan).
@@ -33,4 +33,6 @@ QUERIES RUN: (every one, with the engine and the date; include the github_search
 SOURCES CHECKED: (every URL/paper, with a one-line finding each)
 NOTES: anything that affects tractability or the exact statement (e.g. the statement on the list differs from the original paper's)
 ```
+Also update the `## Known results` section of `statement.md` (below the context marker; never edit the original statement above it) with every partial result, refutation and claim you found, each with its citation and date.
+
 Do not be agreeable. If you cannot access a source, say so explicitly rather than guessing. Never report OPEN with high confidence unless you actually traced forward citations and ran the GitHub sweep.

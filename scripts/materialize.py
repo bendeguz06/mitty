@@ -15,18 +15,20 @@ for slug in sys.argv[1:]:
 **Source:** {fmt(s.get('source',''))}  
 **Source type:** {fmt(s.get('source_type',''))}
 
-## Exact statement (verbatim from source, as recorded by scout)
+## Original statement (verbatim from source, as recorded by scout)
 
 {fmt(s.get('statement',''))}
 
-## Notability evidence
-{fmt(s.get('notability_evidence',''))}
+<!-- Everything above this line is the problem. Everything below is context: known results,
+     scores, residuals. `scripts/statement_view.py --original` prints only the part above. -->
 
-## Known partial results (per scout)
+## Known results (per scout; the lit-checker extends this with citations)
 {fmt(s.get('partial_results',''))}
 
-## Last known status (per scout, {r.get('t','')})
-{fmt(s.get('last_known_status',''))}
+Last known status (per scout, {r.get('t','')}): {fmt(s.get('last_known_status',''))}
+
+## Notability evidence
+{fmt(s.get('notability_evidence',''))}
 
 ## Tractability notes (per scout)
 {fmt(s.get('tractability_notes',''))}
