@@ -48,7 +48,7 @@ if git -C "$DIR" rev-parse --git-dir >/dev/null 2>&1 && [ -e "$DIR/.git" ]; then
 else
   say "Cloning Mitty into $DIR (lab files only)"
   git clone --branch codex-experimental --sparse "$REPO" "$DIR"
-  git -C "$DIR" sparse-checkout set backups plugin scripts tests tools lean problems discovery docs mitty formalizations examples skills
+  git -C "$DIR" sparse-checkout set .agents history backups plugin scripts tests tools lean problems discovery docs mitty formalizations examples skills
 fi
 
 [ -f "$DIR/mitty/research.py" ] || { echo "The selected revision has no Mitty research implementation."; exit 1; }

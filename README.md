@@ -20,7 +20,34 @@ On a fresh clone, restore historical proof evidence before writing the ledger. S
 python3 scripts/restore_research_store.py backups/research-store-2026-12-10.sql.xz
 ```
 
-## Choose a mode
+## Start an interactive Codex session
+
+From a terminal in the checkout, use the branch that carries the Mitty skill.
+
+```sh
+git switch codex-experimental
+source .venv/bin/activate
+mitty session resume
+```
+
+This opens **one interactive Codex session** with web search enabled. It uses your ChatGPT allowance directly. Mitty's worker budgets do not meter this conversation. To preview the request without calling Codex, add `--dry-run`.
+
+| Goal | Terminal | Inside an existing Codex session |
+|---|---|---|
+| Continue the handoff | `mitty session resume` | `$mitty resume` |
+| Explore the queue | `mitty session hunt entropy` | `$mitty hunt entropy` |
+| Investigate a source | `mitty session attack arXiv:2507.17812` | `$mitty attack arXiv:2507.17812` |
+| Prepare a local paper | `mitty session publish SLUG` | `$mitty publish SLUG` |
+
+Type the dollar-sign forms in Codex, outside the shell. Use a fresh Codex session from this branch for [skill discovery](https://developers.openai.com/codex/skills). If the skill is unavailable, send `Mitty session request: resume. Follow AGENTS.md and CONTEXT.md.` as plain text.
+
+### Session memory
+
+[AGENTS.md](AGENTS.md) contains the stable workflow. [CONTEXT.md](CONTEXT.md) identifies the active investigation, evidence, uncertainties and next action. After substantive work, the researcher runs `mitty checkpoint` to save a report and the previous handoff in [history/](history/) and replace the active handoff. The command accepts a detailed report on stdin and limits the new handoff to 6,000 UTF-8 bytes.
+
+A checkpoint depends on the researcher running the command. If the session closes abruptly, the previous handoff remains available. The launcher warns when no change was detected on normal exit. Checkpoints are local Git changes. Review and commit or stash them before switching away.
+
+## Choose a mode for the standalone CLI
 
 | Flag | What runs | Where it stops |
 |---|---|---|

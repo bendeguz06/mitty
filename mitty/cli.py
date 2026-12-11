@@ -10,13 +10,14 @@ from pathlib import Path
 from .lab import create_lab
 from .providers import PROVIDERS
 from .runner import run
-from . import bootstrap, research_cli, workflow
+from . import bootstrap, research_cli, session, workflow
 
 
 def dispatch():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lab", type=Path, default=Path("mitty.lab"), help="local lab database")
     commands = parser.add_subparsers(dest="command", required=True)
+    session.configure(commands)
     workflow.configure(commands)
     research_cli.configure(commands)
     bootstrap.configure(commands)
@@ -35,6 +36,8 @@ def dispatch():
     results = commands.add_parser("results")
     results.add_argument("run_id")
     args = parser.parse_args()
+    if args.command in ("session", "checkpoint"):
+        return session.run(args)
     if args.command in workflow.COMMANDS:
         return workflow.run(args)
     if args.command == "setup":

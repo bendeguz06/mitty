@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mitty"
+  short_description: "Continue a Mitty mathematics or physics investigation"
+  default_prompt: "Use $mitty resume to continue the current investigation."
