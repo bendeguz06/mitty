@@ -256,7 +256,7 @@ OUTCOME = {'SOLVED_FORMAL': 'solved', 'SOLVED_INFORMAL': 'solved', 'PARTIAL': 'p
 
 def probe_calibration():
     """Latest prober verdict per problem against the problem's current outcome. A TRIVIAL probe whose
-    problem is no longer TRIVIAL was overturned (by a human or a later stage); those are listed."""
+    problem is not TRIVIAL is listed: overridden by a human, pending, or solved before the probe."""
     cells, ts, overturned, kills = {}, {}, [], 0
     for r in load().values():
         ds = r.get('dispatches', [])
@@ -276,7 +276,7 @@ def probe_calibration():
         out.append(f"| {v} | " + " | ".join(str(cells.get((v, o), '')) for o in outs) + " |")
     out += ["", "Mean probe T by outcome: " + (", ".join(f"{o} {sum(x)/len(x):.2f} (n={len(x)})" for o, x in sorted(ts.items())) or "no decided problems yet"),
             f"Quick-kill counterexamples: {kills}"]
-    if overturned: out += ["", "TRIVIAL probes overturned:"] + [f"- {x}" for x in overturned]
+    if overturned: out += ["", "TRIVIAL probes whose problem is not TRIVIAL (overridden, pending, or solved before the probe):"] + [f"- {x}" for x in overturned]
     return '\n'.join(out)
 
 def scoreboard():
