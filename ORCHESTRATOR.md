@@ -68,8 +68,10 @@ First run `ledger.py reuse <slug>`. If another record with the same `source_key`
 For each remaining shortlisted problem, run three passes in this order:
 
 - **3a. Triage** (`lit-checker`, standard tier). Kills already-solved problems cheaply.
-- **3b. Probe** (`prober`, heavy). One verbal attempt, no web or code, written to `probe.md`:
-  - `TRIVIAL`: upsert status `TRIVIAL` with a note pointing at `probe.md`, then stop. No novelty pass, no verification, no formalization. TRIVIAL is a skip label, never a result; only the human may promote one.
+- **3b. Probe** (`prober`, heavy). One verbal attempt, no web or code, written to `probe.md`. The probe judges the *residual*: what remains open after the known results in `statement.md` and the triage report.
+  - `ALREADY_SETTLED`: the inputs already settle it. Upsert `KNOWN_RESULT` or `ALREADY_SOLVED` with the citation from the lit-check, never `TRIVIAL`.
+  - `TRIVIAL`: the whole residual fell to a short complete argument. Upsert status `TRIVIAL` with a note pointing at `probe.md`, then stop. No novelty pass, no verification, no formalization. TRIVIAL is a skip label, never a result; only the human may promote one.
+  - `RESIDUAL_NARROWER: yes` (with TRACTABLE or HARD): before 3c, re-scope. Add the residual to `statement.md` as a new "Residual (as of <date>)" section, keeping the original verbatim, and note it in the ledger. Section 6.1 then checks results against the residual *and* reports how it relates to the original. A result on the residual is labelled PARTIAL unless, together with the cited known results, it settles the original as stated.
   - `ILL_POSED`: upsert `AMBIGUOUS` with what is unclear.
   - `TRACTABLE` or `HARD`: continue, recording the probe's `T_ESTIMATE` as `T`.
 - **3c. Novelty** (`lit-checker`, heavy), only for problems that survived 3b. It alone can set `OPEN`.
