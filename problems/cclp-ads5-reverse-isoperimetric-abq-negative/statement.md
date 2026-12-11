@@ -62,6 +62,14 @@ supergravity" and "does not establish the RII in other regimes of the five-dimen
   Conjecture 2-2 on ~1e7 sets; no violations.
 - Goldstein-Jejjala-Nampuri 2026: at a/r+ = b/r+ = eps, fixed e5 = q/r+^2, R^12 = 1 + 2 e5^2 eps^2 + O(eps^4),
   persisting for g r+ -> 0 when 0 < |e5| < 1.
+- Novelty re-check 2026-12-11 (novelty_check.md): no published or posted proof for CCLP with g > 0, for either sign of
+  abq. No paper supplies CGKP's unpublished abq >= 0 proof. Checked: all 791 INSPIRE and 723 Semantic Scholar forward
+  citations of 1012.2888, INSPIRE full text, and GitHub/Zenodo. No general theorem covers CCLP: Kumar 2508.13235 is
+  Einstein gravity only, Feng-Lu 1701.05204 is static only, Kumar 2606.28427 is conditional, and the RII is false in
+  D = 7 sugra (2612.00142). New 5D multi-charge solutions (2611.13074, 2612.12275, 2611.41150) do not discuss the RII.
+- Lab claim (probe.md, 2026-12-11, UNVERIFIED by an independent verifier at the time of writing): R >= 1 for all abq and
+  g >= 0, via W = u+v+w, AM-GM, and the identity alpha beta Xq Yq - N^4 = q^2[(a^2+b^2)N^2 + a^2 b^2 q^2]. The
+  lit-checker confirmed the three algebraic identities exactly in sympy. AM-GM step and domain not re-audited here.
 
 ## Last known status
 Open as of 2026-12-05 (see lit_check.md).

@@ -98,3 +98,230 @@ Known repos searched: google-deepmind/formal-conjectures, teorth/erdosproblems, 
   - Zhang–Yu–Weng Trilogy of Tenth-Order Noncommutative Trace Extremality — Lean 4 and exact certificates (2026-11-27) doi:10.5281/zenodo.24592586 https://zenodo.org/records/24592586
   - The Zhang–Yu–Weng Trilogy: Sharp Spectral Bounds, Alternating Extremality and Hermitian Realization in Tenth-Order Noncommutative Trace Theo (2026-11-27) doi:10.5281/zenodo.24592812 https://zenodo.org/records/24592812
 - zenodo: "2611.00129": 0 hit(s)
+
+## Re-check sweep (novelty re-check, 2026-12-11; terms: "refined BMV", "Hagele BMV", "RefinedBMV", "Open Quantum Problem 40", "Bessis Moussa Villani lower bound"; names: OpenQuantumProblem40)
+
+### GitHub sweep (2026-12-11, engine: gh search, limit 10 per query)
+
+- repos: refined BMV: 10 hit(s)
+  - NiuVector/Refined-BMV-Conjecture —  (2026-11-30) https://github.com/NiuVector/Refined-BMV-Conjecture
+  - lean4human/L4H-20261208-005629-C971-RefinedBMV84AllDimensions — Lean4Human publication PLj23fLXL1sABhMZSle4QA (2026-12-08) https://github.com/lean4human/L4H-20261208-005629-C971-RefinedBMV84AllDimensions
+  - lean4human/L4H-20261208-003852-C960-RefinedBMV44AllDimensions — Lean4Human publication c6TTsPRmVXmr7KX4in98YQ (2026-12-08) https://github.com/lean4human/L4H-20261208-003852-C960-RefinedBMV44AllDimensions
+  - lean4human/L4H-20261208-005631-C973-RefinedBMV54AllDimensions — Lean4Human publication w9ncB6PQ_6V6_WGoBoGFRQ (2026-12-08) https://github.com/lean4human/L4H-20261208-005631-C973-RefinedBMV54AllDimensions
+  - lean4human/L4H-20261208-003924-C963-RefinedBMV53DimensionThree — Lean4Human publication 4g8DWCizCl9swTWLQBBJSQ (2026-12-08) https://github.com/lean4human/L4H-20261208-003924-C963-RefinedBMV53DimensionThree
+  - lean4human/L4H-20261208-005621-C970-RefinedBMV104AllDimensions — Lean4Human publication zrnUsE4jNu-n1Ei5-gDONg (2026-12-08) https://github.com/lean4human/L4H-20261208-005621-C970-RefinedBMV104AllDimensions
+  - lean4human/L4H-20261210-094534-A875-RefinedBMV104PSDAllDimensions — Lean4Human publication 1OAUs4yD-6N0iFQVBGJjVg (2026-12-10) https://github.com/lean4human/L4H-20261210-094534-A875-RefinedBMV104PSDAllDimensions
+  - lean4human/L4H-20261208-005630-C972-RefinedBMV74AllDimensions — Lean4Human publication SYv2DYfLfCZlleowlGDQbg (2026-12-08) https://github.com/lean4human/L4H-20261208-005630-C972-RefinedBMV74AllDimensions
+  - lean4human/L4H-20261210-093633-A859-RefinedBMV74ProductAllDimensions — Lean4Human publication gCMgafKWK-6uWnkB1ch2Mw (2026-12-10) https://github.com/lean4human/L4H-20261210-093633-A859-RefinedBMV74ProductAllDimensions
+  - lean4human/L4H-20261210-093522-BC74-RefinedBMV44ProductAllDimensions — Lean4Human publication qQOJZZ7Xswc4E99TfmvKnw (2026-12-10) https://github.com/lean4human/L4H-20261210-093522-BC74-RefinedBMV44ProductAllDimensions
+- code: refined BMV: 10 hit(s)
+  - Naixu-Guo/quantum-open-problems — ledger/sources/01M1Q787QR7VW3X0Y7BQY8EH8K.r1.md  https://github.com/Naixu-Guo/quantum-open-problems/blob/c80c5e628ed2f8f7b1a5548b9c99e88fb78ca988/ledger/sources/01M1Q787QR7VW3X0Y7BQY8EH8K.r1.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV54.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV54.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV43.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV43.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV84.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV84.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV44.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV44.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV67.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV67.md
+  - Naixu-Guo/quantum-open-problems — ledger/problems/op-6cb323ea3ec0b70e/problem.r1.md  https://github.com/Naixu-Guo/quantum-open-problems/blob/c80c5e628ed2f8f7b1a5548b9c99e88fb78ca988/ledger/problems/op-6cb323ea3ec0b70e/problem.r1.md
+  - Naixu-Guo/quantum-open-problems — ledger/problems/op-6cb323ea3ec0b70e/problem.r2.md  https://github.com/Naixu-Guo/quantum-open-problems/blob/c80c5e628ed2f8f7b1a5548b9c99e88fb78ca988/ledger/problems/op-6cb323ea3ec0b70e/problem.r2.md
+  - the-omega-institute/trureturing — Problems/hagele-2026-refined-bmv-54-all-dimensions.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Problems/hagele-2026-refined-bmv-54-all-dimensions.md
+  - the-omega-institute/trureturing — Problems/hagele-2026-refined-bmv-74-all-dimensions.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Problems/hagele-2026-refined-bmv-74-all-dimensions.md
+- issues+PRs: refined BMV: 10 hit(s)
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-11) https://github.com/lefttosolve2/open-math-agents/pull/257992
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-10) https://github.com/lefttosolve2/open-math-agents/pull/249031
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-10) https://github.com/lefttosolve2/open-math-agents/pull/246629
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-09) https://github.com/lefttosolve2/open-math-agents/pull/238511
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-08) https://github.com/lefttosolve2/open-math-agents/pull/228465
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-07) https://github.com/lefttosolve2/open-math-agents/pull/223340
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-08) https://github.com/lefttosolve2/open-math-agents/pull/217870
+  - the-omega-institute/trureturing — Register the singular four-spectrum refined BMV proof (open 2026-11-22) https://github.com/the-omega-institute/trureturing/issues/33077
+  - lean4human/L4H-20261210-094534-A875-RefinedBMV104PSDAllDimensions — feat(proof): prove the refined BMV (10,4) product lower bound (open PR 2026-12-11) https://github.com/lean4human/L4H-20261210-094534-A875-RefinedBMV104PSDAllDimensions/pull/2
+  - the-omega-institute/trureturing — math(analysis): share bounded sparse expansions across refined BMV certificates (open 2026-12-07) https://github.com/the-omega-institute/trureturing/issues/36901
+- code in known repos: refined BMV: 10 hit(s)
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV54.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV54.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV43.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV43.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV84.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV84.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV44.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV44.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV67.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV67.md
+  - the-omega-institute/trureturing — Problems/hagele-2026-refined-bmv-54-all-dimensions.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Problems/hagele-2026-refined-bmv-54-all-dimensions.md
+  - the-omega-institute/trureturing — Problems/hagele-2026-refined-bmv-74-all-dimensions.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Problems/hagele-2026-refined-bmv-74-all-dimensions.md
+  - the-omega-institute/trureturing — Problems/hagele-2026-refined-bmv-43-all-dimensions.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Problems/hagele-2026-refined-bmv-43-all-dimensions.md
+  - the-omega-institute/trureturing — Problems/hagele-2026-refined-bmv-33-dimension-four.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Problems/hagele-2026-refined-bmv-33-dimension-four.md
+  - the-omega-institute/trureturing — Problems/hagele-2026-refined-bmv-94-all-dimensions.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Problems/hagele-2026-refined-bmv-94-all-dimensions.md
+- PRs in known repos: refined BMV: 10 hit(s)
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-11) https://github.com/lefttosolve2/open-math-agents/pull/257992
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-10) https://github.com/lefttosolve2/open-math-agents/pull/249031
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-10) https://github.com/lefttosolve2/open-math-agents/pull/246629
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-09) https://github.com/lefttosolve2/open-math-agents/pull/238511
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-08) https://github.com/lefttosolve2/open-math-agents/pull/228465
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-07) https://github.com/lefttosolve2/open-math-agents/pull/223340
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-08) https://github.com/lefttosolve2/open-math-agents/pull/217870
+  - the-omega-institute/trureturing — math(analysis): carry the refined BMV closed-middle sign proof onto current dev (open PR 2026-12-07) https://github.com/the-omega-institute/trureturing/pull/35011
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (closed PR 2026-12-09) https://github.com/lefttosolve2/open-math-agents/pull/235199
+  - google-deepmind/formal-conjectures — feat(OpenQuantumProblems/40): add the refined Bessis–Moussa–Villani conjecture (merged PR 2026-12-10) https://github.com/google-deepmind/formal-conjectures/pull/9355
+- repos: "2611.00129": 0 hit(s)
+- code: "2611.00129": 1 hit(s)
+  - koutya0akari/arxiv-plug-in-for-mixi2 — data/posted.json  https://github.com/koutya0akari/arxiv-plug-in-for-mixi2/blob/f395aad2da608ed6cb002254fa07ae943a0c0dca/data/posted.json
+- issues+PRs: "2611.00129": 7 hit(s)
+  - the-omega-institute/trureturing — Prove the refined BMV lower bound at (10,4) (merged PR 2026-11-25) https://github.com/the-omega-institute/trureturing/pull/34036
+  - the-omega-institute/trureturing — Prove the four-copy refined BMV product bound near the identity (merged PR 2026-11-25) https://github.com/the-omega-institute/trureturing/pull/34048
+  - the-omega-institute/trureturing — Prove the refined BMV central mixed-derivative sign from gap four (merged PR 2026-11-22) https://github.com/the-omega-institute/trureturing/pull/33372
+  - the-omega-institute/trureturing — Complete the refined BMV left-strip sign above gap one (merged PR 2026-11-26) https://github.com/the-omega-institute/trureturing/pull/33801
+  - the-omega-institute/trureturing — Prove the refined BMV mixed sign on the left strip from gap seven halves (merged PR 2026-11-22) https://github.com/the-omega-institute/trureturing/pull/33353
+  - the-omega-institute/trureturing — Prove the all-degree four-copy refined BMV lower bound for singular three-value spectra (merged PR 2026-11-25) https://github.com/the-omega-institute/trureturing/pull/34058
+  - the-omega-institute/trureturing — Prove strict mixed derivative signs on the separated refined BMV strip (merged PR 2026-11-22) https://github.com/the-omega-institute/trureturing/pull/33294
+- code in known repos: "2611.00129": 0 hit(s)
+- PRs in known repos: "2611.00129": 7 hit(s)
+  - the-omega-institute/trureturing — Prove the refined BMV lower bound at (10,4) (merged PR 2026-11-25) https://github.com/the-omega-institute/trureturing/pull/34036
+  - the-omega-institute/trureturing — Prove the four-copy refined BMV product bound near the identity (merged PR 2026-11-25) https://github.com/the-omega-institute/trureturing/pull/34048
+  - the-omega-institute/trureturing — Prove the refined BMV central mixed-derivative sign from gap four (merged PR 2026-11-22) https://github.com/the-omega-institute/trureturing/pull/33372
+  - the-omega-institute/trureturing — Complete the refined BMV left-strip sign above gap one (merged PR 2026-11-26) https://github.com/the-omega-institute/trureturing/pull/33801
+  - the-omega-institute/trureturing — Prove the refined BMV mixed sign on the left strip from gap seven halves (merged PR 2026-11-22) https://github.com/the-omega-institute/trureturing/pull/33353
+  - the-omega-institute/trureturing — Prove the all-degree four-copy refined BMV lower bound for singular three-value spectra (merged PR 2026-11-25) https://github.com/the-omega-institute/trureturing/pull/34058
+  - the-omega-institute/trureturing — Prove strict mixed derivative signs on the separated refined BMV strip (merged PR 2026-11-22) https://github.com/the-omega-institute/trureturing/pull/33294
+
+Known repos searched: google-deepmind/formal-conjectures, teorth/erdosproblems, lefttosolve2/open-math-agents, leanprover-community/mathlib4, the-omega-institute/trureturing, Volkopat/math
+### GitHub sweep (2026-12-11, engine: gh search, limit 10 per query)
+
+- repos: Hagele BMV: 1 hit(s)
+  - lluiseriksson/hagele-bmv-trace-sos — All-Dimension Indefinite-Hermitian Trace Inequalities for the Refined BMV Conjecture (E_{3,4}, E_{4, (2026-12-10) https://github.com/lluiseriksson/hagele-bmv-trace-sos
+- code: Hagele BMV: 0 hit(s)
+- issues+PRs: Hagele BMV: 10 hit(s)
+  - the-omega-institute/mathesis-catalog — Restore six verified existing archive DOI candidates (merged PR 2026-12-02) https://github.com/the-omega-institute/mathesis-catalog/pull/129
+  - the-omega-institute/mathesis-catalog — Recover exact-version Zenodo DOIs across apostrophe spellings (merged PR 2026-12-02) https://github.com/the-omega-institute/mathesis-catalog/pull/128
+  - lean4human/L4H-20261208-003852-C960-RefinedBMV44AllDimensions — feat(proof): prove the refined BMV (4,4) lower bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-003852-C960-RefinedBMV44AllDimensions/pull/2
+  - lefttosolve2/open-math-agents — Physics proposal: General Lower Bound of the Refined Bessis–Moussa–Villani Conjecture (open PR 2026-12-01) https://github.com/lefttosolve2/open-math-agents/pull/153926
+  - the-omega-institute/trureturing — Complete the refined BMV left-strip sign above gap one (merged PR 2026-11-26) https://github.com/the-omega-institute/trureturing/pull/33801
+  - the-omega-institute/trureturing — Prove the refined BMV mixed sign for lower coordinate at least four (merged PR 2026-11-23) https://github.com/the-omega-institute/trureturing/pull/33542
+  - the-omega-institute/trureturing — Prove the refined BMV left-strip sign through gap one (merged PR 2026-11-23) https://github.com/the-omega-institute/trureturing/pull/33525
+  - lean4human/L4H-20261210-093558-2E08-HageleRefinedBMV64ProductAllDimensions — feat(proof): prove Hägele’s (6,4) refined BMV product trace lower bound (merged PR 2026-12-10) https://github.com/lean4human/L4H-20261210-093558-2E08-HageleRefinedBMV64ProductAllDimensions/pull/2
+  - the-omega-institute/trureturing — Prove strict mixed derivative signs on the separated refined BMV strip (merged PR 2026-11-22) https://github.com/the-omega-institute/trureturing/pull/33294
+  - the-omega-institute/mathesis-catalog — fix(catalog): record source forms for 39 curated open targets (merged PR 2026-12-10) https://github.com/the-omega-institute/mathesis-catalog/pull/240
+- code in known repos: Hagele BMV: 0 hit(s)
+- PRs in known repos: Hagele BMV: 6 hit(s)
+  - lefttosolve2/open-math-agents — Physics proposal: General Lower Bound of the Refined Bessis–Moussa–Villani Conjecture (open PR 2026-12-01) https://github.com/lefttosolve2/open-math-agents/pull/153926
+  - the-omega-institute/trureturing — Complete the refined BMV left-strip sign above gap one (merged PR 2026-11-26) https://github.com/the-omega-institute/trureturing/pull/33801
+  - the-omega-institute/trureturing — Prove the refined BMV mixed sign for lower coordinate at least four (merged PR 2026-11-23) https://github.com/the-omega-institute/trureturing/pull/33542
+  - the-omega-institute/trureturing — Prove the refined BMV left-strip sign through gap one (merged PR 2026-11-23) https://github.com/the-omega-institute/trureturing/pull/33525
+  - the-omega-institute/trureturing — Prove strict mixed derivative signs on the separated refined BMV strip (merged PR 2026-11-22) https://github.com/the-omega-institute/trureturing/pull/33294
+  - the-omega-institute/trureturing — Prove the sharp uniform conditioning of four-copy BMV Gram blocks (merged PR 2026-11-25) https://github.com/the-omega-institute/trureturing/pull/34099
+- repos: RefinedBMV: 10 hit(s)
+  - lean4human/L4H-20261208-005630-C972-RefinedBMV74AllDimensions — Lean4Human publication SYv2DYfLfCZlleowlGDQbg (2026-12-08) https://github.com/lean4human/L4H-20261208-005630-C972-RefinedBMV74AllDimensions
+  - lean4human/L4H-20261208-005629-C971-RefinedBMV84AllDimensions — Lean4Human publication PLj23fLXL1sABhMZSle4QA (2026-12-08) https://github.com/lean4human/L4H-20261208-005629-C971-RefinedBMV84AllDimensions
+  - lean4human/L4H-20261210-093522-BC74-RefinedBMV44ProductAllDimensions — Lean4Human publication qQOJZZ7Xswc4E99TfmvKnw (2026-12-10) https://github.com/lean4human/L4H-20261210-093522-BC74-RefinedBMV44ProductAllDimensions
+  - lean4human/L4H-20261208-003852-C960-RefinedBMV44AllDimensions — Lean4Human publication c6TTsPRmVXmr7KX4in98YQ (2026-12-08) https://github.com/lean4human/L4H-20261208-003852-C960-RefinedBMV44AllDimensions
+  - lean4human/L4H-20261208-005631-C973-RefinedBMV54AllDimensions — Lean4Human publication w9ncB6PQ_6V6_WGoBoGFRQ (2026-12-08) https://github.com/lean4human/L4H-20261208-005631-C973-RefinedBMV54AllDimensions
+  - lean4human/L4H-20261208-003924-C963-RefinedBMV53DimensionThree — Lean4Human publication 4g8DWCizCl9swTWLQBBJSQ (2026-12-08) https://github.com/lean4human/L4H-20261208-003924-C963-RefinedBMV53DimensionThree
+  - lean4human/L4H-20261208-005621-C970-RefinedBMV104AllDimensions — Lean4Human publication zrnUsE4jNu-n1Ei5-gDONg (2026-12-08) https://github.com/lean4human/L4H-20261208-005621-C970-RefinedBMV104AllDimensions
+  - lean4human/L4H-20261210-094534-A875-RefinedBMV104PSDAllDimensions — Lean4Human publication 1OAUs4yD-6N0iFQVBGJjVg (2026-12-10) https://github.com/lean4human/L4H-20261210-094534-A875-RefinedBMV104PSDAllDimensions
+  - lean4human/L4H-20261208-004816-C969-RefinedBMV33DimensionsAtLeastFour — Lean4Human publication 7RKTd2-qctWn201JJEJJYQ (2026-12-08) https://github.com/lean4human/L4H-20261208-004816-C969-RefinedBMV33DimensionsAtLeastFour
+  - lean4human/L4H-20261210-093633-A859-RefinedBMV74ProductAllDimensions — Lean4Human publication gCMgafKWK-6uWnkB1ch2Mw (2026-12-10) https://github.com/lean4human/L4H-20261210-093633-A859-RefinedBMV74ProductAllDimensions
+- code: RefinedBMV: 10 hit(s)
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/DimFour.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/DimFour.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/TenFour.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/TenFour.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/NineFour.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/NineFour.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/DimFourWalk.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/DimFourWalk.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/ThirteenFour.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/ThirteenFour.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/DimFourScalar.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/DimFourScalar.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/SeventeenFour.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/SeventeenFour.md
+  - the-omega-institute/trureturing — D5/S3/Quantum/Analysis/RefinedBMV/DimFour.lean  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/D5/S3/Quantum/Analysis/RefinedBMV/DimFour.lean
+  - the-omega-institute/trureturing — Reg/D5/S3/Quantum/Analysis/RefinedBMV/TenFour.lean  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Reg/D5/S3/Quantum/Analysis/RefinedBMV/TenFour.lean
+  - the-omega-institute/trureturing — D5/S3/Quantum/Analysis/RefinedBMV/NineFour.lean  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/D5/S3/Quantum/Analysis/RefinedBMV/NineFour.lean
+- issues+PRs: RefinedBMV: 10 hit(s)
+  - the-omega-institute/trureturing — Register the singular four-spectrum refined BMV proof (open 2026-11-22) https://github.com/the-omega-institute/trureturing/issues/33077
+  - the-omega-institute/trureturing — math(analysis): reuse matrix exponential positivity in the BMV lower bound (open 2026-12-07) https://github.com/the-omega-institute/trureturing/issues/37026
+  - the-omega-institute/trureturing-source-theories — Remove the main similarity bound in physical Petz compression (merged PR 2026-12-08) https://github.com/the-omega-institute/trureturing-source-theories/pull/788
+  - lean4human/L4H-20261210-093558-2E08-HageleRefinedBMV64ProductAllDimensions — feat(proof): prove Hägele’s (6,4) refined BMV product trace lower bound (merged PR 2026-12-10) https://github.com/lean4human/L4H-20261210-093558-2E08-HageleRefinedBMV64ProductAllDimensions/pull/2
+  - the-omega-institute/trureturing — Preregister: all-natural-exponent matrix exponential trace comparison (open 2026-11-22) https://github.com/the-omega-institute/trureturing/issues/33416
+  - the-omega-institute/trureturing — math(quantum): prove a quantitative refined BMV gap for finite traces (merged PR 2026-11-24) https://github.com/the-omega-institute/trureturing/pull/34001
+  - the-omega-institute/trureturing — Prove the refined BMV lower bound for three letters in dimension four (merged PR 2026-11-21) https://github.com/the-omega-institute/trureturing/pull/32600
+  - the-omega-institute/trureturing — math(analysis): reuse the Bernstein lower bound at BMV gap four (merged PR 2026-11-30) https://github.com/the-omega-institute/trureturing/pull/36739
+  - the-omega-institute/trureturing — math(lean): reuse matrix exponential positivity in the BMV lower bound (closed PR 2026-12-07) https://github.com/the-omega-institute/trureturing/pull/37281
+  - the-omega-institute/trureturing — Formalize the pointwise Wu normalized-resolvent energy comparison (merged PR 2026-11-30) https://github.com/the-omega-institute/trureturing/pull/36536
+- code in known repos: RefinedBMV: 10 hit(s)
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/DimFour.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/DimFour.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/TenFour.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/TenFour.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/NineFour.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/NineFour.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/DimFourWalk.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/DimFourWalk.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/ThirteenFour.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/ThirteenFour.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/DimFourScalar.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/DimFourScalar.md
+  - the-omega-institute/trureturing — Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/SeventeenFour.md  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Blueprint/D5/S3/Quantum/Analysis/RefinedBMV/SeventeenFour.md
+  - the-omega-institute/trureturing — D5/S3/Quantum/Analysis/RefinedBMV/DimFour.lean  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/D5/S3/Quantum/Analysis/RefinedBMV/DimFour.lean
+  - the-omega-institute/trureturing — Reg/D5/S3/Quantum/Analysis/RefinedBMV/TenFour.lean  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/Reg/D5/S3/Quantum/Analysis/RefinedBMV/TenFour.lean
+  - the-omega-institute/trureturing — D5/S3/Quantum/Analysis/RefinedBMV/NineFour.lean  https://github.com/the-omega-institute/trureturing/blob/21cd938c17aa4c20d25066d8422416bf444136da/D5/S3/Quantum/Analysis/RefinedBMV/NineFour.lean
+- PRs in known repos: RefinedBMV: 9 hit(s)
+  - the-omega-institute/trureturing — math(quantum): prove a quantitative refined BMV gap for finite traces (merged PR 2026-11-24) https://github.com/the-omega-institute/trureturing/pull/34001
+  - the-omega-institute/trureturing — Prove the refined BMV lower bound for three letters in dimension four (merged PR 2026-11-21) https://github.com/the-omega-institute/trureturing/pull/32600
+  - the-omega-institute/trureturing — math(analysis): reuse the Bernstein lower bound at BMV gap four (merged PR 2026-11-30) https://github.com/the-omega-institute/trureturing/pull/36739
+  - the-omega-institute/trureturing — math(lean): reuse matrix exponential positivity in the BMV lower bound (closed PR 2026-12-07) https://github.com/the-omega-institute/trureturing/pull/37281
+  - the-omega-institute/trureturing — Formalize the pointwise Wu normalized-resolvent energy comparison (merged PR 2026-11-30) https://github.com/the-omega-institute/trureturing/pull/36536
+  - the-omega-institute/trureturing — math(quantum): attain spectral entropy maxima for three unequal rank caps (merged PR 2026-11-24) https://github.com/the-omega-institute/trureturing/pull/33792
+  - the-omega-institute/trureturing — math(bmv): prove the grouped trace lower bound in every dimension (merged PR 2026-11-26) https://github.com/the-omega-institute/trureturing/pull/34465
+  - the-omega-institute/trureturing — formalize: Wu cubic radial entropy resolvent suppliers (merged PR 2026-11-30) https://github.com/the-omega-institute/trureturing/pull/36589
+  - the-omega-institute/trureturing — Prove explicit orbit stability of the hexagonal theta minimum (merged PR 2026-11-27) https://github.com/the-omega-institute/trureturing/pull/34996
+- repos: Open Quantum Problem 40: 3 hit(s)
+  - anshM123/OQP-40 — IQOQI Vienna, Open Quantum Problem #40 (2026-10-11) https://github.com/anshM123/OQP-40
+  - oolyb/oqp40-lower-bound-proofs — Complete proofs & exact symbolic verifications for Open Quantum Problem #40 lower bounds: (3,3) for  (2026-11-27) https://github.com/oolyb/oqp40-lower-bound-proofs
+  - legendcapital45/lean-proofs — Machine-checked Lean 4 proofs: new 3x3 cases of the refined BMV lower bound (Open Quantum Problem #4 (2026-11-28) https://github.com/legendcapital45/lean-proofs
+- code: Open Quantum Problem 40: 6 hit(s)
+  - google-deepmind/formal-conjectures — FormalConjectures/OpenQuantumProblems/40.lean  https://github.com/google-deepmind/formal-conjectures/blob/2d411254ee3e59c95a852d4e623c213127664654/FormalConjectures/OpenQuantumProblems/40.lean
+  - Asakitan/refined-bmv-three-by-three — SOURCES.md  https://github.com/Asakitan/refined-bmv-three-by-three/blob/111c0de0aaad41dd18a59fd42bd69fa8b1082672/SOURCES.md
+  - mxym/math — research/refined-bmv-cyclic-cut/README.md  https://github.com/mxym/math/blob/7671b200ab98a5958ecd2fa796da728338519a0e/research/refined-bmv-cyclic-cut/README.md
+  - GasStationManager/VibeRegistry — overlay/palomar/PALOMAR-2026-12-07-000009.json  https://github.com/GasStationManager/VibeRegistry/blob/22126ccaf7b6882f246bcc57ae37ce12ecda6d97/overlay/palomar/PALOMAR-2026-12-07-000009.json
+  - ricfulop/mit-cba-gigalean — directory/by-repo/VictorLiwentao__fc-palomar-proofs.md  https://github.com/ricfulop/mit-cba-gigalean/blob/e0fde130916d2711ee56a533e1db7297f954eb12/directory/by-repo/VictorLiwentao__fc-palomar-proofs.md
+  - cole-dexter/novum-index — data/entries/2026/refined-bmv-conjecture-claude-2026.json  https://github.com/cole-dexter/novum-index/blob/f9ac9fdff32a08530d69ccac74154f062505fade/data/entries/2026/refined-bmv-conjecture-claude-2026.json
+- issues+PRs: Open Quantum Problem 40: 10 hit(s)
+  - DMDirc/Plugins — Topic bar refactor (open 2015-01-13) https://github.com/DMDirc/Plugins/issues/40
+  - the-cavalry/light-locker — Can't be permanently disabled (closed 2014-10-11) https://github.com/the-cavalry/light-locker/issues/40
+  - FirelyTeam/firely-net-sdk — UCUM validation? (closed 2015-01-07) https://github.com/FirelyTeam/firely-net-sdk/issues/40
+  - exercism/haskell — ListOps - should test strictness of foldl' (closed 2014-10-15) https://github.com/exercism/haskell/issues/40
+  - ianderse/dinner_dash — Admin: create item listings including name, description, price and upload photo (closed 2014-10-01) https://github.com/ianderse/dinner_dash/issues/40
+  - bintray/gradle-bintray-plugin — clean clone of the project does not build (open 2016-02-02) https://github.com/bintray/gradle-bintray-plugin/issues/40
+  - cs2103aug2014-w14-4j/main — Auto complete for edit command (closed 2014-11-08) https://github.com/cs2103aug2014-w14-4j/main/issues/40
+  - transparentegt/portal — Prueba de template (closed 2015-06-15) https://github.com/transparentegt/portal/issues/40
+  - xored/yang-ide — Diagram editor online should be synchronized between source and diagram pages. (open 2014-10-09) https://github.com/xored/yang-ide/issues/40
+  - withanage/HEIDIEditor — command should runs as a normal user (closed 2018-12-26) https://github.com/withanage/HEIDIEditor/issues/40
+- code in known repos: Open Quantum Problem 40: 1 hit(s)
+  - google-deepmind/formal-conjectures — FormalConjectures/OpenQuantumProblems/40.lean  https://github.com/google-deepmind/formal-conjectures/blob/2d411254ee3e59c95a852d4e623c213127664654/FormalConjectures/OpenQuantumProblems/40.lean
+- PRs in known repos: Open Quantum Problem 40: 4 hit(s)
+  - teorth/erdosproblems — Update OEIS entry for problem 83 - Link to A071799 (merged PR 2025-09-04) https://github.com/teorth/erdosproblems/pull/40
+  - the-omega-institute/trureturing — refactor(harness): Lean检查/.NET admission 解耦(程序数据分离) (merged PR 2026-07-13) https://github.com/the-omega-institute/trureturing/pull/40
+  - lefttosolve2/open-math-agents — Erdos675.erdos_675.variants.squarefree (merged PR 2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/40
+  - leanprover-community/mathlib4 — CommRing ℤ instance (merged PR 2021-08-19) https://github.com/leanprover-community/mathlib4/pull/40
+- repos: Bessis Moussa Villani lower bound: 0 hit(s)
+- code: Bessis Moussa Villani lower bound: 0 hit(s)
+- issues+PRs: Bessis Moussa Villani lower bound: 10 hit(s)
+  - lean4human/L4H-20261208-005523-C96C-HageleRefinedBMV64AllDimensions — feat(proof): prove the refined BMV (6,4) lower bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-005523-C96C-HageleRefinedBMV64AllDimensions/pull/2
+  - lean4human/L4H-20261208-005610-C96F-HageleRefinedBMV94AllDimensions — feat(proof): prove the refined BMV (9,4) lower bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-005610-C96F-HageleRefinedBMV94AllDimensions/pull/2
+  - lean4human/L4H-20261208-005631-C973-RefinedBMV54AllDimensions — feat(proof): prove the refined BMV (5,4) lower bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-005631-C973-RefinedBMV54AllDimensions/pull/2
+  - lean4human/L4H-20261208-004816-C969-RefinedBMV33DimensionsAtLeastFour — feat(proof): prove the refined BMV (3,3) higher-dimensional bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-004816-C969-RefinedBMV33DimensionsAtLeastFour/pull/2
+  - lean4human/L4H-20261208-005630-C972-RefinedBMV74AllDimensions — feat(proof): prove the refined BMV (7,4) lower bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-005630-C972-RefinedBMV74AllDimensions/pull/2
+  - lean4human/L4H-20261208-005629-C971-RefinedBMV84AllDimensions — feat(proof): prove the refined BMV (8,4) lower bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-005629-C971-RefinedBMV84AllDimensions/pull/2
+  - lean4human/L4H-20261208-005621-C970-RefinedBMV104AllDimensions — feat(proof): prove the refined BMV (10,4) lower bound (merged PR 2026-12-08) https://github.com/lean4human/L4H-20261208-005621-C970-RefinedBMV104AllDimensions/pull/2
+  - lefttosolve2/open-math-agents — Physics proposal: General Lower Bound of the Refined Bessis–Moussa–Villani Conjecture (open PR 2026-12-01) https://github.com/lefttosolve2/open-math-agents/pull/153926
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-08) https://github.com/lefttosolve2/open-math-agents/pull/228465
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (closed PR 2026-12-09) https://github.com/lefttosolve2/open-math-agents/pull/235199
+- code in known repos: Bessis Moussa Villani lower bound: 0 hit(s)
+- PRs in known repos: Bessis Moussa Villani lower bound: 3 hit(s)
+  - lefttosolve2/open-math-agents — Physics proposal: General Lower Bound of the Refined Bessis–Moussa–Villani Conjecture (open PR 2026-12-01) https://github.com/lefttosolve2/open-math-agents/pull/153926
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (open PR 2026-12-08) https://github.com/lefttosolve2/open-math-agents/pull/228465
+  - lefttosolve2/open-math-agents — Physics result: refined-bmv-general-lower-bound (closed PR 2026-12-09) https://github.com/lefttosolve2/open-math-agents/pull/235199
+- repos: OpenQuantumProblem40: 0 hit(s)
+- code: OpenQuantumProblem40: 2 hit(s)
+  - google-deepmind/formal-conjectures — FormalConjectures/OpenQuantumProblems/40.lean  https://github.com/google-deepmind/formal-conjectures/blob/2d411254ee3e59c95a852d4e623c213127664654/FormalConjectures/OpenQuantumProblems/40.lean
+  - GasStationManager/VibeRegistry — overlay/palomar/PALOMAR-2026-12-07-000009.json  https://github.com/GasStationManager/VibeRegistry/blob/22126ccaf7b6882f246bcc57ae37ce12ecda6d97/overlay/palomar/PALOMAR-2026-12-07-000009.json
+- issues+PRs: OpenQuantumProblem40: 0 hit(s)
+- code in known repos: OpenQuantumProblem40: 1 hit(s)
+  - google-deepmind/formal-conjectures — FormalConjectures/OpenQuantumProblems/40.lean  https://github.com/google-deepmind/formal-conjectures/blob/2d411254ee3e59c95a852d4e623c213127664654/FormalConjectures/OpenQuantumProblems/40.lean
+- PRs in known repos: OpenQuantumProblem40: 0 hit(s)
+
+Known repos searched: google-deepmind/formal-conjectures, teorth/erdosproblems, lefttosolve2/open-math-agents, leanprover-community/mathlib4, the-omega-institute/trureturing, Volkopat/math
+
+### Zenodo sweep (2026-12-11, engine: zenodo.org/api/records, phrase, best match first)
+
+- zenodo: Hagele BMV: 0 hit(s)
+- zenodo: RefinedBMV: 0 hit(s)
+- zenodo: Open Quantum Problem 40: 1 hit(s)
+  - The trace inequality p_{5,5}(A,B) >= Tr((AB)^5) for positive semidefinite matrices with at most three distinct eigenvalues: certificates and (2026-12-05) doi:10.5281/zenodo.24852963 https://zenodo.org/records/24852963
+- zenodo: Bessis Moussa Villani lower bound: 1 hit(s)
+  - Three-letter refined Bessis–Moussa–Villani bounds for 3× 3 matrices (2026-12-09) doi:10.5281/zenodo.24980844 https://zenodo.org/records/24980844
+- zenodo: OpenQuantumProblem40: 0 hit(s)

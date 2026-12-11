@@ -1,0 +1,7 @@
+generic {"A_nonpos": 0, "V_nonpos": 0, "R12_below_probe_LB": 0, "typo_T_also_ok": 52800, "min_R12_minus_1": 4.251474201900074e-07, "min_R12_exact_positive": true, "argmin": [0.673624967, 0.000296206, -0.001092773, 0.108375547255, 27.738688058]}
+ultraspin {"A_nonpos": 0, "V_nonpos": 0, "R12_below_probe_LB": 0, "typo_T_also_ok": 53829, "min_R12_minus_1": 0.9612905673697589, "min_R12_exact_positive": true, "argmin": [1.378304953, -0.216357408, 0.203488166, 0.668768065628, 4.183408862]}
+both_ultraspin {"A_nonpos": 0, "V_nonpos": 0, "R12_below_probe_LB": 0, "typo_T_also_ok": 54278, "min_R12_minus_1": 1.5222745997931892, "min_R12_exact_positive": true, "argmin": [6.498525623, -0.811958653, 0.825854908, 62.791478969807, 1.118253243]}
+small_ab {"A_nonpos": 0, "V_nonpos": 0, "R12_below_probe_LB": 0, "typo_T_also_ok": 47876, "min_R12_minus_1": 1.6376923658216552e-18, "min_R12_exact_positive": true, "argmin": [0.761447768, 1.518976057e-06, -2.464948144e-06, 0.000195131054, 0.052986807]}
+b_small {"A_nonpos": 0, "V_nonpos": 0, "R12_below_probe_LB": 0, "typo_T_also_ok": 49609, "min_R12_minus_1": 6.508353931515278e-11, "min_R12_exact_positive": true, "argmin": [0.891980281, -9.6924e-05, -9.373523663e-05, -0.042461276773, 2.454816313]}
+violations R^12 < 1: 0
+runtime 88.1s

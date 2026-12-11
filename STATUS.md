@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-11T18:27+00:00
+# STATUS — regenerated 2026-12-11T18:38+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -10,7 +10,8 @@
 |---|---|
 | SOLVED_FORMAL | 4 |
 | PARTIAL | 1 |
-| OPEN | 4 |
+| UNVERIFIED | 1 |
+| OPEN | 3 |
 | CANDIDATE | 9 |
 | KNOWN_RESULT | 1 |
 | ALREADY_SOLVED | 10 |
@@ -34,7 +35,7 @@
 | slug | status | N | T | prio | tokens | title | source |
 |---|---|---|---|---|---|---|---|
 | depolarizing-output-majorization | OPEN | 3 | 0.35 | 1.05 | 161773 | depolarizing-output-majorization | arXiv paper conjecture (quant-ph) |
-| cclp-ads5-reverse-isoperimetric-abq-negative | OPEN | 3 | 0.25 | 0.75 | 224084 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
+| cclp-ads5-reverse-isoperimetric-abq-negative | UNVERIFIED | 3 | 0.25 | 0.75 | 472174 | cclp-ads5-reverse-isoperimetric-abq-negative | arXiv paper, explicitly stated conjecture: proved for abq>=0 |
 | keplerian-distance-max-12-stationary-points-3d | OPEN | 3 | 0.15 | 0.45 | 102211 | keplerian-distance-max-12-stationary-points-3d | Albouy-Cabral-Santos list, Problem 8 (math-ph) |
 | refined-bmv-lower-bound | OPEN | 3 | 0.12 | 0.36 | 83936 | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 
@@ -48,7 +49,9 @@
 | prober | probe | opus | 3 | 197298 | 0 | 0 |
 | solver | round1-A-roots-xy | opus | 1 | 146789 | 0 | 0 |
 | solver | round1-B-zchain | opus | 1 | 125699 | 0 | 0 |
+| lit-checker | recheck | opus | 1 | 116073 | 0 | 0 |
 | solver | writeup-transcription | haiku | 1 | 111409 | 0 | 0 |
+| computer | confirm-cas | opus | 1 | 83962 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
 | solver | round1-E-existence | opus | 1 | 77455 | 0 | 0 |
 | verifier | target-review | opus | 1 | 77295 | 0 | 0 |
@@ -58,8 +61,9 @@
 | verifier | 6.3-V3-formal | opus | 1 | 62423 | 0 | 0 |
 | solver | round1-C-prose | opus | 1 | 52043 | 0 | 0 |
 | solver | round1-D-assembly | opus | 1 | 49052 | 0 | 0 |
+| verifier | confirm | opus | 1 | 48055 | 0 | 0 |
 | verifier | 6.3-V2 | opus | 1 | 31508 | 0 | 0 |
-| **total** | | | 44 | 2891762 | 0 | 0 |
+| **total** | | | 47 | 3139852 | 0 | 0 |
 
 ## Other (stalled / rejected / trivial / already solved / candidates / skipped)
 
