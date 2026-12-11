@@ -1,0 +1,182 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183E54}
+\definecolor{accent}{HTML}{006F69}
+\definecolor{warn}{HTML}{9E412D}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+  pdftitle={Fixed-charge entropy bounds for dilaton and Kerr-de Sitter black holes (unverified draft)}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} Black hole thermodynamics}
+\fancyhead[R]{\small\sffamily\bfseries\color{warn} UNVERIFIED DRAFT}
+\fancyfoot[L]{\small\sffamily\color{ink} Local research note \quad / \quad 12 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\heading}[1]{{\Large\bfseries\sffamily\color{ink}#1\par}\smallskip}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dif}{\mathrm d}
+\begin{document}
+{\fontsize{21}{25}\selectfont\bfseries\sffamily\color{ink}
+Fixed-charge entropy bounds for dilaton\\and Kerr--de Sitter black holes\par}
+\medskip
+Lu and L\"u \cite{LL} used two numerical plots to test upper bounds on the entropy derivative of temperature. We give analytic arguments for both signs. A quadratic Taylor estimate also proves the refined static bound of Lu, L\"u and Yang \cite{LLY} for the full singly charged dilaton family. For Kerr--de Sitter we obtain explicit temperature and curvature corrections with optimal coefficients.
+
+\lead{Normalization.}Work in four dimensions at fixed couplings and conserved charge $I$. For black hole horizon entropy $S>0$ and temperature $T$, define
+\begin{equation}
+ U=\left(\frac{\partial T}{\partial S}\right)_I,\qquad
+ B=\frac{S^{3/2}U}{\alpha},\qquad
+ \tau=\frac{\sqrt S\,T}{\alpha},\qquad
+ R=1-B-\tfrac32\tau .
+ \label{def}
+\end{equation}
+The upper bound of \cite[eqs.~(3)--(4), (19)]{LL} is $B\le1$. The static refinement of \cite[eq.~(1.7)]{LLY} asks for $R\ge0$. We use the same definition of $R$ with the rotating normalization in the second result.
+
+\medskip
+\lead{1 \enspace Einstein--Maxwell--dilaton.}Take $I=Q$ and $\alpha=1/(4\sqrt\pi)$. For the electric family of \cite[eqs.~(32)--(35)]{LL}, let $p=N/4\in(0,1]$, $d=1-p$, $v=q/(\mu+q)$ with $\mu>0$ and $q\ge0$. Then
+\begin{equation}
+ U\ge-\frac{T}{2S},\qquad
+ R\ge \frac{pd\,v^2(3+dv)}{2[1+(1-2p)v]} .
+ \label{emd}
+\end{equation}
+The refined upper bound is saturated precisely for $q=0$ or $p=1$. The lower estimate for $R$ has the exact leading coefficient as $v\to0$ at each fixed $0<p<1$.
+
+\medskip
+\lead{2 \enspace Kerr--de Sitter.}Take $I=J$, $\alpha=1/(2\sqrt{2\pi})$, $\Lambda=3g^2\ge0$ and $u=g^2 S/\pi$. On the event horizon branch with $T>0$, and by continuity on its zero-temperature boundary at positive area,
+\begin{equation}
+ R\ge \frac38\tau^2+\frac{17}{4}u .
+ \label{kerr}
+\end{equation}
+Equality requires extremal flat Kerr. Each coefficient of $\tau,\tau^2,u$ in the resulting upper estimate for $B$ is optimal with the other two held fixed, even restricting the tests to $g>0$ and $T>0$.
+
+\medskip
+\lead{Entropy implication.}At $T>0$ and finite $C_I=T(\partial S/\partial T)_I>0$, $U=T/C_I$ gives
+\[
+ \frac{T S^{3/2}}{\alpha C_I}=B\le 1-\tfrac32\tau<1,
+ \qquad S<(\alpha C_I/T)^{2/3}.
+\]
+For $C_Q<0$, the static lower bound gives $S\le -C_Q/2$. We make no such lower-bound claim for de Sitter rotation. At $U=0$ or $T=0$ we use the derivative formulation directly.
+
+{\small\color{warn}Equation numbers in the source comparisons refer to arXiv versions. Comparison with the journal full text, independent review and priority checks remain open.}
+\newpage
+\heading{1 \quad The static family at fixed electric charge}
+The coupling satisfies $a_{\rm dil}^2=1/p-1$. In the notation of \cite[eqs.~(33)--(35)]{LL}, the horizon is at $r=\mu$, and with $H=1+q/\mu$ the data are
+\[
+ Q^2=\frac{N}{16}q(\mu+q),\qquad
+ S=\pi\mu^2 H^{2p},\qquad T=\frac{H^{-2p}}{4\pi\mu}.
+\]
+In particular $\tau=H^{-p}=(1-v)^p$ and $ST=\mu/4$. The derivative at fixed $Q$ is taken along $q'(\mu)=-q/(\mu+2q)$. Thus for $D=2\mu+(4-N)q$,
+\begin{equation}
+ \frac{\dif\log S}{\dif\mu}=\frac{D}{\mu(\mu+2q)}>0,\qquad
+ \frac{SU}{T}=\frac{\dif\log T}{\dif\log S}=\frac{Nq}{2D}-\frac12 .
+ \label{fixedq}
+\end{equation}
+This proves the lower bound, with equality precisely at $q=0$. In particular $U+T/(2S)=NqH^{-N}/(8\pi^2\mu^3D)$, as in \cite[eq.~(86)]{LL}.
+
+\lead{The refined gap.}Since $B=\tau SU/T$, equation \eqref{fixedq} gives
+\begin{equation}
+ L R = L-(1+dv)(1-v)^p,\qquad
+ L=1+(1-2p)v=\frac{D}{2(\mu+q)}>0 .
+ \label{gap}
+\end{equation}
+For $0<p<1$ the third derivative of $(1-v)^p$ is $-pd(2-p)(1-v)^{p-3}<0$. Taylor's formula at zero therefore gives
+\[
+ (1-v)^p\le1-pv-\tfrac12 pd\,v^2,\qquad 0\le v<1,
+\]
+strictly for $v>0$. At $p=1$ it is an identity. Substitution into \eqref{gap} gives
+\[
+ L R\ge L-(1+dv)(1-pv-\tfrac12 pd\,v^2)
+      =\tfrac12 pd\,v^2(3+dv),
+\]
+proving \eqref{emd}. At fixed $p$ we have $R=\tfrac32 pd\,v^2+O(v^3)$ as $v\to0$. In particular the coefficient $3/2$ in the refinement $B+\tfrac32\tau\le1$ cannot be increased, since $\tau>0$ on the Reissner--Nordstr\"om family $p=1$.
+
+\lead{Appendix B.}For $q>0$, put $b=\mu/q$ and write the bracket in \cite[eq.~(88)]{LL} as $Z_3=(b+2-N)b^p+(2b+4-N)(1+b)^p$. Directly from \eqref{fixedq},
+\begin{equation}
+ Z_3=(2b+4-N)(1+b)^p(1-B),\qquad
+ Y_2=U-\alpha S^{-3/2}=-\frac{\alpha}{S^{3/2}}(1-B).
+ \label{z}
+\end{equation}
+This recovers \cite[eq.~(87)]{LL} with $Z_1=q^{p+1}Z_3$. As $1-B=R+\tfrac32\tau>0$, the sign holds for every $b>0$, including the plotted range $3<N<4$, $0<b<2/3$.
+
+\lead{Limits.}At $p=1$, $Z_3=3b^2$ and $1-B=3b/[2(1+b)]$, so the original upper bound becomes equality at extremal Reissner--Nordstr\"om. For fixed $p<1$ and $q>0$, as $b\downarrow0$ the entropy tends to zero and $B\to0$. The corner limit depends on the path. For $d=cb$, $c\ge0$ fixed, $b^{-d}\to1$ and \eqref{z} gives $1-B\to 2c/(1+2c)$.
+\newpage
+\heading{2 \quad Rotation at fixed angular momentum}
+Write $r=r_+>0$, $z=a^2/r^2$, $h=g^2r^2$, $V=1+z$ and $X=1+zh=\Xi$. The horizon equation and \cite[eqs.~(55), (58)]{LL}, with the de Sitter sign, give
+\begin{equation}
+ m=\frac{rV(1-h)}{2},\quad J=\frac{ma}{X^2},\quad
+ S=\frac{\pi r^2 V}{X},\quad T=\frac{1-z-(3+z)h}{4\pi rV}.
+ \label{data}
+\end{equation}
+We use the angular momentum of \cite[eq.~(5.16)]{DK}. With $M=m/X^2$ this is $Ma$. The sentence following \cite[eq.~(56)]{LL} prints $Ma/\Xi^2$ in the AdS discussion. Continuing that extra factor to de Sitter gives a different derivative, as detailed on page~4.
+
+The condition $T\ge0$ implies $0\le h\le1/3$ and $0\le z\le(1-3h)/(1+h)$. For $g>0$, $T>0$ selects the black hole horizon. Indeed $\Delta(\rho)=(\rho^2+a^2)(1-g^2\rho^2)-2m\rho$ crosses upwards at $r$ since $\Delta'(r)=4\pi r^2VT>0$. There is a larger root and, for $a\ne0$, a smaller positive root. These exhaust the positive roots by the signs of the coefficients. For $a=0$ factor out $\rho$.
+
+\lead{Intrinsic coordinates.}Use $u=g^2S/\pi$ and define
+\[
+ w=\frac{(2\pi J/S)^2}{1-u},\qquad
+ x=\sqrt{\frac{1+w}{2}},\qquad n=1-3u-w .
+\]
+Here $1-u=(1-h)/X>0$, $w=z(1-u)$ and $1+w=V/X$. Conversely $h=u/(1+w)$, $z=w/(1-u)$ and $n=[1-z-(3+z)h]/X$. Thus $u,w\ge0$, $n\ge0$, $1/\sqrt2\le x\le1$ and $\tau=n/(2x)$. For $g>0$, any $u>0,w\ge0,n>0$ in this triangle gives a regular event horizon by taking $r=\sqrt h/g$ and $a=r\sqrt z$.
+
+\lead{Differentiation.}At fixed $J,g$ let $\mathcal D=S\partial_S$. Then $\mathcal D u=u$, $\mathcal D w=w(-2+u/(1-u))$, and $\mathcal D\tau=B+\tau/2$. Differentiating $\tau$ gives
+\begin{equation}
+ 8x^3(B+\tfrac32\tau)=8x^3(\mathcal D\tau+\tau)
+   =2+6w-u\left(12+21w+\frac{w^2}{1-u}\right).
+ \label{intrinsic}
+\end{equation}
+
+\lead{A positive decomposition.}Substituting $w=2x^2-1$ in \eqref{intrinsic} and collecting powers gives
+\begin{align}
+ 8x^3\left(R-\tfrac38\tau^2-\tfrac{17}{4}u\right)
+ &= (1-x)^3(3x^2+9x+4)+\tfrac12u(1-x)P(x) \notag\\
+ &\quad+\tfrac94 uxn+\frac{u^2w^2}{1-u},\label{cert}\\
+ P(x)&=61x^2-23+(1-x)(8x^2+7).\notag
+\end{align}
+Since $P(x)\ge61/2-23>0$, every term is nonnegative. Equality forces $x=1$, hence $w=1$, $u=0$ and $n=0$, which is extremal Kerr at $g=0$. This proves \eqref{kerr}.
+
+\lead{Sharpness.}Take $\epsilon\downarrow0$. On $w=1-\epsilon$, $u=\epsilon^3$, we have $\tau\sim\epsilon/2$ and \eqref{cert} is $O(\epsilon^3)$, so $(1-B)/\tau\to3/2$ and $(R-17u/4)/\tau^2\to3/8$. On $w=1-4\epsilon$, $u=\epsilon$, we have $n=\epsilon$ and \eqref{cert} is $O(\epsilon^2)$, so $(R-3\tau^2/8)/u\to17/4$. Both paths have $u,n>0$ for small positive $\epsilon$.
+\newpage
+\heading{3 \quad Comparing the rotating expressions}
+\lead{A direct derivative check.}Denote the Jacobian in $(r,a)$ at fixed $g$ by $[f,j]$. Using \eqref{data} gives $[S,J]=\pi r^2 V^2(1-h)/X^4>0$ and
+\begin{align}
+ U=\frac{[T,J]}{[S,J]}&=\frac{XF}{8\pi^2r^3V^3},\qquad
+ B=\frac{F}{2\sqrt{2X}\,V^{3/2}}, \label{direct}\\
+ F&=z^3h(h-1)+z^2(6h^2-13h+3)\notag\\
+  &\quad+z(9h^2-23h+6)-3h-1.\notag
+\end{align}
+These expressions reproduce \cite[eq.~(59)]{LL}. At $r=1$, $a=1/2$, $g=1/3$, the value of $8\pi^2 U$ is $-16502/91125$. Holding $ma/X^4$ fixed instead gives $-13838/83025$. Thus the choice of charge is consequential even at positive temperature.
+
+\lead{Appendix C.}Use $s=x_{\rm C}^2$ and $t=y_{\rm C}^2$, where $x_{\rm C},y_{\rm C}$ are the variables of \cite[eqs.~(90)--(93)]{LL}. In particular $t$ here denotes the square of the second plot coordinate. Set
+\[
+ h=t/3,\qquad z=\frac{3s(1-t)}{3+t},\qquad
+ A=3s(1-t)+3+t,\qquad C=2\big(st(1-t)+3+t\big).
+\]
+For $s\in[0,1]$, $0<t<1$, we have $1-z-(3+z)h=(1-t)(1-s)$. Hence $s=1$ is a zero-temperature edge. The sign argument includes that entire edge by continuity, without requiring all its double roots to be of the same type.
+
+The two radicands in (93) of \cite{LL} are $A=(3+t)V$ and $C=2(3+t)X$. The coefficient of $\sqrt A$ there is $-(3+t)^3F$ by expansion. Thus its bracket and the bracket of (59) satisfy
+\begin{equation}
+ Y_4=2(3+t)A^2\sqrt C\,(1-B),\qquad
+ Y_3=-\frac{r^5}{(3+t)^{7/2}}Y_4 .
+ \label{y}
+\end{equation}
+Since $r=y_{\rm C}/(\sqrt3 g)$, this gives the full prefactor of (93). The multiplier of $Y_3$ in $Y_2$ is $X/[8\pi^2 r(r^2+a^2)^{7/2}]>0$. Thus $Y_4>0$ and $Y_2<0$ throughout the plotted domain. On the closed square $Y_4$ vanishes only at $(s,t)=(1,0)$.
+
+\lead{Vanishing area.}For fixed $g>0$ along $s=1$, $u\sim 2g^2r^2$ as $r\downarrow0$. By \eqref{cert}, $1-B=17u/4+O(u^2)$, while $S\sim2\pi r^2$. Consequently $Y_2\sim-17g^2/(16\pi^2 r)$. The zero of $Y_4$ at zero radius does not saturate the physical bound.
+
+\begingroup\small
+\renewcommand{\refname}{\normalsize\sffamily\color{ink}References}
+\begin{thebibliography}{3}
+\setlength{\itemsep}{2pt}
+\bibitem{LL} K.-P. Lu and H. L\"u, \emph{Black hole entropy bounded by the specific heat},
+\href{https://doi.org/10.1103/3hqz-45z5}{Phys.\ Rev.\ D 112, 084030 (2025)}. Equations checked in \arx{2507.17812v1}.
+\bibitem{LLY} K.-P. Lu, H. L\"u and R.-Q. Yang, \emph{From Specific Heat Bounds to Penrose-like Inequalities: A Unified Thermodynamic Perspective}, \arx{2610.35264v1}, eq.~(1.7) and end of Sec.~2.1.
+\bibitem{DK} B. P. Dolan, D. Kastor, D. Kubiz\v{n}\'ak, R. B. Mann and J. Traschen, \emph{Thermodynamic Volumes and Isoperimetric Inequalities for de Sitter Black Holes}, \arx{1301.5926v2}, Sec.~V.A.
+\end{thebibliography}
+\endgroup
+\end{document}

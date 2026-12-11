@@ -2,23 +2,20 @@
 
 ## Focus
 
-Assess two candidate analytic proofs for Kai-Peng Lu and H. Lü, *Black Hole Entropy Bounded by the Specific Heat*, arXiv:2507.17812, Phys. Rev. D 112, 084030 (2025), DOI 10.1103/3hqz-45z5. The goal is one credible research note if the mathematics and novelty justify it.
+Fixed-charge entropy bounds for the EMD and Kerr–de Sitter families in Lu and Lü, arXiv:2507.17812v1, Appendices B and C. Assess one local note with sharp residual estimates.
 
 ## State
 
-Both problems remain CANDIDATE. The reductions pass exact polynomial checks. The argument for Appendix B uses weighted AM–GM to bound Z3. Appendix C uses a radical comparison and a Bernstein certificate for Y4. The arXiv Appendix C plot is numerical evidence. A preliminary search found no later proof, but novelty is unresolved. No independent reviews have been completed. Do not spend another solver call on these reductions.
+Both ledger entries remain CANDIDATE. Checked original TeX and preprint Eqs. (86)–(93) against fixed-Q and fixed-J derivatives. Standard J=ma/Ξ² reproduces Eq. (59). The extra Ξ⁻² printed after (56) gives a different derivative. The unverified draft covers the full EMD coupling range, including the static refinement of Lu, Lü and Yang (arXiv:2610.35264, Eq. 1.7). For Kerr–dS it derives B + 3τ/2 + 3τ²/8 + 17u/4 ≤ 1 with sharp coefficients in the normalization of draft (1). Exact SymPy checks and four-page PDF inspection passed. INSPIRE and OpenAlex each returned four citing works. No matching analytic proof found in the screened material. APS returned 401 for the PDF. Journal comparison, novelty and independent reviews remain open. Do not promote or launch workers.
 
 ## Evidence
 
-- `examples/algebra/README.md` and the matching JSON files contain the arguments and polynomial encodings.
-- `emd-black-hole-entropy-bound-z3` and `kerr-de-sitter-entropy-specific-heat-y4` are the two ledger slugs.
-- Use `mitty resume SLUG --mode local` for each. Read the corresponding `.mitty/local/SLUG/report.md` as needed.
-- [Preprint](https://arxiv.org/pdf/2507.17812) and [journal version](https://doi.org/10.1103/3hqz-45z5).
+examples/algebra/entropy/draft.tex and verify.py, output/pdf/entropy-bounds-unverified.pdf (local, ignored). Rerun .venv/bin/python examples/algebra/entropy/verify.py. Original reductions in examples/algebra/README.md and JSON. Slugs emd-black-hole-entropy-bound-z3 and kerr-de-sitter-entropy-specific-heat-y4. The latest report records TeX hashes, citation links, search gaps, the convention test and limiting cases. Preserve unrelated CCLP work.
 
 ## Next action
 
-Compare Appendices B and C against the original TeX and journal version, including Eq. (93), signs, parameter domains, derivatives, equality and limiting cases. Independently rederive how each sign implies the physical bound. Search forward citations and equivalent formulations for both results. Log sources, queries and coverage gaps. If both survive, investigate sharp residual bounds and prepare a local draft. Request permission before independent model reviews.
+Compare an authorized copy of Phys. Rev. D 112, 084030 (https://doi.org/10.1103/3hqz-45z5) with the audited preprint, prioritizing the angular momentum line following (56), (59) and both appendix proofs. If access is still unavailable, keep that gap explicit and check for subsequent work citing arXiv:2610.35264 on the refined bound. Obtain permission before independent model reviews.
 
 ## Latest report
 
-[Initial research record](history/initial-research.md)
+[20261211T232541264028Z](history/20261211T232541264028Z.md)
