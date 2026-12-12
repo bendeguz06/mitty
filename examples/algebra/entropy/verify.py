@@ -46,6 +46,18 @@ def emd():
     c, ratio = sp.symbols("c ratio", positive=True)
     joint = (Z_scaled/(2*b + 4*d)).subs({p: 1-c*b, tau: b*ratio})
     same(sp.cancel(joint).subs({b: 0, ratio: 1}), 2*c/(1+2*c))
+
+    # Mass check on 0 < v < 1. Scale lengths by 4|Q|/sqrt(N) at Q != 0.
+    area = (1-v)**(2-2*p)/v  # entropy divided by pi in these units
+    mass = (1+(2*p-1)*v)/(2*sp.sqrt(v))
+    temperature = sp.sqrt(v)*(1-v)**(2*p-1)  # 4 pi T
+
+    def d_area(expr):
+        return sp.factor(sp.diff(expr, v)/sp.diff(area, v))
+
+    same(sp.simplify(4*d_area(mass)/temperature), 1)
+    same(sp.simplify(area*d_area(d_area(mass))/d_area(mass)) + sp.Rational(3, 2),
+         (1+d*v)/L)
     print("EMD: fixed charge, both signs, Taylor bound and sharp leading term pass")
 
 
@@ -69,11 +81,29 @@ def kerr():
     F = (z**3*h*(h-1) + z**2*(6*h**2-13*h+3)
          + z*(9*h**2-23*h+6) - 3*h-1)
     physical = {z: a**2/r**2, h: k*r**2}
-    same(scaled_u(J), (X*F/(r**3*V**3)).subs(physical))
+    canonical = scaled_u(J)
+    alternate = scaled_u(J/Xi**2)
+    same(canonical, (X*F/(r**3*V**3)).subs(physical))
     point = {r: 1, a: sp.Rational(1, 2), k: sp.Rational(1, 9)}
-    same(scaled_u(J).subs(point), -sp.Rational(16502, 91125))
-    same(scaled_u(J/Xi**2).subs(point), -sp.Rational(13838, 83025))
-    print("Kerr: Eq. (59) agrees with ma/Xi^2. The ma/Xi^4 control differs")
+    same(canonical.subs(point), -sp.Rational(16502, 91125))
+    same(alternate.subs(point), -sp.Rational(13838, 83025))
+    # Signs can differ on a positive-temperature event horizon (set r = 1).
+    flip = {r: 1, a: sp.sqrt(sp.Rational(5, 13)), k: sp.Rational(2, 15)}
+    same(T.subs(flip), sp.Rational(16, 135))
+    same(canonical.subs(flip), -sp.Rational(533, 98415))
+    same(alternate.subs(flip), sp.Rational(41, 5589))
+
+    # First and second derivatives of M at fixed J,g using M^2=f(S/pi,J^2).
+    area, j2 = sp.symbols("area j2")
+    mass = m/Xi**2
+    f = area*(1-k*area)**2/4 + j2*(1-k*area)/area
+    state = {area: S, j2: J**2}
+    same(f.subs(state), mass**2)
+    f1 = sp.diff(f, area).subs(state)
+    f2 = sp.diff(f, area, 2).subs(state)
+    same(2*f1/mass, T)
+    same(4*f2/mass-2*f1**2/mass**3, canonical)
+    print("Kerr: Eq. (59), mass derivatives and standard angular momentum pass")
 
     # Eq. (93) after extracting r^5 and (3+t)^(-7/2), s=x^2, t=y^2.
     s, t = sp.symbols("s t")
@@ -109,6 +139,22 @@ def kerr():
             + 9*u*x*(1-w-3*u)/4 + u**2*w**2/(1-u))
     same((8*x**3*residual-cert).subs(w, 2*x**2-1), 0)
     same(P3 - (61*x**2-23), (1-x)*(8*x**2+7))
+
+    # The literal continuation of the line after (56) holds K=ma/Xi^4 fixed.
+    K = J/Xi**2
+    L = 1-z-(3+z)*h
+    rho = 4*h*z**2*(1-h)/(X*(V-4*h*z))
+    same(jac(S, K), (r**2*V*(1-h)*(V-4*h*z)/X**6).subs(physical))
+    same(4*jac(mass, K)/jac(S, K), (1-rho.subs(physical))*T)
+    delta = rho*(z+3)*L*X**2/V**3  # 8 pi^2 r^3 (U_K - U)
+    same(r**3*(alternate-canonical), delta.subs(physical))
+    factor = 4*z**2*(1-h)*(z+3)/(V*(V-4*h*z))
+    # 8 x^3 (B_K - B) = (V^3/X^3) delta.
+    same(V**3*delta/X**3, (h*V/X)*(L/X)*factor)
+    same(V*(V-4*h*z)-z*(1-h)*(z+3), L+3*h*(1-z**2))
+    same(V-2*z*X, L+h*V*(3-2*z))
+    same(P3+18*x-32*x**2, 29*x**2+18*x-23+(1-x)*(8*x**2+7))
+    print("Kerr: alternative derivative, first-law discrepancy and gap comparison pass")
     # Positive-temperature paths in the open de Sitter domain.
     e = sp.Symbol("e", positive=True)
     for curve, divisor in [({w: 1-e, u: e**3}, tau**2),

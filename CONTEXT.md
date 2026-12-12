@@ -2,20 +2,20 @@
 
 ## Focus
 
-Fixed-charge entropy bounds for the EMD and Kerr–de Sitter families in Lu and Lü, arXiv:2507.17812v1, Appendices B and C. Assess one local note with sharp residual estimates.
+Local audit of the Lu–Lü EMD and Kerr–de Sitter specific-heat bounds, arXiv:2507.17812v1, and the effect of the angular momentum convention on the sharp Kerr estimate.
 
 ## State
 
-Both ledger entries remain CANDIDATE. Checked original TeX and preprint Eqs. (86)–(93) against fixed-Q and fixed-J derivatives. Standard J=ma/Ξ² reproduces Eq. (59). The extra Ξ⁻² printed after (56) gives a different derivative. The unverified draft covers the full EMD coupling range, including the static refinement of Lu, Lü and Yang (arXiv:2610.35264, Eq. 1.7). For Kerr–dS it derives B + 3τ/2 + 3τ²/8 + 17u/4 ≤ 1 with sharp coefficients in the normalization of draft (1). Exact SymPy checks and four-page PDF inspection passed. INSPIRE and OpenAlex each returned four citing works. No matching analytic proof found in the screened material. APS returned 401 for the PDF. Journal comparison, novelty and independent reviews remain open. Do not promote or launch workers.
+Both records remain CANDIDATE. The user chose local work only and declined live reviews. No workers, promotion or external submission. On codex-experimental at fab16c0 the draft now spans five pages. Fixed-charge mass derivatives reproduce both thermodynamic derivatives. For K=ma/Ξ⁴ from a literal continuation of the line after (56), U_K>U_J at g>0, a≠0, T>0 and the signs can differ. Only J=ma/Ξ² matches Eq. (59) and the physical first law. The same sharp upper estimate holds even for U_K. All five SymPy groups pass. Journal comparison, novelty and independent checks are still open. No new citations to arXiv:2610.35264 were indexed by INSPIRE or OpenAlex at the check.
 
 ## Evidence
 
-examples/algebra/entropy/draft.tex and verify.py, output/pdf/entropy-bounds-unverified.pdf (local, ignored). Rerun .venv/bin/python examples/algebra/entropy/verify.py. Original reductions in examples/algebra/README.md and JSON. Slugs emd-black-hole-entropy-bound-z3 and kerr-de-sitter-entropy-specific-heat-y4. The latest report records TeX hashes, citation links, search gaps, the convention test and limiting cases. Preserve unrelated CCLP work.
+examples/algebra/entropy/draft.tex (especially Sections 3–4), examples/algebra/entropy/verify.py and output/pdf/entropy-bounds-unverified.pdf (ignored). Rerun .venv/bin/python examples/algebra/entropy/verify.py. Slugs emd-black-hole-entropy-bound-z3 and kerr-de-sitter-entropy-specific-heat-y4. Earlier reports history/20261211T232541264028Z.md and history/20261212T004324108947Z.md contain source hashes and searches. Preserve both. CCLP is separate.
 
 ## Next action
 
-Compare an authorized copy of Phys. Rev. D 112, 084030 (https://doi.org/10.1103/3hqz-45z5) with the audited preprint, prioritizing the angular momentum line following (56), (59) and both appendix proofs. If access is still unavailable, keep that gap explicit and check for subsequent work citing arXiv:2610.35264 on the refined bound. Obtain permission before independent model reviews.
+Stay local. With an authorized journal copy, compare the angular momentum sentence, Eq. (59), and Appendices B and C with the preprint. Otherwise use the exact Kerr polynomials to characterize where U_J and U_K have different signs within the event horizon domain, including the heat-capacity poles. Keep this sensitivity test distinct from the physical fixed-J result. Skip live reviews unless the user changes that instruction.
 
 ## Latest report
 
-[20261211T232541264028Z](history/20261211T232541264028Z.md)
+[20261212T092007928796Z](history/20261212T092007928796Z.md)
