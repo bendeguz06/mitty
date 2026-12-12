@@ -1,18 +1,23 @@
 """Persistent research accounts. An interrupted turn blocks its entire account."""
 import json
+import re
 import sqlite3
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from . import codex
+from . import codex, tasks
 from .kernel import digest
 
 
 # Measured in a real CLI turn with a two-character answer (10,141 in, 15 out).
-# This is a planning baseline, not a bound on the service.
+# It is only the legacy fallback for a stage missing from plugin/models.json "estimates":
+# a real research turn costs far more, so per-stage baselines live in that table.
 STARTUP = 10_156
-DEFAULT_DAILY = 50_000
+# Covers the minimum publication estimate for a cited ~1,500-character statement under the
+# shipped estimates table (tests/test_budget_estimates.py keeps the two in step).
+DEFAULT_DAILY = 250_000
+PUBLICATION = ("screen", "solve-1", "solve-2", "fidelity", "recheck", "review-1", "review-2", "review-3")
 
 
 @dataclass
@@ -65,15 +70,50 @@ def account_usage(db, account):
     return sum(n or 0 for n in amounts), amounts.count(None)
 
 
-def estimate(prompt, schema, web):
-    # Leave space for CLI scaffolding and generation, then calibrate from real turns.
+def baseline(stage, web, table):
+    """Per-stage planning baseline from the estimates table, or the legacy smoke-based fallback."""
+    table = table or {}
+    base = table.get(stage) if stage else None
+    if base is None and stage:
+        base = table.get(stage.split("-")[0])
+    if base is None:
+        base = STARTUP + 1000 + (1500 if web else 0)
+    if web and table.get("web"):
+        base = max(base, table["web"])
+    return base
+
+
+def estimate(prompt, schema, web, stage=None, table=None):
+    # A conservative baseline for scaffolding, search and generation, plus prompt and schema bytes.
+    # An observed higher cost for the same stage and model overrides this in Budget.ask.
     size = len(prompt.encode()) + len(json.dumps(schema))
-    return STARTUP + 1000 + (size + 2) // 3 + (1500 if web else 0)
+    return baseline(stage, web, table) + (size + 2) // 3
+
+
+def solve_reserve():
+    """Tokens the second solve keeps back for verification."""
+    return 5 * STARTUP
+
+
+def minimum_publication(statement, table=None):
+    """Smallest ceiling under which a publication run can reach its last review on estimates alone.
+
+    Uses the shortest possible contexts (the statement alone), so real runs need more."""
+    cited = bool(re.search(r"https?://|arxiv|doi:", statement, re.I))
+    context = {"original": statement}
+    need = {}
+    for stage in PUBLICATION:
+        web = stage in ("screen", "recheck") or (stage == "fidelity" and cited)
+        prompt, schema, _ = tasks.contract(stage, context)
+        need[stage] = estimate(prompt, schema, web, stage, table)
+    through_solve = need["screen"] + need["solve-1"] + need["solve-2"] + solve_reserve()
+    return max(sum(need.values()), through_solve)
 
 
 class Budget:
     def __init__(self, db, slug, ceiling=None, account=None, origin="existing", model=None, invocation=None):
         self.db, self.slug, self.model = db, slug, model
+        self.estimates = {}
         self.authenticated = False
         self.invocation = invocation or Invocation(8)
         job = db.execute("SELECT * FROM jobs WHERE slug=?", (slug,)).fetchone()
@@ -129,9 +169,15 @@ class Budget:
                 raise Paused(f"Estimated usage exceeds {label} ceiling {cap} (spent {sum(amounts)}).")
 
     def ask(self, stage, prompt, schema, validate, *, web=False, effort="high", reserve=0,
-            persistent=False, thread=None):
+            persistent=False, thread=None, model=None):
+        model = model or self.model
         fields = [prompt, schema, web, effort]
-        key = digest(fields + [thread] if thread else fields)
+        if thread:
+            fields.append(thread)
+        if stage in tasks.REVIEWS and model:
+            # A different reviewer model is a different judgment. Without one, keep legacy keys.
+            fields.append({"model": model})
+        key = digest(fields)
         row = self.db.execute("SELECT * FROM calls WHERE slug=? AND stage=? AND key=? "
                               "AND answer IS NOT NULL ORDER BY rowid DESC LIMIT 1",
                               (self.slug, stage, key)).fetchone()
@@ -139,8 +185,8 @@ class Budget:
             return row["id"], json.loads(row["answer"])
         spent, unknown = account_usage(self.db, self.account)
         prior = self.db.execute("SELECT max(input+output) FROM calls WHERE stage=? AND model=?",
-                                (stage, self.model or "codex-default")).fetchone()[0]
-        need = max(estimate(prompt, schema, web), prior or 0)
+                                (stage, model or "codex-default")).fetchone()[0]
+        need = max(estimate(prompt, schema, web, stage, self.estimates), prior or 0)
         self.progress(stage, f"estimate {need}, reserve {reserve}")
         if unknown:
             raise Paused("Unmetered or interrupted turn. Inspect mitty cost and use --account-unknown TOKENS.")
@@ -155,9 +201,9 @@ class Budget:
         with self.db:
             self.db.execute("INSERT INTO calls(id,slug,stage,key,model,estimate,started) "
                             "VALUES (?,?,?,?,?,?,?)", (call, self.slug, stage, key,
-                                                     self.model or "codex-default", need, now().isoformat()))
+                                                     model or "codex-default", need, now().isoformat()))
         self.invocation.remaining -= 1
-        result = codex.execute(prompt, schema=schema, model=self.model, effort=effort, web=web,
+        result = codex.execute(prompt, schema=schema, model=model, effort=effort, web=web,
                                persistent=persistent, thread=thread)
         if not result.usage:
             raise Paused((result.error or "No usage") + ". Turn remains unmetered.")

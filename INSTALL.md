@@ -13,7 +13,9 @@ Ask before running anything with `sudo`.
 
 ## 2. Prepare Codex and optional Lean
 
-Start in the Mitty checkout containing `mitty/research.py`. Install Codex CLI and TeX Live with pdflatex. Run `codex login` and choose ChatGPT. For optional formalization, install elan if needed, then run `elan toolchain install "$(cat lean-toolchain)"`. Use [the research instructions](docs/RESEARCH.md) to prepare Mathlib and the physics library or run the offline demo. Use Linux, macOS or WSL for the local controller.
+Start in the Mitty checkout containing `mitty/research.py`. Install Codex CLI and TeX Live with pdflatex. Run `codex login` and choose ChatGPT. Mitty's transport is tested against Codex CLI 0.177.1 (`TESTED_VERSION` in `mitty/codex.py`); a different version prints a warning at login.
+
+To check the installed CLI without spending allowance, run `.venv/bin/python -m pytest tests/test_codex_cli_contract.py`. It confirms that every flag and feature switch Mitty passes still exists, and it is skipped when `codex` is not on PATH. For one tiny live turn through the same transport, run `.venv/bin/python scripts/codex_smoke.py`. Add `--effort xhigh` or `--model MODEL` to try a reviewer override from `plugin/models.json`, or `--web` to exercise search. It spends a small amount of ChatGPT allowance, prints the reported usage and writes nothing to the ledger. For optional formalization, install elan if needed, then run `elan toolchain install "$(cat lean-toolchain)"`. Use [the research instructions](docs/RESEARCH.md) to prepare Mathlib and the physics library or run the offline demo. Use Linux, macOS or WSL for the local controller.
 
 ## 3. Build the tools
 

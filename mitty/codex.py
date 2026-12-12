@@ -4,9 +4,16 @@ import os
 import re
 import signal
 import subprocess
+import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
+
+# The CLI interface tests/test_codex_cli_contract.py and scripts/codex_smoke.py were checked against.
+TESTED_VERSION = "0.177.1"
+DISABLED = ("shell_tool", "multi_agent", "apps", "hooks", "browser_use",
+            "image_generation", "computer_use", "multi_agent_v2")
+ENABLED = ("skip_host_skill_discovery",)
 
 
 @dataclass
@@ -23,11 +30,30 @@ def environment():
             if not k.startswith(("OPENAI_", "CODEX_API_", "CODEX_THREAD_", "AZURE_OPENAI_"))}
 
 
+def installed_version():
+    try:
+        proc = subprocess.run(["codex", "--version"], env=environment(), capture_output=True,
+                              text=True, timeout=15)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    match = re.search(r"\b(\d+\.\d+\.\d+)\b", proc.stdout) if not proc.returncode else None
+    return match.group(1) if match else None
+
+
+def check_version():
+    version = installed_version()
+    if version != TESTED_VERSION:
+        print(f"Warning: Codex CLI {version or 'version unknown'} differs from the tested {TESTED_VERSION}. "
+              "Run pytest tests/test_codex_cli_contract.py before live work.", file=sys.stderr, flush=True)
+    return version
+
+
 def check_login():
     proc = subprocess.run(["codex", "login", "status"], env=environment(), capture_output=True,
                           text=True, timeout=15)
     if proc.returncode or not re.search(r"Logged in using ChatGPT\b", proc.stdout + proc.stderr, re.I):
         raise ValueError("Sign in to Codex with ChatGPT using codex login. API keys are disabled.")
+    check_version()
 
 
 def usage_counts(raw):
@@ -78,31 +104,39 @@ def parse_events(events, text, error=""):
     return Result(text, usage, error, searched, thread)
 
 
+def build_command(tmp, *, schema=None, model=None, effort="medium", web=False, persistent=False, thread=None):
+    """The exact argument list for one turn, without the trailing stdin marker."""
+    last = Path(tmp) / "answer"
+    command = ["codex", "--ask-for-approval", "never", "exec", "--ignore-user-config",
+               "--skip-git-repo-check", "--json", "--sandbox", "read-only",
+               "--output-last-message", str(last), "-c", 'model_provider="openai"',
+               "-c", 'forced_login_method="chatgpt"', "-c", "project_doc_max_bytes=0",
+               "-c", "model_reasoning_effort=" + json.dumps(effort),
+               "-c", 'web_search="live"' if web else 'web_search="disabled"']
+    for feature in DISABLED:
+        command.extend(["--disable", feature])
+    for feature in ENABLED:
+        command.extend(["--enable", feature])
+    if not persistent:
+        command.append("--ephemeral")
+    if model:
+        command.extend(["--model", model])
+    if schema:
+        path = Path(tmp) / "schema.json"
+        path.write_text(json.dumps(schema))
+        command.extend(["--output-schema", str(path)])
+    if thread:
+        if not persistent or not re.fullmatch(r"[0-9a-fA-F-]{36}", thread):
+            raise ValueError("Expected an explicit solver thread ID")
+        command.extend(["--cd", str(tmp), "resume", thread])
+    return command
+
+
 def execute(prompt, *, schema=None, model=None, effort="medium", web=False, timeout=300, persistent=False, thread=None):
     with tempfile.TemporaryDirectory(prefix="mitty-") as tmp:
         last = Path(tmp) / "answer"
-        command = ["codex", "--ask-for-approval", "never", "exec", "--ignore-user-config",
-                   "--skip-git-repo-check", "--json", "--sandbox", "read-only",
-                   "--output-last-message", str(last), "-c", 'model_provider="openai"',
-                   "-c", 'forced_login_method="chatgpt"', "-c", "project_doc_max_bytes=0",
-                   "-c", "model_reasoning_effort=" + json.dumps(effort),
-                   "-c", 'web_search="live"' if web else 'web_search="disabled"']
-        for feature in ("shell_tool", "multi_agent", "apps", "hooks", "browser_use",
-                        "image_generation", "computer_use", "multi_agent_v2"):
-            command.extend(["--disable", feature])
-        command.extend(["--enable", "skip_host_skill_discovery"])
-        if not persistent:
-            command.append("--ephemeral")
-        if model:
-            command.extend(["--model", model])
-        if schema:
-            path = Path(tmp) / "schema.json"
-            path.write_text(json.dumps(schema))
-            command.extend(["--output-schema", str(path)])
-        if thread:
-            if not persistent or not re.fullmatch(r"[0-9a-fA-F-]{36}", thread):
-                raise ValueError("Expected an explicit solver thread ID")
-            command.extend(["--cd", tmp, "resume", thread])
+        command = build_command(tmp, schema=schema, model=model, effort=effort, web=web,
+                                persistent=persistent, thread=thread)
         proc = subprocess.Popen([*command, "-"], cwd=tmp, env=environment(), stdin=subprocess.PIPE,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
         try:

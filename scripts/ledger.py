@@ -15,7 +15,7 @@ Usage:
   ledger.py probe-calibration         # prober verdicts and T estimates vs. eventual outcomes
 
 A dispatch record is an upsert carrying `agent` and `model_used`, plus optional
-`tokens_in`, `tokens_out` (or `tokens` when only a total is known), `pass`, `verdict`,
+`tokens_in`, `tokens_out` (or `tokens` when only a total is known), `pass`, `verdict`, `reasoning_effort`,
 `escalated` (re-dispatch after a failed cheaper run) and `shadow` (comparison run whose
 verdict is never acted on). Dispatch records accumulate in `dispatches`; they never
 overwrite problem fields. A prober dispatch's verdict is "<VERDICT> T=<estimate>", e.g. "TRACTABLE T=0.4".
@@ -34,7 +34,8 @@ LEDGER = os.path.join(ROOT, 'ledger.jsonl')
 STATUS = os.path.join(ROOT, 'STATUS.md')
 ORDER = ['SOLVED_FORMAL','SOLVED_INFORMAL','PARTIAL','UNVERIFIED','IN_PROGRESS','OPEN','CANDIDATE',
          'STALLED','REJECTED','KNOWN_RESULT','TRIVIAL','ALREADY_SOLVED','AMBIGUOUS','SKIPPED']
-DISPATCH = ('call_id','agent','model_used','tokens_in','tokens_out','tokens','pass','verdict','escalated','shadow')
+DISPATCH = ('call_id','agent','model_used','tokens_in','tokens_out','tokens','pass','verdict','escalated','shadow',
+            'reasoning_effort')
 POSITIVE = {'OPEN','NOVEL','ACCEPT','PASS','CORRECT'}  # verdicts that promote a problem or a result
 
 # Negative lit-check verdicts a later problem with the same source_key may reuse, with their age window in days.

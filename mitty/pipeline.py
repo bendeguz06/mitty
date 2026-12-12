@@ -6,7 +6,7 @@ from contextlib import closing
 from pathlib import Path
 
 from . import evidence, identities, premises, publication, research, tasks, tiers
-from .budget import Paused, STARTUP
+from .budget import Paused, solve_reserve
 from .kernel import digest
 
 SUCCESS = {"SOLVED_INFORMAL", "SOLVED_FORMAL", "PARTIAL"}
@@ -44,8 +44,10 @@ class Pipeline:
         self.statement = original
         self.record = ledger.load()[self.slug]
         self.policy = tiers.load(ledger.ROOT)
+        budget.estimates = tiers.estimates(self.policy)
         self.raw = (self.problem / "statement.md").read_text()
         self.reviews = {}
+        self.settings = {}
         self.logged = {d.get("call_id") for d in self.record.get("dispatches", [])}
 
     def change(self, status, **fields):
@@ -55,14 +57,16 @@ class Pipeline:
 
     def ask(self, stage, context, **options):
         role = ROLES.get(stage, "verifier")
-        tier = self.policy["passes"].get(stage, self.policy["roles"][role])
-        effort = self.policy["backends"]["codex"][tier]["reasoning_effort"]
-        call, answer = self.budget.ask(stage, *tasks.contract(stage, context), effort=effort, **options)
+        model, effort = tiers.settings(self.policy, stage, role)
+        call, answer = self.budget.ask(stage, *tasks.contract(stage, context), effort=effort,
+                                       model=model, **options)
+        row = self.budget.db.execute("SELECT * FROM calls WHERE id=?", (call,)).fetchone()
+        self.settings[stage] = (row["model"], effort)
         if call not in self.logged:
-            row = self.budget.db.execute("SELECT * FROM calls WHERE id=?", (call,)).fetchone()
             self.ledger.upsert({"slug": self.slug, "call_id": call, "agent": role,
-                                "pass": stage, "model_used": row["model"], "tokens_in": row["input"],
-                                "tokens_out": row["output"], "verdict": answer["verdict"]})
+                                "pass": stage, "model_used": row["model"], "reasoning_effort": effort,
+                                "tokens_in": row["input"], "tokens_out": row["output"],
+                                "verdict": answer["verdict"]})
             self.logged.add(call)
         self.last_call = call
         artifact = {"call_id": call, "input_hash": digest(context), **answer}
@@ -130,7 +134,7 @@ class Pipeline:
         thread = None
         for attempt in (1, 2):
             packet = {"next": context["previous"]} if thread else context
-            answer = self.ask(f"solve-{attempt}", packet, reserve=5*STARTUP if attempt == 2 else 0,
+            answer = self.ask(f"solve-{attempt}", packet, reserve=solve_reserve() if attempt == 2 else 0,
                               persistent=True, thread=thread)
             thread = self.solver_thread()
             if answer["verdict"] == "STALLED":
@@ -189,7 +193,9 @@ class Pipeline:
             write_json(self.problem / "compute" / "identities.json", checks)
         body = [f"# Codex reviews\n\nStatement and manuscript digest `{fingerprint}`"]
         for stage, report in reports.items():
-            body.append(f"## {stage} — {report['verdict']}\n\n{report['report']}")
+            model, effort = self.settings[stage]
+            body.append(f"## {stage} — {report['verdict']}\n\nModel `{model}`, reasoning effort `{effort}`."
+                        f"\n\n{report['report']}")
             body.extend(report.get("sources", []))
         save(self.problem / "verification-codex.md", "\n\n".join(body) + "\n")
         full = reports["fidelity"]["verdict"] == "MATCHES"

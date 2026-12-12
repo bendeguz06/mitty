@@ -12,19 +12,25 @@ The Python controller owns scheduling and the append-only ledger. Run it from th
 
 ## Scheduling and accounting
 
-Local mode is the default. The controller ranks unstarted OPEN and CANDIDATE problems by N × T plus bonuses for prepared reductions and sourced numerical conjectures, skipping human blockers.
+Local mode is the default. The controller ranks unstarted OPEN and CANDIDATE problems by N × T plus a small bonus for sourced numerical conjectures, skipping human blockers. Demo reductions in `examples/algebra` add a bonus only with `--prefer-prepared`.
 A hunt shares one account across its selections and stops on a result, an unresolved review or a pause.
 The database in `.mitty/codex.sqlite3` stores jobs, calls, full structured responses and costs.
 A checkout lock serializes writers. Every call is reserved durably before launch.
 Spend equals reported input plus output. Cached input and reasoning are subsets.
-The estimate includes the 10,156-token smoke observation, prompt and schema bytes divided by three, 1,000 for overhead and generation,
-plus 1,500 for search. It uses an observed higher cost for the same stage and model when available.
+The estimate is a per-stage baseline from `estimates` in `plugin/models.json` plus prompt and schema bytes divided by three.
+The shipped baselines are labelled conservative placeholders: 40,000 for search stages (and any turn with search), 30,000 for solving,
+20,000 for reviews and Lean. A stage missing from the table falls back to the 10,156-token smoke observation plus 1,000, plus 1,500 for search.
+An observed higher cost for the same stage and model replaces the estimate.
+**A single turn can exceed any estimate or ceiling.** Ceilings are checked before a turn starts. An overrun is recorded in full and stops further turns in that invocation.
 The second solve keeps an additional 50,780 tokens in reserve for verification. The reserve does not guarantee completion.
+`--dry-run` prints the publication minimum for a statement: the eight estimated turns, or the first three plus the reserve if larger.
+Mitty warns when `--budget`, `--problem-budget` or the daily ceiling (default 250,000) is below it.
 
 Economical mode combines search and a proof attempt into one metered turn. Solvers can continue by explicit thread ID. Only a solver can receive prior solver history. Reviewers use fresh ephemeral sessions. All workers use read-only temporary directories with shell and delegation disabled.
 The active model policy is in `plugin/models.json`. The default model comes from Codex with user configuration ignored.
-Validated answers are cached by problem, stage, instructions, evidence, schema, effort and search mode.
-Changing the model does not invalidate existing evidence. Web results expire after 30 days for pending jobs.
+`overrides` sets a per-pass `model` or a `reasoning_effort` of high or above. The shipped policy runs review-2 at xhigh effort, so at least one reviewer differs from the others. Each review's model and effort are recorded in `verification-codex.md` and its ledger dispatch.
+Validated answers are cached by problem, stage, instructions, evidence, schema, effort and search mode. Review stages also key on an explicit model.
+Changing the model does not invalidate existing non-review evidence. Web results expire after 30 days for pending jobs.
 Previously cited negative decisions can also skip screening under the ledger's source-key rules.
 
 ## Research decisions

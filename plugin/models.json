@@ -6,6 +6,20 @@
     "lit-checker": "heavy"
   },
   "passes": {"screen": "standard"},
+  "overrides": {
+    "review-2": {"reasoning_effort": "xhigh"}
+  },
+  "estimates": {
+    "_note": "Conservative placeholders (input+output tokens per turn) until observed turns replace them. Prompt bytes/3 is added. Not a bound: one turn can exceed any ceiling.",
+    "web": 40000,
+    "screen": 40000,
+    "explore": 40000,
+    "recheck": 40000,
+    "solve": 30000,
+    "fidelity": 20000,
+    "review": 20000,
+    "lean": 20000
+  },
   "backends": {
     "codex": {
       "heavy": {"reasoning_effort": "high"},

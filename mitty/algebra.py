@@ -148,9 +148,18 @@ def analyze(goal):
     return report
 
 
+class MissingSymPy(RuntimeError):
+    """The local algebra worker needs SymPy. Never cache this as evidence."""
+
+
 def analyze_all(goals):
     if not isinstance(goals, list) or len(goals) > 16:
         raise ValueError("Supply up to 16 algebra goals")
+    try:
+        import sympy  # noqa: F401
+    except ImportError as exc:
+        raise MissingSymPy("SymPy is not installed for " + sys.executable + ". Run setup.sh or "
+                           "pip install -r requirements.txt, then retry the local algebra.") from exc
     output = []
     for goal in goals:
         try:
@@ -165,4 +174,8 @@ if __name__ == "__main__":
     resource.setrlimit(resource.RLIMIT_CPU, (12, 14))
     if sys.platform == "linux":
         resource.setrlimit(resource.RLIMIT_AS, (1024**3, 1024**3))
-    print(json.dumps(analyze_all(json.load(sys.stdin))))
+    try:
+        print(json.dumps(analyze_all(json.load(sys.stdin))))
+    except MissingSymPy as exc:
+        print(exc, file=sys.stderr)
+        sys.exit(3)

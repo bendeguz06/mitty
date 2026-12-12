@@ -69,7 +69,8 @@ def baseline(ledger):
 
 
 def benchmark(db, ledger, records):
-    print(f"CLI smoke observation {STARTUP} tokens for OK. A single such turn exceeds the 100x paper target.")
+    print(f"CLI smoke observation {STARTUP} tokens for OK. A single such turn exceeds the 100x paper target. "
+          "Planning estimates per stage are in plugin/models.json.")
     print("Historical recorded dispatches through first solved status (mixed workflows, no retrospective probes)")
     for slug, stages in baseline(ledger).items():
         if not stages:
