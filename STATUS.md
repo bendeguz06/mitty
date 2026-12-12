@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-11T18:45+00:00
+# STATUS — regenerated 2026-12-12T09:32+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -11,8 +11,9 @@
 | SOLVED_FORMAL | 4 |
 | SOLVED_INFORMAL | 1 |
 | PARTIAL | 1 |
+| UNVERIFIED | 1 |
 | OPEN | 3 |
-| CANDIDATE | 9 |
+| CANDIDATE | 8 |
 | KNOWN_RESULT | 1 |
 | ALREADY_SOLVED | 10 |
 | SKIPPED | 7 |
@@ -27,7 +28,7 @@
 - **[SOLVED_INFORMAL] cclp-ads5-reverse-isoperimetric-abq-negative** — The Cvetic-Gibbons-Kubiznak-Pope reverse isoperimetric inequality R >= 1 holds for every D=5 CCLP black hole (minimal gauged supergravity) with r+ > 0, g >= 0, a^2 g^2 < 1, b^2 g^2 < 1, A > 0 and ANY sign of abq, with equality iff a = b = 0; this settles the open abq < 0 case (CGKP arXiv:1012.2888 Sec. 4.2.3, numerics only). Proof: R^12 = W^3/(27 N^4 Xa^2 Xb^2), W = u+v+w with u,v,w >= 0, AM-GM, and the identity alpha beta Xq Yq - N^4 = q^2[(a^2+b^2)N^2 + a^2 b^2 q^2]; the whole argument is one polynomial identity plus Xa, Xb >= 0. First written proof for either sign (CGKP claimed abq >= 0 unpublished). Found by the §3b verbal probe. (verification: PAPER (independent verifiers): §3b cheap confirm (exact CAS of every step, single-identity certificate, 6e5 exact random samples: CONFIRMED; confirm verifier CORRECT 95%; method re-check NOVEL med-high); 6.1 fidelity MATCHES (stronger than the open case; Xi_a, Xi_b > 0 reading forced by the CCLP metric; source T misprint noted); 6.3 three independent adversarial verifiers CORRECT (confirm 95%, V2 high, V3 95%; V re-derived from the CCLP first law by three of them). NOT formally verified: frozen Lean parent dd3424d8... (open case g>0, abq<0) unsolved; /formalize pending. writeup.tex compiles.) — `problems/cclp-ads5-reverse-isoperimetric-abq-negative/`
 - **[PARTIAL] horak-rosa-extended-petersen-class-1** — Horak-Rosa (as restated in arXiv:2411.10046, problem hahn1): every extended Petersen graph XP(4k+1,S), S any k-subset of {1..2k}, is Class 1 - verified for all k = 2..11 (every S; explicit (2k+1)-edge-colouring certificates for all orbit representatives under units x layer swap: 1,3,7,23,52,128,659,1367,4654,29520 orbits; 705,432 subsets at k=11). k >= 12 open. (verification: computation-only. 6.1 fidelity MATCHES the 2024 restatement; original Horak-Rosa 2005 NOT READ. 6.2 novelty NEW (medium). 6.3 k=2..9: independent verifier, CORRECT 99%; k=10,11: second independent verifier with its own fresh streaming checker, all 4654 + 29520 certificates proper and every subset (184,756 / 705,432) covered with its transported colouring re-checked, 12/12 mutants caught, CORRECT 99%. k=11 certificates gitignored (31 MB; regeneration in compute/run3/report.md). Not formalized.) — `problems/horak-rosa-extended-petersen-class-1/`
 
-## Awaiting formalization (manual: `/formalize <slug>`)
+## Awaiting formalization (manual `mitty formalize <slug>`)
 
 - cclp-ads5-reverse-isoperimetric-abq-negative (SOLVED_INFORMAL)
 - horak-rosa-extended-petersen-class-1 (PARTIAL)
@@ -37,6 +38,7 @@
 | slug | status | N | T | prio | tokens | title | source |
 |---|---|---|---|---|---|---|---|
 | depolarizing-output-majorization | OPEN | 3 | 0.35 | 1.05 | 161773 | depolarizing-output-majorization | arXiv paper conjecture (quant-ph) |
+| kerr-de-sitter-entropy-specific-heat-y4 | UNVERIFIED | 1 | 0.8 | 0.8 |  | kerr-de-sitter-entropy-specific-heat-Y4 | arXiv paper; explicit 2-variable inequality verified only by |
 | keplerian-distance-max-12-stationary-points-3d | OPEN | 3 | 0.15 | 0.45 | 102211 | keplerian-distance-max-12-stationary-points-3d | Albouy-Cabral-Santos list, Problem 8 (math-ph) |
 | refined-bmv-lower-bound | OPEN | 3 | 0.05 | 0.15 | 329071 | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 
@@ -76,7 +78,6 @@
 |---|---|---|---|
 | cqc-conjecture-2x3 | CANDIDATE | cqc-conjecture-2x3 | 2026-12-10 triage OPEN-CANDIDATE (med), DEPRIORITIZED (heavy novelty pass deferred). arXiv:2608.14806 latest version (2026-12-05) says 2x3 open. Partial: Zenodo |
 | emd-black-hole-entropy-bound-z3 | CANDIDATE | emd-black-hole-entropy-bound-Z3 | discovered by scout |
-| kerr-de-sitter-entropy-specific-heat-y4 | CANDIDATE | kerr-de-sitter-entropy-specific-heat-Y4 | discovered by scout |
 | kerr-lyapunov-surface-gravity-overall-bound | CANDIDATE | kerr-lyapunov-surface-gravity-overall-bound | discovered by scout |
 | krenn-gu-ghz-graph-conjecture | CANDIDATE | krenn-gu-ghz-graph-conjecture | discovered by scout |
 | lee-yang-first-zero-covering-conjecture | CANDIDATE | lee-yang-first-zero-covering-conjecture | discovered by scout |

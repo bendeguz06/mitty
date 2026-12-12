@@ -70,6 +70,54 @@ def lab(tmp_path, monkeypatch):
 ATTACK = ("attack", "--mode", "publication", "Show x+0=x.", "--slug", "toy", "--budget")
 
 
+def test_entropy_runner_requires_live_opt_in(monkeypatch):
+    from examples.algebra.entropy import run as runner
+
+    checked = []
+    monkeypatch.setattr(runner.verify, "emd", lambda: None)
+    monkeypatch.setattr(runner.verify, "kerr", lambda: None)
+    monkeypatch.setattr(publication, "compile_tex", lambda tex: None)
+    monkeypatch.setattr(runner, "prepare", lambda root, ledger, key, tex: checked.append(key))
+    monkeypatch.setattr(runner, "run_live", lambda *a: pytest.fail("unexpected live work"))
+    assert runner.main(["--budget", "300000", "--daily-budget", "600000"]) == 0
+    assert checked == ["kerr", "emd"]
+
+
+@pytest.mark.parametrize("verdict", ["MISMATCH", "wrong-fingerprint", "MATCHES"])
+def test_entropy_runner_target_gate(lab, tmp_path, verdict):
+    """Use an isolated toy statement, synthetic transport and the real Lean checker."""
+    from examples.algebra.entropy import run as runner
+    from mitty import research
+
+    if not shutil.which("lean"):
+        pytest.skip("requires Lean")
+    _, calls, answers, ledger = lab
+    slug = "toy"
+    raw = "For any natural number x, x + 0 = x."
+    target = dict(id=slug, problem=slug, revision=1, assumptions=[], original=raw,
+                  statement="∀ x : Nat, x + 0 = x", imports=["Init"], literature=["Test fixture"])
+    fp = research.proposed(target)
+    ledger.upsert(dict(slug=slug, status="CANDIDATE"))
+    args = argparse.Namespace(budget=300000, daily_budget=600000)
+    answers[:] = GOOD[2:] + [dict(
+        verdict="MISMATCH" if verdict == "MISMATCH" else "MATCHES",
+        fingerprint="x" if verdict == "wrong-fingerprint" else fp,
+        domains="Nat", quantifiers="all", assumptions="none", conclusion="x+0=x",
+        report="toy test", queries=["fixture"], sources=["https://example.org/fixture"])]
+    accepted = verdict == "MATCHES"
+    if accepted:
+        answers.append(dict(verdict="PROOF", steps=["intro x", "rfl"], premises=[], report="toy"))
+    result = runner.run_live(tmp_path, ledger, [(raw, target, fp)], TEX, args)
+    assert result == (0 if accepted else 2)
+    assert len(calls) == (7 if accepted else 6)
+    assert TEX not in calls[5] and "independent 0" not in calls[5]
+    assert ledger.load()[slug]["status"] == ("SOLVED_FORMAL" if accepted else "SOLVED_INFORMAL")
+    assert (tmp_path/"problems/toy/lean/codex/verified.json").exists() == accepted
+    if accepted:
+        assert runner.run_live(tmp_path, ledger, [(raw, target, fp)], TEX, args) == 0
+        assert len(calls) == 7
+
+
 def test_budget_resume_publication_and_independent_reviews(lab, tmp_path, capsys):
     run, calls, _, ledger = lab
     with pytest.raises(budget.Paused, match="ceiling"):

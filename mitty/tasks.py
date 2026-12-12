@@ -39,6 +39,15 @@ TASKS = {
                  "Seek explicit counterexamples. Audit domains, limiting cases, degeneracies and quantifiers.", {}),
     "review-3": (["CORRECT", "GAP", "WRONG"],
                  "Audit dependencies, circularity, hidden assumptions, completeness and reproducibility.", {}),
+    "lean-fidelity": (["MATCHES", "MISMATCH", "UNCERTAIN"],
+                      "Independently compare the proposed Lean proposition with the entire original "
+                      "problem and its cited source online. Check all notation, domains, quantifiers, "
+                      "assumptions, conclusions and boundary cases. Report the comparison in each "
+                      "corresponding field. Return MATCHES only if a proof would settle the whole "
+                      "original claim. Return UNCERTAIN if the source or interpretation is unresolved. "
+                      "List queries and pinpoint source URLs. Echo the exact target fingerprint.",
+                      {"fingerprint": TEXT, "domains": TEXT, "quantifiers": TEXT,
+                       "assumptions": TEXT, "conclusion": TEXT, "sources": LIST, "queries": LIST}),
     "lean": (["PROOF", "STALLED"],
              "Prove the frozen target using the supplied offer. Return used Mitty premise IDs only. "
              "Steps are ASCII tactics: intro names, assumption, constructor, rfl, decide, exact or "
