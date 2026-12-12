@@ -1,4 +1,6 @@
-# Three model-free checks from the physics queue
+# Three model-free checks from the physics queue (demos)
+
+These files are hand-prepared demos of the local engine, not research results. A default hunt ranks their problems like any other; pass `--prefer-prepared` to rank them first.
 
 These working notes use the statements transcribed in [the discovery records](../../discovery/arxiv_physics_gr.json). They are **unverified**. The checks establish polynomial steps under the stated assumptions. Before claiming a result, compare the formulas to the original papers and complete the literature and proof reviews.
 

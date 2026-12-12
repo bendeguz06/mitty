@@ -36,6 +36,11 @@ GOOD = [SCREEN, SOLVE, dict(verdict="MATCHES", report="full statement"),
 @pytest.fixture
 def lab(tmp_path, monkeypatch):
     shutil.copytree(ROOT / "plugin", tmp_path / "plugin")
+    # These scenarios were calibrated on the smoke-based fallback estimate. Drop the stage table so
+    # their budget arithmetic is unchanged; tests/test_budget_estimates.py covers the table itself.
+    policy = json.loads((tmp_path / "plugin/models.json").read_text())
+    policy.pop("estimates")
+    (tmp_path / "plugin/models.json").write_text(json.dumps(policy))
     (tmp_path / "scripts").mkdir()
     for name in ("ledger.py", "statement_view.py"):
         shutil.copy(ROOT / "scripts" / name, tmp_path / "scripts")

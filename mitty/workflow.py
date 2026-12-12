@@ -7,8 +7,8 @@ import sys
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from . import local, metrics, publication
-from .budget import Budget, Invocation, Paused, STARTUP, open_store
+from . import local, metrics, publication, tiers
+from .budget import Budget, DEFAULT_DAILY, Invocation, Paused, minimum_publication, now, open_store
 from .kernel import digest
 from .pipeline import Pipeline, SUCCESS, REJECT, save, write_json
 from .research import SLUG
@@ -45,6 +45,8 @@ def configure(commands):
         elif name == "hunt":
             p.add_argument("--limit", type=positive, default=3)
             p.add_argument("--match", default="", help="filter queue by slug or title")
+            p.add_argument("--prefer-prepared", action="store_true",
+                           help="rank problems with a demo reduction in examples/algebra first")
         elif name != "benchmark":
             p.add_argument("slug")
         if name in ("attack", "hunt", "resume"):
@@ -83,13 +85,29 @@ def lock(root):
         yield
 
 
-def queue(root, db, records, match, limit):
+def queue(root, db, records, match, limit, prefer_prepared=False):
     active = {row[0] for row in db.execute("SELECT slug FROM jobs")}
     eligible = [r for r in records.values() if r.get("status") in ("OPEN", "CANDIDATE")
                 and not r.get("blocked_on_human") and r["slug"] not in active
                 and match.lower() in (r["slug"]+" "+r.get("title", "")).lower()]
-    eligible.sort(key=lambda r: (-local.priority(root, r), r["slug"]))
+    eligible.sort(key=lambda r: (-local.priority(root, r, prefer_prepared), r["slug"]))
     return [r["slug"] for r in eligible[:limit]]
+
+
+def check_publication(root, db, args, slug, original):
+    """Warn when a ceiling is below the smallest publication run on current estimates."""
+    minimum = minimum_publication(original, tiers.estimates(tiers.load(root)))
+    row = db.execute("SELECT ceiling FROM daily WHERE day=?", (now().date().isoformat(),)).fetchone()
+    saved = db.execute("SELECT ceiling FROM problem_limits WHERE slug=?", (slug,)).fetchone()
+    account = db.execute("SELECT ceiling FROM accounts JOIN jobs ON accounts.id=jobs.account WHERE slug=?",
+                         (slug,)).fetchone()
+    for flag, value in (("--budget", args.budget or (account[0] if account else None)),
+                        ("--problem-budget", args.problem_budget or (saved[0] if saved else None)),
+                        ("--daily-budget", args.daily_budget or (row[0] if row else DEFAULT_DAILY))):
+        if value is not None and value < minimum:
+            print(f"Warning: {flag} {value} is below the publication minimum {minimum}. "
+                  "The run will pause before finishing.", file=sys.stderr, flush=True)
+    return minimum
 
 
 def statement(problem, rec):
@@ -132,7 +150,7 @@ def dispatch(args, root, db, ledger, records):
         if mode != "local" and command in ("attack", "hunt") and not args.budget and not args.dry_run:
             raise Paused("Set --budget TOKENS to authorize live work.")
     if command == "hunt":
-        slugs = queue(root, db, records, args.match, args.limit)
+        slugs = queue(root, db, records, args.match, args.limit, args.prefer_prepared)
         if not slugs:
             print("No new eligible problems. Use mitty status for existing jobs.")
             return 0
@@ -169,10 +187,13 @@ def dispatch(args, root, db, ledger, records):
         original = script(root, "statement_view").original(text)
         if not original.strip():
             raise ValueError("No original statement")
+        live = mode != "local" and not getattr(args, "candidate", None)
+        minimum = None
+        if live and mode == "publication" and command in ("attack", "hunt", "resume"):
+            minimum = check_publication(root, db, args, slug, original)
         if args.dry_run:
-            live = mode != "local" and not getattr(args, "candidate", None)
-            plan = (f"turn limit {cap} across invocation, observed smoke usage {STARTUP}, "
-                    f"ceiling {args.budget or 'existing'}" if live else "0 Codex calls")
+            plan = (f"turn limit {cap} across invocation, ceiling {args.budget or 'existing'}"
+                    + (f", publication minimum {minimum}" if minimum else "") if live else "0 Codex calls")
             print(f"{slug} | {command} | {mode} | {plan} | 0 tokens spent")
             continue
         hints = ""

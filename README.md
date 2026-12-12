@@ -68,18 +68,18 @@ mitty resume square-demo
 
 ```sh
 mitty attack - --slug my-problem --mode local < statement.md
-mitty attack - --slug my-problem --mode economical --budget 20000 < statement.md
-mitty attack - --slug my-problem --mode publication --budget 40000 --max-calls 2 < statement.md
+mitty attack - --slug my-problem --mode economical --budget 50000 < statement.md
+mitty attack - --slug my-problem --mode publication --budget 250000 --max-calls 2 < statement.md
 ```
 
 ### Hunt across the queue
 
-`hunt` ranks existing OPEN and CANDIDATE problems, including scout records. It skips human blockers and existing live jobs. Filter by title or slug with `--match`. A live hunt shares its budget across selected problems. Economical hunts stop after the first selected problem. Repeat a local hunt to refresh the shortlist.
+`hunt` ranks existing OPEN and CANDIDATE problems, including scout records. It skips human blockers and existing live jobs. Filter by title or slug with `--match`. The ranking is N × T plus a small bonus for sourced numerical claims; `--prefer-prepared` also ranks problems with a [demo reduction](examples/algebra) first. A live hunt shares its budget across selected problems. Economical hunts stop after the first selected problem. Repeat a local hunt to refresh the shortlist.
 
 ```sh
 mitty hunt --match entropy --limit 3
-mitty hunt --mode economical --limit 1 --budget 20000
-mitty hunt --mode publication --limit 2 --budget 45000 --problem-budget 30000 --max-calls 2
+mitty hunt --mode economical --limit 1 --budget 50000
+mitty hunt --mode publication --limit 2 --budget 500000 --problem-budget 250000 --max-calls 2
 ```
 
 ### Resume without repeating completed stages
@@ -88,17 +88,17 @@ mitty hunt --mode publication --limit 2 --budget 45000 --problem-budget 30000 --
 
 ```sh
 mitty resume my-problem
-mitty resume my-problem --mode economical --budget 20000
+mitty resume my-problem --mode economical --budget 50000
 mitty cost my-problem
-mitty resume my-problem --mode publication --budget 45000 --max-calls 1
+mitty resume my-problem --mode publication --budget 250000 --max-calls 1
 ```
 
 ### Control usage
 
-- Run `codex login status` before live work. Sign in with `codex login` if necessary. Add `--dry-run` to preview selection and limits without registering work.
-- `--budget` sets the **absolute account ceiling**. Raising 20,000 to 30,000 adds 10,000. New live accounts require a budget. Existing jobs keep their saved ceiling unless you change it. A new live hunt starts a separate account.
-- `--max-calls` limits new turns per invocation. The default is eight for publication and one for economical. Cache hits cost no calls. `--problem-budget` sets a persistent per-slug ceiling. `--daily-budget` sets the research limit across accounts in this checkout for the current UTC day (default 50,000). Every applicable limit must allow the next turn.
-- **A single turn can overshoot.** A minimal live response consumed 10,156 tokens. Mitty includes that observation in its estimates and stops scheduling further turns after an overrun. Reported tokens do not map directly to subscription quota. Session reuse can still incur input tokens.
+- Run `codex login status` before live work. Sign in with `codex login` if necessary. Add `--dry-run` to preview selection and limits without registering work. In publication mode the preview prints the minimum ceiling for the statement, and Mitty warns when `--budget`, `--problem-budget` or the daily ceiling is below it. A cited statement of about 1,500 characters needs roughly 250,000.
+- `--budget` sets the **absolute account ceiling**. Raising 50,000 to 60,000 adds 10,000. New live accounts require a budget. Existing jobs keep their saved ceiling unless you change it. A new live hunt starts a separate account.
+- `--max-calls` limits new turns per invocation. The default is eight for publication and one for economical. Cache hits cost no calls. `--problem-budget` sets a persistent per-slug ceiling. `--daily-budget` sets the research limit across accounts in this checkout for the current UTC day (default 250,000, enough for one publication run). Every applicable limit must allow the next turn.
+- **A single turn can overshoot any ceiling.** Mitty plans with conservative per-stage baselines from `plugin/models.json` (`estimates`: about 40,000 for search stages, 30,000 for solving, 20,000 for reviews) or a higher cost already observed for that stage and model. These are labelled placeholders, not bounds. Mitty stops scheduling further turns after an overrun. Reported tokens do not map directly to subscription quota. Session reuse can still incur input tokens.
 - Inspect `mitty cost` after an interruption. To reconcile missing usage, pass `--account-unknown TOKENS` to the affected live resume, verify or formalize command using the actual charge or a conservative allowance. This can resume live work immediately. Keep `.mitty/codex.sqlite3` to retain costs and cached evidence.
 
 ### Check and package a manuscript
@@ -119,7 +119,7 @@ Single-line polynomial equalities and `>=` claims use real variables by default.
 ]
 ```
 
-Use integer coefficients, `+`, `-`, `*` and `**` with small integer exponents. Domains are `real`, `nonnegative` or `unit` (the closed unit box). Defaults are `rhs=0` and `relation=>=`. An optional `denominator` divides the whole difference and must be nonzero. `derivative` differentiates the left side by the named variable. `scale` reports a homogeneous normalization conditional on a positive scale variable. See [three worked reductions](examples/algebra). Mitty never executes model-generated Python.
+Use integer coefficients, `+`, `-`, `*` and `**` with small integer exponents. Domains are `real`, `nonnegative` or `unit` (the closed unit box). Defaults are `rhs=0` and `relation=>=`. An optional `denominator` divides the whole difference and must be nonzero. `derivative` differentiates the left side by the named variable. `scale` reports a homogeneous normalization conditional on a positive scale variable. See [the demo reductions](examples/algebra). They are hand-prepared demos, not research results, and only rank first in a hunt with `--prefer-prepared`. Mitty never executes model-generated Python.
 
 The legacy sheet command `mitty run --budget TOTAL` uses the same ChatGPT-only transport. Its allowance applies to one sheet run separately from the research queue.
 

@@ -1,5 +1,6 @@
 """Model-free research preparation and retrieval from the checkout's evidence."""
 import json
+import os
 import re
 import sqlite3
 from contextlib import closing
@@ -17,11 +18,11 @@ def terms(text):
         "frac", "left", "right", "arxiv", "https", "over", "sqrt", "math", "then", "where", "case"}
 
 
-def priority(root, record):
-    """Favor sourced, concrete questions and problems with replayable reductions."""
+def priority(root, record, prefer_prepared=False):
+    """N x T plus a small bonus for sourced numerical claims. Demo reductions only count on request."""
     score = record.get("N", 0) * record.get("T", 0)
     scout = record.get("scout_record", {})
-    if (root / "examples/algebra" / (record["slug"] + ".json")).is_file():
+    if prefer_prepared and (root / "examples/algebra" / (record["slug"] + ".json")).is_file():
         score += 1
     if scout.get("source") and re.search(r"numer|plot|inequal|analyt", str(scout.get("statement")), re.I):
         score += .1
@@ -109,8 +110,12 @@ def experiments(db, root, goals):
     if row:
         return json.loads(row[0])
     python = root / ".venv/bin/python"
+    # Run from the checkout so relative paths and the module search path never depend on the caller's cwd.
+    package = str(Path(algebra.__file__).resolve().parents[1])
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, [package, os.environ.get("PYTHONPATH")]))}
     proc = subprocess.run([str(python if python.exists() else sys.executable), "-m", "mitty.algebra"],
-                          text=True, input=json.dumps(goals), capture_output=True, timeout=20)
+                          text=True, input=json.dumps(goals), capture_output=True, timeout=20,
+                          cwd=root, env=env)
     if proc.returncode:
         raise ValueError("Local algebra failed. Check SymPy and simplify the goals. " + proc.stderr[-350:])
     results = json.loads(proc.stdout)
