@@ -1,0 +1,7 @@
+[
+ "intro rp a b q g m hrp hg ha hb habq hm hroot",
+ "apply Mitty_713e0ee19dfdcfbbbca13b42a7585e0415cc8fd653aff2c81afaca4b8a1bbb5f.result",
+ "exact Mitty_09ca72f8d6c3c046db8efb8f2a4140774912f927e90913622ffb785aa53a0a7f.result rp a b q g hrp ha hb (Mitty_0e40e7e1d168c33319cdd105af0ba16a4e27a481c0d2966257df17ebddcdbb4b.result rp a b q g m hrp hm hroot)",
+ "exact Mitty_ab5b71960eb0ec7c138cfb10a397d5485802dba2968018645720e7ad1a4cf0cb.result rp a b q g hrp hg ha hb",
+ "exact Mitty_4c8746f8718608474634fc78fdde6b9000b6936858fab8ad20b208a16bff6a5c.result rp a b q g hrp ha hb (Mitty_eefcc3a61854ed5adb353876eec6aa5f084bced53777dd8a0a7aa3380d45d34c.result rp a b q g hrp hg ha hb habq (Mitty_0e40e7e1d168c33319cdd105af0ba16a4e27a481c0d2966257df17ebddcdbb4b.result rp a b q g m hrp hm hroot))"
+]
