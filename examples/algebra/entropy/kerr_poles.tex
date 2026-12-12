@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,tikz,xfp}
+\definecolor{ink}{HTML}{183E54}
+\definecolor{teal}{HTML}{006F69}
+\definecolor{rust}{HTML}{A74420}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,
+  pdftitle={Heat-capacity poles on Kerr-de Sitter event horizons (unverified)}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} Black hole thermodynamics \quad / \quad Companion to Sections 3--4}
+\fancyhead[R]{\small\sffamily\bfseries\color{rust} UNVERIFIED}
+\fancyfoot[L]{\small\sffamily\color{ink} Local research note \quad / \quad 12 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{{\Large\bfseries\sffamily\color{ink}#1\par}\smallskip}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\LL}{\href{https://arxiv.org/pdf/2507.17812v1}{Lu and L\"u, arXiv:2507.17812v1}}
+\newcommand{\DK}{\href{https://arxiv.org/pdf/1301.5926v2}{Dolan et al., arXiv:1301.5926v2}}
+
+% Draw the analytic roots. No plotted value enters the sign or width proof.
+\newcommand{\signplot}{%
+\def\jc{}\def\kc{}\def\widthcurve{}\def\edgecurve{}%
+\foreach \i in {0,...,80}{%
+  \edef\zz{\fpeval{(2/sqrt(3)-1)*(1+\i/40)}}%
+  \edef\cc{\fpeval{3*\zz^2+6*\zz-1}}%
+  \edef\aj{\fpeval{\zz*(\zz+3)^2}}%
+  \edef\ak{\fpeval{\zz*(5*\zz^2+38*\zz+21)}}%
+  \edef\bj{\fpeval{\zz^3+13*\zz^2+23*\zz+3}}%
+  \edef\bk{\fpeval{5*\zz^3+29*\zz^2+19*\zz+3}}%
+  \edef\hj{\fpeval{2*\cc/(\bj+sqrt(\bj^2-4*\aj*\cc))}}%
+  \edef\hk{\fpeval{2*\cc/(\bk+sqrt(\bk^2-4*\ak*\cc))}}%
+  \edef\xx{\fpeval{round(\zz,7)}}%
+  \xdef\jc{\jc (\xx,\fpeval{round(\hj,7)})}%
+  \xdef\kc{(\xx,\fpeval{round(\hk,7)}) \kc}%
+  \xdef\widthcurve{\widthcurve (\xx,\fpeval{round(1000*(\hk-\hj),6)})}%
+  \xdef\edgecurve{\edgecurve (\fpeval{\i/80},\fpeval{round((80-\i)/(240+\i),7)})}%
+}%
+\begin{tikzpicture}[font=\footnotesize\sffamily]
+  \begin{scope}[x=6.35cm,y=10.8cm]
+    \node[anchor=west,font=\small\sffamily\bfseries,ink] at (0,.371) {Signs of $(U_J,U_K)$};
+    \fill[teal!14] (0,0) -- plot coordinates {\edgecurve} -- cycle;
+    \clip (-.12,-.05) rectangle (1.13,.346);
+    \begin{scope}
+      \clip (0,0) -- plot coordinates {\edgecurve} -- cycle;
+      \fill[ink!13] (0,0) -- plot coordinates {\jc} -- (.47,.35) -- (0,.35) -- cycle;
+      \fill[rust] plot coordinates {\jc} -- plot coordinates {\kc} -- cycle;
+      \draw[rust,line width=.65pt] plot coordinates {\jc};
+    \end{scope}
+    \draw[ink,line width=.85pt] plot coordinates {\edgecurve};
+    \draw[ink,->] (0,0)--(1.06,0) node[right] {$z$};
+    \draw[ink,->] (0,0)--(0,.346);
+    \node[ink] at (.042,.337) {$h$};
+    \foreach \x in {0,0.2,0.4,0.6,0.8,1}
+      \draw[ink] (\x,0)--++(0,-.006) node[below] {\x};
+    \foreach \y in {0.1,0.2,0.3}
+      \draw[ink] (0,\y)--++(-.011,0) node[left] {\y};
+    \node[ink] at (.155,.175) {$(-,-)$};
+    \node[teal] at (.532,.055) {$(+,+)$};
+    \draw[ink,<-] (.272,.223) -- (.382,.287) node[right] {$T=0$};
+    \draw[rust,<-] (.31,.106) -- (.615,.224) node[right] {$(-,+)$};
+    \fill[ink] (.464102,.154701) circle[radius=1.5pt];
+  \end{scope}
+  \begin{scope}[xshift=8.15cm]
+    \node[anchor=west,font=\small\sffamily\bfseries,ink] at (0,4.0068) {Width in $h$ \quad $10^3(h_K-h_J)$};
+    \begin{scope}[x=18.6cm,y=1cm,shift={(-.14,0)}]
+      \foreach \y in {1,2,3}
+        \draw[ink!20] (.14,\y) -- (.48,\y);
+      \fill[rust!12] plot coordinates {\widthcurve} -- cycle;
+      \draw[rust,line width=1.05pt] plot coordinates {\widthcurve};
+      \draw[ink,->] (.14,0)--(.497,0) node[right] {$z$};
+      \draw[ink,->] (.14,0)--(.14,3.73);
+      \foreach \x in {0.2,0.3,0.4}
+        \draw[ink] (\x,0)--++(0,-.065) node[below] {\x};
+      \foreach \y in {0,1,2,3}
+        \draw[ink] (.14,\y)--++(-.004,0) node[left] {\y};
+      \draw[ink,densely dashed] (.31339484,0) -- (.31339484,3.244828);
+      \fill[rust] (.31339484,3.244828) circle[radius=1.7pt] node[above] {$3.24483$};
+      \node[ink,below] at (.154701,-.065) {$c$};
+      \node[ink,below] at (.464102,-.065) {$3c$};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}}
+
+\begin{document}
+{\fontsize{21}{25}\selectfont\bfseries\sffamily\color{ink}
+Heat-capacity poles on Kerr--de Sitter horizons\par}
+\medskip
+At fixed $g>0$ and nonzero angular momentum $J$, the heat capacity $C_J$ changes from
+positive to negative at a temperature maximum. See
+\href{https://arxiv.org/pdf/1002.1717\#page=10}{Anninos and Anous, arXiv:1002.1717},
+Sec.~3, Fig.~2 and Eq.~(A.1). We prove uniqueness and simplicity of the pole and
+locate the narrow region where an extra factor in the constraint reverses the sign.
+
+\lead{Which derivative?}Write $r=r_+>0$, $h=g^2r^2$, $z=a^2/r^2$, $V=1+z$,
+$X=1+hz$ and $L=1-z-(3+z)h$. The horizon equation and \LL, Eqs.~(55)--(59),
+give the de Sitter data
+\[
+ m=\tfrac12rV(1-h),\qquad S=\frac{\pi r^2V}{X},\qquad
+ T=\frac{L}{4\pi rV},\qquad J=\frac{ma}{X^2},\qquad K=\frac{J}{X^2}.
+\]
+Here $J=Ma$ is the physical angular momentum (\DK, Eq.~(5.16)). Holding $J$ fixed
+reproduces Eq.~(59) of Lu and L\"u. $K$ tests a literal continuation of the AdS sentence
+after their Eq.~(56). We use $U_I=(\partial T/\partial S)_{I,g}$ and $C_I=T/U_I$
+with $I=J,K$. Only $C_J$ has the fixed-angular-momentum interpretation.
+
+\lead{Where the signs differ.}The event horizon with $T>0$ has $0\le z<1$ and
+$0<h<(1-z)/(3+z)$. Conversely these conditions give an upward crossing of the
+horizon polynomial $\Delta$ on page 3, since $\Delta'(r)=rL>0$. A larger root
+must exist, as must a smaller positive one for $a\ne0$. These exhaust the positive
+roots by Descartes' rule (remove the root at zero for $a=0$).
+Set $c=2/\sqrt3-1\simeq0.154701$. Then
+\[
+ \boxed{\quad U_J<0<U_K\quad\Longleftrightarrow\quad
+    c<z<3c,\qquad h_J(z)<h<h_K(z).\quad}
+\]
+For $c<z<3c$ both derivatives are positive below the lower pole curve $h_J$
+and negative above the upper curve $h_K$. For $z\le c$ both are negative
+throughout, and for $z\ge3c$ both are positive. Page 2 gives explicit formulas.
+
+\begin{center}\signplot\end{center}
+{\small\color{ink}The left panel shows the region below the zero-temperature boundary.
+The right panel resolves the vertical separation of the two pole curves.
+It peaks at $z\simeq0.313395$. The common upper endpoint is a triple horizon.}
+
+\lead{An exact test.}At $h=2/15$, $z=5/13$, one has $4\pi rT=16/135$ and
+\[
+ 8\pi^2r^3(U_J,U_K)=\left(-\frac{533}{98415},\frac{41}{5589}\right).
+\]
+The physical heat capacity is negative there. The Lean proof in
+\texttt{KerrEntropy.lean} checks the fixed-$J$ pole from the reduced temperature.
+The comparison with $K$ and the width calculation use separate algebraic checks.
+
+\newpage
+\heading{1 \quad Exact sign boundaries and their separation}
+Let $P_J=F$, $P_K=H$ and $D_J=V$, $D_K=V-4hz$. With $C=3z^2+6z-1$, write
+$P_I=A_I h^2-B_I h+C$ where
+\[
+\begin{array}{c|ll}
+ I & A_I & B_I\\ \hline
+ J & z(z+3)^2 & z^3+13z^2+23z+3\\
+ K & z(5z^2+38z+21) & 5z^3+29z^2+19z+3 .
+\end{array}
+\]
+Taking the Jacobians on page 3 gives
+\begin{equation}
+ 8\pi^2r^3 U_I=\frac{X P_I}{V^2D_I},\qquad
+ VH-(V-4hz)F=4hz^2(1-h)(z+3)L .
+ \label{ratio}
+\end{equation}
+Since $hz\le h(1-3h)\le1/12$, both $D_I$ are positive. In particular $U_K>U_J$
+when $hzL>0$. For fixed $z$ both polynomials decrease strictly in $h$.
+Indeed $\partial_h P_I$ is largest at $h=1/3$ on the enclosing interval, where
+\[
+ -3(F_h,H_h)=\big(z^3+27z^2+51z+9,\ V(5z^2+6z+9)\big).
+\]
+At $h=0$ the common value is $C=3(z-c)(z+2+c)$. At the other edge,
+\[
+ (F,H)\big|_{h=(1-z)/(3+z)}
+ =\frac{2V(z^2+6z-3)}{3+z}\left(V,\frac{5z^2+3}{3+z}\right).
+\]
+The factor $z^2+6z-3$ changes sign at $3c$. Thus each zero occurs exactly once for
+$c<z<3c$, with the continuous endpoint values $h_I(c)=0$, $h_I(3c)=c$.
+The smaller quadratic root is
+\[
+ h_I(z)=\frac{2C}{B_I+\sqrt{B_I^2-4A_I C}} .
+\]
+Equation~\eqref{ratio} gives $h_J<h_K$ in the interior. In particular $U_J=0<U_K$
+on the lower curve and $U_J<0=U_K$ on the upper curve.
+
+\lead{Monotonicity.}On $0\le z\le1/2$, $0\le h\le1/6$, both $P_{I,z}$ are positive.
+Their $h$ derivatives are negative by differentiating the displayed formulas
+at $1/3$ and using $A_I'\ge0$. At $h=1/6$,
+\[
+ (F_z,H_z)=\left(\frac{V(29-5z)}{12},\frac{123-56z-75z^2}{36}\right).
+\]
+Since $3c<1/2$ and $P_I(c,3c)=0$ in $(h,z)$ order, $P_I(c,z)<0$ for $z<3c$.
+On $c<z<3c$ both roots lie below $c<1/6$ and have $h_I'=-P_{I,z}/P_{I,h}>0$.
+
+\lead{Maximum width.}The positive width $h_K-h_J$ vanishes at the endpoints.
+At an interior extremum put $f=F(j,z)$, $p=H(k,z)$ and eliminate $j,k$ from
+$f=p=f_zp_k-p_zf_j=0$. The exact check in \texttt{kerr\_poles.py} forms
+\[
+ W(z)=\frac{\operatorname{Res}_k(p,\operatorname{Res}_j(f,f_zp_k-p_zf_j))}
+ {128z^3V^4(z+3)^2}.
+\]
+This polynomial has degree 31. In ascending powers, the coefficients of
+\[
+ (20+20t)^{31} W\left(\frac{3+10t}{20+20t}\right)
+\]
+have 17 negative signs then 15 positive. Descartes' rule gives at most one
+root of $W$ on $(3/20,1/2)$, which contains $(c,3c)$. The interior maximum must
+therefore be unique. Rational sign checks on $W$ and the two increasing roots give
+\[
+ 0.31339484304<z_{\rm max}<0.31339484305,\qquad
+ 0.00324482756<\max(h_K-h_J)<0.00324482759 .
+\]
+
+\newpage
+\heading{2 \quad A single pole along each nonzero charge path}
+For $d=2,4$ let $I=ma/X^d$ so $d=2$ gives $J$ and $d=4$ gives $K$. Work first
+at $h,z>0$, where squaring $I$ preserves its level curves locally. Put
+\[
+ u=\frac{g^2S}{\pi}=\frac{hV}{X},\qquad
+ \theta=\frac{4\pi T}{g}=\frac{L}{\sqrt h\,V},\qquad
+ q=(2g^2I)^2=\frac{h^2zV^2(1-h)^2}{X^{2d}} .
+\]
+Use brackets for the $(h,z)$ Jacobian. Direct differentiation gives
+\begin{align*}
+ \frac{h(1-h)X}{2q}\,q_h &=1-2h-(d-1)hz+(d-2)h^2z,\\
+ \frac{zVX}{q}\,q_z &=1+3z-(2d-1)hz-(2d-3)hz^2,\\
+ [u,q]&=\frac{h^2(1-h)^2V^2D_I}{X^{2d+2}}>0,\qquad
+ 8\pi^2r^3 U_I=2h^{3/2}\frac{[\theta,q]}{[u,q]} .
+\end{align*}
+Substitution yields \eqref{ratio}. Both partial derivatives of $q$ are positive
+since $h\le1/3$, $hz\le1/12$ and $z\le1$. Thus at fixed $q$,
+$\dd z/\dd h=-q_h/q_z<0$ and $\dd u/\dd h=[u,q]/q_z>0$.
+
+\lead{Admissible charges.}Let $e(h)=(1-3h)/(1+h)$ and $E_d(h)=q(h,e(h))$,
+the squared charge at zero temperature. Then
+\[
+ E_2'(h)=\frac{8h(1-6h-3h^2)}{(1+3h)^5},\qquad
+ E_4'(h)=E_2'(h)\frac{6h^2-3h+1}{(1-h)(1+he(h))^4}.
+\]
+Both $E_2$ and $E_4$ vanish at $h=0,1/3$ and have a unique maximum at $h=c$.
+For $0<q<E_d(c)$ the allowed $h$ form a single interval $(h_-,h_+)$ where
+$E_d(h)>q$. Each $h$ gives exactly one $z\in(0,e(h))$ per spin orientation.
+The two ends have $T=0$ and respectively $z>3c$ and $z<3c$.
+
+\lead{Transverse crossing.}Along either path $z$ decreases as $h$ increases.
+It meets each increasing pole curve once, first $h_J$ and then $h_K$.
+At the crossing for the quantity $I$ held fixed, the derivative of $P_I$ is
+$P_{I,h}-P_{I,z}q_h/q_z<0$ at the crossing. Hence $U_I$ has a simple zero
+at $S_*$ and $\kappa=-(\partial U_I/\partial S)_{I,g}|_{S_*}>0$.
+With $T_*=T(S_*)$ this gives
+\[
+ T=T_*-\tfrac12\kappa(S-S_*)^2+O((S-S_*)^3),\qquad
+ C_I\sim-\frac{T_*}{\kappa(S-S_*)}.
+\]
+As a function of temperature the two branches diverge as
+$\pm T_*/\sqrt{2\kappa(T_*-T)}$. At $q=0$ the de Sitter axis $z=0$ gives
+$F=H=-1-3h$, so no pole occurs.
+
+\lead{The common endpoint.}On $L=0$ the two derivatives coincide. Their only
+common zero there is $(h,z)=(c,3c)$, where $q=E_d(c)$ leaves no positive-temperature
+path at that charge. For $\Delta(R)=(R^2+a^2)(1-g^2R^2)-2mR$, one has
+$\Delta(r)=\Delta'(r)=0$, $\Delta''(r)=2(1-6h-hz)=0$ there and
+$\Delta'''(r)=-24g^2r\ne0$. The ratio $C_I/S=2LD_I/P_I$ tends to zero
+on approach to any other regular point of the edge. At the triple root the
+limit depends on the path. Evaluating the following right sides there gives
+\[
+ \lim_{z\uparrow 3c,\,h=c}\frac{C_I}{S}=-\frac{2(1+c)D_I}{P_{I,z}}<0,\qquad
+ \lim_{h\uparrow c,\,z=3c}\frac{C_I}{S}=-\frac{2(3+3c)D_I}{P_{I,h}}>0 .
+\]
+
+\lead{Flat limit.}For $g=0$, $J=K$ and $F=H=C$. Since $z=(2\pi J/S)^2$,
+the common pole at $z=c$ is simple for $J\ne0$. There is no sign disagreement.
+\end{document}
