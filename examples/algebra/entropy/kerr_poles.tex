@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{ink} Black hole thermodynamics \quad / \quad Companion to Sections 3--4}
 \fancyhead[R]{\small\sffamily\bfseries\color{rust} UNVERIFIED}
-\fancyfoot[L]{\small\sffamily\color{ink} Local research note \quad / \quad 12 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink} Local research note \quad / \quad 13 December 2026}
 \fancyfoot[R]{\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
 \setlength{\parindent}{0pt}
@@ -131,9 +131,9 @@ It peaks at $z\simeq0.313395$. The common upper endpoint is a triple horizon.}
 \[
  8\pi^2r^3(U_J,U_K)=\left(-\frac{533}{98415},\frac{41}{5589}\right).
 \]
-The physical heat capacity is negative there. The Lean proof in
-\texttt{KerrEntropy.lean} checks the fixed-$J$ pole from the reduced temperature.
-The comparison with $K$ and the width calculation use separate algebraic checks.
+The physical heat capacity is negative there. Lean checks the fixed-$J$ pole,
+the fixed-$K$ derivative and the opposite signs in this example.
+The curves and their maximum separation use separate algebraic checks.
 
 \newpage
 \heading{1 \quad Exact sign boundaries and their separation}

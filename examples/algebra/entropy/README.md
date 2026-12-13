@@ -1,46 +1,62 @@
 # Black hole entropy bounds
 
-## Replay the standalone Kerr proofs
+## Replay the proofs
 
-The [Lean file](KerrEntropy.lean) uses Lean 4.24.0 and the pinned Mathlib in
-Mitty's environment. From the checkout root with the pinned packages installed,
-run the following offline check.
+Run this command from the checkout root with Lean 4.24.0 and Mitty's pinned
+Mathlib packages installed.
 
 ```sh
-.venv/bin/python -m examples.algebra.entropy.check_kerr
+.venv/bin/python -m examples.algebra.entropy.check_entropy
 ```
 
-This compiles in a fresh directory, type-checks the result against the proposed
-`Y4` statement in [targets.py](targets.py) and audits six theorems for
-unexpected axioms. It does not run reviewers or change the ledger.
+The offline checker compiles [DilatonEntropy.lean](DilatonEntropy.lean) and
+[KerrEntropy.lean](KerrEntropy.lean) in fresh directories. It requires the two
+Appendix theorems to have the exact types of the proposals in
+[targets.py](targets.py), including both endpoint zeros. It prints file hashes
+and audits 22 declarations for unexpected axioms. The only dependencies on
+axioms were `propext`, `Classical.choice` and `Quot.sound`. To replay just
+the 16 Kerr declarations, use `examples.algebra.entropy.check_kerr`.
+Neither checker runs workers or modifies the ledger.
 
-| Declaration | Scope |
+| Declarations | What Lean checks |
 | --- | --- |
-| `KerrEntropy.appendixC` | Lu and Lü, [Appendix C (93)](https://arxiv.org/pdf/2507.17812v1#page=22), including the separate corner equality |
-| `KerrEntropy.bracket_pos` | Strict positivity off that corner in the closed square of squared plot coordinates |
-| `KerrSharp.sharp` | Strengthened inequality and equality case on the closed intrinsic domain |
-| `KerrPole.bound` | Strict bound for the derivative of the explicit reduced temperature, including zero spin |
-| `KerrPole.sharp_constants` | Each of 3/2, 3/8 and 17/4 is separately maximal even on positive-temperature states with nonzero spin |
-| `KerrPole.pole` | For each admissible nonzero fixed spin, the derivative has one zero, the temperature has a strict maximum and the capacity has a simple pole with negative residue |
+| `Dilaton.appendixB`, `bracket_pos` | [Lu and Lü, Appendix B (88)](https://arxiv.org/pdf/2507.17812v1#page=20), the zero at $(4,0)$ and strict positivity for all $0<N\le4$, $b>0$ |
+| `Dilaton.quadratic`, `refined` | Quadratic estimate, explicit gap in Eq. (2) of the [draft](draft.tex), lower bound and equality cases |
+| `Dilaton.fixed_charge`, `physical_bound` | Fixed-charge derivative of the horizon data, positive entropy derivative, refined upper bound and equality exactly for $q=0$ or $N=4$ |
+| `KerrEntropy.appendixC`, `bracket_pos` | [Appendix C (93)](https://arxiv.org/pdf/2507.17812v1#page=22), with a unique zero at $(1,0)$ in the closed plot square |
+| `KerrGeometry.angular`, `area_law`, `temperature` | Angular determinant, integrated area divided by four, and temperature from the radial derivatives of the metric coefficients |
+| `KerrGeometry.horizon`, `realize`, `physical_bound` | Map to the positive-temperature domain, reverse construction of horizon parameters and the fixed-angular-momentum derivative bound |
+| `KerrSharp.sharp`, `KerrPole.bound`, `sharp_constants` | Closed-domain equality case, strict interior bound including zero spin and individual optimality of $3/2$, $3/8$ and $17/4$ |
+| `KerrPole.pole` | At every admissible fixed nonzero spin the temperature has one maximum and the heat capacity has a simple pole with negative residue |
+| `KerrSensitivity.alternative`, `ordered`, `opposite`, `alternative_bound` | Derivative at fixed $K$, strict ordering off the axis, opposite signs at an exact point and the same strengthened inequality |
 
-The calculus uses $u=g^2S/\pi$, $q=(2g^2J)^2$, and the reduced temperature
-$4\pi T/g$ for $g>0$. The proof assumes this formula and its event horizon
-domain. It does not derive the physical model from the metric, cover the
-alternative constraint $K$ or prove the dilaton result. The earlier phase
-diagram and fixed-$J$ formula appear in [Anninos and Anous, Section 3 and
-Appendix A](https://arxiv.org/pdf/1002.1717#page=10).
+The dilaton calculation takes the horizon data from Eqs. (33)–(35) and a
+differentiable path with $q(\mu)(\mu+q(\mu))$ locally constant. For Kerr,
+the physical inputs are the metric coefficients, the area law, the local
+Hawking temperature prescription and $J=ma/\Xi^2$. The proof uses a positive
+root of $\Delta$ with $\Delta'>0$, $g>0$ and the variables $u=g^2S/\pi$,
+$q=(2g^2J)^2$. It does not establish the field equations or global causal
+structure. The alternative calculation assumes a differentiable path holding
+$K=J/\Xi^2$ fixed. The full pole curves, maximum separation and triple-horizon
+limits use the companion note and exact algebra below.
+
+[Anninos and Anous, Section 3 and Appendix A](https://arxiv.org/pdf/1002.1717#page=10)
+already gave the phase diagram and fixed-$J$ formula. The static refinement
+is proposed in [Lu, Lü and Yang, Eq. (1.7)](https://arxiv.org/pdf/2610.35264v1#page=4).
+The replay certifies the mathematical statements. Priority and independent
+assessment of the physical interpretation require separate evidence.
 
 ## Review the draft and the proposed ledger targets
 
 From the checkout root, run an offline preflight with the pinned Lean environment and Python virtual environment installed.
 
 ```sh
-.venv/bin/python -m examples.algebra.entropy.run --daily-budget 600000 --budget 300000
+.venv/bin/python -m examples.algebra.entropy.run
 ```
 
 The preflight runs the exact SymPy checks, compiles the paper and checks that both proposed statements elaborate in Lean. It spends no model tokens. Add `--live` to authorize the full run with a ChatGPT-authenticated Codex CLI. Add `--claim kerr` or `--claim emd` to select one claim.
 
-The example sets a 600,000-token checkout-wide ceiling for the current UTC day and an absolute 300,000-token ceiling for each problem and its account. Existing usage counts. A single call can exceed the ceiling.
+Token ceilings are optional. For example, add `--daily-budget 600000 --budget 300000` to limit the UTC day across the checkout and each claim separately. Saved limits and usage persist. Use `--no-budget` to ignore saved ceilings for one run. A call can exceed an estimate or limit.
 
 Each claim gets the same draft and its own original ledger statement. The runner requests the standard five paper checks. Only a fully verified paper can proceed to the separate Lean target review. The reviewer must approve the exact target fingerprint before Mitty freezes it and attempts a kernel-checked proof. The targets cover the original Appendix B and C inequalities and the stated endpoint zeros. The stronger estimates and thermodynamic interpretation remain outside these Lean targets.
 
