@@ -8,7 +8,7 @@ from contextlib import closing, contextmanager
 from pathlib import Path
 
 from . import local, metrics, publication, tiers
-from .budget import Budget, DEFAULT_DAILY, Invocation, Paused, minimum_publication, now, open_store
+from .budget import Budget, Invocation, Paused, minimum_publication, now, open_store
 from .kernel import digest
 from .pipeline import Pipeline, SUCCESS, REJECT, save, write_json
 from .research import SLUG
@@ -58,7 +58,8 @@ def configure(commands):
             p.add_argument("--max-calls", type=positive, help="maximum new turns in this invocation")
             p.add_argument("--daily-budget", type=positive, help="checkout-wide research ceiling for today (UTC)")
             p.add_argument("--problem-budget", type=positive, help="persistent per-problem token ceiling")
-            p.add_argument("--budget", type=positive, help="absolute shared token ceiling, required for a new account")
+            p.add_argument("--budget", type=positive, help="optional absolute shared token ceiling")
+            p.add_argument("--no-budget", action="store_true", help="ignore saved token ceilings for this invocation")
             p.add_argument("--model", help="OpenAI model accepted by ChatGPT Codex")
             p.add_argument("--dry-run", action="store_true", help="preview without dispatching workers")
             if name in ("resume", "verify", "formalize"):
@@ -97,14 +98,16 @@ def queue(root, db, records, match, limit, prefer_prepared=False):
 def check_publication(root, db, args, slug, original):
     """Warn when a ceiling is below the smallest publication run on current estimates."""
     minimum = minimum_publication(original, tiers.estimates(tiers.load(root)))
+    if args.no_budget:
+        return minimum
     row = db.execute("SELECT ceiling FROM daily WHERE day=?", (now().date().isoformat(),)).fetchone()
     saved = db.execute("SELECT ceiling FROM problem_limits WHERE slug=?", (slug,)).fetchone()
     account = db.execute("SELECT ceiling FROM accounts JOIN jobs ON accounts.id=jobs.account WHERE slug=?",
                          (slug,)).fetchone()
     for flag, value in (("--budget", args.budget or (account[0] if account else None)),
                         ("--problem-budget", args.problem_budget or (saved[0] if saved else None)),
-                        ("--daily-budget", args.daily_budget or (row[0] if row else DEFAULT_DAILY))):
-        if value is not None and value < minimum:
+                        ("--daily-budget", args.daily_budget or (row[0] if row else None))):
+        if value and value < minimum:
             print(f"Warning: {flag} {value} is below the publication minimum {minimum}. "
                   "The run will pause before finishing.", file=sys.stderr, flush=True)
     return minimum
@@ -146,9 +149,9 @@ def dispatch(args, root, db, ledger, records):
     reports = []
     if command != "paper":
         cap = 1 if mode == "economical" else (args.max_calls or 8)
-        invocation = Invocation(cap, args.daily_budget, args.problem_budget)
-        if mode != "local" and command in ("attack", "hunt") and not args.budget and not args.dry_run:
-            raise Paused("Set --budget TOKENS to authorize live work.")
+        if args.no_budget and any((args.budget, args.problem_budget, args.daily_budget)):
+            raise ValueError("--no-budget cannot be combined with token ceilings")
+        invocation = Invocation(cap, args.daily_budget, args.problem_budget, no_budget=args.no_budget)
     if command == "hunt":
         slugs = queue(root, db, records, args.match, args.limit, args.prefer_prepared)
         if not slugs:
@@ -192,7 +195,8 @@ def dispatch(args, root, db, ledger, records):
         if live and mode == "publication" and command in ("attack", "hunt", "resume"):
             minimum = check_publication(root, db, args, slug, original)
         if args.dry_run:
-            plan = (f"turn limit {cap} across invocation, ceiling {args.budget or 'existing'}"
+            ceiling = "uncapped" if args.no_budget else args.budget or "saved limits if set"
+            plan = (f"turn limit {cap} across invocation, ceiling {ceiling}"
                     + (f", publication minimum {minimum}" if minimum else "") if live else "0 Codex calls")
             print(f"{slug} | {command} | {mode} | {plan} | 0 tokens spent")
             continue
@@ -210,10 +214,6 @@ def dispatch(args, root, db, ledger, records):
                 continue
         if command == "formalize" and rec["status"] not in {"SOLVED_INFORMAL", "SOLVED_FORMAL"}:
             raise ValueError("Verify the full paper before formalizing it")
-        local_proof = command == "formalize" and args.candidate
-        if local_proof and args.budget is None and not db.execute(
-                "SELECT 1 FROM jobs WHERE slug=?", (slug,)).fetchone():
-            args.budget = 0
         origin = "fresh" if fresh or rec.get("local_submission") else "existing"
         controller = Budget(db, slug, args.budget, account, origin, args.model, invocation)
         account = controller.account
@@ -248,7 +248,7 @@ def dispatch(args, root, db, ledger, records):
             ledger.status()
         if mode == "economical":
             if outcome == "UNVERIFIED":
-                print(f"Draft only. Use mitty verify {slug} --budget TOTAL to start independent review.")
+                print(f"Draft only. Use mitty verify {slug} to start independent review.")
             break
         if outcome == "UNVERIFIED":
             print(f"Review {pipe.artifacts} before revising candidate.tex and running mitty verify {slug}.")

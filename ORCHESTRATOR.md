@@ -21,10 +21,10 @@ The estimate is a per-stage baseline from `estimates` in `plugin/models.json` pl
 The shipped baselines are labelled conservative placeholders: 40,000 for search stages (and any turn with search), 30,000 for solving,
 20,000 for reviews and Lean. A stage missing from the table falls back to the 10,156-token smoke observation plus 1,000, plus 1,500 for search.
 An observed higher cost for the same stage and model replaces the estimate.
-**A single turn can exceed any estimate or ceiling.** Ceilings are checked before a turn starts. An overrun is recorded in full and stops further turns in that invocation.
+**A single turn can exceed any estimate or ceiling.** Ceilings are checked before a turn starts. Usage is always recorded when reported. Exceeding an estimate stops further turns only when a token ceiling applies.
 The second solve keeps an additional 50,780 tokens in reserve for verification. The reserve does not guarantee completion.
 `--dry-run` prints the publication minimum for a statement: the eight estimated turns, or the first three plus the reserve if larger.
-Mitty warns when `--budget`, `--problem-budget` or the daily ceiling (default 250,000) is below it.
+Mitty warns when a configured account, problem or daily ceiling is below it. All three are optional. `--no-budget` ignores saved limits for a single invocation and preserves unknown costs in the usage report.
 
 Economical mode combines search and a proof attempt into one metered turn. Solvers can continue by explicit thread ID. Only a solver can receive prior solver history. Reviewers use fresh ephemeral sessions. All workers use read-only temporary directories with shell and delegation disabled.
 The active model policy is in `plugin/models.json`. The default model comes from Codex with user configuration ignored.

@@ -16,9 +16,8 @@ TABLE = tiers.estimates(tiers.load(ROOT))
 REFERENCE = "Source: https://arxiv.org/abs/0000.00000\n" + "x" * 1460
 
 
-def test_default_daily_and_readme_budgets_cover_a_publication_run():
+def test_readme_budgets_cover_a_publication_run():
     minimum = budget.minimum_publication(REFERENCE, TABLE)
-    assert budget.DEFAULT_DAILY >= minimum
     examples = [line for line in (ROOT / "README.md").read_text().splitlines()
                 if "--mode publication" in line and line.lstrip().startswith("mitty ")]
     assert examples
@@ -163,7 +162,7 @@ def test_dry_run_reports_minimum_and_warns(lab, capsys):  # noqa: F811
     out = capsys.readouterr()
     assert "publication minimum" in out.out
     assert "Warning: --budget 40000 is below the publication minimum" in out.err
-    assert "--daily-budget" not in out.err  # default daily ceiling suffices
+    assert "--daily-budget" not in out.err  # no default daily ceiling
     run(*ATTACK, "400000", "--problem-budget", "1000", "--dry-run")
     out = capsys.readouterr()
     assert "--budget" not in out.err and "Warning: --problem-budget 1000" in out.err
@@ -214,3 +213,40 @@ def test_algebra_subprocess_runs_from_the_checkout(tmp_path, monkeypatch):
     assert local.experiments(db, tmp_path, [{"lhs": "x**2"}]) == []
     assert seen["cwd"] == tmp_path
     assert str(Path(algebra.__file__).resolve().parents[1]) in seen["env"]["PYTHONPATH"].split(":")
+
+
+def test_uncapped_usage_is_recorded_without_pausing_on_estimates(tmp_path, monkeypatch):
+    seen = fake_turns(monkeypatch, {"input_tokens": 310_000, "output_tokens": 10,
+                                    "cached_input_tokens": 0, "reasoning_output_tokens": 0})
+    db = budget.open_store(tmp_path / "codex.sqlite3")
+    controller = budget.Budget(db, "toy", invocation=budget.Invocation(2))
+    ask(controller, "review-1")
+    ask(controller, "review-2")
+    assert budget.account_usage(db, controller.account) == (620_020, 0)
+    with pytest.raises(budget.Paused, match="max-calls"):
+        ask(controller, "review-3")
+    assert len(seen) == 2
+
+
+def test_no_budget_is_temporary_and_preserves_unknown_turns(tmp_path, monkeypatch):
+    fake_turns(monkeypatch)
+    db = budget.open_store(tmp_path / "codex.sqlite3")
+    first = budget.Budget(db, "toy", 10_000, invocation=budget.Invocation(1, daily=2, problem=3))
+    db.execute("INSERT INTO calls(id,slug,stage,key,model,estimate,started) "
+               "VALUES ('old','toy','review-1','key','model',123,?)", (budget.now().isoformat(),))
+    ask(budget.Budget(db, "toy", invocation=budget.Invocation(1, no_budget=True)), "review-1")
+    assert budget.account_usage(db, first.account) == (110, 1)
+    assert db.execute("SELECT ceiling FROM daily").fetchone()[0] == 2
+    assert db.execute("SELECT ceiling FROM problem_limits").fetchone()[0] == 3
+    resumed = budget.Budget(db, "toy")
+    assert resumed.limit == 10_000
+    with pytest.raises(budget.Paused, match="Unmetered"):
+        ask(resumed, "review-2")
+
+
+def test_live_publication_without_token_flags(lab):  # noqa: F811
+    run, calls, answers, ledger = lab
+    run("attack", "--mode", "publication", "Show x+0=x.", "--slug", "toy")
+    assert len(calls) == 7 and ledger.load()["toy"]["status"] == "SOLVED_INFORMAL"
+    with pytest.raises(ValueError, match="cannot be combined"):
+        run("resume", "toy", "--mode", "publication", "--budget", "10", "--no-budget")

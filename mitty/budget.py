@@ -1,4 +1,4 @@
-"""Persistent research accounts. An interrupted turn blocks its entire account."""
+"""Persistent usage records with opt-in token ceilings."""
 import json
 import re
 import sqlite3
@@ -14,9 +14,6 @@ from .kernel import digest
 # It is only the legacy fallback for a stage missing from plugin/models.json "estimates":
 # a real research turn costs far more, so per-stage baselines live in that table.
 STARTUP = 10_156
-# Covers the minimum publication estimate for a cited ~1,500-character statement under the
-# shipped estimates table (tests/test_budget_estimates.py keeps the two in step).
-DEFAULT_DAILY = 250_000
 PUBLICATION = ("screen", "solve-1", "solve-2", "fidelity", "recheck", "review-1", "review-2", "review-3")
 
 
@@ -26,6 +23,7 @@ class Invocation:
     daily: int | None = None
     problem: int | None = None
     suspended: bool = False
+    no_budget: bool = False
 
 
 class Paused(ValueError):
@@ -68,6 +66,12 @@ def account_usage(db, account):
     rows = db.execute("SELECT calls.* FROM calls JOIN jobs USING(slug) WHERE account=?", (account,))
     amounts = [total(r) for r in rows]
     return sum(n or 0 for n in amounts), amounts.count(None)
+
+
+def usage_label(spent, ceiling):
+    if not ceiling:
+        return f"{spent} tokens, uncapped"
+    return f"{spent}/{ceiling} tokens, {ceiling-spent} left"
 
 
 def baseline(stage, web, table):
@@ -116,14 +120,15 @@ class Budget:
         self.estimates = {}
         self.authenticated = False
         self.invocation = invocation or Invocation(8)
+        if self.invocation.no_budget and any((ceiling, self.invocation.daily, self.invocation.problem)):
+            raise ValueError("--no-budget cannot be combined with token ceilings")
         job = db.execute("SELECT * FROM jobs WHERE slug=?", (slug,)).fetchone()
         self.account = job["account"] if job else account or uuid.uuid4().hex
         with db:
             if not job:
-                if not account and ceiling is None:
-                    raise Paused("Set --budget TOKENS to start a new research account.")
                 if not account:
-                    db.execute("INSERT INTO accounts VALUES (?,?)", (self.account, ceiling))
+                    # The original schema requires an integer. CLI ceilings are strictly positive.
+                    db.execute("INSERT INTO accounts VALUES (?,?)", (self.account, ceiling or 0))
                 db.execute("INSERT INTO jobs VALUES (?,?,'start','',?)", (slug, self.account, origin))
             if self.invocation.daily is not None:
                 db.execute("INSERT OR REPLACE INTO daily VALUES (?,?)",
@@ -132,13 +137,14 @@ class Budget:
                 db.execute("INSERT OR REPLACE INTO problem_limits VALUES (?,?)", (slug, self.invocation.problem))
             if ceiling is not None:
                 db.execute("UPDATE accounts SET ceiling=? WHERE id=?", (ceiling, self.account))
-        self.limit = db.execute("SELECT ceiling FROM accounts WHERE id=?", (self.account,)).fetchone()[0]
+        saved = db.execute("SELECT ceiling FROM accounts WHERE id=?", (self.account,)).fetchone()[0]
+        self.limit = None if self.invocation.no_budget else saved or None
 
     def progress(self, phase, note=""):
         with self.db:
             self.db.execute("UPDATE jobs SET phase=?, note=? WHERE slug=?", (phase, note, self.slug))
         spent, unknown = account_usage(self.db, self.account)
-        print(f"{self.slug} | {spent}/{self.limit} tokens | {self.limit-spent} remaining"
+        print(f"{self.slug} | {usage_label(spent, self.limit)}"
               + (f" | {unknown} unknown" if unknown else "") + f" | {phase} {note}", flush=True)
 
     def reconcile(self, amount):
@@ -155,18 +161,22 @@ class Budget:
             raise Paused("Actual usage exceeded the prior estimate. Review mitty cost before resuming.")
         if self.invocation.remaining <= 0:
             raise Paused("Reached --max-calls for this invocation.")
+        if self.invocation.no_budget:
+            return False
         day = now().date().isoformat()
         row = self.db.execute("SELECT ceiling FROM daily WHERE day=?", (day,)).fetchone()
-        daily = row[0] if row else DEFAULT_DAILY
         problem = self.db.execute("SELECT ceiling FROM problem_limits WHERE slug=?", (self.slug,)).fetchone()
         for label, cap, condition, param in (
-                ("daily", daily, "substr(started,1,10)=?", day),
-                ("problem", problem[0] if problem else self.limit, "slug=?", self.slug)):
+                ("daily", row[0] if row else None, "substr(started,1,10)=?", day),
+                ("problem", problem[0] if problem else None, "slug=?", self.slug)):
+            if cap is None:
+                continue
             amounts = [total(r) for r in self.db.execute("SELECT * FROM calls WHERE " + condition, (param,))]
             if None in amounts:
                 raise Paused("Unmetered turn. Reconcile the affected job before continuing.")
             if sum(amounts)+need > cap:
                 raise Paused(f"Estimated usage exceeds {label} ceiling {cap} (spent {sum(amounts)}).")
+        return bool(self.limit or row or problem)
 
     def ask(self, stage, prompt, schema, validate, *, web=False, effort="high", reserve=0,
             persistent=False, thread=None, model=None):
@@ -188,12 +198,12 @@ class Budget:
                                 (stage, model or "codex-default")).fetchone()[0]
         need = max(estimate(prompt, schema, web, stage, self.estimates), prior or 0)
         self.progress(stage, f"estimate {need}, reserve {reserve}")
-        if unknown:
+        if self.limit is not None and unknown:
             raise Paused("Unmetered or interrupted turn. Inspect mitty cost and use --account-unknown TOKENS.")
-        if spent + need + reserve > self.limit:
+        if self.limit is not None and spent + need + reserve > self.limit:
             raise Paused(f"Next {stage} needs an estimated total ceiling of {spent+need+reserve}. "
                          f"Repeat your live mode with --budget TOTAL for {self.slug}.")
-        self.guard(need + reserve)
+        capped = self.guard(need + reserve)
         if not self.authenticated:
             codex.check_login()
             self.authenticated = True
@@ -203,12 +213,14 @@ class Budget:
                             "VALUES (?,?,?,?,?,?,?)", (call, self.slug, stage, key,
                                                      model or "codex-default", need, now().isoformat()))
         self.invocation.remaining -= 1
+        # Full-text literature checks can outlast a single-source lookup.
         result = codex.execute(prompt, schema=schema, model=model, effort=effort, web=web,
-                               persistent=persistent, thread=thread)
+                               persistent=persistent, thread=thread,
+                               timeout=900 if stage == "recheck" else 300)
         if not result.usage:
             raise Paused((result.error or "No usage") + ". Turn remains unmetered.")
         u = result.usage
-        if u["input_tokens"] + u["output_tokens"] > need:
+        if capped and u["input_tokens"] + u["output_tokens"] > need:
             self.invocation.suspended = True
             print("Estimate exceeded. No more Codex turns will start in this invocation.", flush=True)
         with self.db:

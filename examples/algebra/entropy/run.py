@@ -53,7 +53,8 @@ def review_target(pipe, store, target, fp):
 
 
 def run_live(root, ledger, plans, tex, args):
-    invocation = budget.Invocation(7 * len(plans), args.daily_budget, args.budget)
+    invocation = budget.Invocation(7 * len(plans), args.daily_budget, args.budget,
+                                   no_budget=getattr(args, "no_budget", False))
     ready = []
     complete = True
     with closing(budget.open_store(root / ".mitty/codex.sqlite3")) as db, \
@@ -74,7 +75,12 @@ def run_live(root, ledger, plans, tex, args):
                 raise ValueError(f"{slug}: statement changed during preflight")
             pipe = Pipeline(ledger, controller, target["original"])
             if pipe.record["status"] != "SOLVED_INFORMAL":
-                status = pipe.verify(tex)
+                try:
+                    status = pipe.verify(tex)
+                except subprocess.TimeoutExpired as exc:
+                    controller.progress("paused", f"Review timed out after {exc.timeout}s")
+                    complete = False
+                    continue
                 if status != "SOLVED_INFORMAL":
                     complete = False
                     print(f"{slug} | {status} | skipping Lean")
@@ -100,20 +106,24 @@ def run_live(root, ledger, plans, tex, args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--claim", choices=["both", *targets.SLUGS], default="both")
-    parser.add_argument("--budget", type=workflow.positive, required=True,
+    parser.add_argument("--budget", type=workflow.positive,
                         help="absolute account and problem ceiling per claim")
-    parser.add_argument("--daily-budget", type=workflow.positive, required=True,
+    parser.add_argument("--daily-budget", type=workflow.positive,
                         help="checkout-wide token ceiling for the current UTC day")
+    parser.add_argument("--no-budget", action="store_true", help="ignore saved token ceilings for this invocation")
     parser.add_argument("--live", action="store_true", help="authorize metered reviews and Lean attempts")
     args = parser.parse_args(argv)
+    if args.no_budget and (args.budget or args.daily_budget):
+        parser.error("--no-budget cannot be combined with token ceilings")
     keys = targets.SLUGS if args.claim == "both" else [args.claim]
     tex = (HERE / "draft.tex").read_text()
     verify.emd()
     verify.kerr()
     publication.compile_tex(tex)
     ledger = workflow.script(ROOT, "ledger")
-    print(f"Daily ceiling {args.daily_budget}, per claim {args.budget}. "
-          f"Up to {len(tasks.REVIEWS)} paper checks, one target review and one Lean turn per claim.")
+    limits = ("Uncapped" if args.no_budget else
+              f"Daily ceiling {args.daily_budget or 'if saved'}, per claim {args.budget or 'if saved'}")
+    print(f"{limits}. Up to {len(tasks.REVIEWS)} paper checks, one target review and one Lean turn per claim.")
     if not args.live:
         for key in keys:
             prepare(ROOT, ledger, key, tex)

@@ -70,7 +70,8 @@ def lab(tmp_path, monkeypatch):
 ATTACK = ("attack", "--mode", "publication", "Show x+0=x.", "--slug", "toy", "--budget")
 
 
-def test_entropy_runner_requires_live_opt_in(monkeypatch):
+@pytest.mark.parametrize("flags", [[], ["--no-budget"], ["--budget", "300000", "--daily-budget", "600000"]])
+def test_entropy_runner_requires_live_opt_in(monkeypatch, flags):
     from examples.algebra.entropy import run as runner
 
     checked = []
@@ -79,7 +80,7 @@ def test_entropy_runner_requires_live_opt_in(monkeypatch):
     monkeypatch.setattr(publication, "compile_tex", lambda tex: None)
     monkeypatch.setattr(runner, "prepare", lambda root, ledger, key, tex: checked.append(key))
     monkeypatch.setattr(runner, "run_live", lambda *a: pytest.fail("unexpected live work"))
-    assert runner.main(["--budget", "300000", "--daily-budget", "600000"]) == 0
+    assert runner.main(flags) == 0
     assert checked == ["kerr", "emd"]
 
 

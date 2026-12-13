@@ -2,14 +2,14 @@
 import json
 from collections import Counter
 
-from .budget import account_usage, total, DEFAULT_DAILY, now, STARTUP
+from .budget import account_usage, total, usage_label, now, STARTUP
 
 
 def costs(db, slug=None):
     day = now().date().isoformat()
     daily = db.execute("SELECT ceiling FROM daily WHERE day=?", (day,)).fetchone()
     amounts = [total(row) for row in db.execute("SELECT * FROM calls WHERE substr(started,1,10)=?", (day,))]
-    print(f"UTC {day} research usage {sum(v or 0 for v in amounts)}/{daily[0] if daily else DEFAULT_DAILY}, "
+    print(f"UTC {day} research usage {usage_label(sum(v or 0 for v in amounts), daily[0] if daily else None)}, "
           f"{amounts.count(None)} unknown")
     print("problem | stage | input (cached) | output (reasoning) | total | outcome")
     amounts = []
@@ -34,8 +34,8 @@ def status(db, records, slug=None):
         info = ""
         if job:
             spent, unknown = account_usage(db, job["account"])
-            info = (f" | account {job['account'][:8]} {spent}/{job['ceiling']} tokens, "
-                    f"{job['ceiling']-spent} left, {unknown} unknown | {job['phase']} {job['note']}")
+            info = (f" | account {job['account'][:8]} {usage_label(spent, job['ceiling'])}, "
+                    f"{unknown} unknown | {job['phase']} {job['note']}")
         print(f"{key} | {rec['status']}{info}")
 
 

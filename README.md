@@ -96,16 +96,16 @@ mitty resume my-problem --mode publication --budget 250000 --max-calls 1
 ### Control usage
 
 - Run `codex login status` before live work. Sign in with `codex login` if necessary. Add `--dry-run` to preview selection and limits without registering work. In publication mode the preview prints the minimum ceiling for the statement, and Mitty warns when `--budget`, `--problem-budget` or the daily ceiling is below it. A cited statement of about 1,500 characters needs roughly 250,000.
-- `--budget` sets the **absolute account ceiling**. Raising 50,000 to 60,000 adds 10,000. New live accounts require a budget. Existing jobs keep their saved ceiling unless you change it. A new live hunt starts a separate account.
-- `--max-calls` limits new turns per invocation. The default is eight for publication and one for economical. Cache hits cost no calls. `--problem-budget` sets a persistent per-slug ceiling. `--daily-budget` sets the research limit across accounts in this checkout for the current UTC day (default 250,000, enough for one publication run). Every applicable limit must allow the next turn.
-- **A single turn can overshoot any ceiling.** Mitty plans with conservative per-stage baselines from `plugin/models.json` (`estimates`: about 40,000 for search stages, 30,000 for solving, 20,000 for reviews) or a higher cost already observed for that stage and model. These are labelled placeholders, not bounds. Mitty stops scheduling further turns after an overrun. Reported tokens do not map directly to subscription quota. Session reuse can still incur input tokens.
-- Inspect `mitty cost` after an interruption. To reconcile missing usage, pass `--account-unknown TOKENS` to the affected live resume, verify or formalize command using the actual charge or a conservative allowance. This can resume live work immediately. Keep `.mitty/codex.sqlite3` to retain costs and cached evidence.
+- `--budget` sets the **absolute account ceiling**. Raising 50,000 to 60,000 adds 10,000. All token ceilings are optional. Existing jobs retain saved limits. Use `--no-budget` to ignore them for one invocation without changing stored limits. A new live hunt starts a separate account.
+- `--max-calls` limits new turns per invocation. The default is eight for publication and one for economical. Cache hits cost no calls. `--problem-budget` sets a persistent per-slug ceiling. `--daily-budget` sets the research limit across accounts in this checkout for the current UTC day (uncapped by default). Every applicable limit must allow the next turn.
+- **A single turn can overshoot any ceiling.** Mitty plans with conservative per-stage baselines from `plugin/models.json` (`estimates`: about 40,000 for search stages, 30,000 for solving, 20,000 for reviews) or a higher cost already observed for that stage and model. These are labelled placeholders, not bounds. When a ceiling applies, Mitty pauses after a turn exceeds its estimate. Uncapped jobs still record usage and respect the turn limit. Reported tokens do not map directly to subscription quota. Session reuse can still incur input tokens.
+- Inspect `mitty cost` after an interruption. Missing usage stays visible and blocks further work under the affected ceiling. To reconcile missing usage, pass `--account-unknown TOKENS` to the affected live resume, verify or formalize command using the actual charge or a conservative allowance. This can resume live work immediately. Keep `.mitty/codex.sqlite3` to retain costs and cached evidence.
 
 ### Check and package a manuscript
 
-- `mitty verify SLUG --budget TOTAL` explicitly starts live review of `problems/SLUG/codex/candidate.tex` or an existing `writeup.tex`. After an objection, revise the candidate before retrying. Changed inputs receive new reviews.
+- `mitty verify SLUG` explicitly starts live review of `problems/SLUG/codex/candidate.tex` or an existing `writeup.tex`. After an objection, revise the candidate before retrying. Changed inputs receive new reviews.
 - `mitty paper SLUG` compiles a verified manuscript locally and collects evidence under `.mitty/publications/SLUG/`. Check proofs, citations, authorship and venue requirements yourself. Nothing is submitted externally.
-- For optional Lean verification, [freeze a reviewed target](docs/RESEARCH.md) and run `mitty formalize SLUG --budget TOTAL`. Supply `--candidate FILE` to verify local proof steps without a Codex turn.
+- For optional Lean verification, [freeze a reviewed target](docs/RESEARCH.md) and run `mitty formalize SLUG`. Supply `--candidate FILE` to verify local proof steps without a Codex turn.
 
 ### Give the local engine a precise claim
 
@@ -121,7 +121,7 @@ Single-line polynomial equalities and `>=` claims use real variables by default.
 
 Use integer coefficients, `+`, `-`, `*` and `**` with small integer exponents. Domains are `real`, `nonnegative` or `unit` (the closed unit box). Defaults are `rhs=0` and `relation=>=`. An optional `denominator` divides the whole difference and must be nonzero. `derivative` differentiates the left side by the named variable. `scale` reports a homogeneous normalization conditional on a positive scale variable. See [the demo reductions](examples/algebra). They are hand-prepared demos, not research results, and only rank first in a hunt with `--prefer-prepared`. Mitty never executes model-generated Python.
 
-The legacy sheet command `mitty run --budget TOTAL` uses the same ChatGPT-only transport. Its allowance applies to one sheet run separately from the research queue.
+The legacy sheet command `mitty run` uses the same ChatGPT-only transport. Its optional `--budget TOTAL` allowance applies to one sheet run separately from the research queue.
 
 ## What counts as a result
 

@@ -29,7 +29,7 @@ def dispatch():
     add.add_argument("--role", required=True, help="formalizer, reviewer, retriever, or a custom purpose")
     commands.add_parser("show")
     run_command = commands.add_parser("run")
-    run_command.add_argument("--budget", type=workflow.positive, required=True, help="token allowance for this sheet run")
+    run_command.add_argument("--budget", type=workflow.positive, help="optional token allowance for this sheet run")
     run_command.add_argument("--profile", choices=["auto", "mathlib", "physlib"], default="auto")
     run_command.add_argument("--checks", choices=["checkpoint", "each"], default="checkpoint")
     commands.add_parser("trace").add_argument("run_id")
