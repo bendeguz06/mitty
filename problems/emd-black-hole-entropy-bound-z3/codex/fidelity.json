@@ -1,0 +1,6 @@
+{
+  "call_id": "c04f2db441994f43b72cb8907091f829",
+  "input_hash": "cc549ed8ea1f3ee74dead7ddaf81c9d0c515419efd82cfa574b3c3115c5f30c3",
+  "verdict": "MATCHES",
+  "report": "Verified [Lu–Lü, Appendix B, equations (87)–(89)](https://arxiv.org/pdf/2507.17812#page=20). The manuscript’s substitution p=N/4 and b=β=μ/q reproduces Z₃ exactly. Its valid Taylor estimate establishes R≥0, hence Z₃=(2β+4−N)(1+β)ᵖ(R+3τ/2)>0 for every real 0<N≤4 and β>0. This covers the entire requested domain without additional hypotheses. The continuous extension gives Z₃(N,0)=4−N, confirming that equality occurs only at the boundary corner (4,0). The original numerical claim is fully proved analytically."
+}

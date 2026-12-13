@@ -35,6 +35,9 @@ def emd():
     L = 1 + (1-2*p)*v
     refined = (1-B-3*tau/2).subs(mu, q*(1-v)/v)
     same(L*refined, L - (1+d*v)*tau)
+    # The tangent line alone proves the static refinement. The quadratic
+    # estimate improves the gap to the exact leading coefficient.
+    same(L - (1+d*v)*(1-p*v), p*d*v**2)
     quadratic = 1 - p*v - p*d*v**2/2
     same(L - (1+d*v)*quadratic, p*d*v**2*(3+d*v)/2)
     f = (1-v)**p
@@ -80,6 +83,19 @@ def kerr():
     V, X = 1+z, 1+z*h
     F = (z**3*h*(h-1) + z**2*(6*h**2-13*h+3)
          + z*(9*h**2-23*h+6) - 3*h-1)
+    # Independent comparison with flat Kerr (Lu and Lü, Eqs. 43–46, 58–59).
+    # All four terms inside the parentheses are nonnegative for 0 <= h <= 1/3.
+    flat = F.subs(h, 0)
+    same(flat - F, h*(3 + (23-9*h)*z + (13-6*h)*z**2 + (1-h)*z**3))
+    # t = sqrt((1+z)/2) <= 1. The bound's denominator only grows with h.
+    t = sp.symbols("t", nonnegative=True)
+    same(8*t**3 - flat.subs(z, 2*t**2-1), 4*(1-t)*(3*t**3+t**2+t+1))
+    # Mariani and Toldo, arXiv:2505.02674, (2.19), (3.6)–(3.7).
+    # On the cold branch U = M_gap / 2 and u = 2h/(1+3h).
+    cold = (1-6*h-3*h**2)/((1+h)*sp.sqrt(1+3*h))
+    same(cold.subs(h, 0), 1)
+    same(sp.diff(cold, h).subs(h, 0) / sp.diff(2*h/(1+3*h), h).subs(h, 0),
+         -sp.Rational(17, 4))
     physical = {z: a**2/r**2, h: k*r**2}
     canonical = scaled_u(J)
     alternate = scaled_u(J/Xi**2)

@@ -84,6 +84,16 @@ def test_entropy_runner_requires_live_opt_in(monkeypatch, flags):
     assert checked == ["kerr", "emd"]
 
 
+def test_entropy_runner_keeps_known_result_offline(lab, tmp_path):
+    from examples.algebra.entropy import run as runner
+
+    _, calls, _, ledger = lab
+    ledger.upsert(dict(slug="toy", status="KNOWN_RESULT", citation="https://example.org/"))
+    args = argparse.Namespace(budget=None, daily_budget=None)
+    assert runner.run_live(tmp_path, ledger, [("claim", {"id": "toy"}, "fp")], TEX, args) == 2
+    assert not calls and ledger.load()["toy"]["status"] == "KNOWN_RESULT"
+
+
 @pytest.mark.parametrize("verdict", ["MISMATCH", "wrong-fingerprint", "MATCHES"])
 def test_entropy_runner_target_gate(lab, tmp_path, verdict):
     """Use an isolated toy statement, synthetic transport and the real Lean checker."""

@@ -1,0 +1,6 @@
+{
+  "call_id": "f195a21647c748bcaff5747bbcad384f",
+  "input_hash": "03be45a03c213cd45c423cd903345fc48752c4110bef153eb1bbbb83618ada19",
+  "verdict": "MATCHES",
+  "report": "Verified against [Lu–Lü, Appendix C](https://arxiv.org/pdf/2507.17812#page=21). The manuscript reproduces the exact bracket and parametrization. Its algebraic identities and nonnegative decomposition establish Y₄ > 0 throughout 0 ≤ x ≤ 1, 0 < y < 1, including the zero-temperature edge x = 1. It also proves that (1,0) is the unique zero on the closed square. Thus the full original sign claim is settled analytically. The supplied parenthetical misstated the entropy exponent. The manuscript correctly gives S ≤ (α C_J/T)^(2/3) for positive temperature and finite positive heat capacity, consistent with the [source](https://arxiv.org/pdf/2507.17812#page=3)."
+}

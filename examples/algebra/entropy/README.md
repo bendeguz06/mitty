@@ -46,6 +46,43 @@ is proposed in [Lu, Lü and Yang, Eq. (1.7)](https://arxiv.org/pdf/2610.35264v1#
 The replay certifies the mathematical statements. Priority and independent
 assessment of the physical interpretation require separate evidence.
 
+## What follows from the published formulas
+
+Both independent source checks found that the manuscript covers the requested
+domains. These checks concern the transcribed claims. The status of the
+stronger estimates is a separate question.
+
+**Kerr.** The [novelty review](../../../problems/kerr-de-sitter-entropy-specific-heat-y4/codex/recheck.json)
+classified the original Appendix C sign as an elementary consequence of
+[Lu and Lü, Eqs. (43)–(46) and (58)–(59)](https://arxiv.org/pdf/2507.17812v1#page=12).
+In the draft's notation $B = F(z,h)/(2\sqrt{2(1+zh)}(1+z)^{3/2})$, with
+$0\le z\le 1$ and $0<h\le 1/3$. Direct subtraction gives
+
+$$F(z,0)-F(z,h)=h[3+(23-9h)z+(13-6h)z^2+(1-h)z^3]>0.$$
+
+The denominator is at least its flat value. Set $t=\sqrt{(1+z)/2}$.
+The flat gap is $8t^3-F(z,0)=4(1-t)(3t^3+t^2+t+1)\ge0$.
+Thus $B<1$, even at the zero-temperature edge for $h>0$. For the cold extremal branch,
+[Mariani and Toldo, Eqs. (2.19), (3.6)–(3.7)](https://arxiv.org/pdf/2505.02674#page=13)
+give $U=M_{\rm gap}/2$. In the present normalization this implies
+$B=(1-6h-3h^2)/[(1+h)\sqrt{1+3h}]=1-17u/4+O(u^2)$ with $u=2h/(1+3h)$.
+The global inequality with both optimal corrections is the strongest
+candidate for a new result. Priority remains open.
+
+**Dilaton.** The [novelty review](../../../problems/emd-black-hole-entropy-bound-z3/codex/recheck.json)
+found no earlier explicit analytic solution but left priority uncertain.
+The ledger retains `UNVERIFIED`. Neither original claim passed the novelty gate,
+so the three subsequent paper reviews and formal ledger promotion did not run.
+
+Write $p=N/4$, $d=1-p$, $v=q/(\mu+q)$ and
+$L=1+(1-2p)v>0$. Concavity gives $\tau=(1-v)^p\le 1-pv$. Thus
+
+$$L(1-B-3\tau/2)=L-(1+dv)\tau\ge L-(1+dv)(1-pv)=pdv^2.$$
+
+The draft's quadratic estimate improves this last expression to
+$pdv^2(3+dv)/2$, with the optimal leading term at $v=0$.
+[verify.py](verify.py) checks both short comparisons by exact algebra.
+
 ## Review the draft and the proposed ledger targets
 
 From the checkout root, run an offline preflight with the pinned Lean environment and Python virtual environment installed.
@@ -60,7 +97,7 @@ Token ceilings are optional. For example, add `--daily-budget 600000 --budget 30
 
 Each claim gets the same draft and its own original ledger statement. The runner requests the standard five paper checks. Only a fully verified paper can proceed to the separate Lean target review. The reviewer must approve the exact target fingerprint before Mitty freezes it and attempts a kernel-checked proof. The targets cover the original Appendix B and C inequalities and the stated endpoint zeros. The stronger estimates and thermodynamic interpretation remain outside these Lean targets.
 
-The live run writes the normal Mitty ledger, budget and research records. Inspect `problems/<slug>/codex/` for the paper and reviews and `problems/<slug>/lean/codex/` for the target and formalization evidence. A stalled attempt can leave a verified paper without a Lean proof. Check `.venv/bin/mitty cost` before retrying. The same command reuses compatible reviews and skips completed claims. Reconcile any differing local manuscript before rerunning.
+The live run writes the normal Mitty ledger, budget and research records. Inspect `problems/<slug>/codex/` for the paper and reviews and `problems/<slug>/lean/codex/` for the target and formalization evidence. A stalled attempt can leave a verified paper without a Lean proof. Check `.venv/bin/mitty cost` before retrying. The same command reuses compatible reviews and skips completed claims. A `KNOWN_RESULT` remains available for offline replay. The live runner preserves that decision, continues with the other claim and returns 2 if either claim did not reach formal ledger status. Reconcile any differing local manuscript before rerunning.
 
 ## Kerr heat-capacity poles
 

@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-12T09:32+00:00
+# STATUS — regenerated 2026-12-13T17:46+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -13,8 +13,8 @@
 | PARTIAL | 1 |
 | UNVERIFIED | 1 |
 | OPEN | 3 |
-| CANDIDATE | 8 |
-| KNOWN_RESULT | 1 |
+| CANDIDATE | 7 |
+| KNOWN_RESULT | 2 |
 | ALREADY_SOLVED | 10 |
 | SKIPPED | 7 |
 | POLICY | 1 |
@@ -38,7 +38,7 @@
 | slug | status | N | T | prio | tokens | title | source |
 |---|---|---|---|---|---|---|---|
 | depolarizing-output-majorization | OPEN | 3 | 0.35 | 1.05 | 161773 | depolarizing-output-majorization | arXiv paper conjecture (quant-ph) |
-| kerr-de-sitter-entropy-specific-heat-y4 | UNVERIFIED | 1 | 0.8 | 0.8 |  | kerr-de-sitter-entropy-specific-heat-Y4 | arXiv paper; explicit 2-variable inequality verified only by |
+| emd-black-hole-entropy-bound-z3 | UNVERIFIED | 1 | 0.85 | 0.85 | 1762949 | emd-black-hole-entropy-bound-Z3 | arXiv paper; explicit 2-variable inequality verified only by |
 | keplerian-distance-max-12-stationary-points-3d | OPEN | 3 | 0.15 | 0.45 | 102211 | keplerian-distance-max-12-stationary-points-3d | Albouy-Cabral-Santos list, Problem 8 (math-ph) |
 | refined-bmv-lower-bound | OPEN | 3 | 0.05 | 0.15 | 329071 | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 
@@ -46,7 +46,9 @@
 
 | agent | pass | model | dispatches | tokens | escalations | shadow |
 |---|---|---|---|---|---|---|
+| lit-checker | recheck | codex-default | 2 | 2885915 | 0 | 0 |
 | lit-checker | novelty | opus | 9 | 942149 | 0 | 0 |
+| verifier | fidelity | codex-default | 2 | 431735 | 0 | 0 |
 | lit-checker | triage | sonnet | 16 | 388691 | 0 | 0 |
 | lit-checker | recheck | opus | 2 | 361208 | 0 | 0 |
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
@@ -70,20 +72,20 @@
 | verifier | 6.3-v2 | opus | 1 | 44993 | 0 | 0 |
 | verifier | 6.3-v3 | opus | 1 | 42238 | 0 | 0 |
 | verifier | 6.3-V2 | opus | 1 | 31508 | 0 | 0 |
-| **total** | | | 52 | 3594522 | 0 | 0 |
+| **total** | | | 56 | 6912172 | 0 | 0 |
 
 ## Other (stalled / rejected / trivial / already solved / candidates / skipped)
 
 | slug | status | title | note |
 |---|---|---|---|
 | cqc-conjecture-2x3 | CANDIDATE | cqc-conjecture-2x3 | 2026-12-10 triage OPEN-CANDIDATE (med), DEPRIORITIZED (heavy novelty pass deferred). arXiv:2608.14806 latest version (2026-12-05) says 2x3 open. Partial: Zenodo |
-| emd-black-hole-entropy-bound-z3 | CANDIDATE | emd-black-hole-entropy-bound-Z3 | discovered by scout |
 | kerr-lyapunov-surface-gravity-overall-bound | CANDIDATE | kerr-lyapunov-surface-gravity-overall-bound | discovered by scout |
 | krenn-gu-ghz-graph-conjecture | CANDIDATE | krenn-gu-ghz-graph-conjecture | discovered by scout |
 | lee-yang-first-zero-covering-conjecture | CANDIDATE | lee-yang-first-zero-covering-conjecture | discovered by scout |
 | max-stabilizer-renyi-entropy-two-qudits | CANDIDATE | max-stabilizer-renyi-entropy-two-qudits | 2026-12-10 triage OPEN-CANDIDATE (med), DEPRIORITIZED (heavy novelty pass deferred). d=3 claim Pi2 >= 17/81: best rigorous bound 0.203065 via degree-14 exact ra |
 | quantum-w2-monotonicity-qutrit | CANDIDATE | quantum-w2-monotonicity-qutrit | Triage (sonnet) 2026-12-10: PARTIALLY SOLVED. General conjecture (all N) disproved by Muller-Hermes arXiv:2211.11713 (missed by scout); qutrit N=3 (and N=4) cas |
 | real-3qubit-cz-count | CANDIDATE | real-3qubit-cz-count | discovered by scout |
+| kerr-de-sitter-entropy-specific-heat-y4 | KNOWN_RESULT | kerr-de-sitter-entropy-specific-heat-Y4 | **The original Y₄ inequality is an elementary corollary of published results.** I found no earlier explicit analytic proof of Appendix C, but the requisite comp |
 | q-deformed-commutator-traceless-bound | KNOWN_RESULT | q-deformed-commutator-traceless-bound | 2026-12-10 6.2 novelty re-check (heavy): the Mitty Conj-2 refutation is correct (820>810 at q=-2 confirmed) but an EASY COROLLARY / elementary: a diagonal pair  |
 | appt-max-purity-4xn | ALREADY_SOLVED | appt-max-purity-4xn | Novelty (opus) 2026-12-10: SOLVED (high). Lit-checker independently re-derived the 4 cuts and 225 extreme rays in exact arithmetic and confirmed the max for n=4 |
 | centered-cocircular-cc-newtonian-n7 | ALREADY_SOLVED | centered-cocircular-cc-newtonian-n7 | Novelty (opus) 2026-12-10: SOLVED (claimed, formally verified by third party, unrefereed, AI-assisted). Not on arXiv; found via GitHub code search. Statement.le |

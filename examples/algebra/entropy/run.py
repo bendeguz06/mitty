@@ -23,7 +23,7 @@ def prepare(root, ledger, key, tex):
     if problem.resolve() != problem:
         raise ValueError(f"Unexpected problem path: {problem}")
     rec = ledger.load()[slug]
-    if rec["status"] not in {"CANDIDATE", "UNVERIFIED", "SOLVED_INFORMAL", "SOLVED_FORMAL"}:
+    if rec["status"] not in {"CANDIDATE", "UNVERIFIED", "KNOWN_RESULT", "SOLVED_INFORMAL", "SOLVED_FORMAL"}:
         raise ValueError(f"{slug}: inspect existing status {rec['status']} before retrying")
     for file in (problem / "codex/candidate.tex", problem / "writeup.tex"):
         if file.exists() and file.read_text() != tex:
@@ -64,7 +64,12 @@ def run_live(root, ledger, plans, tex, args):
         # cannot prevent the second paper review.
         for raw, target, fp in plans:
             slug = target["id"]
-            if ledger.load()[slug]["status"] == "SOLVED_FORMAL":
+            status = ledger.load()[slug]["status"]
+            if status == "KNOWN_RESULT":
+                print(f"{slug} | KNOWN_RESULT | retaining the novelty decision, skipping live work")
+                complete = False
+                continue
+            if status == "SOLVED_FORMAL":
                 research.current(store, slug, fp)
                 continue
             controller = budget.Budget(db, slug, args.budget, invocation=invocation)
