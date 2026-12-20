@@ -156,6 +156,7 @@ def test_claude_runs_the_pipeline_and_can_review_for_codex(lab, tmp_path, monkey
     monkeypatch.setattr(claude, "check_login", lambda: logins.append("claude"))
 
     def execute(prompt, **kwargs):
+        assert kwargs["timeout"] >= 1800  # a high-effort proof needs more than a few minutes
         models.append(kwargs["model"])
         return codex.execute(prompt, **kwargs)
 

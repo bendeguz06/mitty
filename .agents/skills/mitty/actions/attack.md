@@ -43,7 +43,7 @@ If the critic says SOUND, go to step 5. If it says GAP, **ask the user again**: 
 
 ## 5. Draft and five reviews
 
-Save the strongest attempt as `writeup.tex` and compile it. Then run the five reviews of `ORCHESTRATOR.md` section 6, each in a fresh subagent on the heavy tier. To have the other tool review the draft, run `mitty verify <slug> --backend codex` or `--backend claude` instead. It spends that subscription, so ask first.
+Save the strongest attempt as `writeup.tex` and compile it. Then run the five reviews of `ORCHESTRATOR.md` section 6, each in a fresh subagent on the heavy tier. To have the other tool review the draft, copy it to `workers/candidate.tex`, which the command reads first, and run `mitty verify <slug> --backend codex` or `--backend claude`. It spends that subscription, so ask first.
 
 Any concrete objection goes to the solvers of the next round, never to the other reviewers. Treat it like a GAP and return to step 4.
 

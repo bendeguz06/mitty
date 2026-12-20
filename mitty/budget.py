@@ -215,10 +215,10 @@ class Budget:
                             "VALUES (?,?,?,?,?,?,?)", (call, self.slug, stage, key,
                                                      model or backend + "-default", need, now().isoformat()))
         self.invocation.remaining -= 1
-        # Full-text literature checks can outlast a single-source lookup.
+        # High-effort proofs and full-text searches take many minutes. This only stops a hung worker.
         result = BACKENDS[backend].execute(prompt, schema=schema, model=model, effort=effort, web=web,
                                            persistent=persistent, thread=thread,
-                                           timeout=900 if stage == "recheck" else 300)
+                                           timeout=1800)
         if not result.usage:
             raise Paused((result.error or "No usage") + ". Turn remains unmetered.")
         u = result.usage

@@ -50,7 +50,7 @@ mitty resume my-problem --mode publication --direction "Try AM-GM on the volume 
 
 ## Verify, package, formalize
 
-- `mitty verify SLUG` sends `workers/candidate.tex` or `writeup.tex` to five fresh reviewers. Changed text gets new reviews.
+- `mitty verify SLUG` sends `workers/candidate.tex`, or `writeup.tex` if there is no candidate, to five fresh reviewers. Changed text gets new reviews.
 - `mitty paper SLUG` builds the PDF and evidence bundle in `.mitty/publications/SLUG/` without a model. Check proofs, citations, authorship and venue rules yourself.
 - `mitty formalize SLUG` is the separate Lean step, described in [RESEARCH.md](RESEARCH.md).
 
