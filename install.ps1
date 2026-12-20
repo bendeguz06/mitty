@@ -28,5 +28,5 @@ if ($LASTEXITCODE -ne 0) { Say "The Linux installer reported an error (see above
 Say "Done. To use the lab:"
 Write-Host "  wsl                         # open the Linux shell"
 Write-Host "  cd ~/mitty"
-Write-Host "  codex login"
-Write-Host "  python3 -m mitty hunt --mode local --limit 3"
+Write-Host "  claude                      # then /mitty attack, or codex and `$mitty attack"
+Write-Host "  .venv/bin/mitty hunt --limit 3"

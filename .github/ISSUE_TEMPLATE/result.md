@@ -1,6 +1,6 @@
 ---
 name: My lab found something
-about: You ran /hunt or /attack and believe it reached PARTIAL or better
+about: You ran a Mitty attack or hunt and believe it reached PARTIAL or better
 title: "[result] <slug>: <one line>"
 labels: result
 ---

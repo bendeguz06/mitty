@@ -1,10 +1,18 @@
-"""Codex sheet workers and a decoder for historical SSE captures."""
+"""Worker backends, sheet workers and a decoder for historical SSE captures."""
 import json
+import shutil
 
-from . import codex
+from . import claude, codex
 from .agents import system_prompt
 
-PROVIDERS = ("openai",)
+BACKENDS = {"codex": codex, "claude": claude}
+PROVIDERS = {"openai": codex, "anthropic": claude}
+
+
+def default_backend():
+    """Codex, unless only Claude Code is installed."""
+    return "claude" if shutil.which("claude") and not shutil.which("codex") else "codex"
+
 
 def read_stream(response, provider, on_text):
     """Consume public text deltas only. Require an explicit provider stop event."""
@@ -60,9 +68,10 @@ def sheet_prompt(agent, sheet, previous):
 
 def agent_response(agent, sheet, previous, on_text=None):
     if agent["provider"] not in PROVIDERS:
-        raise ValueError("Only OpenAI through Codex is enabled.")
-    codex.check_login()
-    result = codex.execute(sheet_prompt(agent, sheet, previous), model=agent["model"])
+        raise ValueError("Use openai (Codex) or anthropic (Claude Code).")
+    backend = PROVIDERS[agent["provider"]]
+    backend.check_login()
+    result = backend.execute(sheet_prompt(agent, sheet, previous), model=agent["model"])
     if result.error or not result.usage:
         raise ValueError(result.error or "No usage reported")
     if on_text:

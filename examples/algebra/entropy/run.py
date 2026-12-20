@@ -25,7 +25,7 @@ def prepare(root, ledger, key, tex):
     rec = ledger.load()[slug]
     if rec["status"] not in {"CANDIDATE", "UNVERIFIED", "KNOWN_RESULT", "SOLVED_INFORMAL", "SOLVED_FORMAL"}:
         raise ValueError(f"{slug}: inspect existing status {rec['status']} before retrying")
-    for file in (problem / "codex/candidate.tex", problem / "writeup.tex"):
+    for file in (problem / "workers/candidate.tex", problem / "writeup.tex"):
         if file.exists() and file.read_text() != tex:
             raise ValueError(f"Existing {file} differs from draft.tex. Reconcile before retrying.")
     raw = workflow.statement(problem, rec)
@@ -41,12 +41,12 @@ def review_target(pipe, store, target, fp):
         # An existing approval can only be reused for this precise statement and environment.
         research.current(store, pipe.slug, fp)
         return
-    directory = pipe.problem / "lean/codex"
+    directory = pipe.problem / "lean/workers"
     write_json(directory / "target.json", target)
     result = pipe.ask("lean-fidelity", {"target": target, "fingerprint": fp}, web=True)
     if result["verdict"] != "MATCHES" or result["fingerprint"] != fp:
-        raise budget.Paused("Lean target not approved. Inspect codex/lean-fidelity.json.")
-    review = dict(result, reviewer=f"Codex independent target review {pipe.last_call}",
+        raise budget.Paused("Lean target not approved. Inspect workers/lean-fidelity.json.")
+    review = dict(result, reviewer=f"Independent target review {pipe.last_call}",
                   decision="approved", call_id=pipe.last_call)
     write_json(directory / "target-review.json", review)
     research.freeze(store, target, review)

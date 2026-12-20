@@ -42,7 +42,7 @@ def package(problem, status, source=None, pdf=None):
         for pattern in ("statement.md", "verification*.md", "lit_check.md", "novelty_check.md",
                         "verification*/*.py", "attempts/*.md", "compute/**/*.py", "compute/**/*.md",
                         "compute/**/*.json", "compute/**/*.out",
-                        "codex/*.json", "lean/codex/*.json"):
+                        "workers/*.json", "lean/workers/*.json"):
             for path in problem.glob(pattern):
                 if (path.is_file() and path.stat().st_size <= 5_000_000 and not path.is_symlink()
                         and path.resolve().is_relative_to(problem.resolve())):
@@ -53,8 +53,8 @@ def package(problem, status, source=None, pdf=None):
         if (target / "compute/identities.json").exists():
             shutil.copyfile(Path(__file__).with_name("identities.py"), target / "identities.py")
             replay = "Replay the exact identities with `python3 identities.py compute/identities.json`.\n"
-        if (target / "codex/local.json").is_file():
-            report = json.loads((target / "codex/local.json").read_text())
+        if (target / "workers/local.json").is_file():
+            report = json.loads((target / "workers/local.json").read_text())
             replay_dir = target / "replay"
             replay_dir.mkdir()
             (replay_dir / "__init__.py").touch()
@@ -62,7 +62,7 @@ def package(problem, status, source=None, pdf=None):
                 shutil.copyfile(Path(__file__).with_name(name), replay_dir / name)
             (replay_dir / "goals.json").write_text(json.dumps([item["goal"] for item in report["checks"]]))
             replay += ("Replay the conditional algebra with SymPy 1.14.0 on Linux or macOS using "
-                       "`python3 -m replay.algebra < replay/goals.json`. Compare with codex/local.json. "
+                       "`python3 -m replay.algebra < replay/goals.json`. Compare with workers/local.json. "
                        "Check all encodings and domain assumptions against the source.\n")
         (target / "REPRODUCE.md").write_text(
             f"# {problem.name}\n\nLedger status at packaging time is {status}. "

@@ -19,7 +19,7 @@ def run(db, policy="checkpoint", emit=None, profile="auto", ceiling=None):
     run_id = uuid.uuid4().hex
     print(f"Run {run_id}", flush=True)
     if any(a["provider"] not in PROVIDERS for a in agents):
-        raise ValueError("This sheet contains a non-OpenAI agent")
+        raise ValueError("This sheet contains an unsupported provider")
     spent = 0
     for agent in agents:
         if ceiling is not None:

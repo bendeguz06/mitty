@@ -132,22 +132,28 @@ def build_command(tmp, *, schema=None, model=None, effort="medium", web=False, p
     return command
 
 
+def communicate(command, prompt, cwd, env, timeout):
+    """Run one worker in its own process group and kill the whole group on a timeout or interrupt."""
+    proc = subprocess.Popen(command, cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, start_new_session=True)
+    try:
+        out, err = proc.communicate(prompt.encode(), timeout=timeout)
+    except BaseException:
+        if proc.poll() is None:
+            if os.name == "posix":
+                os.killpg(proc.pid, signal.SIGKILL)
+            else:
+                proc.kill()
+        proc.wait()
+        raise
+    return out, err, proc.returncode
+
+
 def execute(prompt, *, schema=None, model=None, effort="medium", web=False, timeout=300, persistent=False, thread=None):
     with tempfile.TemporaryDirectory(prefix="mitty-") as tmp:
         last = Path(tmp) / "answer"
         command = build_command(tmp, schema=schema, model=model, effort=effort, web=web,
                                 persistent=persistent, thread=thread)
-        proc = subprocess.Popen([*command, "-"], cwd=tmp, env=environment(), stdin=subprocess.PIPE,
-                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
-        try:
-            out, err = proc.communicate(prompt.encode(), timeout=timeout)
-        except BaseException:
-            if proc.poll() is None:
-                if os.name == "posix":
-                    os.killpg(proc.pid, signal.SIGKILL)
-                else:
-                    proc.kill()
-            proc.wait()
-            raise
-        error = (f"Codex exit {proc.returncode}: " + err.decode(errors="replace")[-500:]) if proc.returncode else ""
+        out, err, code = communicate([*command, "-"], prompt, tmp, environment(), timeout)
+        error = (f"Codex exit {code}: " + err.decode(errors="replace")[-500:]) if code else ""
         return parse_events(out, last.read_text() if last.is_file() else "", error)

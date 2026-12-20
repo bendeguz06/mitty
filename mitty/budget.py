@@ -6,15 +6,16 @@ import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from . import codex, tasks
+from . import tasks
 from .kernel import digest
+from .providers import BACKENDS
 
 
-# Measured in a real CLI turn with a two-character answer (10,141 in, 15 out).
-# It is only the legacy fallback for a stage missing from plugin/models.json "estimates":
+# Measured in a real Codex CLI turn with a two-character answer (10,141 in, 15 out).
+# It is only the legacy fallback for a stage missing from mitty/models.json "estimates":
 # a real research turn costs far more, so per-stage baselines live in that table.
 STARTUP = 10_156
-PUBLICATION = ("screen", "solve-1", "solve-2", "fidelity", "recheck", "review-1", "review-2", "review-3")
+PUBLICATION = ("screen", "solve-bare-1", "critic-bare", "fidelity", "recheck", "review-1", "review-2", "review-3")
 
 
 @dataclass
@@ -95,30 +96,30 @@ def estimate(prompt, schema, web, stage=None, table=None):
 
 
 def solve_reserve():
-    """Tokens the second solve keeps back for verification."""
+    """Tokens an escalated solving round keeps back for verification."""
     return 5 * STARTUP
 
 
 def minimum_publication(statement, table=None):
     """Smallest ceiling under which a publication run can reach its last review on estimates alone.
 
-    Uses the shortest possible contexts (the statement alone), so real runs need more."""
+    Assumes the bare round succeeds on the shortest possible contexts, so real runs need more."""
     cited = bool(re.search(r"https?://|arxiv|doi:", statement, re.I))
     context = {"original": statement}
-    need = {}
+    need = 0
     for stage in PUBLICATION:
         web = stage in ("screen", "recheck") or (stage == "fidelity" and cited)
         prompt, schema, _ = tasks.contract(stage, context)
-        need[stage] = estimate(prompt, schema, web, stage, table)
-    through_solve = need["screen"] + need["solve-1"] + need["solve-2"] + solve_reserve()
-    return max(sum(need.values()), through_solve)
+        need += estimate(prompt, schema, web, stage, table)
+    return need
 
 
 class Budget:
-    def __init__(self, db, slug, ceiling=None, account=None, origin="existing", model=None, invocation=None):
-        self.db, self.slug, self.model = db, slug, model
+    def __init__(self, db, slug, ceiling=None, account=None, origin="existing", model=None, invocation=None,
+                 backend="codex"):
+        self.db, self.slug, self.model, self.backend = db, slug, model, backend
         self.estimates = {}
-        self.authenticated = False
+        self.authenticated = set()
         self.invocation = invocation or Invocation(8)
         if self.invocation.no_budget and any((ceiling, self.invocation.daily, self.invocation.problem)):
             raise ValueError("--no-budget cannot be combined with token ceilings")
@@ -179,8 +180,9 @@ class Budget:
         return bool(self.limit or row or problem)
 
     def ask(self, stage, prompt, schema, validate, *, web=False, effort="high", reserve=0,
-            persistent=False, thread=None, model=None):
-        model = model or self.model
+            persistent=False, thread=None, model=None, backend=None):
+        backend = backend or self.backend
+        model = model or (self.model if backend == self.backend else None)
         fields = [prompt, schema, web, effort]
         if thread:
             fields.append(thread)
@@ -195,7 +197,7 @@ class Budget:
             return row["id"], json.loads(row["answer"])
         spent, unknown = account_usage(self.db, self.account)
         prior = self.db.execute("SELECT max(input+output) FROM calls WHERE stage=? AND model=?",
-                                (stage, model or "codex-default")).fetchone()[0]
+                                (stage, model or backend + "-default")).fetchone()[0]
         need = max(estimate(prompt, schema, web, stage, self.estimates), prior or 0)
         self.progress(stage, f"estimate {need}, reserve {reserve}")
         if self.limit is not None and unknown:
@@ -204,25 +206,25 @@ class Budget:
             raise Paused(f"Next {stage} needs an estimated total ceiling of {spent+need+reserve}. "
                          f"Repeat your live mode with --budget TOTAL for {self.slug}.")
         capped = self.guard(need + reserve)
-        if not self.authenticated:
-            codex.check_login()
-            self.authenticated = True
+        if backend not in self.authenticated:
+            BACKENDS[backend].check_login()
+            self.authenticated.add(backend)
         call = uuid.uuid4().hex
         with self.db:
             self.db.execute("INSERT INTO calls(id,slug,stage,key,model,estimate,started) "
                             "VALUES (?,?,?,?,?,?,?)", (call, self.slug, stage, key,
-                                                     model or "codex-default", need, now().isoformat()))
+                                                     model or backend + "-default", need, now().isoformat()))
         self.invocation.remaining -= 1
         # Full-text literature checks can outlast a single-source lookup.
-        result = codex.execute(prompt, schema=schema, model=model, effort=effort, web=web,
-                               persistent=persistent, thread=thread,
-                               timeout=900 if stage == "recheck" else 300)
+        result = BACKENDS[backend].execute(prompt, schema=schema, model=model, effort=effort, web=web,
+                                           persistent=persistent, thread=thread,
+                                           timeout=900 if stage == "recheck" else 300)
         if not result.usage:
             raise Paused((result.error or "No usage") + ". Turn remains unmetered.")
         u = result.usage
         if capped and u["input_tokens"] + u["output_tokens"] > need:
             self.invocation.suspended = True
-            print("Estimate exceeded. No more Codex turns will start in this invocation.", flush=True)
+            print("Estimate exceeded. No more turns will start in this invocation.", flush=True)
         with self.db:
             if persistent and result.thread:
                 self.db.execute("INSERT INTO sessions VALUES (?,?)", (call, result.thread))
@@ -233,7 +235,7 @@ class Budget:
             if result.error:
                 raise ValueError(result.error)
             if web and not result.searched:
-                raise ValueError("No completed web search recorded by Codex")
+                raise ValueError("No completed web search recorded for this turn")
             answer = json.loads(result.text)
             validate(answer)
         except (ValueError, TypeError, KeyError) as exc:

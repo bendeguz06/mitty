@@ -9,16 +9,16 @@ import pytest
 
 from mitty import algebra, budget, codex, evidence, local, tiers, workflow
 from mitty.kernel import digest
-from tests.test_codex_workflow import ATTACK, ROOT, lab  # noqa: F401  (lab is a fixture)
+from tests.test_worker_workflow import ATTACK, ROOT, lab  # noqa: F401  (lab is a fixture)
 
 TABLE = tiers.estimates(tiers.load(ROOT))
 # A cited ~1,500-character statement: fidelity also searches, so this is the costlier case.
 REFERENCE = "Source: https://arxiv.org/abs/0000.00000\n" + "x" * 1460
 
 
-def test_readme_budgets_cover_a_publication_run():
+def test_documented_budgets_cover_a_publication_run():
     minimum = budget.minimum_publication(REFERENCE, TABLE)
-    examples = [line for line in (ROOT / "README.md").read_text().splitlines()
+    examples = [line for line in (ROOT / "docs/RUNNING.md").read_text().splitlines()
                 if "--mode publication" in line and line.lstrip().startswith("mitty ")]
     assert examples
     for line in examples:
@@ -27,11 +27,11 @@ def test_readme_budgets_cover_a_publication_run():
                 assert int(value) >= minimum, line
 
 
-def test_minimum_counts_eight_turns_and_the_solve_reserve():
+def test_minimum_counts_the_eight_turns_of_a_bare_round():
     legacy = budget.minimum_publication("x" * 1500)
-    assert 98_000 < legacy < 99_000  # the figure in issue #6 under the smoke-based fallback
+    assert 97_000 < legacy < 99_000  # close to the figure in issue #6 under the smoke-based fallback
     calibrated = budget.minimum_publication("x" * 1500, TABLE)
-    assert calibrated >= sum(TABLE[k] for k in ("screen", "recheck")) + 2 * TABLE["solve"] + 4 * TABLE["review"]
+    assert calibrated >= sum(TABLE[k] for k in ("screen", "recheck")) + TABLE["solve"] + 5 * TABLE["review"]
     assert budget.minimum_publication(REFERENCE, TABLE) > calibrated  # cited fidelity searches
 
 
@@ -104,7 +104,7 @@ def test_review_cache_key_changes_with_model_only_for_reviews(tmp_path, monkeypa
 
 def test_override_reaches_cli_ledger_and_report(lab, tmp_path, monkeypatch):  # noqa: F811
     run, calls, answers, ledger = lab
-    path = tmp_path / "plugin/models.json"
+    path = tmp_path / "mitty/models.json"
     policy = json.loads(path.read_text())
     policy["overrides"] = {"review-2": {"model": "alt-model", "reasoning_effort": "xhigh"}}
     path.write_text(json.dumps(policy))
@@ -129,7 +129,7 @@ def test_override_reaches_cli_ledger_and_report(lab, tmp_path, monkeypatch):  # 
     assert dispatch["review-2"]["model_used"] == "alt-model"
     assert dispatch["review-2"]["reasoning_effort"] == "xhigh"
     assert dispatch["review-1"]["model_used"] == "codex-default"
-    report = (tmp_path / "problems/toy/verification-codex.md").read_text()
+    report = (tmp_path / "problems/toy/verification-workers.md").read_text()
     assert "## review-2 — CORRECT\n\nModel `alt-model`, reasoning effort `xhigh`." in report
     evidence.check_paper(tmp_path / "problems/toy", record)
 
@@ -145,13 +145,14 @@ def test_shipped_policy_has_an_independent_reviewer():
     {"screen": {"model": "x"}},
     {"review-1": {"reasoning_effort": "medium"}},
     {"review-1": {"temperature": 1}},
+    {"review-1": {"backend": "deepseek"}},
     {"review-1": {"model": "--sandbox=danger-full-access"}},
 ])
 def test_overrides_cannot_lower_effort_or_inject_flags(tmp_path, override):
-    policy = json.loads((ROOT / "plugin/models.json").read_text())
+    policy = json.loads((ROOT / "mitty/models.json").read_text())
     policy["overrides"] = override
-    (tmp_path / "plugin").mkdir()
-    (tmp_path / "plugin/models.json").write_text(json.dumps(policy))
+    (tmp_path / "mitty").mkdir()
+    (tmp_path / "mitty/models.json").write_text(json.dumps(policy))
     with pytest.raises(ValueError):
         tiers.load(tmp_path)
 
@@ -247,6 +248,6 @@ def test_no_budget_is_temporary_and_preserves_unknown_turns(tmp_path, monkeypatc
 def test_live_publication_without_token_flags(lab):  # noqa: F811
     run, calls, answers, ledger = lab
     run("attack", "--mode", "publication", "Show x+0=x.", "--slug", "toy")
-    assert len(calls) == 7 and ledger.load()["toy"]["status"] == "SOLVED_INFORMAL"
+    assert len(calls) == 8 and ledger.load()["toy"]["status"] == "SOLVED_INFORMAL"
     with pytest.raises(ValueError, match="cannot be combined"):
         run("resume", "toy", "--mode", "publication", "--budget", "10", "--no-budget")

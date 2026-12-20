@@ -43,7 +43,7 @@ def related(root, records, slug, text):
             continue
         directory = root / "problems" / other
         paths = [path for path in ("lemmas.md", "compute/report.md", "lit_check.md", "writeup.tex",
-                                   "codex/explore.json", "codex/solve-1.json") if (directory / path).is_file()]
+                                   "workers/explore.json", "workers/rounds.json") if (directory / path).is_file()]
         hits.append({"slug": other, "status": r["status"], "shared": sorted(overlap)[:10],
                      "score": len(overlap) / max(1, len(keywords))**.5,
                      "summary": str(summary)[:460], "evidence": paths})

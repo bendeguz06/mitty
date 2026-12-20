@@ -21,7 +21,8 @@ def checkout(tmp_path):
 def invoke(root, *args, stdin="", env=None):
     return subprocess.run([sys.executable, "-m", "mitty", *args], cwd=root, text=True,
                           input=stdin, capture_output=True,
-                          env={**os.environ, "PYTHONPATH": str(ROOT), **(env or {})})
+                          env={**os.environ, "CLAUDECODE": "", "CODEX_THREAD_ID": "", "PYTHONPATH": str(ROOT),
+                               **(env or {})})
 
 
 @pytest.mark.parametrize("action,target", [
@@ -36,6 +37,8 @@ def test_preview_does_not_need_codex(checkout, action, target):
 def test_no_nested_launch_or_empty_attack(checkout):
     nested = invoke(checkout, "session", env={"CODEX_THREAD_ID": "existing", "PATH": ""})
     assert nested.returncode and "$mitty" in nested.stderr
+    nested = invoke(checkout, "session", env={"CLAUDECODE": "1", "PATH": ""})
+    assert nested.returncode and "/mitty" in nested.stderr
     missing = invoke(checkout, "session", "attack", "--dry-run")
     assert missing.returncode and "problem" in missing.stderr
 
@@ -50,12 +53,24 @@ printf '%s\\n' "$@" >> launches
     fake.chmod(0o755)
     target = "arXiv:2507.17812 $(touch unwanted)"
     result = invoke(checkout, "session", "attack", target,
-                    env={"PATH": str(checkout), "CODEX_THREAD_ID": "", "OPENAI_API_KEY": "fake"})
+                    env={"PATH": str(checkout), "OPENAI_API_KEY": "fake"})
     assert result.returncode == 0
     args = (checkout / "launches").read_text()
     assert args.count("--search") == 1 and args.count(target) == 1
     assert not (checkout / "unwanted").exists()
     assert "No new Mitty checkpoint" in result.stderr
+
+
+def test_launcher_uses_claude_when_only_claude_is_installed(checkout):
+    fake = checkout / "claude"
+    fake.write_text("""#!/bin/sh
+if [ "$1" = auth ]; then echo '{"loggedIn": true, "authMethod": "claude.ai"}'; exit 0; fi
+printf '%s\\n' "$@" >> launches
+""")
+    fake.chmod(0o755)
+    result = invoke(checkout, "session", "hunt", "entropy", env={"PATH": str(checkout)})
+    assert result.returncode == 0, result.stderr
+    assert "request: hunt" in (checkout / "launches").read_text()
 
 
 def test_rotate_handoffs_without_growing_active_context(checkout):

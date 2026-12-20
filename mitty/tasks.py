@@ -11,10 +11,13 @@ TASKS = {
     "screen": (["PURSUE", "KNOWN", "UNCERTAIN"],
                SEARCH + "Identify the precise unresolved claim and useful known lemmas. KNOWN requires "
                "a citation settling this exact claim. Propose up to four useful polynomial identities "
-               "to test with integer coefficients, e.g. (x+y)**2=x**2+2*x*y+y**2. Use [] if irrelevant.",
-               {"queries": LIST, "sources": LIST, "identities": LIST}),
+               "to test with integer coefficients, e.g. (x+y)**2=x**2+2*x*y+y**2. Use [] if irrelevant. "
+               "For PURSUE list two to four genuinely different attacks in directions, best first, each in "
+               "one or two sentences with rough odds and its main risk. Otherwise use [].",
+               {"queries": LIST, "sources": LIST, "identities": LIST, "directions": LIST}),
     "solve": (["PROOF", "PROGRESS", "STALLED"],
-              "Find a proof or counterexample. Use a different approach if an earlier one failed. "
+              "Find a proof or counterexample. Take the approach in direction if one is given. The lead "
+              "researcher chose it. Use a different approach if an earlier one failed. "
               "For PROOF supply a complete, concise, self-contained LaTeX article in manuscript "
               "with title, abstract, exact theorem, rigorous proof, limitations and thebibliography "
               "with real citations. Label it an AI-assisted, unrefereed draft. Use pdflatex with "
@@ -23,6 +26,11 @@ TASKS = {
               "Otherwise leave manuscript empty. PROGRESS requires a new lemma or concrete next route. "
               "Explain the obstruction in report. List proved lemmas separately from conjectures.",
               {"manuscript": TEXT, "lemmas": LIST, "identities": LIST}),
+    "critic": (["SOUND", "GAP"],
+               "Compare the drafts and name the strongest one in draft. Find its weakest step and check that "
+               "step in full. SOUND only if you find no gap. For GAP state the exact obstruction in report "
+               "and list two to four different ways past it in directions, best first. Otherwise use [].",
+               {"draft": TEXT, "directions": LIST}),
     "fidelity": (["MATCHES", "PARTIAL", "MISMATCH", "UNCERTAIN"],
                  "Compare theorem to original source statement, domain, definitions, quantifiers, "
                  "all hypotheses, and conclusion. Check the source online if cited. MATCHES only "
@@ -64,8 +72,10 @@ REVIEWS = ("fidelity", "recheck", "review-1", "review-2", "review-3")
 
 
 def contract(stage, context):
-    name = "solve" if stage.startswith("solve") else stage
+    name = stage.split("-")[0] if stage.startswith(("solve-", "critic-")) else stage
     choices, instructions, extra = TASKS[name]
+    if name == "critic":
+        extra = {**extra, "draft": {**TEXT, "enum": sorted(context.get("drafts", {"1": ""}))}}
     properties = {"verdict": {"type": "string", "enum": choices}, "report": TEXT, **extra}
     schema = {"type": "object", "properties": properties, "required": list(properties),
               "additionalProperties": False}
@@ -84,6 +94,8 @@ def contract(stage, context):
             if spec["type"] == "string":
                 if not isinstance(value, str) or (key != "manuscript" and not value.strip()):
                     raise ValueError(f"Missing {key}")
+                if value not in spec.get("enum", [value]):
+                    raise ValueError(f"Unknown {key}")
             elif not isinstance(value, list) or not all(isinstance(x, str) and x.strip() for x in value):
                 raise ValueError(f"Invalid {key}")
         if len(data.get("identities", [])) > 12:

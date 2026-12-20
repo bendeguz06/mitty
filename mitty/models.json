@@ -1,6 +1,7 @@
 {
   "roles": {
     "solver": "heavy",
+    "critic": "heavy",
     "verifier": "heavy",
     "formalizer": "heavy",
     "lit-checker": "heavy"
@@ -16,6 +17,7 @@
     "explore": 40000,
     "recheck": 40000,
     "solve": 30000,
+    "critic": 20000,
     "fidelity": 20000,
     "review": 20000,
     "lean": 20000
@@ -24,6 +26,10 @@
     "codex": {
       "heavy": {"reasoning_effort": "high"},
       "standard": {"reasoning_effort": "medium"}
+    },
+    "claude": {
+      "heavy": {"model": "opus", "reasoning_effort": "high"},
+      "standard": {"model": "sonnet", "reasoning_effort": "medium"}
     }
   }
 }

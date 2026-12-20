@@ -47,8 +47,8 @@ if git -C "$DIR" rev-parse --git-dir >/dev/null 2>&1 && [ -e "$DIR/.git" ]; then
   if git -C "$DIR" rev-parse --verify '@{upstream}' >/dev/null 2>&1; then git -C "$DIR" pull --ff-only; fi
 else
   say "Cloning Mitty into $DIR (lab files only)"
-  git clone --branch codex-experimental --sparse "$REPO" "$DIR"
-  git -C "$DIR" sparse-checkout set .agents history backups plugin scripts tests tools lean problems discovery docs mitty formalizations examples skills
+  git clone --sparse "$REPO" "$DIR"
+  git -C "$DIR" sparse-checkout set .agents .claude archive history backups scripts tests tools lean problems discovery docs mitty examples
 fi
 
 [ -f "$DIR/mitty/research.py" ] || { echo "The selected revision has no Mitty research implementation."; exit 1; }
@@ -60,6 +60,7 @@ fi
 
 say "Done. Next:"
 echo "  cd $DIR"
-echo "  codex login         # choose ChatGPT"
-echo "  python3 -m mitty hunt --mode local --limit 3"
-echo "  See README.md for usage controls and docs/RESEARCH.md for optional Lean."
+echo "  claude   then   /mitty attack \"your problem\"     # or"
+echo "  codex    then   \$mitty attack \"your problem\""
+echo "  .venv/bin/mitty hunt --limit 3     # free, no model"
+echo "  See README.md, docs/RUNNING.md for unattended runs and docs/RESEARCH.md for optional Lean."

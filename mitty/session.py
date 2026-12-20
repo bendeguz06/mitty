@@ -6,7 +6,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import codex
+from .providers import BACKENDS, default_backend
 from .workflow import lock
 
 ACTIONS = ("resume", "hunt", "attack", "publish")
@@ -14,10 +14,11 @@ CONTEXT_BYTES = 6000
 
 
 def configure(commands):
-    start = commands.add_parser("session", help="open an interactive Codex research session")
+    start = commands.add_parser("session", help="open an interactive research session in Codex or Claude Code")
     start.add_argument("action", nargs="?", choices=ACTIONS, default="resume")
     start.add_argument("target", nargs="?", help="slug, topic or quoted statement")
-    start.add_argument("--dry-run", action="store_true", help="preview without starting Codex")
+    start.add_argument("--dry-run", action="store_true", help="preview without starting a session")
+    start.add_argument("--backend", choices=tuple(BACKENDS), help="codex or claude (default codex if installed)")
     save = commands.add_parser("checkpoint", help="archive a research report from stdin and refresh CONTEXT.md")
     for field in ("focus", "summary", "evidence", "next"):
         save.add_argument("--" + field, required=True)
@@ -54,7 +55,7 @@ def checkpoint(root, args, report):
 def run(args, root=None):
     root = (root or Path.cwd()).resolve()
     if not all((root / name).is_file() for name in ("AGENTS.md", "CONTEXT.md", "mitty/session.py")):
-        raise ValueError("Run in the Mitty checkout on codex-experimental")
+        raise ValueError("Run in the Mitty checkout")
     if args.command == "checkpoint":
         return checkpoint(root, args, sys.stdin.read())
     if args.action == "attack" and not (args.target or "").strip():
@@ -68,12 +69,16 @@ def run(args, root=None):
         return 0
     if os.environ.get("CODEX_THREAD_ID"):
         raise ValueError("Inside Codex, use $mitty directly instead of launching a nested session")
-    codex.check_login()
+    if os.environ.get("CLAUDECODE"):
+        raise ValueError("Inside Claude Code, use /mitty directly instead of launching a nested session")
+    name = args.backend or default_backend()
+    BACKENDS[name].check_login()
     handoff = root / "CONTEXT.md"
     before = handoff.read_bytes()
-    command = ["codex", "--cd", str(root), "--search", "-c", 'model_provider="openai"',
-               "-c", 'forced_login_method="chatgpt"', prompt]
-    code = subprocess.run(command, env=codex.environment()).returncode
+    command = {"codex": ["codex", "--cd", str(root), "--search", "-c", 'model_provider="openai"',
+                         "-c", 'forced_login_method="chatgpt"', prompt],
+               "claude": ["claude", prompt]}[name]
+    code = subprocess.run(command, cwd=root, env=BACKENDS[name].environment()).returncode
     if not handoff.is_file() or handoff.read_bytes() == before:
         print("No new Mitty checkpoint was saved during this session.", file=sys.stderr)
     return code

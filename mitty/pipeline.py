@@ -1,4 +1,6 @@
-"""Sequential paper-first workflow. Cache each decision against its exact evidence."""
+"""The unattended orchestrator: screen, solving rounds with a critic, then five reviews of one draft.
+
+Each decision is cached against its exact evidence. ORCHESTRATOR.md describes the same loop for a session."""
 import json
 import re
 import sqlite3
@@ -12,7 +14,9 @@ from .kernel import digest
 SUCCESS = {"SOLVED_INFORMAL", "SOLVED_FORMAL", "PARTIAL"}
 REJECT = {"KNOWN_RESULT", "ALREADY_SOLVED", "AMBIGUOUS", "STALLED", "REJECTED"}
 ROLES = {"explore": "solver", "screen": "lit-checker", "recheck": "lit-checker", "lean": "formalizer",
-         "solve-1": "solver", "solve-2": "solver"}
+         "lean-fidelity": "verifier", "solve": "solver", "critic": "critic"}
+SIZES = {"bare": 1, "small": 2, "stark": 3}  # solvers per round, in escalation order
+FULL_LADDER = 1 + sum(n + 1 for n in SIZES.values()) + len(tasks.REVIEWS)
 
 
 def save(path, text):
@@ -40,13 +44,14 @@ class Pipeline:
         self.ledger, self.budget = ledger, budget
         self.slug = budget.slug
         self.problem = Path(ledger.ROOT) / "problems" / self.slug
-        self.artifacts = self.problem / "codex"
+        self.artifacts = self.problem / "workers"
         self.statement = original
         self.record = ledger.load()[self.slug]
         self.policy = tiers.load(ledger.ROOT)
         budget.estimates = tiers.estimates(self.policy)
         self.raw = (self.problem / "statement.md").read_text()
         self.reviews = {}
+        self.objection = ""  # a concrete fault found by a reviewer of the current draft
         self.settings = {}
         self.logged = {d.get("call_id") for d in self.record.get("dispatches", [])}
 
@@ -56,10 +61,10 @@ class Pipeline:
         return status
 
     def ask(self, stage, context, **options):
-        role = ROLES.get(stage, "verifier")
-        model, effort = tiers.settings(self.policy, stage, role)
+        role = ROLES.get(stage) or ROLES.get(stage.split("-")[0], "verifier")
+        backend, model, effort = tiers.settings(self.policy, stage, role, self.budget.backend, self.budget.model)
         call, answer = self.budget.ask(stage, *tasks.contract(stage, context), effort=effort,
-                                       model=model, **options)
+                                       model=model, backend=backend, **options)
         row = self.budget.db.execute("SELECT * FROM calls WHERE id=?", (call,)).fetchone()
         self.settings[stage] = (row["model"], effort)
         if call not in self.logged:
@@ -76,8 +81,15 @@ class Pipeline:
         return answer
 
     def solver_thread(self):
+        if self.budget.backend != "codex":
+            return None  # Claude workers are always fresh, so the caller resends the context
         row = self.budget.db.execute("SELECT thread FROM sessions WHERE call_id=?", (self.last_call,)).fetchone()
         return row[0] if row else None
+
+    def unfinished(self):
+        """The candidate came from a solving round, so a resume can replay the rounds from the cache."""
+        tex = (self.artifacts / "candidate.tex").read_text()
+        return any(path.read_text() == tex for path in self.artifacts.glob("attempt-*.tex"))
 
     def draft(self, tex, results):
         fingerprint = digest([self.raw, tex])
@@ -104,13 +116,13 @@ class Pipeline:
             write_json(self.artifacts / "explore-checks.json", checks)
             if all(v == "identity" for v in checks.values()):
                 return self.draft(answer["manuscript"], checks)
-            return self.change("STALLED", note="Failed algebra checks in codex/explore-checks.json")
+            return self.change("STALLED", note="Failed algebra checks in workers/explore-checks.json")
         if answer["verdict"] == "PROGRESS":
             self.budget.progress("progress", answer["report"][:160])
             return "PROGRESS"
         return self.change("STALLED", note=answer["report"])
 
-    def run(self, hints="", economical=False, continuing=False):
+    def run(self, hints="", economical=False, continuing=False, size=None):
         prior = self.ledger.prior(self.slug)
         if prior:
             return self.change(prior["status"], citation=prior["citation"],
@@ -118,7 +130,11 @@ class Pipeline:
         context = {"original": self.statement}
         if hints:
             context["local_evidence"] = hints
+        chosen = self.problem / "direction.md"
+        chosen = chosen.read_text()[-4000:].strip() if chosen.is_file() else ""
         if economical:
+            if chosen:
+                context["direction"] = chosen
             return self.explore(context, continuing)
         screen = self.ask("screen", context, web=True)
         if screen["verdict"] == "KNOWN":
@@ -131,30 +147,62 @@ class Pipeline:
                        local_notes=context_notes(self.problem))
         if self.record.get("residual"):
             context["residual"] = self.record["residual"]
-        thread = None
-        for attempt in (1, 2):
-            packet = {"next": context["previous"]} if thread else context
-            answer = self.ask(f"solve-{attempt}", packet, reserve=solve_reserve() if attempt == 2 else 0,
-                              persistent=True, thread=thread)
-            thread = self.solver_thread()
-            if answer["verdict"] == "STALLED":
-                return self.change("STALLED", note=answer["report"])
-            feedback = answer["report"]
-            if answer["verdict"] == "PROOF":
-                tex = answer["manuscript"]
-                save(self.artifacts / f"attempt-{attempt}.tex", tex)
-                results = identities.check(answer["identities"])
-                write_json(self.artifacts / f"checks-{attempt}.json", results)
-                failed = {k: v for k, v in results.items() if v != "identity"}
-                if not failed:
-                    return self.verify(tex, results)
-                feedback = "Failed local identities: " + json.dumps(failed)
-            context["previous"] = {"lemmas": answer["lemmas"], "feedback": feedback}
+        return self.solve(context, screen["directions"], chosen, size)
+
+    def solve(self, context, ideas, chosen, size):
+        """Escalate bare, small, stark. The human's direction leads each round and other ideas fill it."""
+        saved = self.artifacts / "rounds.json"
+        size = size or (json.loads(saved.read_text())[0]["round"] if saved.is_file() else "bare")
+        rounds, feedback, used = [], "", 0
+        for size in list(SIZES)[list(SIZES).index(size):]:
+            drafts, checks, lemmas, obstacles = {}, {}, [], []
+            for n in range(1, SIZES[size] + 1):
+                if chosen and n == 1:
+                    direction, source = chosen, "human"
+                else:
+                    direction, source = (ideas[used % len(ideas)], "orchestrator") if ideas else ("", "solver")
+                    used += 1
+                answer = self.ask(f"solve-{size}-{n}", {**context, **({"direction": direction} if direction else {})},
+                                  reserve=0 if size == "bare" else solve_reserve())
+                report = answer["report"]
+                if answer["verdict"] == "PROOF":
+                    tex = answer["manuscript"]
+                    save(self.artifacts / f"attempt-{size}-{n}.tex", tex)
+                    results = identities.check(answer["identities"])
+                    write_json(self.artifacts / f"checks-{size}-{n}.json", results)
+                    failed = {k: v for k, v in results.items() if v != "identity"}
+                    if failed:
+                        report = "Failed local identities: " + json.dumps(failed)
+                    else:
+                        drafts[str(n)], checks[str(n)] = tex, results
+                rounds.append({"round": size, "solver": n, "direction": direction, "chosen_by": source,
+                               "verdict": answer["verdict"], "report": report})
+                write_json(saved, rounds)
+                lemmas += answer["lemmas"]
+                if str(n) not in drafts:
+                    obstacles.append(report)
+            if drafts:
+                critique = self.ask(f"critic-{size}", {"original": context["original"], "drafts": drafts})
+                rounds.append({"round": size, "critic": critique["verdict"], "draft": critique["draft"],
+                               "report": critique["report"], "directions": critique["directions"]})
+                write_json(saved, rounds)
+                if critique["verdict"] == "SOUND":
+                    outcome = self.verify(drafts[critique["draft"]], checks[critique["draft"]])
+                    if not self.objection:
+                        return outcome
+                    obstacles.append("Independent review objection. " + self.objection)
+                else:
+                    obstacles.append(critique["report"])
+                if critique["directions"]:
+                    ideas, used = critique["directions"], 0
+            feedback = "\n".join(obstacles)
+            context["previous"] = {"lemmas": lemmas, "feedback": feedback}
         return self.change("STALLED", note=feedback)
 
     def verify(self, tex, checks=None):
         if not tex.strip():
             raise ValueError("Empty manuscript")
+        self.objection = ""
         fingerprint = digest([self.raw, tex])
         replay = self.artifacts / "candidate-checks.json"
         if checks is not None:
@@ -181,29 +229,31 @@ class Pipeline:
                 return self.change("KNOWN_RESULT", citation="\n".join(result["sources"]), note=result["report"])
             accepted = {"fidelity": ("MATCHES", "PARTIAL"), "recheck": ("NOVEL",)}.get(stage, ("CORRECT",))
             if verdict not in accepted:
+                if verdict != "UNCERTAIN":
+                    self.objection = f"{stage} {verdict}: {result['report']}"
                 return self.change("UNVERIFIED", note=f"{stage} {verdict}: {result['report']}")
         if (digest([self.raw, (self.artifacts / "candidate.tex").read_text()]) != fingerprint
                 or (self.problem / "statement.md").read_text() != self.raw):
             raise Paused("Candidate changed during review")
         path = self.problem / "writeup.tex"
         if path.exists() and path.read_text() != tex:
-            raise Paused("Existing writeup.tex differs. Review it before replacing it with codex/candidate.tex.")
+            raise Paused("Existing writeup.tex differs. Review it before replacing it with workers/candidate.tex.")
         save(path, tex)
         if checks:
             write_json(self.problem / "compute" / "identities.json", checks)
-        body = [f"# Codex reviews\n\nStatement and manuscript digest `{fingerprint}`"]
+        body = [f"# Worker reviews\n\nStatement and manuscript digest `{fingerprint}`"]
         for stage, report in reports.items():
             model, effort = self.settings[stage]
             body.append(f"## {stage} — {report['verdict']}\n\nModel `{model}`, reasoning effort `{effort}`."
                         f"\n\n{report['report']}")
             body.extend(report.get("sources", []))
-        save(self.problem / "verification-codex.md", "\n\n".join(body) + "\n")
+        save(self.problem / "verification-workers.md", "\n\n".join(body) + "\n")
         full = reports["fidelity"]["verdict"] == "MATCHES"
         status = "SOLVED_INFORMAL" if full else "PARTIAL"
         fields = dict(result_summary=reports["fidelity"]["report"],
-                      verification_level="3 independent Codex reviews, fidelity and novelty checks",
+                      verification_level="3 independent worker reviews, fidelity and novelty checks",
                       settles_original=full, paper_hash=fingerprint, reviews=self.reviews,
-                      report_hash=digest((self.problem / "verification-codex.md").read_text()))
+                      report_hash=digest((self.problem / "verification-workers.md").read_text()))
         evidence.check_paper(self.problem, {**self.ledger.load()[self.slug], **fields})
         publication.package(self.problem, status, tex, pdf)
         return self.change(status, **fields)
@@ -220,7 +270,7 @@ class Pipeline:
             fp, target = research.current(db, self.slug)
             if target["problem"] != self.slug:
                 raise ValueError("Expected the whole-problem target")
-            directory = self.problem / "lean/codex"
+            directory = self.problem / "lean/workers"
             if not db.execute("SELECT 1 FROM declarations WHERE fingerprint=?", (fp,)).fetchone():
                 if candidate:
                     proof = json.loads(candidate.read_text())

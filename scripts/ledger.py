@@ -20,7 +20,7 @@ A dispatch record is an upsert carrying `agent` and `model_used`, plus optional
 verdict is never acted on). Dispatch records accumulate in `dispatches`; they never
 overwrite problem fields. A prober dispatch's verdict is "<VERDICT> T=<estimate>", e.g. "TRACTABLE T=0.4".
 
-Problem fields for a narrowed scope (ORCHESTRATOR 3b): `residual` (one line; statement.md must then
+Problem fields for a narrowed scope (ORCHESTRATOR section 3): `residual` (one line; statement.md must then
 have a "## Residual" section) and `settles_original` (true only when the result, with the cited known
 results, settles the original statement). `parent` names the problem a derived candidate came from.
 """
@@ -147,7 +147,7 @@ def informal_evidence(slug, recs=None, root=None):
     if 'writeup.tex' not in files: missing.append('writeup.tex')
     if len(correct) < 3: missing.append(f'3 independent verifier dispatches with verdict CORRECT (have {len(correct)})')
     if not any(d['agent'] == 'lit-checker' and d.get('pass') == 'recheck' for d in ds):
-        missing.append("a section 6.2 lit-checker dispatch with pass 'recheck'")
+        missing.append("a section 6 lit-checker dispatch with pass 'recheck'")
     return missing
 
 def upsert(obj):
@@ -164,7 +164,7 @@ def upsert(obj):
     if status in ('SOLVED_INFORMAL', 'SOLVED_FORMAL'):
         cur = load().get(obj['slug'], {})
         if (obj.get('residual') or cur.get('residual')) and not obj.get('settles_original', cur.get('settles_original')):
-            raise ValueError("A result on a narrowed residual is PARTIAL unless settles_original is true (ORCHESTRATOR 3b)")
+            raise ValueError("A result on a narrowed residual is PARTIAL unless settles_original is true (ORCHESTRATOR section 3)")
     if 'frozen_fingerprint' in obj or status in ('SOLVED_FORMAL', 'IN_PROGRESS'):
         checked_target(obj['slug'], obj.get('frozen_fingerprint'), solved=status != 'IN_PROGRESS')
     obj['t']=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')

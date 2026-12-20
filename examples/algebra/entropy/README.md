@@ -52,7 +52,7 @@ Both independent source checks found that the manuscript covers the requested
 domains. These checks concern the transcribed claims. The status of the
 stronger estimates is a separate question.
 
-**Kerr.** The [novelty review](../../../problems/kerr-de-sitter-entropy-specific-heat-y4/codex/recheck.json)
+**Kerr.** The [novelty review](../../../problems/kerr-de-sitter-entropy-specific-heat-y4/workers/recheck.json)
 classified the original Appendix C sign as an elementary consequence of
 [Lu and Lü, Eqs. (43)–(46) and (58)–(59)](https://arxiv.org/pdf/2507.17812v1#page=12).
 In the draft's notation $B = F(z,h)/(2\sqrt{2(1+zh)}(1+z)^{3/2})$, with
@@ -69,7 +69,7 @@ $B=(1-6h-3h^2)/[(1+h)\sqrt{1+3h}]=1-17u/4+O(u^2)$ with $u=2h/(1+3h)$.
 The global inequality with both optimal corrections is the strongest
 candidate for a new result. Priority remains open.
 
-**Dilaton.** The [novelty review](../../../problems/emd-black-hole-entropy-bound-z3/codex/recheck.json)
+**Dilaton.** The [novelty review](../../../problems/emd-black-hole-entropy-bound-z3/workers/recheck.json)
 found no earlier explicit analytic solution but left priority uncertain.
 The ledger retains `UNVERIFIED`. Neither original claim passed the novelty gate,
 so the three subsequent paper reviews and formal ledger promotion did not run.
@@ -97,7 +97,7 @@ Token ceilings are optional. For example, add `--daily-budget 600000 --budget 30
 
 Each claim gets the same draft and its own original ledger statement. The runner requests the standard five paper checks. Only a fully verified paper can proceed to the separate Lean target review. The reviewer must approve the exact target fingerprint before Mitty freezes it and attempts a kernel-checked proof. The targets cover the original Appendix B and C inequalities and the stated endpoint zeros. The stronger estimates and thermodynamic interpretation remain outside these Lean targets.
 
-The live run writes the normal Mitty ledger, budget and research records. Inspect `problems/<slug>/codex/` for the paper and reviews and `problems/<slug>/lean/codex/` for the target and formalization evidence. A stalled attempt can leave a verified paper without a Lean proof. Check `.venv/bin/mitty cost` before retrying. The same command reuses compatible reviews and skips completed claims. A `KNOWN_RESULT` remains available for offline replay. The live runner preserves that decision, continues with the other claim and returns 2 if either claim did not reach formal ledger status. Reconcile any differing local manuscript before rerunning.
+The live run writes the normal Mitty ledger, budget and research records. Inspect `problems/<slug>/workers/` for the paper and reviews and `problems/<slug>/lean/workers/` for the target and formalization evidence. A stalled attempt can leave a verified paper without a Lean proof. Check `.venv/bin/mitty cost` before retrying. The same command reuses compatible reviews and skips completed claims. A `KNOWN_RESULT` remains available for offline replay. The live runner preserves that decision, continues with the other claim and returns 2 if either claim did not reach formal ledger status. Reconcile any differing local manuscript before rerunning.
 
 ## Kerr heat-capacity poles
 

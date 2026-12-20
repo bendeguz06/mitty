@@ -11,11 +11,18 @@
 
 Ask before running anything with `sudo`.
 
-## 2. Prepare Codex and optional Lean
+## 2. Sign in to Claude Code, Codex or both
 
-Start in the Mitty checkout containing `mitty/research.py`. Install Codex CLI and TeX Live with pdflatex. Run `codex login` and choose ChatGPT. Mitty's transport is tested against Codex CLI 0.177.1 (`TESTED_VERSION` in `mitty/codex.py`); a different version prints a warning at login.
+Mitty works with either tool. Both use your subscription login. API keys are not used.
 
-To check the installed CLI without spending allowance, run `.venv/bin/python -m pytest tests/test_codex_cli_contract.py`. It confirms that every flag and feature switch Mitty passes still exists, and it is skipped when `codex` is not on PATH. For one tiny live turn through the same transport, run `.venv/bin/python scripts/codex_smoke.py`. Add `--effort xhigh` or `--model MODEL` to try a reviewer override from `plugin/models.json`, or `--web` to exercise search. It spends a small amount of ChatGPT allowance, prints the reported usage and writes nothing to the ledger. For optional formalization, install elan if needed, then run `elan toolchain install "$(cat lean-toolchain)"`. Use [the research instructions](docs/RESEARCH.md) to prepare Mathlib and the physics library or run the offline demo. Use Linux, macOS or WSL for the local controller.
+- **Claude Code:** install it from https://claude.com/claude-code, then run `claude` and sign in. Check with `claude auth status`.
+- **Codex:** install the Codex CLI, run `codex login` and choose ChatGPT. Check with `codex login status`. Mitty's worker transport is tested against version 0.177.1 (`TESTED_VERSION` in `mitty/codex.py`), and another version prints a warning.
+
+Both read the same skill from this checkout: `/mitty` in Claude Code and `$mitty` in Codex. Start a new session after installing. If `.claude/skills/mitty` is a text file instead of a link, your Git has symbolic links turned off. Run `git config core.symlinks true` and check the file out again, or use WSL2.
+
+To check the installed command lines without spending anything, run `.venv/bin/python -m pytest tests/test_codex_cli_contract.py tests/test_orchestrator.py`. For one tiny live turn run `.venv/bin/python scripts/worker_smoke.py --backend claude` or `--backend codex`.
+
+Building PDFs needs pdflatex (TeX Live). Lean is optional and only for `formalize`: install elan, run `elan toolchain install "$(cat lean-toolchain)"`, then follow [the Lean instructions](docs/RESEARCH.md).
 
 ## 3. Build the tools
 
@@ -39,7 +46,7 @@ Platform notes:
   Linux steps inside it; everything builds there.
 
 Optional tiers, only if the user wants them (they are large and slow):
-- `./setup.sh --lean` — Build the historical Kogaion Lean project under `lean/OpenProblems` (~8 GB). The Mitty research checker uses the environment in section 2.
+- `./setup.sh --lean` — Build the historical Kogaion Lean project under `lean/OpenProblems` (~8 GB). The Mitty research checker uses the environment in `docs/RESEARCH.md`.
 - `./setup.sh --gap` — GAP 4.16 (~1.7 GB). Needed for group-theory computations.
 
 ## 4. Verify
@@ -61,4 +68,10 @@ mitty hunt --mode local --limit 3
 mitty benchmark
 ```
 
-See [the research commands](README.md) before spending your allowance.
+Both commands are free. See [the README](README.md) to start solving, and [unattended runs](docs/RUNNING.md) before spending your allowance.
+
+On a fresh clone, restore the proof evidence before writing to the ledger. Skip this if `.mitty/research.sqlite3` already exists.
+
+```sh
+python3 scripts/restore_research_store.py backups/research-store-2026-12-10.sql.xz
+```

@@ -1,59 +1,87 @@
-# Running the lab: install options, cost and permissions
+# Command line and unattended runs
 
-Everything here used to live in the README. It is the operational detail
-behind the three-step quickstart: how else you can install, what a run costs,
-how to make long runs smoother, and one note about
-the repository's history. The methodology itself is in
-[`METHODOLOGY.md`](METHODOLOGY.md) and the exact operating prompt is
-[`ORCHESTRATOR.md`](../ORCHESTRATOR.md).
+The [`mitty` skill](../.agents/skills/mitty/SKILL.md) is the usual way to work. This page covers the `mitty` command: free local checks, background workers, limits and packaging. Run it from the checkout root after `source .venv/bin/activate`, or use `python3 -m mitty`.
 
-## From this checkout
+## Modes
 
-Follow [the Mitty installation instructions](../INSTALL.md) and [the frozen-target workflow](RESEARCH.md). Run Claude Code from this checkout so its research agents use the local verifier.
+| Flag | What runs | Where it stops |
+| --- | --- | --- |
+| `--mode local` (default) | Ranks the queue, finds related work, tests encoded algebra | A local report. No model, no cost |
+| `--mode economical` | Local work plus one combined literature search and proof attempt | One model turn. A draft stays UNVERIFIED |
+| `--mode publication` | The full loop: screening, solving rounds, critic, five reviews, PDF | A reviewed draft, a blocker or a limit |
+| `--auto` | The same full loop in the background | The same. Follow `.mitty/auto.log` |
 
-The optional `./setup.sh --lean` build is for historical Kogaion proofs. The MVP uses the Lean pin at the repository root and the existing Analysis Mathlib lock. The optional GAP tier supports computational investigations.
+`attack`, `hunt` and `resume` use no model unless you choose a live mode.
 
-### Requirements
+## Choose whose subscription pays
 
-Linux (macOS with Homebrew is best-effort; Windows via Git Bash or WSL2 as
-described in `INSTALL.md`), Python 3.12 or newer, gcc, make, git, curl.
+`--backend codex` uses your ChatGPT login through Codex. `--backend claude` uses your Claude login through Claude Code. The default is Codex, or Claude if only Claude Code is installed. API keys are ignored on both sides, so a run cannot fall back to paid API use. Check your login with `codex login status` or `claude auth status`.
 
-### Starting Claude Code
+To get a reviewer from the other tool, edit `overrides` in [`mitty/models.json`](../mitty/models.json), for example `"review-3": {"backend": "claude"}`, or review a finished draft with `mitty verify SLUG --backend claude`.
 
-```bash
-cd <mitty-checkout>
-claude            # start a Claude Code session
+Try one tiny turn with `python3 scripts/worker_smoke.py --backend claude` or `--backend codex`.
+
+## Attack, hunt, resume
+
+```sh
+mitty attack 'x**2 - 2*x*y + y**2 >= 0' --slug square-demo
+mitty attack - --slug my-problem --auto --backend claude --size small < statement.md
+mitty attack - --slug my-problem --mode publication --budget 450000 < statement.md
+mitty hunt --match entropy --limit 3
+mitty hunt --mode publication --limit 2 --budget 900000 --problem-budget 450000
+mitty resume my-problem --mode publication --direction "Try AM-GM on the volume numerator"
 ```
 
-Then, inside the agent:
+- `attack` registers a new problem. `-` reads the statement and its source from stdin. `--source-key erdos:123` allows reuse of a cited negative verdict.
+- `--size bare|small|stark` sets the first round to one, two or three solvers. Each failed round moves up one size.
+- `--direction` adds your approach to `problems/SLUG/direction.md`. One solver in every round follows it.
+- `hunt` ranks open problems by N × T and skips those waiting on you. A live hunt shares its budget across the selected problems.
+- `resume` replays finished steps from the cache, then continues. In economical mode it can continue an earlier draft.
+- `problems/SLUG/workers/rounds.json` shows every direction, who chose it, the verdict and the obstacle.
 
-- `/hunt` runs the autonomous loop: discover, lit-check, prioritize, solve,
-  verify, repeat. `/hunt resume` picks up interrupted work from `RESUME.md`.
-- `/attack <statement | URL | arXiv id>` skips discovery and runs lit-check,
-  solve, and verify on one problem you bring.
+## Limits
 
-With the plugin, the same commands are `/kogaion:hunt` and `/kogaion:attack`.
+- All token ceilings are optional. `--budget` is the total for this account, not an increment. `--problem-budget` and `--daily-budget` persist too. `--no-budget` ignores saved ceilings for one run.
+- `--max-calls` limits new model turns. The default is 15, which is one problem through all three round sizes and one set of reviews. A run that reaches the limit pauses, and `resume` continues it.
+- Add `--dry-run` to see the plan and the smallest useful budget. A cited statement of about 1,500 characters needs roughly 240,000 tokens if the first round succeeds and about 420,000 for the full ladder. These are placeholder estimates from `mitty/models.json` until observed turns replace them.
+- **One turn can exceed any ceiling.** Mitty checks before a turn starts and pauses after a turn that exceeds its estimate.
+- `mitty cost [SLUG]` shows recorded usage. If a turn was interrupted before it reported usage, continue with `--account-unknown TOKENS`.
+- Keep `.mitty/codex.sqlite3`. It holds the cost records and cached answers for both backends.
 
-## What it costs
+## Verify, package, formalize
 
-Agents run on the tier their role is given in `plugin/models.json`. On Claude Code that means Opus for solver, verifier, formalizer and lit-checker, Sonnet for computer and scout, and Haiku for the light chores the orchestrator hands off. The `model:` line in each `plugin/agents/*.md` file (symlinked into `.claude/agents/`) must match the table; `tests/test_models.py` checks it. ORCHESTRATOR.md section 7 has the dispatch rules: verification, critics, novelty checks and fidelity reviews never run below heavy. A
-full solving round on one problem (one computer, three solvers, one critic) is
-on the order of 1.5M subagent tokens, and the budget policy in
-`ORCHESTRATOR.md` section 9 caps most problems at two rounds. Verification is
-never budget-limited. The results in the README were produced on a 16-core
-machine with 7 GB of RAM; long SAT sweeps run under `timeout`.
+- `mitty verify SLUG` sends `workers/candidate.tex` or `writeup.tex` to five fresh reviewers. Changed text gets new reviews.
+- `mitty paper SLUG` builds the PDF and evidence bundle in `.mitty/publications/SLUG/` without a model. Check proofs, citations, authorship and venue rules yourself.
+- `mitty formalize SLUG` is the separate Lean step, described in [RESEARCH.md](RESEARCH.md).
 
-## Permissions during long runs
+## Interactive sessions from the terminal
 
-A multi-hour `/hunt` triggers many approval prompts in Claude Code's default
-mode. The Claude Code docs describe how to pre-approve a project's own
-commands (the lab's Python, `tools/`, `scripts/`, `git add` and `git commit`)
-and the maths sites the lit-checker reads; that is your call and is not
-shipped in this repo.
+`mitty session attack "..."`, `hunt`, `resume` or `publish` opens Codex or Claude Code (`--backend`) with the request filled in. Mitty's budgets do not meter interactive sessions or their subagents.
 
-## Repo history note
+Start with a `bare` round. A round with three solvers has cost about 1.5 million tokens on one problem.
 
-History was rewritten on 2026-11-30 to remove an accidentally committed GAP
-install and superseded raw compute outputs (old head `944a7e27`, new head
-`283cd6f1`; every commit and the final tree are unchanged). Clones made before
-that date must be re-cloned.
+## Precise algebra claims
+
+Single-line polynomial equalities and `>=` claims use real variables by default. For explicit assumptions pass `--algebra FILE` with a JSON list:
+
+```json
+[
+  {"lhs": "x*(1-x)", "domain": "unit"},
+  {"lhs": "a**2+b**2+c**2", "rhs": "a*b+b*c+c*a", "domain": "real"},
+  {"lhs": "x**2-y**2", "relation": "=", "equalities": ["x-y"]}
+]
+```
+
+Use integer coefficients and `+ - * **` with small exponents. Domains are `real`, `nonnegative` or `unit`, the closed unit box. Defaults are `rhs=0` and `relation=>=`. `denominator` divides the whole difference and must be nonzero. `derivative` differentiates the left side. `scale` reports a homogeneous normalization that assumes a positive scale variable. Results are conditional on your encoding. The [examples](../examples/algebra) are hand-prepared demos and rank first only with `--prefer-prepared`.
+
+## Cost baselines
+
+`mitty benchmark` compares recorded spending with the two historical results. Token counts do not map directly to subscription limits.
+
+## Permissions
+
+Long sessions trigger many approval prompts. Both tools let you pre-approve a project's own commands. That is your decision and is not shipped here.
+
+## Repository history
+
+History was rewritten on 2026-11-30 to remove an accidentally committed GAP install (old head `944a7e27`, new head `283cd6f1`). Clones from before that date must be cloned again. On 2026-12-20 the separate Claude Code and Codex branches were merged into `main`. An older clone moves over with `git fetch && git switch main && git pull`.

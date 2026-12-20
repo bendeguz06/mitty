@@ -25,22 +25,25 @@ For every integer $x$, $x+0=x$ by the definition of the additive identity.
 USAGE = {"input_tokens": 1000, "cached_input_tokens": 800, "output_tokens": 200,
          "reasoning_output_tokens": 80}
 SCREEN = dict(verdict="PURSUE", report="screen-only clue", sources=["https://example.org/fixture"],
-              identities=["(x+1)**2=x**2+2*x+1"], queries=["fixture"])
+              identities=["(x+1)**2=x**2+2*x+1"], queries=["fixture"], directions=["first idea", "second idea"])
 SOLVE = dict(verdict="PROOF", manuscript=TEX, lemmas=["private lemma"], report="solver-only clue",
              identities=["x+0=x"])
-GOOD = [SCREEN, SOLVE, dict(verdict="MATCHES", report="full statement"),
+CRITIC = dict(verdict="SOUND", report="critic-only clue", draft="1", directions=[])
+GOOD = [SCREEN, SOLVE, CRITIC, dict(verdict="MATCHES", report="full statement"),
         dict(verdict="NOVEL", report="fixture novelty", queries=["test"], sources=["https://example.org/"]),
         *[dict(verdict="CORRECT", report=f"independent {i}") for i in range(3)]]
+
+EXPLORE = {**SOLVE, "sources": SCREEN["sources"], "queries": SCREEN["queries"]}
 
 
 @pytest.fixture
 def lab(tmp_path, monkeypatch):
-    shutil.copytree(ROOT / "plugin", tmp_path / "plugin")
+    (tmp_path / "mitty").mkdir()
     # These scenarios were calibrated on the smoke-based fallback estimate. Drop the stage table so
     # their budget arithmetic is unchanged; tests/test_budget_estimates.py covers the table itself.
-    policy = json.loads((tmp_path / "plugin/models.json").read_text())
+    policy = json.loads((ROOT / "mitty/models.json").read_text())
     policy.pop("estimates")
-    (tmp_path / "plugin/models.json").write_text(json.dumps(policy))
+    (tmp_path / "mitty/models.json").write_text(json.dumps(policy))
     (tmp_path / "scripts").mkdir()
     for name in ("ledger.py", "statement_view.py"):
         shutil.copy(ROOT / "scripts" / name, tmp_path / "scripts")
@@ -110,7 +113,7 @@ def test_entropy_runner_target_gate(lab, tmp_path, verdict):
     fp = research.proposed(target)
     ledger.upsert(dict(slug=slug, status="CANDIDATE"))
     args = argparse.Namespace(budget=300000, daily_budget=600000)
-    answers[:] = GOOD[2:] + [dict(
+    answers[:] = GOOD[3:] + [dict(
         verdict="MISMATCH" if verdict == "MISMATCH" else "MATCHES",
         fingerprint="x" if verdict == "wrong-fingerprint" else fp,
         domains="Nat", quantifiers="all", assumptions="none", conclusion="x+0=x",
@@ -123,7 +126,7 @@ def test_entropy_runner_target_gate(lab, tmp_path, verdict):
     assert len(calls) == (7 if accepted else 6)
     assert TEX not in calls[5] and "independent 0" not in calls[5]
     assert ledger.load()[slug]["status"] == ("SOLVED_FORMAL" if accepted else "SOLVED_INFORMAL")
-    assert (tmp_path/"problems/toy/lean/codex/verified.json").exists() == accepted
+    assert (tmp_path/"problems/toy/lean/workers/verified.json").exists() == accepted
     if accepted:
         assert runner.run_live(tmp_path, ledger, [(raw, target, fp)], TEX, args) == 0
         assert len(calls) == 7
@@ -136,27 +139,27 @@ def test_budget_resume_publication_and_independent_reviews(lab, tmp_path, capsys
     assert not calls
     with pytest.raises(budget.Paused, match="ceiling"):
         run("resume", "toy", "--mode", "publication", "--budget", "15400")
-    assert 2 <= len(calls) < 7
+    assert 2 <= len(calls) < 8
     assert ledger.load()["toy"]["status"] == "UNVERIFIED"
     assert run("resume", "toy", "--mode", "publication", "--budget", "30000") == 0
     record = ledger.load()["toy"]
     assert record["status"] == "SOLVED_INFORMAL"
-    assert len(record["dispatches"]) == len(calls) == 7
+    assert len(record["dispatches"]) == len(calls) == 8
     assert len(set(calls[-3:])) == 3
     for prompt in calls[2:]:
         assert "clue" not in prompt and "private lemma" not in prompt and "independent 0" not in prompt
         assert "Offline test fixture" in prompt
     run("resume", "toy", "--mode", "publication")
     run("paper", "toy")
-    assert len(calls) == 7
+    assert len(calls) == 8
     output = next((tmp_path / ".mitty/publications/toy").iterdir())
     assert (output / "writeup.pdf").is_file()
-    assert (output / "verification-codex.md").read_text().count("CORRECT") == 3
+    assert (output / "verification-workers.md").read_text().count("CORRECT") == 3
     subprocess.run([sys.executable, "identities.py", "compute/identities.json"], cwd=output, check=True)
     run("cost")
     run("benchmark")
     report = capsys.readouterr().out
-    assert "Recorded total 8400" in report and "fresh: 1/1" in report
+    assert "Recorded total 9600" in report and "fresh: 1/1" in report
     (tmp_path / "problems/toy/writeup.tex").write_text("changed")
     with pytest.raises(ValueError, match="changed"):
         run("paper", "toy")
@@ -192,10 +195,11 @@ def test_interruption_blocks_restart_and_reconciles(lab):
 def test_gap_and_changed_proof_require_new_reviews(lab, tmp_path):
     run, calls, answers, ledger = lab
     answers[5] = dict(verdict="GAP", report="gap")
-    assert run(*ATTACK, "50000") == 2
+    with pytest.raises(budget.Paused, match="max-calls"):
+        run(*ATTACK, "90000", "--max-calls", "6")
     assert ledger.load()["toy"]["status"] == "UNVERIFIED" and len(calls) == 6
-    answers[:] = GOOD[2:]
-    path = tmp_path / "problems/toy/codex/candidate.tex"
+    answers[:] = GOOD[3:]
+    path = tmp_path / "problems/toy/workers/candidate.tex"
     path.write_text(TEX.replace("fixture", "revised"))
     run("verify", "toy")
     assert len(calls) == 11 and ledger.load()["toy"]["status"] == "SOLVED_INFORMAL"
@@ -225,7 +229,7 @@ def test_telemetry_and_login(monkeypatch):
     monkeypatch.setattr(subprocess, "run", lambda *a, **kw: subprocess.CompletedProcess([], 0, "API key", ""))
     with pytest.raises(ValueError, match="ChatGPT"):
         codex.check_login()
-    with pytest.raises(ValueError, match="OpenAI"):
+    with pytest.raises(ValueError, match="openai"):
         providers.agent_response({"provider": "deepseek"}, {}, [])
 
 
@@ -260,7 +264,7 @@ def test_bounded_polynomials_and_historical_comparison():
         with pytest.raises(ValueError):
             identities.polynomial(s)
     rows = metrics.baseline(workflow.script(ROOT, "ledger"))
-    assert [sum(stages.values()) for stages in rows.values()] == [681709, 969862]
+    assert [sum(stages.values()) for stages in rows.values()] == [759941, 969862]
 
 
 def test_overshoot_blocks_next_worker(lab, tmp_path):
@@ -277,19 +281,19 @@ def test_overshoot_blocks_next_worker(lab, tmp_path):
 
 def test_identity_failure_prevents_promotion(lab):
     run, calls, answers, ledger = lab
-    answers[1:3] = [dict(SOLVE, identities=["x=y"])] * 2
-    run(*ATTACK, "80000", "--daily-budget", "80000")
-    assert len(calls) == 3
+    answers[1:] = [dict(SOLVE, identities=["x=y"])] * 6
+    run(*ATTACK, "90000", "--daily-budget", "90000")
+    assert len(calls) == 7  # no critic turn without a surviving draft
     assert "mismatch" in calls[-1]
     assert ledger.load()["toy"]["status"] == "STALLED"
 
 
 def test_partial_and_invalidated_evidence(lab, tmp_path):
     run, calls, answers, ledger = lab
-    answers[2] = dict(verdict="PARTIAL", report="integer case only")
+    answers[3] = dict(verdict="PARTIAL", report="integer case only")
     run(*ATTACK, "50000")
     assert ledger.load()["toy"]["status"] == "PARTIAL"
-    file = tmp_path / "problems/toy/codex/review-1.json"
+    file = tmp_path / "problems/toy/workers/review-1.json"
     file.write_text("{}")
     assert ledger.load()["toy"]["status"] == "UNVERIFIED"
     with pytest.raises(ValueError):
@@ -315,7 +319,7 @@ def test_formalize_checked_target_without_new_model_call(lab, tmp_path):
                                      steps=["intro x", "exact Int.add_zero x"])))
     run("formalize", "toy", "--candidate", str(proof))
     assert ledger.load()["toy"]["status"] == "SOLVED_FORMAL"
-    assert len(calls) == 7
+    assert len(calls) == 8
 
 
 def test_no_implicit_spend_and_algebra_replay(lab, tmp_path):
@@ -336,10 +340,10 @@ def test_no_implicit_spend_and_algebra_replay(lab, tmp_path):
 
 def test_economical_and_review_handoff(lab, tmp_path):
     run, calls, answers, ledger = lab
-    answers[:] = [{**SCREEN, **SOLVE}, *GOOD[2:]]
+    answers[:] = [EXPLORE, *GOOD[3:]]
     run("attack", "x+0=x", "--slug", "toy", "--mode", "economical", "--budget", "40000")
     assert ledger.load()["toy"]["status"] == "UNVERIFIED"
-    assert len(calls) == 1 and (tmp_path / "problems/toy/codex/candidate.tex").is_file()
+    assert len(calls) == 1 and (tmp_path / "problems/toy/workers/candidate.tex").is_file()
     run("resume", "toy")
     run("resume", "toy", "--mode", "economical")
     assert len(calls) == 1
@@ -349,13 +353,14 @@ def test_economical_and_review_handoff(lab, tmp_path):
     bundle = next((tmp_path / ".mitty/publications/toy").iterdir())
     output = subprocess.check_output([sys.executable, "-m", "replay.algebra"], cwd=bundle,
                                      input=(bundle / "replay/goals.json").read_bytes())
-    assert json.loads(output) == json.loads((bundle / "codex/local.json").read_text())["checks"]
+    assert json.loads(output) == json.loads((bundle / "workers/local.json").read_text())["checks"]
 
 
 def test_persistent_session_is_solver_only(lab, monkeypatch):
     run, calls, answers, ledger = lab
     thread = "01234567-0123-4567-8901-012345678901"
-    answers[0] = codex.Result(json.dumps({**SCREEN, **SOLVE, "verdict": "PROGRESS", "manuscript": ""}),
+    answers.remove(CRITIC)  # an economical run has no critic
+    answers[0] = codex.Result(json.dumps({**EXPLORE, "verdict": "PROGRESS", "manuscript": ""}),
                               USAGE, searched=True, thread=thread)
     original = codex.execute
     options = []

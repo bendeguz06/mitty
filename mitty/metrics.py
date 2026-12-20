@@ -70,7 +70,7 @@ def baseline(ledger):
 
 def benchmark(db, ledger, records):
     print(f"CLI smoke observation {STARTUP} tokens for OK. A single such turn exceeds the 100x paper target. "
-          "Planning estimates per stage are in plugin/models.json.")
+          "Planning estimates per stage are in mitty/models.json.")
     print("Historical recorded dispatches through first solved status (mixed workflows, no retrospective probes)")
     for slug, stages in baseline(ledger).items():
         if not stages:
@@ -79,7 +79,7 @@ def benchmark(db, ledger, records):
         if slug.startswith("cclp"):
             paper = sum(stages[k] for k in ("solving", "checks", "writing"))
             print(f"CCLP paper stages {paper}, 100x target <= {paper//100} tokens")
-    print("Codex paper campaigns (all attempted work including rejected and paused jobs, excluding Lean)")
+    print("Worker paper campaigns (all attempted work including rejected and paused jobs, excluding Lean)")
     for origin in ("fresh", "existing"):
         jobs = list(db.execute("SELECT * FROM jobs WHERE origin=?", (origin,)))
         solved = rejected = spent = rejection_cost = unknown = 0

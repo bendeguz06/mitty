@@ -10,7 +10,7 @@ Kerr–de Sitter and dilaton entropy bounds, independent source and novelty chec
 
 ## Evidence
 
-examples/algebra/entropy/{README.md,check_entropy.py,DilatonEntropy.lean,KerrEntropy.lean,verify.py,kerr_poles.py,draft.tex,kerr_poles.tex}, problems/{kerr-de-sitter-entropy-specific-heat-y4,emd-black-hole-entropy-bound-z3}/codex/{fidelity,recheck}.json, STATUS.md, history/20261212T141441413430Z.md, https://bendeguz06.github.io/mitty/entropy-bounds/
+examples/algebra/entropy/{README.md,check_entropy.py,DilatonEntropy.lean,KerrEntropy.lean,verify.py,kerr_poles.py,draft.tex,kerr_poles.tex}, problems/{kerr-de-sitter-entropy-specific-heat-y4,emd-black-hole-entropy-bound-z3}/workers/{fidelity,recheck}.json, STATUS.md, history/20261212T141441413430Z.md, https://bendeguz06.github.io/mitty/entropy-bounds/
 
 ## Next action
 

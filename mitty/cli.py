@@ -1,4 +1,4 @@
-"""Run Mitty research workflows with OpenAI Codex."""
+"""Run Mitty research workflows with Claude Code or Codex."""
 import argparse
 import json
 import sqlite3
