@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-13T17:46+00:00
+# STATUS — regenerated 2026-12-20T15:01+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -58,6 +58,7 @@
 | solver | writeup-transcription | haiku | 1 | 111409 | 0 | 0 |
 | computer | confirm-cas | opus | 1 | 83962 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
+| solver | round1-C-analytic | opus | 1 | 78232 | 0 | 0 |
 | solver | round1-E-existence | opus | 1 | 77455 | 0 | 0 |
 | verifier | target-review | opus | 1 | 77295 | 0 | 0 |
 | lit-checker | 6.2-novelty | opus | 1 | 70747 | 0 | 0 |
@@ -72,7 +73,10 @@
 | verifier | 6.3-v2 | opus | 1 | 44993 | 0 | 0 |
 | verifier | 6.3-v3 | opus | 1 | 42238 | 0 | 0 |
 | verifier | 6.3-V2 | opus | 1 | 31508 | 0 | 0 |
-| **total** | | | 56 | 6912172 | 0 | 0 |
+| solver | round1-A-aux | opus | 1 | 0 | 0 | 0 |
+| solver | round1-B-certificate | opus | 1 | 0 | 0 | 0 |
+| lit-checker | novelty-method | opus | 1 | 0 | 0 | 0 |
+| **total** | | | 60 | 6990404 | 0 | 0 |
 
 ## Other (stalled / rejected / trivial / already solved / candidates / skipped)
 
