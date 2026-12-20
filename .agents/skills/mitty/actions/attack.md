@@ -60,4 +60,6 @@ mitty attack - --slug <slug> --auto --backend <claude or codex, the tool you are
 mitty resume <slug> --auto --backend <...> --size <size>     # for a registered problem
 ```
 
+If the user asked to use both subscriptions, list both, for example `--backend claude,codex`. The second takes over when the first reaches its usage limit. Never add one they did not ask for.
+
 It screens the literature, chooses its own directions, escalates `bare`, `small`, `stark`, and reviews the draft with five fresh workers. It uses up to 15 model turns, roughly 420,000 tokens on current estimates. Pass `--budget` if the user named a limit. It follows `direction.md` if the user wrote one. `mitty status <slug>` shows progress, and `problems/<slug>/workers/rounds.json` shows each direction, who chose it and what blocked it.

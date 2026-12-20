@@ -8,7 +8,7 @@ from contextlib import closing
 from pathlib import Path
 
 from . import evidence, identities, premises, publication, research, tasks, tiers
-from .budget import Paused, solve_reserve
+from .budget import Limited, Paused, solve_reserve
 from .kernel import digest
 
 SUCCESS = {"SOLVED_INFORMAL", "SOLVED_FORMAL", "PARTIAL"}
@@ -62,9 +62,7 @@ class Pipeline:
 
     def ask(self, stage, context, **options):
         role = ROLES.get(stage) or ROLES.get(stage.split("-")[0], "verifier")
-        backend, model, effort = tiers.settings(self.policy, stage, role, self.budget.backend, self.budget.model)
-        call, answer = self.budget.ask(stage, *tasks.contract(stage, context), effort=effort,
-                                       model=model, backend=backend, **options)
+        call, answer, effort = self.dispatch(stage, role, tasks.contract(stage, context), options)
         row = self.budget.db.execute("SELECT * FROM calls WHERE id=?", (call,)).fetchone()
         self.settings[stage] = (row["model"], effort)
         if call not in self.logged:
@@ -80,9 +78,31 @@ class Pipeline:
             self.reviews[stage] = digest(artifact)
         return answer
 
+    def dispatch(self, stage, role, contract, options):
+        """Run one turn. If a subscription is used up, the next backend in the order takes the same turn."""
+        budget, limits = self.budget, []
+        workers = list(dict.fromkeys(  # an override can pin a pass to one backend
+            tiers.settings(self.policy, stage, role, name, budget.model if name == budget.backend else None)
+            for name in budget.order))
+        # A review is cached by model, so look for one that any listed backend has finished.
+        cached = {key: options[key] for key in ("web", "thread") if key in options}
+        done = [w for w in workers if budget.saved(stage, *contract[:2], effort=w[2], model=w[1], **cached)[1]]
+        for backend, model, effort in done[:1] or workers:
+            try:
+                return *budget.ask(stage, *contract, effort=effort, model=model, backend=backend, **options), effort
+            except Limited as exc:
+                limits.append(f"{backend}: {exc}")
+                if len(workers) > 1:
+                    budget.order.append(budget.order.pop(0))
+                if len(limits) < len(workers):
+                    budget.progress(stage, f"{limits[-1]} Continuing on {budget.order[0]}.")
+        other = "" if len(budget.order) > 1 else ", or now with another --backend"
+        raise Paused(f"Usage limit reached. {' '.join(limits)} Finished turns are saved. "
+                     f"Resume after the reset{other}.")
+
     def solver_thread(self):
-        if self.budget.backend != "codex":
-            return None  # Claude workers are always fresh, so the caller resends the context
+        if self.budget.order != ["codex"]:
+            return None  # only Codex keeps threads, so the caller resends the context
         row = self.budget.db.execute("SELECT thread FROM sessions WHERE call_id=?", (self.last_call,)).fetchone()
         return row[0] if row else None
 

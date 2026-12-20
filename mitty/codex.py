@@ -9,11 +9,14 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-# The CLI interface tests/test_codex_cli_contract.py and scripts/codex_smoke.py were checked against.
+# The CLI interface tests/test_codex_cli_contract.py and scripts/worker_smoke.py were checked against.
 TESTED_VERSION = "0.177.1"
 DISABLED = ("shell_tool", "multi_agent", "apps", "hooks", "browser_use",
             "image_generation", "computer_use", "multi_agent_v2")
 ENABLED = ("skip_host_skill_discovery",)
+# How both tools word a used-up subscription. Matched only against a failed turn's error, never an answer.
+LIMIT = re.compile(r"hit your .*limit|usage limit|quota exceeded|out of (extra |usage )?(credits|usage)", re.I)
+NOTHING = dict.fromkeys(("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_output_tokens"), 0)
 
 
 @dataclass
@@ -23,6 +26,7 @@ class Result:
     error: str = ""
     searched: bool = False
     thread: str | None = None
+    limited: bool = False
 
 
 def environment():
@@ -73,7 +77,7 @@ def usage_counts(raw):
 
 def parse_events(events, text, error=""):
     usage = None
-    searched = False
+    searched = worked = False
     thread = None
     for line in events.splitlines():
         if not line.strip():
@@ -94,14 +98,21 @@ def parse_events(events, text, error=""):
             if usage is None:
                 return Result("", None, "Invalid Codex usage")
         elif kind == "turn.failed":
-            error = str(event.get("error", "Turn failed"))[:500]
-        elif kind == "item.completed" and isinstance(event.get("item"), dict):
+            failure = event.get("error", "Turn failed")
+            error = str(failure.get("message", failure) if isinstance(failure, dict) else failure)[:500]
+        elif str(kind).startswith("item.") and isinstance(event.get("item"), dict):
             item = event["item"]
+            worked = worked or item.get("type") != "error"  # warnings arrive as items too
+            if kind != "item.completed":
+                continue
             if item.get("type") == "web_search" and item.get("status", "completed") == "completed":
                 searched = True
+    limited = bool(LIMIT.search(error))
+    if limited and not worked:
+        usage = usage or NOTHING  # refused before it started
     if not usage or not text.strip():
         error = error or "Missing usage or final answer"
-    return Result(text, usage, error, searched, thread)
+    return Result(text, usage, error, searched, thread, limited)
 
 
 def build_command(tmp, *, schema=None, model=None, effort="medium", web=False, persistent=False, thread=None):

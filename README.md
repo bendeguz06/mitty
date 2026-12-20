@@ -69,7 +69,7 @@ Add `auto` and Mitty runs the same loop in the background, chooses its own direc
 /mitty attack auto "your problem"
 ```
 
-From a terminal, use `mitty attack "your problem" --auto --backend claude` or `--backend codex`. You can set token limits, follow progress with `mitty status`, and redirect it later with `mitty resume SLUG --auto --direction "try this instead"`. A full run can use several hundred thousand tokens of your subscription. See [unattended runs](docs/RUNNING.md).
+From a terminal, use `mitty attack "your problem" --auto --backend claude` or `--backend codex`. If you have both subscriptions, `--backend claude,codex` lets the second continue when the first reaches its usage limit. You can set token limits, follow progress with `mitty status`, and redirect it later with `mitty resume SLUG --auto --direction "try this instead"`. A full run can use several hundred thousand tokens of your subscription. See [unattended runs](docs/RUNNING.md).
 
 Ranking the queue and testing algebra cost nothing: `mitty hunt` and `mitty attack` use no model unless you ask for one.
 

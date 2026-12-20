@@ -4,7 +4,7 @@ import os
 import subprocess
 import tempfile
 
-from .codex import Result, communicate, usage_counts
+from .codex import LIMIT, NOTHING, Result, communicate, usage_counts
 
 WEB = "WebSearch,WebFetch"
 
@@ -56,10 +56,13 @@ def parse_events(events, error=""):
         return Result("", None, "Invalid Claude usage")
     text = final.get("result") or ""
     if final.get("is_error") or final.get("subtype") != "success":
-        error = error or (str(text) or f"Claude turn ended with {final.get('subtype')}")[:500]
+        error = (str(text) or error or f"Claude turn ended with {final.get('subtype')}")[:500]
+    limited = bool(error) and (final.get("api_error_status") == 429 or bool(LIMIT.search(error)))
+    if limited and not usage:
+        usage = NOTHING  # refused before it started
     if not usage or not text.strip():
         error = error or "Missing usage or final answer"
-    return Result(text, usage, error, searched)
+    return Result(text, usage, error, searched, limited=limited)
 
 
 def build_command(*, schema=None, model=None, effort="medium", web=False):

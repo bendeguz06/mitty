@@ -17,7 +17,9 @@ The [`mitty` skill](../.agents/skills/mitty/SKILL.md) is the usual way to work. 
 
 `--backend codex` uses your ChatGPT login through Codex. `--backend claude` uses your Claude login through Claude Code. The default is Codex, or Claude if only Claude Code is installed. API keys are ignored on both sides, so a run cannot fall back to paid API use. Check your login with `codex login status` or `claude auth status`.
 
-To get a reviewer from the other tool, edit `overrides` in [`mitty/models.json`](../mitty/models.json), for example `"review-3": {"backend": "claude"}`, or review a finished draft with `mitty verify SLUG --backend claude`.
+**Two subscriptions (optional).** `--backend claude,codex` starts on Claude. When Claude reports that its usage limit is reached, Codex takes the same turn and carries on, and the other way round if Codex runs out later. Mitty checks both logins before the first turn. It switches only at a usage limit, never for another error, and it never uses a subscription you did not list. If both are used up, the run pauses with the message from each tool, which usually says when it resets. Finished turns are saved, so `mitty resume` continues from there. `--model` applies to the first backend. `mitty cost` lists every turn, including refused ones, and the ledger records which model did each finished one.
+
+To get a reviewer from the other tool, edit `overrides` in [`mitty/models.json`](../mitty/models.json), for example `"review-3": {"backend": "claude"}`. Such a step stays on that tool and waits for its reset. Or review a finished draft with `mitty verify SLUG --backend claude`.
 
 Try one tiny turn with `python3 scripts/worker_smoke.py --backend claude` or `--backend codex`.
 
@@ -45,7 +47,7 @@ mitty resume my-problem --mode publication --direction "Try AM-GM on the volume 
 - `--max-calls` limits new model turns. The default is 15, which is one problem through all three round sizes and one set of reviews. A run that reaches the limit pauses, and `resume` continues it.
 - Add `--dry-run` to see the plan and the smallest useful budget. A cited statement of about 1,500 characters needs roughly 240,000 tokens if the first round succeeds and about 420,000 for the full ladder. These are placeholder estimates from `mitty/models.json` until observed turns replace them.
 - **One turn can exceed any ceiling.** Mitty checks before a turn starts and pauses after a turn that exceeds its estimate.
-- `mitty cost [SLUG]` shows recorded usage. If a turn was interrupted before it reported usage, continue with `--account-unknown TOKENS`.
+- `mitty cost [SLUG]` shows recorded usage. If a turn was interrupted before it reported usage, continue with `--account-unknown TOKENS`. A turn cut off by a usage limit is counted at its estimate, or at zero if it was refused at once.
 - Keep `.mitty/codex.sqlite3`. It holds the cost records and cached answers for both backends.
 
 ## Verify, package, formalize

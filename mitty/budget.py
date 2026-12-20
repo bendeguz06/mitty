@@ -31,6 +31,10 @@ class Paused(ValueError):
     """Preserve progress and return control without scheduling another turn."""
 
 
+class Limited(Paused):
+    """The subscription behind this turn is used up. Another backend may take the same turn."""
+
+
 def open_store(path):
     path.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(path)
@@ -117,7 +121,9 @@ def minimum_publication(statement, table=None):
 class Budget:
     def __init__(self, db, slug, ceiling=None, account=None, origin="existing", model=None, invocation=None,
                  backend="codex"):
-        self.db, self.slug, self.model, self.backend = db, slug, model, backend
+        self.db, self.slug, self.model = db, slug, model
+        self.order = backend.split(",")  # whoever is working now comes first
+        self.backend = self.order[0]  # the one --model is meant for
         self.estimates = {}
         self.authenticated = set()
         self.invocation = invocation or Invocation(8)
@@ -179,10 +185,8 @@ class Budget:
                 raise Paused(f"Estimated usage exceeds {label} ceiling {cap} (spent {sum(amounts)}).")
         return bool(self.limit or row or problem)
 
-    def ask(self, stage, prompt, schema, validate, *, web=False, effort="high", reserve=0,
-            persistent=False, thread=None, model=None, backend=None):
-        backend = backend or self.backend
-        model = model or (self.model if backend == self.backend else None)
+    def saved(self, stage, prompt, schema, *, web=False, effort="high", thread=None, model=None):
+        """Return the cache key of a turn and its finished answer, if there is one."""
         fields = [prompt, schema, web, effort]
         if thread:
             fields.append(thread)
@@ -193,7 +197,16 @@ class Budget:
         row = self.db.execute("SELECT * FROM calls WHERE slug=? AND stage=? AND key=? "
                               "AND answer IS NOT NULL ORDER BY rowid DESC LIMIT 1",
                               (self.slug, stage, key)).fetchone()
-        if row and (not web or (now() - datetime.fromisoformat(row["started"])).days < 30):
+        if row and web and (now() - datetime.fromisoformat(row["started"])).days >= 30:
+            row = None
+        return key, row
+
+    def ask(self, stage, prompt, schema, validate, *, web=False, effort="high", reserve=0,
+            persistent=False, thread=None, model=None, backend=None):
+        backend = backend or self.backend
+        model = model or (self.model if backend == self.backend else None)
+        key, row = self.saved(stage, prompt, schema, web=web, effort=effort, thread=thread, model=model)
+        if row:
             return row["id"], json.loads(row["answer"])
         spent, unknown = account_usage(self.db, self.account)
         prior = self.db.execute("SELECT max(input+output) FROM calls WHERE stage=? AND model=?",
@@ -206,9 +219,10 @@ class Budget:
             raise Paused(f"Next {stage} needs an estimated total ceiling of {spent+need+reserve}. "
                          f"Repeat your live mode with --budget TOTAL for {self.slug}.")
         capped = self.guard(need + reserve)
-        if backend not in self.authenticated:
-            BACKENDS[backend].check_login()
-            self.authenticated.add(backend)
+        for name in dict.fromkeys([backend, *self.order]):  # find a missing login now, not at the limit
+            if name not in self.authenticated:
+                BACKENDS[name].check_login()
+                self.authenticated.add(name)
         call = uuid.uuid4().hex
         with self.db:
             self.db.execute("INSERT INTO calls(id,slug,stage,key,model,estimate,started) "
@@ -219,6 +233,14 @@ class Budget:
         result = BACKENDS[backend].execute(prompt, schema=schema, model=model, effort=effort, web=web,
                                            persistent=persistent, thread=thread,
                                            timeout=1800)
+        if result.limited:
+            self.invocation.remaining += 1
+        if result.limited and not result.usage:
+            # It worked for a while and broke off without counts. Charge the estimate so ceilings still hold.
+            with self.db:
+                self.db.execute("UPDATE calls SET adjusted=?,error=? WHERE id=?",
+                                (need, result.error + " (counted at the estimate)", call))
+            raise Limited(result.error)
         if not result.usage:
             raise Paused((result.error or "No usage") + ". Turn remains unmetered.")
         u = result.usage
@@ -241,6 +263,8 @@ class Budget:
         except (ValueError, TypeError, KeyError) as exc:
             with self.db:
                 self.db.execute("UPDATE calls SET error=? WHERE id=?", (str(exc), call))
+            if result.limited:
+                raise Limited(result.error) from exc
             raise Paused(f"{stage} failed: {exc}") from exc
         with self.db:
             self.db.execute("UPDATE calls SET answer=? WHERE id=?", (result.text, call))

@@ -11,7 +11,7 @@ from . import local, metrics, publication, tiers
 from .budget import Budget, Invocation, Paused, minimum_publication, now, open_store
 from .kernel import digest
 from .pipeline import FULL_LADDER, Pipeline, REJECT, SIZES, SUCCESS, save, write_json
-from .providers import BACKENDS, default_backend
+from .providers import BACKENDS, default_backend, order
 from .research import SLUG
 
 COMMANDS = {
@@ -66,9 +66,10 @@ def configure(commands):
             p.add_argument("--problem-budget", type=positive, help="persistent per-problem token ceiling")
             p.add_argument("--budget", type=positive, help="optional absolute shared token ceiling")
             p.add_argument("--no-budget", action="store_true", help="ignore saved token ceilings for this invocation")
-            p.add_argument("--model", help="model name accepted by the chosen backend")
-            p.add_argument("--backend", choices=tuple(BACKENDS),
-                           help="whose subscription runs the workers (default codex, or claude if only it is installed)")
+            p.add_argument("--model", help="model name accepted by the first backend")
+            p.add_argument("--backend", type=order, metavar="NAME[,NAME]",
+                           help="whose subscription runs the workers: codex or claude (default codex, or claude if "
+                                "only it is installed). With claude,codex the second takes over at a usage limit")
             p.add_argument("--dry-run", action="store_true", help="preview without dispatching workers")
             if name in ("resume", "verify", "formalize"):
                 p.add_argument("--account-unknown", type=positive, help="record missing usage before resuming")
@@ -158,7 +159,8 @@ def background(args, root, db, ledger):
     """Validate in the foreground, then start the same command detached from the terminal."""
     if args.command == "attack" and args.statement == "-":
         args.statement = sys.stdin.read()
-    BACKENDS[args.backend or default_backend()].check_login()
+    for name in (args.backend or default_backend()).split(","):
+        BACKENDS[name].check_login()
     with lock(root):
         args.dry_run = True
         dispatch(args, root, db, ledger, ledger.load())

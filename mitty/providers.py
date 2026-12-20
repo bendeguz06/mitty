@@ -1,4 +1,5 @@
 """Worker backends, sheet workers and a decoder for historical SSE captures."""
+import argparse
 import json
 import shutil
 
@@ -12,6 +13,14 @@ PROVIDERS = {"openai": codex, "anthropic": claude}
 def default_backend():
     """Codex, unless only Claude Code is installed."""
     return "claude" if shutil.which("claude") and not shutil.which("codex") else "codex"
+
+
+def order(value):
+    """Check a comma-separated list of backends. Later ones take over when an earlier one hits its limit."""
+    names = value.split(",")
+    if not set(names) <= set(BACKENDS) or len(set(names)) < len(names):
+        raise argparse.ArgumentTypeError(f"Choose from {', '.join(BACKENDS)}, each at most once")
+    return value
 
 
 def read_stream(response, provider, on_text):

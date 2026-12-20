@@ -16,7 +16,7 @@ Read `ORCHESTRATOR.md` and `CONTEXT.md` once, then only the file for the action.
 | --- | --- |
 | `attack <statement, URL, arXiv id or slug>` | Read [actions/attack.md](actions/attack.md). Solve one problem with the user's direction. |
 | `hunt [topic]` | Read [actions/hunt.md](actions/hunt.md). Find and work through problems without stopping for direction. |
-| `resume [slug]` (default) | Continue the next action in `CONTEXT.md`, or the given slug. Say where it stopped, then rejoin [actions/attack.md](actions/attack.md) at that step. |
+| `resume [slug]` (default) | Continue the next action in `CONTEXT.md`, or the given slug. Find the last finished step from the files in `problems/<slug>/` and say where it stopped, then rejoin [actions/attack.md](actions/attack.md) at that step. |
 | `formalize <slug>` | Read [actions/formalize.md](actions/formalize.md). Turn a solved draft into a Lean proof. |
 | `publish [slug]` | Read [actions/publish.md](actions/publish.md). Audit and package a solved draft. |
 | `setup` | Read [actions/setup.md](actions/setup.md). Install or check the tools. |
@@ -38,4 +38,4 @@ If subagents are unavailable, say so and offer `auto`. Never play an independent
 
 ## Finish
 
-Record every dispatch and status in the ledger as it happens. After meaningful research run `mitty checkpoint` as described in `AGENTS.md`. Tell the user the status, what was and was not checked, and the one next step you suggest.
+Record every dispatch and status in the ledger as it happens. Write each step's files before you start the next step. A session that reaches its usage limit stops without warning, and the user continues with `resume <slug>` in the other tool, which sees only the files. After meaningful research run `mitty checkpoint` as described in `AGENTS.md`. Tell the user the status, what was and was not checked, and the one next step you suggest.

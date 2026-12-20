@@ -170,6 +170,106 @@ def test_claude_runs_the_pipeline_and_can_review_for_codex(lab, tmp_path, monkey
     assert models[1:] == ["opus"] and calls[-1].count("Show y+0=y.")
 
 
+REFUSED = codex.Result("", codex.NOTHING, "You've hit your usage limit. Try again at 5:00 PM.", limited=True)
+
+
+def test_only_a_failed_turn_counts_as_a_usage_limit():
+    failed = json.dumps({"type": "turn.failed", "error": {"message": REFUSED.error}})
+    warning = json.dumps({"type": "item.completed", "item": {"type": "error", "message": "old config"}})
+    assert codex.parse_events(warning + "\n" + failed, "", "Codex exit 1: ") == REFUSED
+    search = json.dumps({"type": "item.started", "item": {"type": "web_search"}})
+    cut = codex.parse_events(search + "\n" + failed, "")
+    assert cut.limited and cut.usage is None
+    done = json.dumps({"type": "turn.completed", "usage": {"input_tokens": 9, "output_tokens": 1}})
+    assert not codex.parse_events(done, "You've hit your usage limit").limited
+    assert not codex.parse_events(json.dumps({"type": "turn.failed", "error": {"message": "bad schema"}}), "").limited
+
+    text = "You've hit your session limit · resets 5:20pm (Europe/Budapest)"
+    refused = claude.parse_events(result(is_error=True, api_error_status=429, result=text, modelUsage={}),
+                                  "Claude exit 1: ")
+    assert refused.limited and refused.error == text and refused.usage == codex.NOTHING
+    assert claude.parse_events(result(is_error=True, result=text)).usage["input_tokens"] == 160
+    assert not claude.parse_events(result(result=text)).limited
+    assert not claude.parse_events(result(is_error=True, result="overloaded")).limited
+
+
+@pytest.fixture
+def two(lab, monkeypatch):  # noqa: F811
+    """Two fake subscriptions that answer from the same script until they are in `out`."""
+    run, calls, answers, ledger = lab
+    script, turns, out, logins = codex.execute, [], {}, []
+
+    def worker(name):
+        def execute(prompt, **kwargs):
+            turns.append(name)
+            return out[name] if name in out else script(prompt, **kwargs)
+        return execute
+
+    for name, module in (("codex", codex), ("claude", claude)):
+        monkeypatch.setattr(module, "execute", worker(name))
+        monkeypatch.setattr(module, "check_login", lambda name=name: logins.append(name))
+    return run, turns, out, logins, ledger
+
+
+def test_the_second_subscription_takes_over_and_back(two, monkeypatch):
+    run, turns, out, logins, ledger = two
+    with pytest.raises(budget.Paused, match="max-calls"):
+        run(*ATTACK, "400000", "--backend", "codex,claude", "--max-calls", "2")
+    assert turns == ["codex"] * 2 and logins == ["codex", "claude"]
+    out["codex"] = REFUSED
+    with pytest.raises(budget.Paused, match="max-calls"):  # the refused turn is not counted
+        run("resume", "toy", "--mode", "publication", "--backend", "codex,claude", "--max-calls", "3")
+    assert turns[2:] == ["codex"] + ["claude"] * 3
+    out.update(claude=out.pop("codex"))
+    run("resume", "toy", "--mode", "publication", "--backend", "claude,codex")
+    assert turns[6:] == ["claude"] + ["codex"] * 3 and ledger.load()["toy"]["status"] == "SOLVED_INFORMAL"
+    models = [d["model_used"] for d in ledger.load()["toy"]["dispatches"]]
+    assert models == ["codex-default"] * 2 + ["opus"] * 3 + ["codex-default"] * 3
+
+
+def test_a_finished_review_is_not_repeated_on_the_other_backend(two):
+    run, turns, out, _, ledger = two
+    with pytest.raises(budget.Paused, match="max-calls"):
+        run(*ATTACK, "400000", "--backend", "claude,codex", "--max-calls", "6")
+    run("resume", "toy", "--mode", "publication", "--backend", "codex,claude")
+    assert turns == ["claude"] * 6 + ["codex"] * 2 and ledger.load()["toy"]["status"] == "SOLVED_INFORMAL"
+
+
+@pytest.mark.parametrize("backend", ["codex", "codex,claude"])
+def test_used_up_subscriptions_pause_and_resume_under_a_ceiling(two, backend, tmp_path):
+    run, turns, out, _, ledger = two
+    cut = codex.Result("", None, "You've hit your usage limit.", limited=True)  # broke off without counts
+    out.update(codex=cut, claude=REFUSED)
+    with pytest.raises(budget.Paused, match="(?s)Usage limit reached. codex: .*Finished turns are saved"):
+        run(*ATTACK, "400000", "--backend", backend)
+    assert turns == backend.split(",")  # the other subscription is used only when it is listed
+    with budget.open_store(tmp_path / ".mitty/codex.sqlite3") as db:
+        spent, unknown = budget.account_usage(db, db.execute("SELECT account FROM jobs").fetchone()[0])
+    assert spent > 10_000 and not unknown
+    out.clear()
+    run("resume", "toy", "--mode", "publication", "--backend", backend)
+    assert ledger.load()["toy"]["status"] == "SOLVED_INFORMAL"
+
+
+def test_backend_list_is_checked_and_reaches_the_background_run(two, tmp_path, monkeypatch):
+    run, turns, _, logins, _ = two
+    for wrong in ("gemini", "codex,codex", "codex,"):
+        with pytest.raises(SystemExit):
+            run(*ATTACK, "400000", "--backend", wrong)
+    started = []
+
+    class Started:
+        pid = 1
+
+        def __init__(self, command, **options):
+            started.extend(command)
+            self.stdin = open(tmp_path / "stdin", "wb")
+
+    monkeypatch.setattr(workflow.subprocess, "Popen", Started)
+    run("attack", "Show x+0=x.", "--slug", "toy", "--auto", "--backend", "claude,codex")
+    assert "--backend=claude,codex" in started and logins == ["claude", "codex"] and not turns
+
+
 @pytest.mark.skipif(not shutil.which("claude"), reason="requires Claude Code on PATH")
 def test_installed_claude_accepts_every_flag():
     text = subprocess.run(["claude", "--help"], env=claude.environment(), capture_output=True, text=True,
