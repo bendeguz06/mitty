@@ -4,12 +4,12 @@ The public ledger only contains results that CI and a maintainer have looked at.
 
 ## If your lab proved something
 
-1. **Fork first.** `/hunt` and `/attack` commit to your clone's `main`. Fork `TRBF/kogaion`, point your clone's `origin` at the fork, and push there.
+1. **Use a research branch.** The CLI writes files locally. Review the diff before committing or sharing.
 2. **Open a pull request** that adds or updates exactly one `problems/<slug>/` folder and the ledger lines for it. One problem per PR.
 3. **The folder must contain** (see `docs/METHODOLOGY.md`, "Problem directory contract"):
    - `statement.md` with the verbatim statement and source citation
-   - `lit_check.md`
-   - `attempts/` (every attempt, including the failed ones)
+   - `lit_check.md` or the worker search record in `workers/screen.json`
+   - `attempts/` or `workers/` (every attempt, including the failed ones)
    - `compute/` with code, outputs under 5 MB, and `compute/report.md` saying how to regenerate the rest
    - at least one `verification*.md` with the independent verifier reports
    - `writeup.tex` for anything PARTIAL or above
@@ -21,7 +21,7 @@ CI runs the tests and the ledger lint on every PR. Lean proofs are rebuilt by a 
 
 ## Other contributions
 
-Fixes to the orchestrator prompt, agents, installer, scripts, or site are welcome as ordinary PRs. Keep `ORCHESTRATOR.md` §0 intact: those five rules are not up for negotiation.
+Fixes to the orchestrator, the `mitty` skill, installer or scripts are welcome as ordinary PRs. Edit the skill in `.agents/skills/mitty`, which both Claude Code and Codex load. Keep `ORCHESTRATOR.md` §0 intact: those five rules are not up for negotiation.
 
 ## Not accepted
 

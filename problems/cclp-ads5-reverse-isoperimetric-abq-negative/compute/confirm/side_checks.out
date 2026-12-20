@@ -1,0 +1,9 @@
+R^12 series (a=b=eps,q=e5): 2*e5**2*eps**2 + 1
+LB   series (a=b=eps,q=e5): 2*e5**2*eps**2 + 1
+difference to O(eps^3): 0
+(1+s)^2 - x^2 - x(2+s) with s=2x+y: x**2 + 3*x*y + 2*x + y**2 + 2*y + 1  (all coefficients >= 0 and constant 1 => >0 for x,y>=0)
+   all coeffs nonnegative: True
+Out-of-domain example Xa,Xb<0 (a=b=2,q=-1,G=1): W = -309  N = 21  R^12 = -1092727/15752961
+Out-of-domain example Xa<0<Xb (a=2,b=0.1,q=-1,G=1): W = -4281/2000  N = 97/20  Xa*Xb = -297/100
+N at a=b=1/2, q=-100 (horizon violated): -375/16
+runtime 0.1s

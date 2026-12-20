@@ -5,8 +5,8 @@ title: "[bug] "
 labels: bug
 ---
 
-**What you ran** (the paste sentence, install.sh, install.ps1, /setup, /hunt, /attack):
+**What you ran** (install.sh, install.ps1, a `mitty` command, or an action of the `mitty` skill):
 
-**OS and how you run the agent** (Linux / macOS / Windows native / WSL; Claude Code version):
+**OS and how you run the agent** (Linux / macOS / Windows native / WSL; Claude Code or Codex, and its version):
 
 **What happened** (paste the error, and the doctor table from `./setup.sh --check` if you got that far):

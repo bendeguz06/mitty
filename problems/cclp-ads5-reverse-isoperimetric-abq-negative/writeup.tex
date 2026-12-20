@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\rp}{r_+}
+\newcommand{\Xa}{X_a}
+\newcommand{\Xb}{X_b}
+\title{The reverse isoperimetric inequality for the $D=5$ CCLP black hole\\ holds for either sign of $abq$}
+\author{Mitty research lab (unrefereed; not formally verified)}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a short algebraic proof that $R\ge 1$, with equality only for $a=b=0$, for the five-dimensional rotating charged AdS black hole of minimal gauged supergravity (Chong--Cveti\v{c}--L\"u--Pope), for every sign of $abq$ and every $g\ge 0$. This contains the case $abq<0$, which Cveti\v{c}--Gibbons--Kubiz\v{n}\'ak--Pope left to numerics. The proof splits the volume numerator into three non-negative pieces, applies AM--GM, and finishes with one polynomial identity. It was checked on paper, by exact computer algebra and by three independent adversarial reviews. It is \emph{not} formally verified in Lean.
+\end{abstract}
+
+\section{Problem}
+Cveti\v{c}, Gibbons, Kubiz\v{n}\'ak and Pope (CGKP, arXiv:1012.2888, PRD 84 (2011) 024037, Sec.~4) define, for a $D$-dimensional black hole with horizon area $A$ and thermodynamic volume $V$,
+\[
+R=\Bigl(\tfrac{(D-1)V}{\mathcal A_{D-2}}\Bigr)^{1/(D-1)}\Bigl(\tfrac{\mathcal A_{D-2}}{A}\Bigr)^{1/(D-2)},\qquad \mathcal A_{D-2}=\frac{2\pi^{(D-1)/2}}{\Gamma((D-1)/2)},
+\]
+and conjecture the reverse isoperimetric inequality (RII) $R\ge 1$ for all black holes. For $D=5$, $\mathcal A_3=2\pi^2$ and
+\[
+R^{12}=\Bigl(\frac{2V}{\pi^2}\Bigr)^{3}\Bigl(\frac{2\pi^2}{A}\Bigr)^{4}.
+\]
+For the rotating black hole of five-dimensional gauged minimal supergravity (Chong--Cveti\v{c}--L\"u--Pope, CCLP, hep-th/0506029), CGKP Sec.~4.2.3 write that they ``have constructed an analytical proof that $R\ge1$ in the case that the product $abq$ is non-negative'' and that ``numerical investigations indicate that $R\ge1$ also if $abq$ is negative''. The $abq<0$, $g>0$ case is therefore the open case. The proof for $abq\ge0$ was not published.
+
+\paragraph{Data.} Let $g=1/\ell$, $\Xa=1-a^2g^2$, $\Xb=1-b^2g^2$, and let $\rp$ be the outer horizon. In the form printed in CGKP (eqs.\ (3.37)--(3.38); the same as Amo--Frassino--Hennigar, arXiv:2307.03011, Supplement Sec.~E),
+\begin{align*}
+A&=\frac{2\pi^2\,[(\rp^2+a^2)(\rp^2+b^2)+abq]}{\Xa\Xb\,\rp},\\
+V&=\frac{\pi^2(\rp^2+a^2)(\rp^2+b^2)\bigl[3\rp^2+(a^2+b^2)(1-2g^2\rp^2)+a^2b^2g^2(g^2\rp^2-2)\bigr]}{6\,\Xa^2\Xb^2\,\rp^2}\\
+&\quad-\frac{\pi^2\,abq\,\bigl[-2\rp^2+(a^2+b^2)(g^2\rp^2-1)+2a^2b^2g^2\bigr]}{3\,\Xa^2\Xb^2\,\rp^2}
++\frac{\pi^2q^2\,[a^2+b^2-2a^2b^2g^2]}{6\,\Xa^2\Xb^2\,\rp^2}.
+\end{align*}
+The mass parameter $m$ is eliminated by the horizon condition $2m=[(\rp^2+a^2)(\rp^2+b^2)(1+g^2\rp^2)+q^2+2abq]/\rp^2$.
+
+\paragraph{Two readings fixed by the fidelity review.}
+\begin{itemize}
+\item \emph{The $T$ misprint.} CGKP eq.\ (3.37) prints the temperature with $g^2(\rp^2+a^2+b^2)$ in the bracket $1+g^2(\cdots)$. CCLP eq.\ (8) has $g^2(2\rp^2+a^2+b^2)$. The first law closes only with the CCLP form, so ``outer horizon, $T\ge0$'' means the CCLP form. The theorem below does not use $T$, so it covers both readings.
+\item \emph{$\Xa,\Xb>0$.} Neither paper writes $a^2g^2<1$, $b^2g^2<1$ explicitly. We read them as part of the problem: the CCLP metric ($g_{\theta\theta}=\rho^2/\Delta_\theta$) is Lorentzian and non-degenerate only when $\Xa,\Xb>0$. The condition is needed: without it $R^{12}$ can drop to about $2\times10^{-14}$ (verification, Sec.~6.1), and for example at $a=b=2$, $q=-1$, $g=1$, $\rp=1$ one gets $\Xa=\Xb=-3$ and $R^{12}<0$.
+\item \emph{$V$ versus $\Theta$.} CGKP print $\Theta=-(D-2)V/(16\pi)$, not $V$. The $V$ above is the CCLP first-law volume, $V=\partial E/\partial P$ at fixed $(S,J_a,J_b,Q)$ with $P=3g^2/(4\pi)$. It agrees with CGKP's $\Theta$ term by term.
+\end{itemize}
+
+\section{Theorem}
+\begin{theorem}\label{thm}
+For all $\rp>0$, $g\ge0$, $a^2g^2<1$, $b^2g^2<1$ with $A>0$, and for every sign of $abq$,
+\[
+R\ge 1,
+\]
+with equality if and only if $a=b=0$ (Reissner--Nordstr\"om--AdS, any $q$).
+\end{theorem}
+\begin{remark}
+The open case of CGKP is $g>0$, $abq<0$, $T\ge0$, $A>0$, a subset of the domain above. The theorem uses neither the sign of $abq$, nor $g>0$, nor $T$, nor any condition on closed timelike curves. Positivity of $V$ is a consequence ($V>0$ follows from $u>0$ below), not a hypothesis.
+\end{remark}
+
+\section{Proof}
+\paragraph{Scaling.} $R^{12}$ is invariant under $(\rp,a,b,q,g)\mapsto(\lambda \rp,\lambda a,\lambda b,\lambda^2q,g/\lambda)$, which also preserves $\Xa,\Xb$, the sign of $abq$ and the sign of $A$. Take $\rp=1$. Write $G=g^2$ and
+\[
+\alpha=1+a^2,\quad \beta=1+b^2,\quad s=a^2+b^2,\quad P=a^2b^2,\quad N=\alpha\beta+abq .
+\]
+\paragraph{Step 0 (normal form).} At $\rp=1$, $A/(2\pi^2)=N/(\Xa\Xb)$ and $2V/\pi^2=W/(3\Xa^2\Xb^2)$, where
+\[
+W=\alpha\beta\,[3+s(1-2G)+PG(G-2)]-2abq\,[-2+s(G-1)+2PG]+q^2\,[s-2PG].
+\]
+Hence
+\[
+R^{12}=\frac{W^3}{27\,N^4\,\Xa^2\Xb^2}.
+\]
+$A>0$ with $\Xa,\Xb>0$ means $N>0$.
+
+\paragraph{Step 1 (decomposition $W=u+v+w$).} Direct expansion gives $\Xa\Xb=1-Gs+G^2P$, $\alpha\Xb=1+a^2-Gb^2-GP$, $\beta\Xa=1+b^2-Ga^2-GP$, so
+\begin{align*}
+\Xa\Xb+\alpha\Xb+\beta\Xa&=3+s(1-2G)+PG(G-2),\\
+-(\alpha\Xb+\beta\Xa)&=-2+s(G-1)+2PG,\\
+a^2\Xb+b^2\Xa&=s-2GP.
+\end{align*}
+Substituting these into $W$ gives
+\[
+W=\alpha\beta\Xa\Xb+\Xb\,[\alpha^2\beta+2\alpha\,abq+a^2q^2]+\Xa\,[\alpha\beta^2+2\beta\,abq+b^2q^2].
+\]
+Since $\alpha^2\beta=\alpha^2+(\alpha b)^2$ and $\alpha\beta^2=\beta^2+(\beta a)^2$, this is $W=u+v+w$ with
+\[
+u=\alpha\beta\,\Xa\Xb,\qquad v=\Xb\,X_q,\quad X_q=\alpha^2+(\alpha b+aq)^2,\qquad w=\Xa\,Y_q,\quad Y_q=\beta^2+(\beta a+bq)^2 .
+\]
+Because $\Xa,\Xb>0$ and $\alpha,\beta>0$, we have $u>0$, $v\ge0$, $w\ge0$.
+
+\paragraph{Step 2 (AM--GM with certificate).} For $u,v,w\ge0$, $(u+v+w)^3\ge27uvw$. An explicit sum-of-squares certificate is
+\[
+(u+v+w)^3-27uvw=\tfrac12(u+v+w)\bigl[(u-v)^2+(v-w)^2+(w-u)^2\bigr]+3\bigl[u(v-w)^2+v(w-u)^2+w(u-v)^2\bigr],
+\]
+whose right side is non-negative. Here $uvw=\Xa^2\Xb^2\,\alpha\beta\,X_qY_q$, so
+\[
+W^3\ \ge\ 27\,\Xa^2\Xb^2\,\alpha\beta\,X_qY_q .
+\]
+The parameter $G$ has dropped out of the right side.
+
+\paragraph{Step 3 (the defect identity).} As a polynomial identity in $(a,b,q)$,
+\[
+\alpha\beta\,X_qY_q-N^4=q^2\bigl[(a^2+b^2)N^2+a^2b^2q^2\bigr].
+\]
+Derivation. Put $t=abq$. For $a,b\ne0$, $X_q=\alpha^2\beta+2\alpha t+t^2/b^2$ and $Y_q=\alpha\beta^2+2\beta t+t^2/a^2$. Expanding and using $\alpha/a^2=1+1/a^2$, $\beta/b^2=1+1/b^2$ and $\alpha\beta-a^2b^2=1+s$, the difference $\alpha\beta X_qY_q-(\alpha\beta+t)^4$ equals
+\[
+\frac{t^2}{P}\bigl[s(\alpha\beta+t)^2+t^2\bigr]=q^2\bigl[sN^2+a^2b^2q^2\bigr].
+\]
+Both sides are polynomial, so the identity extends to $ab=0$ by continuity.
+
+\paragraph{Conclusion.} Combining Steps 0--3,
+\[
+R^{12}=\frac{W^3}{27N^4\Xa^2\Xb^2}\ \ge\ \frac{\alpha\beta X_qY_q}{N^4}=1+\frac{q^2\,[(a^2+b^2)N^2+a^2b^2q^2]}{N^4}\ \ge\ 1 .
+\]
+
+\paragraph{Equality.} $R=1$ forces $q^2[sN^2+Pq^2]=0$ and $u=v=w$. If $q\neq0$ then $s=0$, so $a=b=0$. If $q=0$, then $u=v$ gives $\Xa=\alpha$, hence $a=0$ (exactly, $u-v=-\alpha\beta\Xb\,a^2(1+G)$ at $q=0$), and likewise $u=w$ gives $b=0$. Conversely $a=b=0$ gives $R=1$ for any $q$ and $G$.
+
+\paragraph{One-identity form.} The whole proof is the single exact identity in $(a,b,q,G)$
+\[
+W^3-27N^4\Xa^2\Xb^2=\underbrace{\tfrac12 S\!\sum(u-v)^2+3\bigl[u(v-w)^2+v(w-u)^2+w(u-v)^2\bigr]}_{\text{AMGMcert}(u,v,w),\ S=u+v+w}+27\,\Xa^2\Xb^2\,q^2\bigl[(a^2+b^2)N^2+a^2b^2q^2\bigr],
+\]
+together with $\Xa,\Xb>0$ (so $u,v,w\ge0$) and $N\ne0$. The $\sum(u-v)^2$ denotes the cyclic sum $(u-v)^2+(v-w)^2+(w-u)^2$.
+
+\begin{remark}
+The attempt file also contains a side fact that $N>0$ holds automatically on the outer-horizon domain. Its proof used the inequality $a^2b^2G<ab$, which the erratum corrects to $a^2b^2G<|ab|$. The proof above does not use this fact, because $A>0$ is assumed, so we omit it.
+\end{remark}
+
+\section{Verification and status}
+The argument was verified on paper only. Specifically:
+\begin{itemize}
+\item Exact sympy identity checks of Step 0, Step 1, the AM--GM certificate, Step 3 and the one-identity form (confirm-cas, \texttt{compute/confirm/report.md}, verdict CONFIRMED). The hand values $W=3.40619375$ at $(a,b,q,G)=(0.5,0.3,-0.4,1)$ and the defect values $19$, $1044$, $724$ were reproduced.
+\item Exact first-law checks of the printed $V$ (and $A=4S$) against CCLP/CGKP, in all five parameter directions, with the CCLP temperature. With the misprinted CGKP temperature the first law fails.
+\item Three independent adversarial verifiers: the confirm verifier, V2 and V3, all with verdict CORRECT. A separate statement-fidelity review (Sec.~6.1) found MATCHES: the proved statement is strictly stronger than the source's open case.
+\item A novelty re-check (Sec.~5): NOVEL, confidence med-high.
+\item Numerical sanity checks: exact rational random sampling in \texttt{compute/confirm/} (5 regimes $\times$ 20\,000 points with seed 12345 and $\times$ 100\,000 points with seed 7, i.e.\ 600\,000 in total; no violation; minimum $R^{12}-1$ about $10^{-18}$, near $a=b=0$), plus independent high-precision runs by the verifiers (47\,294 points at 40 digits in V2, $2\times10^5$ points at 60 digits in V3, $2\times10^5$ in the fidelity check), none below $R=1$. These are sanity checks only; the proof rests on the exact identities.
+\end{itemize}
+\textbf{The result is not formally verified.} No Lean (or other proof-assistant) formalization exists. The statement is expected to be easy to formalize (\texttt{ring} for the identity, positivity for the remainder), but this has not been done. The status is paper-verified only.
+
+\section{Novelty and credit}
+CGKP claimed an analytic proof of $R\ge1$ for $abq\ge0$, which was never published, and reported only numerics for $abq<0$ and ``explicit verification'' (unpublished) for $g=0$. We therefore present the result as the first written proof that is uniform in the sign of $abq$, not as a new result for $abq\ge0$. Our argument does not use the sign of $abq$. At $q=0$ it gives a second, short proof of the Kerr--AdS$_5$ case, which CGKP proved in Sec.~4.2.1 by AM--GM on the area factors $\prod(\rp^2+a_i^2)/\Xi_i$ followed by a one-variable monotonicity argument. Our grouping, a three-term split of the volume numerator, is different. AM--GM is the standard tool in this literature; the new ingredients are the regrouping with the $q$-terms completed to squares $(\alpha b+aq)^2$, $(\beta a+bq)^2$, and the quartic defect identity.
+
+The novelty check (INSPIRE: 791 forward citations of 1012.2888 plus full-text queries; Semantic Scholar: 723 citations; arXiv, zbMATH, GitHub and Zenodo; Google Scholar was not queried) found no written proof for CCLP with $g>0$ for either sign of $abq$. Related literature:
+\begin{itemize}
+\item CGKP, arXiv:1012.2888: conjecture, Kerr--AdS and static multi-charge proofs, unpublished claims for CCLP.
+\item Chong, Cveti\v{c}, L\"u, Pope, hep-th/0506029: the solution.
+\item Amo, Frassino, Hennigar, arXiv:2307.03011: CCLP only numerically ($\sim10^5$ random sets), ``no general mathematical proof''.
+\item Goldstein, Jejjala, Nampuri, arXiv:2612.00142: the RII fails in $D=7$ gauged supergravity; $D=5$ left open. Their expansion $R^{12}=1+2e_5^2\epsilon^2+O(\epsilon^4)$ agrees at leading order with our lower bound.
+\item Kumar, arXiv:2508.13235 (Einstein gravity only) and arXiv:2606.28427 (conditional on a Hessian assumption).
+\item Feng, L\"u, arXiv:1701.05204: RII from the NEC for static black holes only.
+\item Bakhtiarizadeh, arXiv:2512.07825: $D=4$ cases.
+\item Kubiz\v{n}\'ak, Mann, Teo, arXiv:1608.06147: review; CCLP confirmed numerically only.
+\item Tavlayan, Tekin, arXiv:2407.04002 (Kerr--AdS and Einstein--Gauss--Bonnet).
+\item Mann et al., arXiv:2609.14108 (ultraspinning five-dimensional supergravity).
+\item Dolan et al., arXiv:1301.5926 (de Sitter, single rotation only).
+\item Mann, arXiv:2508.01830 and thesis arXiv:2606.30507: no proof for CCLP.
+\item Recent five-dimensional multi-charge solutions, arXiv:2611.13074, 2612.12275, 2611.41150: no RII discussion.
+\end{itemize}
+Adjacent cases that remain open in the literature: the $U(1)^3$ five-dimensional gauged supergravity black hole, the $D=4$ two-charge rotating gauged supergravity black hole, and the Amo--Frassino--Hennigar stronger RRII for CCLP.
+
+\section{Reproducibility}
+All paths are relative to \texttt{problems/cclp-ads5-reverse-isoperimetric-abq-negative/}; run Python scripts with the repository's \texttt{.venv/bin/python}.
+\begin{itemize}
+\item \texttt{compute/confirm/}: \texttt{symbolic\_checks.py} (Steps 0--3, one-identity form, homogeneous form, equality case), \texttt{side\_checks.py} (GJN series, $N>0$ lemma, out-of-domain examples), \texttt{first\_law\_check.py}, \texttt{source\_crosscheck.py}, \texttt{random\_exact.py} (arguments \texttt{20000 12345} and \texttt{100000 7}; outputs \texttt{random\_exact\_seed12345.\{out,json\}} and \texttt{random\_exact\_seed7.\{out,json\}}), with the report \texttt{report.md}.
+\item \texttt{verification\_confirm/}: \texttt{check.py}, \texttt{check2.py}, \texttt{check3.py}, \texttt{check4.py}.
+\item \texttt{verification\_fidelity/}: \texttt{firstlaw.py}, \texttt{ids.py}, \texttt{neg.py}.
+\item \texttt{verification\_v2/}: \texttt{c1.py}, \texttt{c2.py}, \texttt{c2b.py}, \texttt{c3.py}, \texttt{c4.py}.
+\item \texttt{verification\_v3/}: \texttt{alg.py}, \texttt{firstlaw.py}, \texttt{num.py}.
+\end{itemize}
+The reports are \texttt{verification\_fidelity.md}, \texttt{verification\_confirm.md}, \texttt{verification\_v2.md}, \texttt{verification\_v3.md} and \texttt{novelty\_check.md}.
+
+\end{document}

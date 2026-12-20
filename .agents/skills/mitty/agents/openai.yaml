@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mitty"
+  short_description: "Solve open mathematics and physics problems with your direction"
+  default_prompt: "Use $mitty attack to work on an open problem with me."

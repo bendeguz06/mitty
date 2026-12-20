@@ -1,5 +1,7 @@
 # Mitty — Lean-first autonomous research roadmap
 
+> **Update, December 2026.** Mitty now solves on paper first. The main product is a reviewed draft, and Lean is a separate pipeline that starts from a solved draft. Phase 1 below describes the earlier Lean-first order. [ORCHESTRATOR.md](../ORCHESTRATOR.md) governs current work.
+
 Mitty is a fork of [Kogaion](https://github.com/TRBF/kogaion) that investigates mathematical and physical conjectures in Lean 4. Formalize each target before proof search, verify each accepted result with the Lean kernel, and make verified lemmas available across research problems and agent sessions.
 
 **First milestone.** Leave problem A unsolved after proving a useful intermediate lemma. Start a fresh session on an independent problem B. The solver must automatically retrieve A’s lemma, use it in a proof of B, and produce a verified declaration whose dependencies show that reuse.

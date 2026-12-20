@@ -12,12 +12,17 @@ Usage:
   ledger.py shadow                    # cheap-vs-heavy verdict agreement from shadow dispatches
   ledger.py reuse <slug>              # adopt a recent local negative verdict for the same source_key (exit 1: none)
   ledger.py keys [prefix]             # known source_keys (<= 4 kB), e.g. `keys erdos:` for a scout prompt
+  ledger.py probe-calibration         # prober verdicts and T estimates vs. eventual outcomes
 
 A dispatch record is an upsert carrying `agent` and `model_used`, plus optional
-`tokens_in`, `tokens_out` (or `tokens` when only a total is known), `pass`, `verdict`,
+`tokens_in`, `tokens_out` (or `tokens` when only a total is known), `pass`, `verdict`, `reasoning_effort`,
 `escalated` (re-dispatch after a failed cheaper run) and `shadow` (comparison run whose
 verdict is never acted on). Dispatch records accumulate in `dispatches`; they never
-overwrite problem fields.
+overwrite problem fields. A prober dispatch's verdict is "<VERDICT> T=<estimate>", e.g. "TRACTABLE T=0.4".
+
+Problem fields for a narrowed scope (ORCHESTRATOR section 3): `residual` (one line; statement.md must then
+have a "## Residual" section) and `settles_original` (true only when the result, with the cited known
+results, settles the original statement). `parent` names the problem a derived candidate came from.
 """
 import json, sys, os, datetime, re
 from pathlib import Path
@@ -28,8 +33,9 @@ sys.path.insert(0, ROOT)
 LEDGER = os.path.join(ROOT, 'ledger.jsonl')
 STATUS = os.path.join(ROOT, 'STATUS.md')
 ORDER = ['SOLVED_FORMAL','SOLVED_INFORMAL','PARTIAL','UNVERIFIED','IN_PROGRESS','OPEN','CANDIDATE',
-         'STALLED','REJECTED','KNOWN_RESULT','ALREADY_SOLVED','AMBIGUOUS','SKIPPED']
-DISPATCH = ('agent','model_used','tokens_in','tokens_out','tokens','pass','verdict','escalated','shadow')
+         'STALLED','REJECTED','KNOWN_RESULT','TRIVIAL','ALREADY_SOLVED','AMBIGUOUS','SKIPPED']
+DISPATCH = ('call_id','agent','model_used','tokens_in','tokens_out','tokens','pass','verdict','escalated','shadow',
+            'reasoning_effort')
 POSITIVE = {'OPEN','NOVEL','ACCEPT','PASS','CORRECT'}  # verdicts that promote a problem or a result
 
 # Negative lit-check verdicts a later problem with the same source_key may reuse, with their age window in days.
@@ -99,6 +105,13 @@ def load():
             cur['history']=hist
             recs[slug]=cur
     for cur in recs.values():
+        if cur.get('paper_hash') and cur.get('status') in ('SOLVED_INFORMAL', 'SOLVED_FORMAL', 'PARTIAL'):
+            from mitty.evidence import check_paper
+            try:
+                check_paper(Path(ROOT) / 'problems' / cur['slug'], cur)
+            except (KeyError, TypeError, OSError, ValueError) as exc:
+                cur['status'] = 'UNVERIFIED'
+                cur['evidence_error'] = str(exc)
         if cur.get('status') == 'SOLVED_FORMAL' and cur.get('frozen_fingerprint'):
             try:
                 checked_target(cur['slug'], cur['frozen_fingerprint'], solved=True)
@@ -121,14 +134,37 @@ def checked_target(slug, fingerprint, solved):
         if solved:
             declaration(db, fp)
 
+def informal_evidence(slug, recs=None, root=None):
+    """Missing paper evidence for SOLVED_INFORMAL (ORCHESTRATOR section 6): empty list means enough."""
+    root = root or ROOT
+    r = (recs or load()).get(slug, {})
+    pdir = os.path.join(root, 'problems', slug)
+    files = os.listdir(pdir) if os.path.isdir(pdir) else []
+    ds = [d for d in r.get('dispatches', []) if not d.get('shadow')]
+    correct = [d for d in ds if d['agent'] == 'verifier' and str(d.get('verdict', '')).upper().startswith('CORRECT')]
+    missing = []
+    if not any(f.startswith('verification') and f.endswith('.md') for f in files): missing.append('a verification*.md report')
+    if 'writeup.tex' not in files: missing.append('writeup.tex')
+    if len(correct) < 3: missing.append(f'3 independent verifier dispatches with verdict CORRECT (have {len(correct)})')
+    if not any(d['agent'] == 'lit-checker' and d.get('pass') == 'recheck' for d in ds):
+        missing.append("a section 6 lit-checker dispatch with pass 'recheck'")
+    return missing
+
 def upsert(obj):
     status = obj.get('status')
     if status is not None and status not in ORDER + ['LITCHECK', 'POLICY']:
         raise ValueError("Unknown ledger status")
-    if status == 'SOLVED_INFORMAL':
-        raise ValueError("New solved claims require Lean verification")
+    if obj.get("paper_hash"):
+        from mitty.evidence import check_paper
+        check_paper(Path(ROOT) / 'problems' / obj['slug'], {**load().get(obj['slug'], {}), **obj})
+    if status == 'SOLVED_INFORMAL' and (missing := informal_evidence(obj['slug'])):
+        raise ValueError("SOLVED_INFORMAL needs " + "; ".join(missing))
     if any(k in obj for k in DISPATCH) and not (obj.get('agent') and obj.get('model_used')):
         raise ValueError("A dispatch record needs agent and model_used")
+    if status in ('SOLVED_INFORMAL', 'SOLVED_FORMAL'):
+        cur = load().get(obj['slug'], {})
+        if (obj.get('residual') or cur.get('residual')) and not obj.get('settles_original', cur.get('settles_original')):
+            raise ValueError("A result on a narrowed residual is PARTIAL unless settles_original is true (ORCHESTRATOR section 3)")
     if 'frozen_fingerprint' in obj or status in ('SOLVED_FORMAL', 'IN_PROGRESS'):
         checked_target(obj['slug'], obj.get('frozen_fingerprint'), solved=status != 'IN_PROGRESS')
     obj['t']=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
@@ -158,6 +194,11 @@ def status():
     for r in sorted(res,key=lambda r: ORDER.index(r['status'])):
         out.append(f"- **[{r['status']}] {r['slug']}** — {r.get('result_summary','')} (verification: {r.get('verification_level','none')}) — `problems/{r['slug']}/`")
     out.append("")
+    todo=[r for r in recs.values() if r.get('status') in ('SOLVED_INFORMAL','PARTIAL') and not r.get('frozen_fingerprint')]
+    if todo:
+        out.append("## Awaiting formalization (manual `mitty formalize <slug>`)\n")
+        for r in sorted(todo,key=lambda r: (ORDER.index(r['status']),r['slug'])): out.append(f"- {r['slug']} ({r['status']})")
+        out.append("")
     q=[r for r in recs.values() if r.get('status') in ('OPEN','IN_PROGRESS','UNVERIFIED')]
     q.sort(key=lambda r: -(r.get('N',0)*r.get('T',0)))
     out.append("## Active queue (priority = N×T)\n")
@@ -170,7 +211,7 @@ def status():
         out.append(cost_table([d for r in recs.values() for d in r.get('dispatches',[])]))
         out.append("")
     other=[r for r in recs.values() if r.get('status') not in ('OPEN','IN_PROGRESS','UNVERIFIED','SOLVED_FORMAL','SOLVED_INFORMAL','PARTIAL')]
-    out.append("## Other (stalled / rejected / already solved / candidates / skipped)\n")
+    out.append("## Other (stalled / rejected / trivial / already solved / candidates / skipped)\n")
     out.append("| slug | status | title | note |\n|---|---|---|---|")
     for r in sorted(other,key=lambda r: (ORDER.index(r.get('status')) if r.get('status') in ORDER else 99, r['slug'])):
         last=r['history'][-1]['note'] if r.get('history') else ''
@@ -221,6 +262,34 @@ def shadow():
     if dis: out+=["","Disagreements:"]+[f"- {x}" for x in dis]
     return '\n'.join(out)
 
+OUTCOME = {'SOLVED_FORMAL': 'solved', 'SOLVED_INFORMAL': 'solved', 'PARTIAL': 'partial', 'STALLED': 'stalled',
+           'KNOWN_RESULT': 'known', 'ALREADY_SOLVED': 'known', 'TRIVIAL': 'trivial', 'AMBIGUOUS': 'ambiguous'}
+
+def probe_calibration():
+    """Latest prober verdict per problem against the problem's current outcome. A TRIVIAL probe whose
+    problem is not TRIVIAL is listed: overridden by a human, pending, or solved before the probe."""
+    cells, ts, overturned, kills = {}, {}, [], 0
+    for r in load().values():
+        ds = r.get('dispatches', [])
+        kills += any(d['agent'] == 'computer' and d.get('pass') == 'quick-kill' and str(d.get('verdict', '')).startswith('COUNTEREXAMPLE') for d in ds)
+        ps = [d for d in ds if d['agent'] == 'prober' and not d.get('shadow') and d.get('verdict')]
+        if not ps: continue
+        v = str(ps[-1]['verdict'])
+        verdict = (re.match(r'[A-Z_]+', v) or [v])[0]
+        out = OUTCOME.get(r.get('status'), 'pending')
+        cells[(verdict, out)] = cells.get((verdict, out), 0) + 1
+        if (t := re.search(r'T=([0-9.]+)', v)) and out != 'pending': ts.setdefault(out, []).append(float(t[1]))
+        if verdict == 'TRIVIAL' and r.get('status') != 'TRIVIAL': overturned.append(f"{r['slug']}: now {r.get('status')}")
+    if not cells: return f"no prober dispatches yet (quick-kill counterexamples: {kills})"
+    outs = sorted({o for _, o in cells})
+    out = ["| probe verdict | " + " | ".join(outs) + " |", "|---|" + "---|" * len(outs)]
+    for v in sorted({v for v, _ in cells}):
+        out.append(f"| {v} | " + " | ".join(str(cells.get((v, o), '')) for o in outs) + " |")
+    out += ["", "Mean probe T by outcome: " + (", ".join(f"{o} {sum(x)/len(x):.2f} (n={len(x)})" for o, x in sorted(ts.items())) or "no decided problems yet"),
+            f"Quick-kill counterexamples: {kills}"]
+    if overturned: out += ["", "TRIVIAL probes whose problem is not TRIVIAL (overridden, pending, or solved before the probe):"] + [f"- {x}" for x in overturned]
+    return '\n'.join(out)
+
 def scoreboard():
     """Markdown table of SOLVED_* / PARTIAL results, for README.md."""
     recs=load()
@@ -252,6 +321,7 @@ if __name__=='__main__':
     elif cmd=='scoreboard': print(scoreboard())
     elif cmd=='cost': print(cost(sys.argv[2] if len(sys.argv)>2 else None))
     elif cmd=='shadow': print(shadow())
+    elif cmd=='probe-calibration': print(probe_calibration())
     elif cmd=='keys': print(keys(sys.argv[2] if len(sys.argv)>2 else ''))
     elif cmd=='reuse':
         p=reuse(sys.argv[2])

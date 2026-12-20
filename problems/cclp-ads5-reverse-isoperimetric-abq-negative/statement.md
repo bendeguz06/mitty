@@ -48,6 +48,12 @@ should be derived; (ii) extremal boundary T = 0 included; (iii) g = 0 case is co
 verification, so the open case is g > 0, abq < 0. Scaling (r+, a, b, q, 1/g) -> (lam r+, lam a, lam b, lam^2 q, lam/g)
 leaves R invariant, so the problem has 4 effective real parameters.
 
+**Interpretation notes, 2026-12-11** (from §6.1 fidelity, verification_fidelity.md, and verifiers V2 and V3). The verbatim text above is unchanged.
+- **T misprint.** The T quoted above reproduces a misprint in CGKP eq. (3.37): it has g^2(r+^2+a^2+b^2) where CCLP hep-th/0506029 eq. (8) has g^2(2r+^2+a^2+b^2). The first law closes only with the CCLP form, so "outer horizon / T >= 0" means the CCLP form. The theorem proved does not use T, so it covers both readings.
+- **a^2 g^2 < 1, b^2 g^2 < 1.** Neither paper writes these conditions explicitly, but they are part of the problem. The CCLP metric (g_thetatheta = rho^2/Delta_theta) is Lorentzian and nondegenerate only when Xi_a, Xi_b > 0. Without them the claim fails: R^12 can drop to about 2e-14 when Xi_a, Xi_b < 0.
+- **V versus Theta.** CGKP print Theta, not V, with Theta = -(D-2)V/(16 pi). The V used here is the CCLP first-law volume, and the V formula above agrees with it exactly.
+- **Answers to (i) and (ii).** For (i), V > 0 is derived, not assumed, and no CTC condition is needed. For (ii), the extremal boundary is included.
+
 ## Notability evidence
 The RII (CGKP 2011, ~790 INSPIRE citations) is a central conjecture of extended black-hole thermodynamics. On
 2026-11-30, arXiv:2612.00142 gave analytic counterexamples in D = 7 gauged supergravity and explicitly states that
@@ -62,6 +68,14 @@ supergravity" and "does not establish the RII in other regimes of the five-dimen
   Conjecture 2-2 on ~1e7 sets; no violations.
 - Goldstein-Jejjala-Nampuri 2026: at a/r+ = b/r+ = eps, fixed e5 = q/r+^2, R^12 = 1 + 2 e5^2 eps^2 + O(eps^4),
   persisting for g r+ -> 0 when 0 < |e5| < 1.
+- Novelty re-check 2026-12-11 (novelty_check.md): no published or posted proof for CCLP with g > 0, for either sign of
+  abq. No paper supplies CGKP's unpublished abq >= 0 proof. Checked: all 791 INSPIRE and 723 Semantic Scholar forward
+  citations of 1012.2888, INSPIRE full text, and GitHub/Zenodo. No general theorem covers CCLP: Kumar 2508.13235 is
+  Einstein gravity only, Feng-Lu 1701.05204 is static only, Kumar 2606.28427 is conditional, and the RII is false in
+  D = 7 sugra (2612.00142). New 5D multi-charge solutions (2611.13074, 2612.12275, 2611.41150) do not discuss the RII.
+- Lab claim (probe.md, 2026-12-11, UNVERIFIED by an independent verifier at the time of writing): R >= 1 for all abq and
+  g >= 0, via W = u+v+w, AM-GM, and the identity alpha beta Xq Yq - N^4 = q^2[(a^2+b^2)N^2 + a^2 b^2 q^2]. The
+  lit-checker confirmed the three algebraic identities exactly in sympy. AM-GM step and domain not re-audited here.
 
 ## Last known status
 Open as of 2026-12-05 (see lit_check.md).

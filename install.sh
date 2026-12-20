@@ -48,7 +48,7 @@ if git -C "$DIR" rev-parse --git-dir >/dev/null 2>&1 && [ -e "$DIR/.git" ]; then
 else
   say "Cloning Mitty into $DIR (lab files only)"
   git clone --sparse "$REPO" "$DIR"
-  git -C "$DIR" sparse-checkout set .claude .claude-plugin plugin scripts tests tools lean problems discovery docs mitty formalizations examples skills
+  git -C "$DIR" sparse-checkout set .agents .claude archive history backups scripts tests tools lean problems discovery docs mitty examples
 fi
 
 [ -f "$DIR/mitty/research.py" ] || { echo "The selected revision has no Mitty research implementation."; exit 1; }
@@ -60,11 +60,7 @@ fi
 
 say "Done. Next:"
 echo "  cd $DIR"
-if command -v claude >/dev/null 2>&1; then
-  echo "  claude              # then type /hunt, or /attack \"<your conjecture>\""
-else
-  echo "  npm install -g @anthropic-ai/claude-code   # Claude Code, the agent that runs the lab"
-  echo "  claude              # then type /hunt, or /attack \"<your conjecture>\""
-fi
-echo "  See docs/RESEARCH.md for the required pinned Lean checker and offline demo."
-echo "  ./setup.sh --gap    # optional: GAP, for group theory"
+echo "  claude   then   /mitty attack \"your problem\"     # or"
+echo "  codex    then   \$mitty attack \"your problem\""
+echo "  .venv/bin/mitty hunt --limit 3     # free, no model"
+echo "  See README.md, docs/RUNNING.md for unattended runs and docs/RESEARCH.md for optional Lean."

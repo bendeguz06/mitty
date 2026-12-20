@@ -1,0 +1,8 @@
+{
+  "statement_hash": "4227c3b4aeea8c0f738f47d54d3762af25e673edd12170e1acb0ebec4827f472",
+  "argument": "Assume m>0, 0<=a<=m and the recorded external branch. Write x=r0/m=3+t with t>=0 by the cosine formula. Let s=sqrt(1-(a/m)^2) in [0,1]. Using the quoted plus sign in kappa, r_h+^2+a^2=2m r_h+ gives kappa=1/(2m(1+s)). The lower inequality reduces to (3x-1)(x-3)>=0. Taking positive square roots, the upper inequality reduces to 2x(x+3)-9(x-1)(1+s)>=0. This equals 2t^2+9(t+2)(1-s), vanishing only at t=0,s=1. The definition of kappa must be checked against the original source.",
+  "goals": [
+    {"name":"frequency bound","lhs":"3*(t+2)**2-4*(t+3)","domain":"nonnegative"},
+    {"name":"upper bound using u=1-s","lhs":"2*(t+3)*(t+6)-9*(t+2)*(2-u)","domain":"nonnegative"}
+  ]
+}
