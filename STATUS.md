@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-20T15:14+00:00
+# STATUS — regenerated 2026-12-21T19:28+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -8,10 +8,9 @@
 
 | status | count |
 |---|---|
-| SOLVED_FORMAL | 4 |
 | SOLVED_INFORMAL | 1 |
 | PARTIAL | 1 |
-| UNVERIFIED | 1 |
+| UNVERIFIED | 5 |
 | OPEN | 3 |
 | CANDIDATE | 7 |
 | KNOWN_RESULT | 2 |
@@ -21,10 +20,6 @@
 
 ## Results (SOLVED_* / PARTIAL)
 
-- **[SOLVED_FORMAL] kerr-newman-hod-orbital-period-bound** — Hod's lower bound T >= 4πM on light-speed orbital periods, conjectured for Kerr–Newman by Peng (arXiv:2503.21218, numerical evidence only), holds for every Kerr–Newman black hole and every positive root of Peng's period equation. Kernel-verified: the source claim (a >= 0, r > r_+); the sharper T >= 2π(r+M) for all real a and r > M, strict unless a=M, Q=0 (attained there); and Peng's companion claim that T_min (infimum over r > r_+) is strictly decreasing in |Q| at fixed a and in a >= 0 at fixed Q (fixed M). Prose only: the infimum 4πM is approached only as (a,Q,r) -> (M,0,M); the T_min/M rescaling. (verification: LEAN KERNEL for the source claim: frozen parent 75faafb1... + 13 lemmas; extensions: 5 frozen tops (sharp-period 0fba50c0, -strict e2d6e77f, -attained ebfc7479, tmin-mono-charge 81153952, tmin-mono-spin 36094c85) + 28 lemmas, all verified, axioms [propext, Classical.choice, Quot.sound]; separate fidelity reviewers approved all 47 targets. 6.1 MATCHES (stronger). 6.2 KN bound NEW (medium); monotonicity NEW as a proof, trends known numerically. 6.3 V1/V2/V3 CORRECT. Writeup writeup.tex (not compiled).) — `problems/kerr-newman-hod-orbital-period-bound/`
-- **[SOLVED_FORMAL] kerr-newman-polar-view-size-inequalities** — Feng-Lu's polar-view size inequalities X,Y,Z>=1 (arXiv:1911.12368, numerical evidence only; 'the general proof appears to be formidable') hold for every Kerr-Newman black hole, including Kerr. Key step: the largest photon root lies in [2m,3m]; eliminating a^2 via the cubic reduces X,Y to r<=3m and Z to a quadratic in q^2. Kernel-verified. Prose only: equality iff a=q=0. (verification: LEAN KERNEL: frozen parent bd4ee9cf... verified via mitty research verify from 24 verified lemmas (axioms propext, Classical.choice, Quot.sound); existence companion 13d116c8... (+3 helpers) verified separately (non-vacuity). 6.1 MATCHES (V1/V2/V3 against arXiv source + target review). 6.2 NEW (medium; elementary; r_ph<=3m appears plot-only in arXiv:2210.08509). 6.3 V1 97%, V2 95%, V3 97% CORRECT (V3 replayed exported modules in fresh process). NOT verified: equality case, monotonicity remark, theta_0=pi/2. writeup.tex not compiled.) — `problems/kerr-newman-polar-view-size-inequalities/`
-- **[SOLVED_FORMAL] kerr-newman-lyapunov-entropy-bound** — The Giataganas–Kehagias–Riotto bound λ² <= π/(4S) for the outer photon ring (arXiv:2403.10605, numerical evidence only) holds for every Kerr–Newman black hole, and so does the sharp bound λ² <= 4π/(27S), saturated only by Schwarzschild. Both kernel-verified. Prose (3/3 verifiers): the sharp bound holds at every r0 > r_+; (5.6) also follows from the crude λ² <= 1/(16m²); 4λ²S/π is not monotone in |a| on the retrograde ring. (verification: LEAN KERNEL for the source claim and the sharp bound: frozen parent f220bd69... (+7 lemmas) and frozen sharp target 98ba2b64... (+10 lemmas kn-lyap-sharp-*) verified, axioms [propext, Classical.choice, Quot.sound]. Separate fidelity reviewers approved all targets (vs. arXiv:2403.10605 TeX). 6.1 MATCHES (stronger). 6.2 sharp bound NEW (medium-high). 6.3 V1/V2/V3 CORRECT. Writeup writeup.tex (not compiled). Equality case and all-r0 extension prose only.) — `problems/kerr-newman-lyapunov-entropy-bound/`
-- **[SOLVED_FORMAL] myers-perry-single-spin-thermo-volumetric-inequality** — The single-spin Myers–Perry thermo-volumetric bound in arXiv:2609.14108v1 fails at D=6, r₊=1, a=10, where 101⁵ < 2626³. Theorem B (prose, 3/3 verifiers): for D>=6 it holds iff a^2/r+^2 <= x_D, x_6 = 26+6sqrt21, x_7 = 15, x_9 = 7; D=4,5 always hold; Result 2 (R_PII >= R_RII) fails too. All violations are ultraspinning (numerical), so the paper's instability speculation is not refuted. Near-corollary of Altamirano-Kubiznak-Mann-Sherkatghanad arXiv:1401.2586 (V unbounded at fixed M): a correction, not a substantial new theorem. (verification: 6.1 fidelity MATCHES (separate target reviewer + V1 against source TeX); 6.2 novelty NEW (med-high), credit arXiv:1401.2586; 6.3 three independent adversarial verifiers CORRECT (97%, 95%, 97%; V2 re-derived M, V, T from Kerr-AdS thermodynamics; V3 independent full-tactic Lean proof); 6.4 LEAN KERNEL: frozen negation target b74b1a51... verified via mitty research verify in restricted step language, axioms propext/Classical.choice/Quot.sound, 6 intermediate lemma targets verified (integer certificate axiom-free), exported modules replayed fresh by orchestrator. NOT formally verified: Theorem B, physical interpretation (horizon by parametrisation, T formula). writeup.tex not compiled (no TeX on machine).) — `problems/myers-perry-single-spin-thermo-volumetric-inequality/`
 - **[SOLVED_INFORMAL] cclp-ads5-reverse-isoperimetric-abq-negative** — The Cvetic-Gibbons-Kubiznak-Pope reverse isoperimetric inequality R >= 1 holds for every D=5 CCLP black hole (minimal gauged supergravity) with r+ > 0, g >= 0, a^2 g^2 < 1, b^2 g^2 < 1, A > 0 and ANY sign of abq, with equality iff a = b = 0; this settles the open abq < 0 case (CGKP arXiv:1012.2888 Sec. 4.2.3, numerics only). Proof: R^12 = W^3/(27 N^4 Xa^2 Xb^2), W = u+v+w with u,v,w >= 0, AM-GM, and the identity alpha beta Xq Yq - N^4 = q^2[(a^2+b^2)N^2 + a^2 b^2 q^2]; the whole argument is one polynomial identity plus Xa, Xb >= 0. First written proof for either sign (CGKP claimed abq >= 0 unpublished). Found by the §3b verbal probe. (verification: PAPER (independent verifiers): §3b cheap confirm (exact CAS of every step, single-identity certificate, 6e5 exact random samples: CONFIRMED; confirm verifier CORRECT 95%; method re-check NOVEL med-high); 6.1 fidelity MATCHES (stronger than the open case; Xi_a, Xi_b > 0 reading forced by the CCLP metric; source T misprint noted); 6.3 three independent adversarial verifiers CORRECT (confirm 95%, V2 high, V3 95%; V re-derived from the CCLP first law by three of them). NOT formally verified: frozen Lean parent dd3424d8... (open case g>0, abq<0) unsolved; /formalize pending. writeup.tex compiles.) — `problems/cclp-ads5-reverse-isoperimetric-abq-negative/`
 - **[PARTIAL] horak-rosa-extended-petersen-class-1** — Horak-Rosa (as restated in arXiv:2411.10046, problem hahn1): every extended Petersen graph XP(4k+1,S), S any k-subset of {1..2k}, is Class 1 - verified for all k = 2..11 (every S; explicit (2k+1)-edge-colouring certificates for all orbit representatives under units x layer swap: 1,3,7,23,52,128,659,1367,4654,29520 orbits; 705,432 subsets at k=11). k >= 12 open. (verification: computation-only. 6.1 fidelity MATCHES the 2024 restatement; original Horak-Rosa 2005 NOT READ. 6.2 novelty NEW (medium). 6.3 k=2..9: independent verifier, CORRECT 99%; k=10,11: second independent verifier with its own fresh streaming checker, all 4654 + 29520 certificates proper and every subset (184,756 / 705,432) covered with its transported colouring re-checked, 12/12 mutants caught, CORRECT 99%. k=11 certificates gitignored (31 MB; regeneration in compute/run3/report.md). Not formalized.) — `problems/horak-rosa-extended-petersen-class-1/`
 
@@ -37,7 +32,11 @@
 
 | slug | status | N | T | prio | tokens | title | source |
 |---|---|---|---|---|---|---|---|
+| myers-perry-single-spin-thermo-volumetric-inequality | UNVERIFIED | 2 | 0.9 | 1.8 |  | Thermo-volumetric inequality for singly-rotating Myers-Perry black holes (Mann-Pourhassan-Dehghani 2026) | arXiv:2609.14108 (claim after eq. 50; Result 2) |
+| kerr-newman-polar-view-size-inequalities | UNVERIFIED | 2 | 0.6 | 1.2 | 1020272 | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
 | depolarizing-output-majorization | OPEN | 3 | 0.35 | 1.05 | 161773 | depolarizing-output-majorization | arXiv paper conjecture (quant-ph) |
+| kerr-newman-hod-orbital-period-bound | UNVERIFIED | 2 | 0.5 | 1.0 |  | kerr-newman-hod-orbital-period-bound | arXiv paper; conjecture (Hod 2011) checked numerically for K |
+| kerr-newman-lyapunov-entropy-bound | UNVERIFIED | 2 | 0.5 | 1.0 |  | kerr-newman-lyapunov-entropy-bound | arXiv paper; proposed bound 'confirmed' (no proof given) for |
 | emd-black-hole-entropy-bound-z3 | UNVERIFIED | 1 | 0.85 | 0.85 | 1762949 | emd-black-hole-entropy-bound-Z3 | arXiv paper; explicit 2-variable inequality verified only by |
 | keplerian-distance-max-12-stationary-points-3d | OPEN | 3 | 0.15 | 0.45 | 102211 | keplerian-distance-max-12-stationary-points-3d | Albouy-Cabral-Santos list, Problem 8 (math-ph) |
 | refined-bmv-lower-bound | OPEN | 3 | 0.05 | 0.15 | 329071 | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
@@ -52,6 +51,7 @@
 | lit-checker | triage | sonnet | 16 | 388691 | 0 | 0 |
 | lit-checker | recheck | opus | 2 | 361208 | 0 | 0 |
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
+| lit-checker | novelty-global | opus | 2 | 253905 | 0 | 0 |
 | prober | probe | opus | 3 | 197298 | 0 | 0 |
 | solver | round1-A-roots-xy | opus | 1 | 146789 | 0 | 0 |
 | solver | round1-B-zchain | opus | 1 | 125699 | 0 | 0 |
@@ -76,7 +76,7 @@
 | solver | round1-A-aux | opus | 1 | 0 | 0 | 0 |
 | solver | round1-B-certificate | opus | 1 | 0 | 0 | 0 |
 | lit-checker | novelty-method | opus | 1 | 0 | 0 | 0 |
-| **total** | | | 60 | 6990404 | 0 | 0 |
+| **total** | | | 62 | 7244309 | 0 | 0 |
 
 ## Other (stalled / rejected / trivial / already solved / candidates / skipped)
 

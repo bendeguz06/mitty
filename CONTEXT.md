@@ -2,20 +2,20 @@
 
 ## Focus
 
-Kerr–de Sitter and dilaton entropy bounds, independent source and novelty checks
+Kerr-de Sitter global entropy estimate, novelty of B + 3tau/2 + 3tau^2/8 + 17u/4 <= 1
 
 ## State
 
-22 standalone Lean declarations passed, including the exact Appendix B and C proposals, the fixed-charge dilaton derivative, the metric-to-horizon calculation, the pole and the alternative K comparison. Both live source reviews matched. The original Kerr sign is KNOWN_RESULT by comparison with flat Kerr. Dilaton priority remains UNCERTAIN and the ledger retains UNVERIFIED. No paper or formal ledger promotion. The global sharp Kerr refinement remains a candidate. Proofs, PDFs and the draft are public on the website.
+Fresh heavy-tier lit-checker returned OPEN (medium confidence) for the coupled (tau,u) estimate, its certificate and joint optimality. The g=0 slice follows from flat Kerr thermodynamics (Lu-Lu; unrefereed WSGMReallyAi/lean-small-problems 7e538a9) and the T=0 slice from Mariani-Toldo 2505.02674. APS journal text, doi.org, Crossref, INSPIRE, Zenodo, Google Scholar, zbMATH and Lean Zulip were not accessed. Problem ledger status stays KNOWN_RESULT; the global estimate is an unreviewed candidate.
 
 ## Evidence
 
-examples/algebra/entropy/{README.md,check_entropy.py,DilatonEntropy.lean,KerrEntropy.lean,verify.py,kerr_poles.py,draft.tex,kerr_poles.tex}, problems/{kerr-de-sitter-entropy-specific-heat-y4,emd-black-hole-entropy-bound-z3}/workers/{fidelity,recheck}.json, STATUS.md, history/20261212T141441413430Z.md, https://bendeguz06.github.io/mitty/entropy-bounds/
+problems/kerr-de-sitter-entropy-specific-heat-y4/{novelty_global.md,github_search.md,statement.md}, examples/algebra/entropy/draft.tex section 2, ledger pass novelty-global
 
 ## Next action
 
-Compare the global three-coefficient Kerr estimate to the full journal literature, including DOI 10.1103/3hqz-45z5 and the cold-branch expansion of arXiv:2505.02674, before treating it as a separate novelty claim.
+With user direction, register the global estimate as a child problem (scripts/new_problem.py --parent kerr-de-sitter-entropy-specific-heat-y4) and run the fidelity and three adversarial reviews on draft section 2 with credited slices.
 
 ## Latest report
 
-[20261213T174650382420Z](history/20261213T174650382420Z.md)
+[20261221T192846288946Z](history/20261221T192846288946Z.md)
