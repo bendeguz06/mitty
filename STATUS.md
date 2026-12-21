@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-21T19:28+00:00
+# STATUS — regenerated 2026-12-21T19:42+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -10,7 +10,7 @@
 |---|---|
 | SOLVED_INFORMAL | 1 |
 | PARTIAL | 1 |
-| UNVERIFIED | 5 |
+| UNVERIFIED | 6 |
 | OPEN | 3 |
 | CANDIDATE | 7 |
 | KNOWN_RESULT | 2 |
@@ -39,6 +39,7 @@
 | kerr-newman-lyapunov-entropy-bound | UNVERIFIED | 2 | 0.5 | 1.0 |  | kerr-newman-lyapunov-entropy-bound | arXiv paper; proposed bound 'confirmed' (no proof given) for |
 | emd-black-hole-entropy-bound-z3 | UNVERIFIED | 1 | 0.85 | 0.85 | 1762949 | emd-black-hole-entropy-bound-Z3 | arXiv paper; explicit 2-variable inequality verified only by |
 | keplerian-distance-max-12-stationary-points-3d | OPEN | 3 | 0.15 | 0.45 | 102211 | keplerian-distance-max-12-stationary-points-3d | Albouy-Cabral-Santos list, Problem 8 (math-ph) |
+| kerr-de-sitter-global-entropy-estimate | UNVERIFIED | 2 | 0.1 | 0.2 | 493063 | Global three-coefficient entropy-derivative estimate for Kerr-de Sitter | Mitty draft examples/algebra/entropy/draft.tex Sec. 2, refin |
 | refined-bmv-lower-bound | OPEN | 3 | 0.05 | 0.15 | 329071 | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 
 ## Token use by role/model
@@ -54,7 +55,11 @@
 | lit-checker | novelty-global | opus | 2 | 253905 | 0 | 0 |
 | prober | probe | opus | 3 | 197298 | 0 | 0 |
 | solver | round1-A-roots-xy | opus | 1 | 146789 | 0 | 0 |
+| verifier | fidelity | opus | 2 | 138210 | 0 | 0 |
 | solver | round1-B-zchain | opus | 1 | 125699 | 0 | 0 |
+| verifier | review-3 | opus | 2 | 121303 | 0 | 0 |
+| verifier | review-2 | opus | 2 | 121146 | 0 | 0 |
+| verifier | review-1 | opus | 2 | 112404 | 0 | 0 |
 | solver | writeup-transcription | haiku | 1 | 111409 | 0 | 0 |
 | computer | confirm-cas | opus | 1 | 83962 | 0 | 0 |
 | computer | exploratory | sonnet | 2 | 83837 | 0 | 0 |
@@ -76,7 +81,7 @@
 | solver | round1-A-aux | opus | 1 | 0 | 0 | 0 |
 | solver | round1-B-certificate | opus | 1 | 0 | 0 | 0 |
 | lit-checker | novelty-method | opus | 1 | 0 | 0 | 0 |
-| **total** | | | 62 | 7244309 | 0 | 0 |
+| **total** | | | 70 | 7737372 | 0 | 0 |
 
 ## Other (stalled / rejected / trivial / already solved / candidates / skipped)
 

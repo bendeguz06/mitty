@@ -2,20 +2,20 @@
 
 ## Focus
 
-Kerr-de Sitter global entropy estimate, novelty of B + 3tau/2 + 3tau^2/8 + 17u/4 <= 1
+kerr-de-sitter-global-entropy-estimate: global three-coefficient Kerr-dS entropy-derivative estimate
 
 ## State
 
-Fresh heavy-tier lit-checker returned OPEN (medium confidence) for the coupled (tau,u) estimate, its certificate and joint optimality. The g=0 slice follows from flat Kerr thermodynamics (Lu-Lu; unrefereed WSGMReallyAi/lean-small-problems 7e538a9) and the T=0 slice from Mariani-Toldo 2505.02674. APS journal text, doi.org, Crossref, INSPIRE, Zenodo, Google Scholar, zbMATH and Lean Zulip were not accessed. Problem ledger status stays KNOWN_RESULT; the global estimate is an unreviewed candidate.
+Registered as child of kerr-de-sitter-entropy-specific-heat-y4. Standalone writeup.tex written with flat and cold slices credited. Four fresh Opus reviews on writeup.tex: fidelity MATCHES, reviews 1-3 CORRECT with only minor presentation issues, which were then fixed without changing the mathematics. Ledger status UNVERIFIED: the section 6 novelty recheck has not been run on writeup.tex (the earlier OPEN, medium confidence, check was on draft.tex and could not access the APS journal text). writeup.tex not compiled (no LaTeX in container).
 
 ## Evidence
 
-problems/kerr-de-sitter-entropy-specific-heat-y4/{novelty_global.md,github_search.md,statement.md}, examples/algebra/entropy/draft.tex section 2, ledger pass novelty-global
+problems/kerr-de-sitter-global-entropy-estimate/{statement.md,direction.md,writeup.tex,verification_fidelity.md,verification_1.md,verification_2.md,verification_3.md,novelty_check.md}, examples/algebra/entropy/verify.py
 
 ## Next action
 
-With user direction, register the global estimate as a child problem (scripts/new_problem.py --parent kerr-de-sitter-entropy-specific-heat-y4) and run the fidelity and three adversarial reviews on draft section 2 with credited slices.
+Run one fresh lit-checker recheck on writeup.tex (ideally with the Phys. Rev. D full text supplied), then if it is not KNOWN apply SOLVED_INFORMAL through scripts/ledger.py.
 
 ## Latest report
 
-[20261221T192846288946Z](history/20261221T192846288946Z.md)
+[20261221T194306936117Z](history/20261221T194306936117Z.md)

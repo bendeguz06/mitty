@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{A global entropy-derivative estimate for Kerr--de Sitter black holes at fixed angular momentum\\[2pt]\large (unverified draft)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\section*{Setting and statement}
+Work in four dimensions with $\Lambda=3g^2\ge0$. A Kerr--de Sitter black hole has horizon radius $r=r_+>0$, rotation parameter $a$ and mass parameter $m$. Since $a\to-a$ sends $J\to-J$ and leaves $S$, $T$ and $U$ unchanged, we take $a\ge0$. Write
+\[
+ z=\frac{a^2}{r^2},\quad h=g^2r^2,\quad V=1+z,\quad X=\Xi=1+zh .
+\]
+The horizon equation $\Delta(r)=0$ for $\Delta(\rho)=(\rho^2+a^2)(1-g^2\rho^2)-2m\rho$, the entropy and temperature of \cite[eqs.~(55), (58)]{LL} continued to the de Sitter sign, and the angular momentum of \cite[eqs.~(5.15)--(5.16)]{DK} give
+\begin{equation}
+ m=\frac{rV(1-h)}{2},\quad J=\frac{ma}{X^2},\quad
+ S=\frac{\pi r^2 V}{X},\quad T=\frac{1-z-(3+z)h}{4\pi rV}.
+ \label{data}
+\end{equation}
+Here $J=Ma$ with $M=m/\Xi^2$. The AdS paragraph of \cite{LL} prints $J=Ma/\Xi^2$; its eq.~(57) is consistent with $J=ma/\Xi^2$. Let $U=(\partial T/\partial S)_{J,g}$, $\alpha=1/(2\sqrt{2\pi})$ and
+\begin{equation}
+ B=\frac{S^{3/2}U}{\alpha},\qquad \tau=\frac{\sqrt S\,T}{\alpha},\qquad u=\frac{g^2S}{\pi},\qquad R=1-B-\tfrac32\tau .
+ \label{def}
+\end{equation}
+The bound $B\le1$ is the Kerr--dS case of \cite[eqs.~(3)--(4), (19), App.~C]{LL}, where it is checked numerically. The refinement $R\ge0$ was proposed for static asymptotically flat solutions in \cite[eq.~(1.7)]{LLY}.
+
+\begin{theorem}\label{thm}
+On the event-horizon branch with $T>0$, and by continuity on its zero-temperature boundary at positive area,
+\begin{equation}
+ B+\tfrac32\tau+\tfrac38\tau^2+\tfrac{17}{4}u\le1 .
+ \label{kerr}
+\end{equation}
+Equality holds only at extremal flat Kerr ($g=0$, $T=0$). Each coefficient $3/2$, $3/8$, $17/4$ is optimal with the other two held fixed, even when the tests are restricted to $g>0$ and $T>0$.
+\end{theorem}
+
+\paragraph{Relation to earlier work.} Two one-parameter slices of \eqref{kerr} follow from published formulas by one-variable algebra, and we do not claim them.
+\begin{itemize}
+\item At $g=0$ (so $u=0$), the flat Kerr thermodynamics in \cite{LL} gives $B+\tfrac32\tau$ as an explicit function of $\tau$. Hence the optimal coefficients $3/2$ and $3/8$ follow. The exact flat curve is written out in an unrefereed repository \cite{LSP}.
+\item At $T=0$ (so $\tau=0$), \cite[eqs.~(2.19), (2.21), (3.5)--(3.7)]{MT} give the cold-branch linear entropy response $U=M_{\rm gap}/2$ at fixed $J$. In the present normalization this gives $B=(1-6h-3h^2)/[(1+h)\sqrt{1+3h}]$ with $u=2h/(1+3h)$, so $B=1-\tfrac{17}{4}u+O(u^2)$.
+\end{itemize}
+The fixed-$J$ heat capacity and its sign regions appear in \cite[Sec.~3, App.~A]{AA}. What we add is the coupled estimate for $g>0$, $T>0$, the identity \eqref{intrinsic}, the positive decomposition \eqref{cert}, the equality case, and the joint optimality along $g>0$, $T>0$ paths.
+
+\section*{Proof}
+\paragraph{Domain and horizon branch.} The condition $T\ge0$ means $1-z-(3+z)h\ge0$, which implies $0\le h\le1/3$ and $0\le z\le(1-3h)/(1+h)$. For $g>0$ and $T>0$, $r$ is the black-hole (event) horizon. Indeed $\Delta'(r)=4\pi r^2VT>0$, so $\Delta$ crosses zero upwards at $r$. Since $\Delta(\rho)\to-\infty$ as $\rho\to\infty$, there is a larger root, the cosmological horizon. For $a\ne0$, $\Delta(0)=a^2>0$ gives a smaller positive root, the inner horizon. On the domain $zh\le h(1-3h)/(1+h)<1$, so $1-a^2g^2>0$, and $m>0$. Hence for $g>0$ the coefficients of the quartic $\Delta$ in $\rho$ have signs $(-,0,+,-,+)$, which allow at most three positive roots. So these are all the positive roots. For $a=0$, $\Delta=\rho(\rho-g^2\rho^3-2m)$; the cubic factor equals $-2m<0$ at $\rho=0$, so $r$ is its first positive root and the larger root is cosmological. For $g=0$ this is the usual Kerr horizon $r=r_+$, with $\Delta'(r)>0$ exactly when $T>0$.
+
+\paragraph{Intrinsic coordinates.} Put
+\[
+ w=\frac{(2\pi J/S)^2}{1-u},\qquad
+ x=\sqrt{\frac{1+w}{2}},\qquad n=1-3u-w .
+\]
+From \eqref{data}, $u=hV/X$ and $1-u=(1-h)/X>0$. Also $2\pi J/S=a(1-h)/(rX)$, hence $w=z(1-u)$ and $1+w=V/X$. Conversely $h=u/(1+w)$, $z=w/(1-u)$ and $n=[1-z-(3+z)h]/X$. Thus $u,w\ge0$, $n\ge0$ and $1/\sqrt2\le x\le1$, with $x=1$ only if $w=1$, which forces $u=n=0$. From \eqref{data} and \eqref{def},
+\[
+ \sqrt S\,T=\frac{n}{4\sqrt\pi\sqrt{1+w}},\qquad\text{hence}\qquad \tau=\frac{n}{2x}.
+\]
+For $g>0$, every point with $u>0$, $w\ge0$, $n>0$ comes from a regular event horizon, by taking $h=u/(1+w)$, $z=w/(1-u)$, $r=\sqrt h/g$ and $a=r\sqrt z$.
+
+\paragraph{Differentiation.} At fixed $J$ and $g$ let $\mathcal D=S\,\partial_S$. Then $\mathcal Du=u$. Since $w=(2\pi J)^2S^{-2}(1-u)^{-1}$, we get $\mathcal Dw=w\,(-2+u/(1-u))$. From $\tau=\sqrt S\,T/\alpha$, $\mathcal D\tau=\tau/2+S^{3/2}U/\alpha=B+\tau/2$. Now differentiate $\tau=n/(2x)$, using $\mathcal Dn=-3u-\mathcal Dw$ and $\mathcal Dx=\mathcal Dw/(4x)$, and multiply by $8x^3$:
+\begin{equation}
+ 8x^3\left(B+\tfrac32\tau\right)=8x^3(\mathcal D\tau+\tau)
+   =2+6w-u\left(12+21w+\frac{w^2}{1-u}\right).
+ \label{intrinsic}
+\end{equation}
+
+\paragraph{A positive decomposition.} Substitute $w=2x^2-1$ in \eqref{intrinsic}, use $\tau=n/(2x)$, and collect powers. This gives the polynomial identity
+\begin{align}
+ 8x^3\left(R-\tfrac38\tau^2-\tfrac{17}{4}u\right)
+ &= (1-x)^3(3x^2+9x+4)+\tfrac12u(1-x)P(x)
+ +\tfrac94 uxn+\frac{u^2w^2}{1-u},\label{cert}\\
+ P(x)&=61x^2-23+(1-x)(8x^2+7).\notag
+\end{align}
+For $1/\sqrt2\le x\le1$ we have $P(x)\ge61/2-23>0$. Together with $u,n\ge0$ and $u<1$, this makes every term on the right nonnegative. This proves \eqref{kerr} on $T>0$. The Jacobian $\partial(S,J)/\partial(r,a)=\pi r^2(1-h)V^2/X^4$ is positive on the closed domain, so $U$, and hence $B$, is a continuous function of $(z,h)$ there, and the inequality extends to the boundary $n=0$. That boundary contains cold extremal points, where the inner and event horizons meet, and, for larger $h$, Nariai-type points, where the event and cosmological horizons meet. The inequality holds at both kinds. Equality forces the first term to vanish, so $x=1$, hence $w=1$, $u=0$ and $n=0$. That is extremal Kerr with $g=0$.
+
+\paragraph{Sharpness.} Let $\epsilon\downarrow0$.
+\begin{itemize}
+\item On $w=1-\epsilon$, $u=\epsilon^3$: $n=\epsilon-3\epsilon^3>0$ and $\tau\sim\epsilon/2$. The right side of \eqref{cert} is $O(\epsilon^3)$. Hence the slack $E=R-\tfrac38\tau^2-\tfrac{17}{4}u$ satisfies $E/\tau\to0$ and $E/\tau^2\to0$; equivalently $(1-B)/\tau\to3/2$ and $(R-\tfrac{17}{4}u)/\tau^2\to3/8$.
+\item On $w=1-4\epsilon$, $u=\epsilon$: $n=\epsilon>0$ and \eqref{cert} is $O(\epsilon^2)$. Hence $E/u\to0$, that is $(R-\tfrac38\tau^2)/u\to17/4$.
+\end{itemize}
+Both paths have $u>0$ (so $g>0$ in physical units) and $n>0$ (so $T>0$). No coefficient can therefore be increased with the other two fixed.
+
+\paragraph{Exact checks.} The identities above are checked in exact arithmetic by \texttt{examples/algebra/entropy/verify.py} (function \texttt{kerr}) in the Mitty checkout.
+
+\begin{thebibliography}{9}
+\bibitem{LL} K.-P. Lu and H. L\"u, \emph{Black hole entropy bounded by the specific heat}, Phys.\ Rev.\ D 112, 084030 (2025), \arx{2507.17812v1}.
+\bibitem{LLY} K.-P. Lu, H. L\"u and R.-Q. Yang, \emph{From specific heat bounds to Penrose-like inequalities}, \arx{2610.35264v1}.
+\bibitem{DK} B. P. Dolan, D. Kastor, D. Kubiz\v{n}\'ak, R. B. Mann and J. Traschen, \emph{Thermodynamic volumes and isoperimetric inequalities for de Sitter black holes}, \arx{1301.5926v2}.
+\bibitem{MT} F. Mariani and C. Toldo, \arx{2505.02674v1}.
+\bibitem{AA} D. Anninos and T. Anous, \emph{A de Sitter hoedown}, JHEP (2010), \arx{1002.1717}.
+\bibitem{LSP} GitHub repository WSGMReallyAi/lean-small-problems, commit 7e538a9, \texttt{notes/rotating-heat.md} (unrefereed).
+\end{thebibliography}
+\end{document}
