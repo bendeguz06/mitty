@@ -35,7 +35,7 @@ mitty resume my-problem --mode publication --direction "Try AM-GM on the volume 
 - `attack` registers a new problem. `-` reads the statement and its source from stdin. `--source-key erdos:123` allows reuse of a cited negative verdict.
 - `--size bare|small|stark` sets the first round to one, two or three solvers. Each failed round moves up one size.
 - `--direction` adds your approach to `problems/SLUG/direction.md`. One solver in every round follows it.
-- `hunt` ranks open problems by N × T and skips those waiting on you. A live hunt shares its budget across the selected problems.
+- `hunt` ranks open problems by N³ × T and skips those waiting on you or [claimed by another lab](CATALOGUE.md). A live hunt shares its budget across the selected problems.
 - `resume` replays finished steps from the cache, then continues. In economical mode it can continue an earlier draft.
 - `problems/SLUG/workers/rounds.json` shows every direction, who chose it, the verdict and the obstacle.
 

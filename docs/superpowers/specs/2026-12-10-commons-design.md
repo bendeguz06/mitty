@@ -2,6 +2,8 @@
 
 Date: 2026-12-10. Status: draft, for review by the repo owner.
 
+Update 2026-12-22: candidates, coverage marks and claims are now shared on the `catalogue` branch of this repository (see `docs/CATALOGUE.md`), at the owner's request. Claims and releases are written automatically by live runs. Signed feeds, shared verdicts, frozen targets and lemmas remain a draft.
+
 ## Goal
 
 Several people run Mitty labs from separate checkouts. Each lab currently pays again for

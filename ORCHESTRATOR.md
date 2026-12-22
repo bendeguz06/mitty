@@ -37,6 +37,8 @@ All files are in `problems/<slug>/`. The controller keeps its own reports in `pr
 
 Sources, roughly in order: erdosproblems.com, open questions in recent arXiv papers and surveys, Ben Green's list, the Kourovka and Dniester notebooks, Open Problem Garden, workshop lists, highly voted unanswered MathOverflow questions, and Wikipedia's lists. In physics, look for inequalities and conjectures that the paper supports only numerically.
 
+Labs running in parallel share problems, claims and source coverage through the [catalogue](docs/CATALOGUE.md). Read it before scouting, sweep only sources it lists as missing or due, and claim a shared problem before working on it. If there is no catalogue yet, continue with the local ledger.
+
 Exclude machine-generated conjectures nobody has studied, homework, and statements that cannot be pinned down.
 
 - **Notability N (1–5):** 5 famous or prize of at least $500, 4 named and cited in surveys, 3 on a curated list with literature, 2 from one well-cited paper, 1 obscure.
