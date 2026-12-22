@@ -2,20 +2,20 @@
 
 ## Focus
 
-kerr-de-sitter-global-entropy-estimate: global three-coefficient Kerr-dS entropy-derivative estimate
+Problem selection: K28 crossing number stopped at the literature check
 
 ## State
 
-SOLVED_INFORMAL: fidelity MATCHES, three adversarial reviews CORRECT, fresh section 6 recheck OPEN at medium confidence (Phys. Rev. D text and several indexes not reachable). Flat and cold slices credited to earlier work. writeup.tex not compiled; no Lean proof.
+cr(K28)=7234 is publicly claimed (unrefereed, Lean with native_decide), so no attack was started. The four-qubit depolarizing case is also claimed. Gronchi 12 stationary points is now the top checked problem.
 
 ## Evidence
 
-problems/kerr-de-sitter-global-entropy-estimate/{writeup.tex,verification_fidelity.md,verification_1.md,verification_2.md,verification_3.md,novelty_recheck.md,github_search.md,statement.md}, examples/algebra/entropy/verify.py
+problems/bmp-rectilinear-crossing-number-k28/lit_check.md; discovery/triage/2026-12-22.json; ledger.jsonl
 
 ## Next action
 
-Compile writeup.tex where LaTeX is available and compare against the Phys. Rev. D 112, 084030 full text; optionally start formalize kerr-de-sitter-global-entropy-estimate.
+Choose: heavy literature check of the Gronchi problem, or independent audit of the K28 claim
 
 ## Latest report
 
-[20261221T224206367310Z](history/20261221T224206367310Z.md)
+[20261222T083607185826Z](history/20261222T083607185826Z.md)

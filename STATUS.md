@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-22T08:15+00:00
+# STATUS — regenerated 2026-12-22T08:36+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -12,9 +12,10 @@
 | PARTIAL | 1 |
 | UNVERIFIED | 5 |
 | OPEN | 3 |
-| CANDIDATE | 139 |
+| CANDIDATE | 138 |
 | KNOWN_RESULT | 2 |
 | ALREADY_SOLVED | 12 |
+| AMBIGUOUS | 1 |
 | SKIPPED | 7 |
 | POLICY | 1 |
 
@@ -34,12 +35,12 @@
 
 | slug | status | N | T | prio | tokens | title | source |
 |---|---|---|---|---|---|---|---|
-| depolarizing-output-majorization | OPEN | 3 | 0.35 | 9.45 | 161773 | depolarizing-output-majorization | arXiv paper conjecture (quant-ph) |
 | myers-perry-single-spin-thermo-volumetric-inequality | UNVERIFIED | 2 | 0.9 | 7.2 |  | Thermo-volumetric inequality for singly-rotating Myers-Perry black holes (Mann-Pourhassan-Dehghani 2026) | arXiv:2609.14108 (claim after eq. 50; Result 2) |
 | kerr-newman-polar-view-size-inequalities | UNVERIFIED | 2 | 0.6 | 4.8 | 1020272 | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
 | keplerian-distance-max-12-stationary-points-3d | OPEN | 3 | 0.15 | 4.05 | 102211 | keplerian-distance-max-12-stationary-points-3d | Albouy-Cabral-Santos list, Problem 8 (math-ph) |
 | kerr-newman-hod-orbital-period-bound | UNVERIFIED | 2 | 0.5 | 4.0 |  | kerr-newman-hod-orbital-period-bound | arXiv paper; conjecture (Hod 2011) checked numerically for K |
 | kerr-newman-lyapunov-entropy-bound | UNVERIFIED | 2 | 0.5 | 4.0 |  | kerr-newman-lyapunov-entropy-bound | arXiv paper; proposed bound 'confirmed' (no proof given) for |
+| depolarizing-output-majorization | OPEN | 3 | 0.1 | 2.7 | 161773 | depolarizing-output-majorization | arXiv paper conjecture (quant-ph) |
 | refined-bmv-lower-bound | OPEN | 3 | 0.05 | 1.35 | 329071 | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 | emd-black-hole-entropy-bound-z3 | UNVERIFIED | 1 | 0.85 | 0.85 | 1762949 | emd-black-hole-entropy-bound-Z3 | arXiv paper; explicit 2-variable inequality verified only by |
 
@@ -48,7 +49,7 @@
 | agent | pass | model | dispatches | tokens | escalations | shadow |
 |---|---|---|---|---|---|---|
 | lit-checker | recheck | codex-default | 2 | 2885915 | 0 | 0 |
-| lit-checker | novelty | opus | 9 | 942149 | 0 | 0 |
+| lit-checker | novelty | opus | 10 | 1242149 | 0 | 0 |
 | lit-checker | triage | sonnet | 31 | 796996 | 0 | 0 |
 | lit-checker | recheck | opus | 3 | 559689 | 0 | 0 |
 | verifier | fidelity | codex-default | 2 | 431735 | 0 | 0 |
@@ -82,7 +83,7 @@
 | solver | round1-A-aux | opus | 1 | 0 | 0 | 0 |
 | solver | round1-B-certificate | opus | 1 | 0 | 0 | 0 |
 | lit-checker | novelty-method | opus | 1 | 0 | 0 | 0 |
-| **total** | | | 86 | 8344158 | 0 | 0 |
+| **total** | | | 87 | 8644158 | 0 | 0 |
 
 ## Other (stalled / rejected / trivial / already solved / candidates / skipped)
 
@@ -97,7 +98,6 @@
 | bmp-erdos-integral-8-points-general-position | CANDIDATE | bmp-erdos-integral-8-points-general-position | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | bmp-erdos-szekeres-es7 | CANDIDATE | bmp-erdos-szekeres-es7 | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | bmp-halving-lines-h28 | CANDIDATE | bmp-halving-lines-h28 | triage 2026-12-22: Statement precise; it is the next case of the h(n) table, so N=2 for the case (parent k-set problem is 4-5). No later resolution seen. The un |
-| bmp-rectilinear-crossing-number-k28 | CANDIDATE | bmp-rectilinear-crossing-number-k28 | triage 2026-12-22: Precise and faithful. Recent large AI search did not find 7233, so the likely answer is 7234 and needs a lower-bound proof. N=3 for this sing |
 | calbet-two-families-intersection-two | CANDIDATE | calbet-two-families-intersection-two | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | cambie-list-packing-exceeds-choosability-plus-one | CANDIDATE | cambie-list-packing-exceeds-choosability-plus-one | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | cambie-planar-bipartite-cubic-3-lists-two-disjoint-colourings | CANDIDATE | cambie-planar-bipartite-cubic-3-lists-two-disjoint-colourings | scouted 2026-11-27 by Kogaion (archive/kogaion) |
@@ -195,7 +195,7 @@
 | odd-covering-system | CANDIDATE | odd-covering-system | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | one-third-two-thirds-conjecture | CANDIDATE | one-third-two-thirds-conjecture | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | partition-n-two-sets-avoid-monotone-3ap | CANDIDATE | partition-N-two-sets-avoid-monotone-3ap | scouted 2026-11-27 by Kogaion (archive/kogaion) |
-| perfect-1-factorization-k64 | CANDIDATE | perfect-1-factorization-K64 | triage 2026-12-22: The recorded statement is the full Kotzig conjecture while the slug and bracket mean the single case K64; it should be restated as 'K64 has a |
+| perfect-1-factorization-k64 | CANDIDATE | perfect-1-factorization-K64 | GitHub sweep 2026-12-22: no K64 claim found; github.com/LiRunGuo/k76-p1f claims K76 (2026-12-21), so neighbouring orders are being worked on now. |
 | pierce-expansion-length | CANDIDATE | pierce-expansion-length | triage 2026-12-22: The recorded statement is an open-ended 'how big' question with a subjective 'significant improvement' prize ($200, below the N=5 threshold), |
 | pointed-pseudotriangulations-vs-triangulations | CANDIDATE | pointed-pseudotriangulations-vs-triangulations | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | product-of-linear-polynomials-nlogn | CANDIDATE | product-of-linear-polynomials-nlogn | scouted 2026-11-27 by Kogaion (archive/kogaion) |
@@ -241,6 +241,7 @@
 | planar-keplerian-distance-at-most-10-critical-points | ALREADY_SOLVED | planar-keplerian-distance-at-most-10-critical-points | 2026-12-10 triage lit-check: REFUTED in the literature. GBG 2023 (arXiv:2305.13900 Sect. 7) prove <=12 and only informally believe 10 is the max; Goel gives an  |
 | q-deformed-bw-f-function-cq | ALREADY_SOLVED | q-deformed-bw-f-function-cq | 2026-12-10 heavy novelty pass: conjecture of arXiv:2208.10005 (Re<[B,A],[B,A]_q> <= c(q)||A||^2||B||^2, all n, complex, all real q) proved in Lean; lit-checker  |
 | spin-alignment-conjecture-n3 | ALREADY_SOLVED | spin-alignment-conjecture-n3 | 2026-12-10: one heavy adversarial verifier (external_claim_review.md) found the external argument CORRECT for n=3 (~85%), minor presentation issues only, numeri |
+| bmp-rectilinear-crossing-number-k28 | AMBIGUOUS | bmp-rectilinear-crossing-number-k28 | Unclear whether still open: an unrefereed repository claims cr(K_28)=7234 with a Lean theorem that uses native_decide. We have not built or audited it. Papers t |
 | acs-nbody-problems-10-11-13-14-16 | SKIPPED | acs-nbody-problems-10-11-13-14-16 | scout flagged as apparently solved: P10: claimed proved arXiv:2609.35632 (Sep 2026). P11: claimed answered arXiv:2611.06465 (Nov 2026). P13: Moczurad-Zgliczyńsk |
 | albouy-moeckel-pfaffian-collinear-cc | SKIPPED | albouy-moeckel-pfaffian-collinear-cc | scout flagged as apparently solved: Ferrario (v2 Sep 2026): proved for even n ≤ 14 for decreasing log-convex V. W. Johnson, arXiv:2610.24371 (Oct 2026) 'Pfaffia |
 | benguria-loss-ovals | SKIPPED | benguria-loss-ovals | scout flagged as apparently solved: Open per Linde (May 2025; bound 0.81). Claimed solved: Chitour-Denzler-Jean-Trélat 'Solution of the Ovals problem' arXiv:250 |
