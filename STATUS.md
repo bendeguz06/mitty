@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-22T10:13+00:00
+# STATUS — regenerated 2026-12-22T10:25+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -12,10 +12,10 @@
 | PARTIAL | 1 |
 | UNVERIFIED | 5 |
 | OPEN | 3 |
-| CANDIDATE | 138 |
+| CANDIDATE | 134 |
 | KNOWN_RESULT | 2 |
 | ALREADY_SOLVED | 12 |
-| AMBIGUOUS | 1 |
+| AMBIGUOUS | 5 |
 | SKIPPED | 7 |
 | POLICY | 1 |
 
@@ -50,7 +50,7 @@
 |---|---|---|---|---|---|---|
 | lit-checker | recheck | codex-default | 2 | 2885915 | 0 | 0 |
 | lit-checker | novelty | opus | 10 | 1242149 | 0 | 0 |
-| lit-checker | triage | sonnet | 31 | 796996 | 0 | 0 |
+| lit-checker | triage | sonnet | 37 | 1094089 | 0 | 0 |
 | lit-checker | recheck | opus | 3 | 559689 | 0 | 0 |
 | verifier | fidelity | codex-default | 2 | 431735 | 0 | 0 |
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
@@ -83,7 +83,7 @@
 | solver | round1-A-aux | opus | 1 | 0 | 0 | 0 |
 | solver | round1-B-certificate | opus | 1 | 0 | 0 | 0 |
 | lit-checker | novelty-method | opus | 1 | 0 | 0 | 0 |
-| **total** | | | 88 | 8759909 | 0 | 0 |
+| **total** | | | 94 | 9057002 | 0 | 0 |
 
 ## Other (stalled / rejected / trivial / already solved / candidates / skipped)
 
@@ -133,14 +133,12 @@
 | green-16-ruzsa-x-3y-2z-2w | CANDIDATE | green-16-ruzsa-x+3y=2z+2w | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | green-20-ellenberg-isosceles-free-grid | CANDIDATE | green-20-ellenberg-isosceles-free-grid | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | green-21-rado-three-variable-sharp-constant | CANDIDATE | green-21-rado-three-variable-sharp-constant | scouted 2026-11-27 by Kogaion (archive/kogaion) |
-| green-24-affine-copies-013 | CANDIDATE | green-24-affine-copies-013 | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | green-27-no-unique-sums-zp | CANDIDATE | green-27-no-unique-sums-zp | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | green-33-additive-basis-zq-sqrt2 | CANDIDATE | green-33-additive-basis-zq-sqrt2 | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | green-35-autoconvolution-cinfty | CANDIDATE | green-35-autoconvolution-cinfty | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | green-40-linear-covering-codes-f2 | CANDIDATE | green-40-linear-covering-codes-f2 | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | green-61-erdos-newman-squares | CANDIDATE | green-61-erdos-newman-squares | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | green-68-four-on-a-line-fp2 | CANDIDATE | green-68-four-on-a-line-fp2 | scouted 2026-11-27 by Kogaion (archive/kogaion) |
-| green-70-big-line-big-clique-next-case | CANDIDATE | green-70-big-line-big-clique-next-case | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | green-72-no-three-in-line-2n | CANDIDATE | green-72-no-three-in-line-2n | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | green-75-kupitz-perles-balanced-line | CANDIDATE | green-75-kupitz-perles-balanced-line | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | guy-c8-distinct-subset-sums-a11 | CANDIDATE | guy-c8-distinct-subset-sums-a11 | scouted 2026-11-27 by Kogaion (archive/kogaion), whose literature check left it open |
@@ -148,21 +146,20 @@
 | gyarfas-3-colour-6-chromatic-monochromatic-p3 | CANDIDATE | gyarfas-3-colour-6-chromatic-monochromatic-P3 | triage 2026-12-22: The statement is faithful (AimPL 1.04 as quoted in repo; here P_3 means 3 edges). It is the single remaining colour case, so N=3 holds. A yes |
 | haxell-cycles-plus-k4s-4-colourable | CANDIDATE | haxell-cycles-plus-K4s-4-colourable | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | heesch-number-7 | CANDIDATE | heesch-number-7 | triage 2026-12-22: Open in the plane. Recorded definition is loose (Heesch number is about coronas of a patch, not a tiling of the plane) and should say Euclide |
-| hoffman-singleton-decomposition-k50 | CANDIDATE | hoffman-singleton-decomposition-K50 | scouted 2026-11-27 by Kogaion (archive/kogaion), whose literature check left it open |
+| hoffman-singleton-decomposition-k50 | CANDIDATE | hoffman-singleton-decomposition-K50 | Six disjoint copies found and verified here on 2026-12-22 (compute/report.md), but already public since 2026-12-08: a rediscovery, not new. Seven copies remains |
 | independence-sequence-trees-unimodal | CANDIDATE | independence-sequence-trees-unimodal | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | intersecting-ap-families | CANDIDATE | intersecting-ap-families | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | johnson-graph-j2k-k-chromatic | CANDIDATE | johnson-graph-J2k-k-chromatic | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | johnson-wickes-six-permutations-shatter-triples | CANDIDATE | johnson-wickes-six-permutations-shatter-triples | scouted 2026-11-27 by Kogaion (archive/kogaion), whose literature check left it open |
 | kerr-lyapunov-surface-gravity-overall-bound | CANDIDATE | kerr-lyapunov-surface-gravity-overall-bound | discovered by scout |
 | kobon-triangles-k18 | CANDIDATE | kobon-triangles-k18 | scouted 2026-11-27 by Kogaion (archive/kogaion), whose literature check left it open |
-| kourovka-12-55-mann-number-of-p-groups-monotone | CANDIDATE | kourovka-12-55-mann-number-of-p-groups-monotone | scouted 2026-11-27 by Kogaion (archive/kogaion) |
+| kourovka-12-55-mann-number-of-p-groups-monotone | CANDIDATE | kourovka-12-55-mann-number-of-p-groups-monotone | triage 2026-12-22: The finite part is routine and already done; the remaining cases n>=8 need classification data that does not exist. The annotation 'yes if p> |
 | kourovka-14-44-kazarin-sangroniz-class-number-coprime-product | CANDIDATE | kourovka-14-44-kazarin-sangroniz-class-number-coprime-product | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | kourovka-14-74-pyber-class-number-sylow-product | CANDIDATE | kourovka-14-74-pyber-class-number-sylow-product | triage 2026-12-22: Statement matches the Notebook text verbatim and N=3 (curated list, little literature). A proof must cover all solvable groups and all almost |
 | kourovka-15-29-mann-p-group-iso-aut | CANDIDATE | kourovka-15-29-mann-p-group-iso-aut | scouted 2026-11-27 by Kogaion (archive/kogaion), whose literature check left it open |
 | kourovka-15-99-number-of-groups-of-order-n-surjective | CANDIDATE | kourovka-15-99-number-of-groups-of-order-n-surjective | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | kourovka-16-3-arad-distinct-class-sizes | CANDIDATE | kourovka-16-3-arad-distinct-class-sizes | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | kourovka-16-4-arad-product-of-classes-simple | CANDIDATE | kourovka-16-4-arad-product-of-classes-simple | scouted 2026-11-27 by Kogaion (archive/kogaion) |
-| kourovka-18-117-shumyatsky-coprime-commutators | CANDIDATE | kourovka-18-117-shumyatsky-coprime-commutators | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | kourovka-18-56-cutolo-2-groups-core-index | CANDIDATE | kourovka-18-56-cutolo-2-groups-core-index | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | kourovka-19-108-wilde-p-group-character-zero | CANDIDATE | kourovka-19-108-wilde-p-group-character-zero | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | kourovka-20-113-vaughan-lee-schur-multiplier-exponent | CANDIDATE | kourovka-20-113-vaughan-lee-schur-multiplier-exponent | scouted 2026-11-27 by Kogaion (archive/kogaion) |
@@ -171,7 +168,7 @@
 | kourovka-20-50-lytkina-involutions-xy4 | CANDIDATE | kourovka-20-50-lytkina-involutions-xy4 | scouted 2026-11-27 by Kogaion (archive/kogaion), whose literature check left it open |
 | kourovka-20-51-machale-odd-order-class-number | CANDIDATE | kourovka-20-51-machale-odd-order-class-number | scouted 2026-11-27 by Kogaion (archive/kogaion), whose literature check left it open |
 | kourovka-20-52-machale-order-minus-classes | CANDIDATE | kourovka-20-52-machale-order-minus-classes | scouted 2026-11-27 by Kogaion (archive/kogaion), whose literature check left it open |
-| kourovka-20-99-sun-disjoint-cosets-gcd | CANDIDATE | kourovka-20-99-sun-disjoint-cosets-gcd | scouted 2026-11-27 by Kogaion (archive/kogaion) |
+| kourovka-20-99-sun-disjoint-cosets-gcd | CANDIDATE | kourovka-20-99-sun-disjoint-cosets-gcd | triage 2026-12-22: Full conjecture contains the residue-class case, open since the 1990s-2000s beyond k=20; counterexample search in small groups is unlikely to |
 | kourovka-21-109-qian-derived-length-codegrees | CANDIDATE | kourovka-21-109-qian-derived-length-codegrees | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | kourovka-21-25-sylow-2-generation-simple | CANDIDATE | kourovka-21-25-sylow-2-generation-simple | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | kourovka-21-89-partitions-divide-factorial | CANDIDATE | kourovka-21-89-partitions-divide-factorial | scouted 2026-11-27 by Kogaion (archive/kogaion) |
@@ -179,11 +176,10 @@
 | kourovka-4-13-berkovich-noninner-automorphism | CANDIDATE | kourovka-4-13-berkovich-noninner-automorphism | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | krenn-gu-ghz-graph-conjecture | CANDIDATE | krenn-gu-ghz-graph-conjecture | discovered by scout |
 | kusner-l1-equilateral-dim7 | CANDIDATE | kusner-l1-equilateral-dim7 | scouted 2026-11-27 by Kogaion (archive/kogaion) |
-| leader-long-antipodal-geodesic-one-colour-change | CANDIDATE | leader-long-antipodal-geodesic-one-colour-change | scouted 2026-11-27 by Kogaion (archive/kogaion) |
+| leader-long-antipodal-geodesic-one-colour-change | CANDIDATE | leader-long-antipodal-geodesic-one-colour-change | triage 2026-12-22: No claim on the geodesic statement in arXiv, web or GitHub searches. The 2026 Norine proofs give walks/paths of unrestricted length. Unrestri |
 | lee-yang-first-zero-covering-conjecture | CANDIDATE | lee-yang-first-zero-covering-conjecture | discovered by scout |
 | lonely-runner-16 | CANDIDATE | lonely-runner-16 | triage 2026-12-22: The recorded 'first open case' is stale: 16 runners and beyond are claimed. The claims are not refereed and not fully formally checked, but a |
 | luzar-sotak-finitely-many-non-2-homogeneous-bridgeless-cubic | CANDIDATE | luzar-sotak-finitely-many-non-2-homogeneous-bridgeless-cubic | scouted 2026-11-27 by Kogaion (archive/kogaion) |
-| lyapin-5-1-power-semigroups-finite-tamura | CANDIDATE | lyapin-5-1-power-semigroups-finite-tamura | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | mattiolo-5-edge-connected-5-regular-class-2 | CANDIDATE | mattiolo-5-edge-connected-5-regular-class-2 | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | mattiolo-poorly-matchable-5-edge-connected-5-graph | CANDIDATE | mattiolo-poorly-matchable-5-edge-connected-5-graph | scouted 2026-11-27 by Kogaion (archive/kogaion) |
 | max-stabilizer-renyi-entropy-two-qudits | CANDIDATE | max-stabilizer-renyi-entropy-two-qudits | 2026-12-10 triage OPEN-CANDIDATE (med), DEPRIORITIZED (heavy novelty pass deferred). d=3 claim Pi2 >= 17/81: best rigorous bound 0.203065 via degree-14 exact ra |
@@ -242,6 +238,10 @@
 | q-deformed-bw-f-function-cq | ALREADY_SOLVED | q-deformed-bw-f-function-cq | 2026-12-10 heavy novelty pass: conjecture of arXiv:2208.10005 (Re<[B,A],[B,A]_q> <= c(q)||A||^2||B||^2, all n, complex, all real q) proved in Lean; lit-checker  |
 | spin-alignment-conjecture-n3 | ALREADY_SOLVED | spin-alignment-conjecture-n3 | 2026-12-10: one heavy adversarial verifier (external_claim_review.md) found the external argument CORRECT for n=3 (~85%), minor presentation issues only, numeri |
 | bmp-rectilinear-crossing-number-k28 | AMBIGUOUS | bmp-rectilinear-crossing-number-k28 | Unclear whether still open: an unrefereed repository claims cr(K_28)=7234 with a Lean theorem that uses native_decide. We have not built or audited it. Papers t |
+| green-24-affine-copies-013 | AMBIGUOUS | green-24-affine-copies-013 | triage 2026-12-22: A public claim of exactly the asymptotic statement, with a reported Lean certificate, predates today by about three months. Formal statement  |
+| green-70-big-line-big-clique-next-case | AMBIGUOUS | green-70-big-line-big-clique-next-case | Public unrefereed claim seen in a GitHub search listing, not opened or audited. |
+| kourovka-18-117-shumyatsky-coprime-commutators | AMBIGUOUS | kourovka-18-117-shumyatsky-coprime-commutators | Public unrefereed claim seen in a GitHub search listing, not opened or audited. |
+| lyapin-5-1-power-semigroups-finite-tamura | AMBIGUOUS | lyapin-5-1-power-semigroups-finite-tamura | triage 2026-12-22: Exact recorded question (finite semigroups, full power semigroup) answered four days ago; statement is faithful to Lyapin's Notebook arXiv:26 |
 | acs-nbody-problems-10-11-13-14-16 | SKIPPED | acs-nbody-problems-10-11-13-14-16 | scout flagged as apparently solved: P10: claimed proved arXiv:2609.35632 (Sep 2026). P11: claimed answered arXiv:2611.06465 (Nov 2026). P13: Moczurad-Zgliczyńsk |
 | albouy-moeckel-pfaffian-collinear-cc | SKIPPED | albouy-moeckel-pfaffian-collinear-cc | scout flagged as apparently solved: Ferrario (v2 Sep 2026): proved for even n ≤ 14 for decreasing log-convex V. W. Johnson, arXiv:2610.24371 (Oct 2026) 'Pfaffia |
 | benguria-loss-ovals | SKIPPED | benguria-loss-ovals | scout flagged as apparently solved: Open per Linde (May 2025; bound 0.81). Claimed solved: Chitour-Denzler-Jean-Trélat 'Solution of the Ovals problem' arXiv:250 |

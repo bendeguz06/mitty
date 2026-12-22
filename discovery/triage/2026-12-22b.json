@@ -1,0 +1,100 @@
+[
+ {
+  "slug": "kourovka-12-55-mann-number-of-p-groups-monotone",
+  "verdict": "PARTLY_SOLVED",
+  "citation": "n=5,6,7 follow from published PORC counts (Newman, O'Brien, Vaughan-Lee, J. Algebra 278 (2004) 383-401 for p^6; O'Brien, Vaughan-Lee, J. Algebra 292 (2005) 243-258 for p^7; values: https://groupprops.subwiki.org/wiki/Groups_of_prime-seventh_order). Monotonicity is this checker's corollary; no source stating it was found. Statement matches Kourovka arXiv:1401.0300v52 (14 Dec 2026), 12.55, no solution mark or comment.",
+  "n": 3,
+  "t": 0.02,
+  "best_known": "f(5,p), f(6,p), f(7,p) explicit and strictly increasing; nothing for general n>=8 (f(p^8) not known to be PORC; only the exponent-p subcount for p>7, which has an explicit formula).",
+  "first_step": "Run here already: recalled formulas for n=5,6,7 give f strictly increasing over all consecutive primes below 1e7, no violations (7^7 value 113147 matches Groupprops; 5^7 and smaller were hardcoded). n=5,6 also have a short gap-2 proof; n=7 follows asymptotically (degree-5 term). Nothing decisive is runnable for n>=8: no formulas, and counting p^8 for p>=5 needs p-group generation. Advance would mean an n>=8 argument; a kill would need an explicit count with f(n,p)>=f(n,q), p<q.",
+  "why": "The finite part is routine and already done; the remaining cases n>=8 need classification data that does not exist. The annotation 'yes if p>n (Mann, 2002)' that one web summary attached to 12.55 belongs to a different (Berkovich) problem, per the v52 text.",
+  "not_accessed": [
+   "zenodo.org (proxy 403)",
+   "original J. Algebra papers (formulas taken from recall and Groupprops summary)"
+  ]
+ },
+ {
+  "slug": "kourovka-20-99-sun-disjoint-cosets-gcd",
+  "verdict": "PARTLY_SOLVED",
+  "citation": "k=3,4: W.-J. Zhu, arXiv:0807.2207 (2008). k=5,6 claimed, unverified AI manuscript: Z. Lu, C. Veilleux, Zenodo doi:10.5281/zenodo.24892556 (2026), cited in the 'Comment of 2026' under 20.99 in Kourovka arXiv:1401.0300v52 (an aggregator dates it 2026-12-06 and says Lean-verified; not inspected). No claim for all k found.",
+  "n": 3,
+  "t": 0.03,
+  "best_known": "Group version: k<=4 proved, k=5,6 claimed. Integers/residue classes: k<=20 (O'Bryant, arXiv:math/0604347); gcd >> k*exp(-(2+o(1))sqrt(log k/loglog k)) (Fornal, Sun, arXiv:2607.24655, Jul 2026). p-groups known per search summary of Sun's notes (not inspected). Public partial work: github.com/1337isnot1337/solved-conjectures/issues/231 (solvable families, 2026-11-21), github.com/lefttosolve2/open-math-agents/pull/113027 (minimal-counterexample reductions, 2026-11-29). Lean statement only: google-deepmind/formal-conjectures PR 10766 (2026-12-18, marked open).",
+  "first_step": "Python: enumerate subgroups of small permutation and product groups (order up to about 2000, non-nilpotent first), build the graph on cosets with edges for disjoint cosets whose indices have gcd<k, and search for a k-clique for k=5..10 (index-set prefilter: sum 1/n_i<=1). A clique kills the conjecture; none is only weak evidence. No computer search on the group version was found in the literature seen.",
+  "why": "Full conjecture contains the residue-class case, open since the 1990s-2000s beyond k=20; counterexample search in small groups is unlikely to succeed.",
+  "not_accessed": [
+   "zenodo.org (proxy 403): the k=5,6 manuscript",
+   "globalresearchspace.com (not allowed)",
+   "PR/issue bodies only via search API (direct repo API 403)"
+  ]
+ },
+ {
+  "slug": "lyapin-5-1-power-semigroups-finite-tamura",
+  "verdict": "CLAIMED",
+  "citation": "L. Li, S. Tringali, C. Wang, 'On the isomorphism problem for finite power semigroups', arXiv:2612.29842v1, 18 Dec 2026, https://arxiv.org/abs/2612.29842 : negative answer (two non-isomorphic 3-nilpotent semigroups of order 93 with isomorphic power semigroups). Unrefereed; AI-assisted per its AI declaration.",
+  "n": 4,
+  "t": 0.0,
+  "best_known": "Counterexample at order 93. Checked independently here (chk/ce.py): both tables associative; the paper's map satisfies Phi(YZ)=Phi(Y)Phi(Z) on 100000 random pairs (seed 1) and was injective on a 20000-set sample; the semigroups differ by an isomorphism invariant (class sizes [2,2,8] vs [4,4,4]). The paper's proof reads as sound. Positive for groups, semilattices, Clifford, inverse (arXiv:2610.29525), finite regular (Yamaoka 1989 thesis), monoids (arXiv:2611.27457).",
+  "first_step": "None needed: drop. Verification is done: /tmp/claude-0/s/076957621757/scratchpad/chk/ce.py. Only a side question remains (smallest order of a counterexample).",
+  "why": "Exact recorded question (finite semigroups, full power semigroup) answered four days ago; statement is faithful to Lyapin's Notebook arXiv:2604.04763 Problem 5.1. d.json's 'Mogiljanskaja 1972' is Semigroup Forum 6 (1973).",
+  "not_accessed": [
+   "zenodo.org (proxy 403)",
+   "Tamura 1987 proceedings (announced positive result, never published in full, per the 2026 paper)"
+  ]
+ },
+ {
+  "slug": "green-24-affine-copies-013",
+  "verdict": "CLAIMED",
+  "citation": "J. Kohlmeyer (JenW1N) with L. Kruer, https://github.com/TheJustinSunPrize/awards/issues/4922 (opened 2026-10-10): complete Lean proof of Green24.variants.gamma = 1/3, reported verified 2026-09-25, review approved 2026-09-26, certified 2026-10-02 at conjectures.io; result page https://conjectures.io/results/4b04c9b9-323d-446c-84e1-65f9dd09231d (not accessed: host outside network settings). Unrefereed; Lean source not inspected.",
+  "n": 3,
+  "t": 0.03,
+  "best_known": "Refereed/arXiv: 1/3 <= gamma <= 47/122 (Korsky, arXiv:2609.02308 v1, 2026-09-02). Claimed: gamma = 1/3. Related: Randelovic-Shao-Xu-Zhang-Zhou arXiv:2609.06975 structural results (credited by the claim as a reduction). Public conjectures-contribution repo (commit 2026-12-15) holds only lower bounds and partial reductions (gamma>=1/3; cyclic profile bound unless 6|q with a doubled pair), not the full proof. formal-conjectures 24.lean still tags the conjecture 'research open'; its formal_proof links cover only the Hardy-Littlewood bounds 1/12 and 3/4. Zenodo preprints (search snippets only, not accessed) give conditional 1/3 bounds. No finite-n computation of the maximum was found.",
+  "first_step": "Verification, not research: obtain the certified Lean script (needs conjectures.io allowed in network settings, or a copy of the file), check the theorem type against Green24.variants.gamma = 1/3 at the pinned formal-conjectures revision, build it and run #print axioms. A clean build (only propext, Classical.choice, Quot.sound; no redefinitions) kills the problem; a sorry, extra axiom or mismatched definition reopens it. Build time/disk for Mathlib on this box not measured.",
+  "why": "A public claim of exactly the asymptotic statement, with a reported Lean certificate, predates today by about three months. Formal statement is faithful: ordered pairs x!=y with x+3(y-x) in A (both orientations), gamma = limsup max/n^2. The listed 'what is the maximum' is asymptotic in Green's comment; exact finite-n values would not be settled by the claim. Green's own PDF was not accessed, so faithfulness is checked against formal-conjectures and Korsky.",
+  "not_accessed": [
+   "conjectures.io (claimed proof)",
+   "asiprize.com/verified/greens-problem-24",
+   "people.maths.ox.ac.uk open-problems.pdf",
+   "Zenodo records",
+   "awards issue #4922 comments",
+   "Semantic Scholar forward citations (HTTP 429)",
+   "Google Scholar, zbMATH, Lean Zulip",
+   "GitHub GraphQL issue/PR search in github_search.py (REST used instead)"
+  ]
+ },
+ {
+  "slug": "leader-long-antipodal-geodesic-one-colour-change",
+  "verdict": "STILL_OPEN_AS_FAR_AS_SEEN",
+  "citation": "Conjecture 8.1, arXiv:2310.18163 (statement matches verbatim); Leader-Long Discrete Math. 326 (2014). Nearest results: arXiv:2605.20184v3, arXiv:2511.08386. No proof or disproof claim of the exact statement seen.",
+  "n": 3,
+  "t": 0.03,
+  "best_known": "Geodesic with (pi/2+o(1))sqrt(n) colour changes (Hollom, arXiv:2605.20184v3, 2026). Exact one-change geodesic form verified for n<=7; antipodal monochromatic geodesic form for n<=8 (Kirchweger-Peitl-Subercaseaux-Szeider, arXiv:2511.08386, Theorem 5; <4 h wall-clock for Norine n=8). Antipodal geodesic form at n+1 implies one-change form at n (Leader-Long Prop. 4.6). The weaker non-geodesic Norine conjecture is claimed proved: arXiv:2607.19276 (Wu-Yang, Jul 2026), short proof arXiv:2611.16243 (Nov 2026); neither covers geodesics. MathWorld (search snippet) says the geodesic version is open.",
+  "first_step": "SAT search for a counterexample at n=8..10 restricted to symmetric colourings (invariant under cyclic coordinate shift, coordinate subgroups or translations), with a reachability encoding (vertex, colour, set of flipped coordinates). SAT, re-checked by direct path enumeration, disproves the conjecture. UNSAT only excludes that class. The unrestricted next case (one-change n=8, equivalently antipodal n=9) is estimated by KPSS to need further optimisation and is not a sub-hour 4-core job.",
+  "why": "No claim on the geodesic statement in arXiv, web or GitHub searches. The 2026 Norine proofs give walks/paths of unrestricted length. Unrestricted small cases are already done, so only structured counterexample search is cheap. Note the record's 'SAT at n=6..8' is mostly done already, and its 'equivalently' holds across all n, not dimension by dimension.",
+  "not_accessed": [
+   "Google Scholar, zbMATH, Semantic Scholar forward citations (429 on the calls tried; not queried for this paper)",
+   "Lean Zulip",
+   "Zenodo",
+   "GitHub GraphQL issue/PR search in github_search.py (REST used instead)"
+  ]
+ },
+ {
+  "slug": "hoffman-singleton-decomposition-k50",
+  "verdict": "STILL_OPEN_AS_FAR_AS_SEEN",
+  "citation": "Cameron-Cioaba arXiv:1408.0371 (open as of 2014/15); https://github.com/omar7550/math-open-problems/tree/main/hoffman-singleton-packings-k50 (commit 2026-12-08), which states the 7-copy problem remains open; in-repo problems/hoffman-singleton-decomposition-k50/lit_check.md (2026-11-27).",
+  "n": 3,
+  "t": 0.05,
+  "best_known": "NEW since the in-repo lit check: six edge-disjoint copies (omar7550, unrefereed, Lean certificate reported; I independently checked packing6_A.sol: 6 SRG(50,7,0,1), pairwise disjoint, 1050 edges). All seven archived leftovers contain triangles. Same source: no 7-decomposition with a common (copy-fixing) automorphism of order 7 (exhaustive, no formal proof); no element of order 2 or 3 in Aut(D); |Aut(D)| in {1,5,7,25}; 84 delete-one SAT instances UNSAT. Macaj, SODO 2020 abstract (unpublished, quoted second-hand): no 7-packing with a common non-trivial automorphism. Undecided there: types T7, T5F, T5R (automorphism permuting copies); plain SAT timed out. Previously published best: 5 (Siagiova-Meszka 2003).",
+  "first_step": "Search the three undecided symmetry types (order 7 cycling the 7 copies; order 5 fixing 2 copies and rotating 5, with and without fixed points) by orbit-quotient annealing and SAT; problems/hoffman-singleton-decomposition-k50/compute/orbit.cpp already does the annealing form. A found decomposition (checkable in milliseconds) solves the problem positively. Failure to find one, or a timeout, proves nothing; only a complete UNSAT would exclude a type, and the prior author's plain SAT did not finish.",
+  "why": "No decomposition or impossibility proof seen. The symmetric common-automorphism route is taken (Macaj; omar7550), a 6-packing is no longer new, and a non-existence proof would need a new idea (the direct eigenvalue argument gives no contradiction). Statement is faithful to the question; West's page itself was not reachable today (recorded in the in-repo lit check).",
+  "not_accessed": [
+   "dwest.web.illinois.edu (DNS failure)",
+   "github.com/omar7550/hoffman-singleton-packings-k50 standalone repo (404; read the copy in math-open-problems)",
+   "paper/note.pdf and prior_work.pdf not read",
+   "Macaj SODO 2020 booklet (not opened)",
+   "Semantic Scholar citations (429)",
+   "Google Scholar, zbMATH, Zenodo, Lean Zulip",
+   "GitHub GraphQL issue/PR search in github_search.py (REST used instead)"
+  ]
+ }
+]
