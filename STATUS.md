@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-21T22:41+00:00
+# STATUS — regenerated 2026-12-22T07:19+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -30,18 +30,18 @@
 - kerr-de-sitter-global-entropy-estimate (SOLVED_INFORMAL)
 - horak-rosa-extended-petersen-class-1 (PARTIAL)
 
-## Active queue (priority = N×T)
+## Active queue (priority = N³×T)
 
 | slug | status | N | T | prio | tokens | title | source |
 |---|---|---|---|---|---|---|---|
-| myers-perry-single-spin-thermo-volumetric-inequality | UNVERIFIED | 2 | 0.9 | 1.8 |  | Thermo-volumetric inequality for singly-rotating Myers-Perry black holes (Mann-Pourhassan-Dehghani 2026) | arXiv:2609.14108 (claim after eq. 50; Result 2) |
-| kerr-newman-polar-view-size-inequalities | UNVERIFIED | 2 | 0.6 | 1.2 | 1020272 | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
-| depolarizing-output-majorization | OPEN | 3 | 0.35 | 1.05 | 161773 | depolarizing-output-majorization | arXiv paper conjecture (quant-ph) |
-| kerr-newman-hod-orbital-period-bound | UNVERIFIED | 2 | 0.5 | 1.0 |  | kerr-newman-hod-orbital-period-bound | arXiv paper; conjecture (Hod 2011) checked numerically for K |
-| kerr-newman-lyapunov-entropy-bound | UNVERIFIED | 2 | 0.5 | 1.0 |  | kerr-newman-lyapunov-entropy-bound | arXiv paper; proposed bound 'confirmed' (no proof given) for |
+| depolarizing-output-majorization | OPEN | 3 | 0.35 | 9.45 | 161773 | depolarizing-output-majorization | arXiv paper conjecture (quant-ph) |
+| myers-perry-single-spin-thermo-volumetric-inequality | UNVERIFIED | 2 | 0.9 | 7.2 |  | Thermo-volumetric inequality for singly-rotating Myers-Perry black holes (Mann-Pourhassan-Dehghani 2026) | arXiv:2609.14108 (claim after eq. 50; Result 2) |
+| kerr-newman-polar-view-size-inequalities | UNVERIFIED | 2 | 0.6 | 4.8 | 1020272 | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
+| keplerian-distance-max-12-stationary-points-3d | OPEN | 3 | 0.15 | 4.05 | 102211 | keplerian-distance-max-12-stationary-points-3d | Albouy-Cabral-Santos list, Problem 8 (math-ph) |
+| kerr-newman-hod-orbital-period-bound | UNVERIFIED | 2 | 0.5 | 4.0 |  | kerr-newman-hod-orbital-period-bound | arXiv paper; conjecture (Hod 2011) checked numerically for K |
+| kerr-newman-lyapunov-entropy-bound | UNVERIFIED | 2 | 0.5 | 4.0 |  | kerr-newman-lyapunov-entropy-bound | arXiv paper; proposed bound 'confirmed' (no proof given) for |
+| refined-bmv-lower-bound | OPEN | 3 | 0.05 | 1.35 | 329071 | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 | emd-black-hole-entropy-bound-z3 | UNVERIFIED | 1 | 0.85 | 0.85 | 1762949 | emd-black-hole-entropy-bound-Z3 | arXiv paper; explicit 2-variable inequality verified only by |
-| keplerian-distance-max-12-stationary-points-3d | OPEN | 3 | 0.15 | 0.45 | 102211 | keplerian-distance-max-12-stationary-points-3d | Albouy-Cabral-Santos list, Problem 8 (math-ph) |
-| refined-bmv-lower-bound | OPEN | 3 | 0.05 | 0.15 | 329071 | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 
 ## Token use by role/model
 

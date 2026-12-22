@@ -41,7 +41,7 @@ Exclude machine-generated conjectures nobody has studied, homework, and statemen
 
 - **Notability N (1–5):** 5 famous or prize of at least $500, 4 named and cited in surveys, 3 on a curated list with literature, 2 from one well-cited paper, 1 obscure.
 - **Tractability T (0–1):** the honest chance that a strong effort with proof and computation settles it. Start from the probe's estimate. Finite obstructions, a plausible counterexample search, recent near misses and short clean statements raise it.
-- **Priority is N × T.** A famous problem with T near 0 gets one short look.
+- **Priority is N³ × T.** Notability dominates: an N = 4 problem at T = 0.05 (priority 3.2) outranks an N = 1 footnote at T = 0.9 (0.9), and N = 5 at T = 0.03 (3.75) outranks N = 2 at T = 0.4 (3.2). Small preprint checks are still worth doing between harder problems, but they no longer fill the queue.
 
 ## 3. Literature check and probe
 

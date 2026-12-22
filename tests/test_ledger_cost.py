@@ -21,7 +21,7 @@ def test_dispatches_accumulate_without_overwriting(led):
     assert "| solver |  | opus | 1 | 1000 | 1 | 0 |" in table and "| **total** | | | 2 | 1120 | 1 | 0 |" in table
     ledger.status()
     status = (led / "STATUS.md").read_text()
-    assert "| p | OPEN | 3 | 0.5 | 1.5 | 1120 |" in status and "Token use by role/model" in status
+    assert "| p | OPEN | 3 | 0.5 | 13.5 | 1120 |" in status and "Token use by role/model" in status
 
 
 def test_dispatch_needs_agent_and_model(led):
