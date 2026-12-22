@@ -7,7 +7,7 @@ import sys
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from . import local, metrics, publication, tiers
+from . import catalogue, local, metrics, publication, tiers
 from .budget import Budget, Invocation, Paused, minimum_publication, now, open_store
 from .kernel import digest
 from .pipeline import FULL_LADDER, Pipeline, REJECT, SIZES, SUCCESS, save, write_json
@@ -94,10 +94,10 @@ def lock(root):
         yield
 
 
-def queue(root, db, records, match, limit, prefer_prepared=False):
+def queue(root, db, records, match, limit, prefer_prepared=False, skip=()):
     active = {row[0] for row in db.execute("SELECT slug FROM jobs")}
     eligible = [r for r in records.values() if r.get("status") in ("OPEN", "CANDIDATE")
-                and not r.get("blocked_on_human") and r["slug"] not in active
+                and not r.get("blocked_on_human") and r["slug"] not in active and r["slug"] not in skip
                 and match.lower() in (r["slug"]+" "+r.get("title", "")).lower()]
     eligible.sort(key=lambda r: (-local.priority(root, r, prefer_prepared), r["slug"]))
     return [r["slug"] for r in eligible[:limit]]
@@ -131,10 +131,37 @@ def statement(problem, rec):
     return f"# {problem.name}\n\nSource: {scout.get('source','')}\n\n{scout['statement']}\n"
 
 
-def run(args, root=None):
+def checkout(root=None):
     root = (root or Path.cwd()).resolve()
     if not (root / "scripts/ledger.py").is_file() or not (root / "ledger.jsonl").is_file():
         raise ValueError("Run from the Mitty checkout root")
+    return root
+
+
+def taken(shared, ledger, records):
+    """Problems another lab is working on or has settled, with the reason."""
+    found = {}
+    for slug, rec in records.items():
+        entry = shared.problem(slug, ledger.source_key(rec))
+        if entry and (reason := shared.busy(entry)):
+            found[slug] = reason
+    return found
+
+
+def reserve(shared, slug, key, named):
+    """Claim a shared problem for a live run. False only if a hunt should move on to its next problem."""
+    try:
+        shared.claim(slug, key)
+    except catalogue.Refused as exc:
+        print(f"{exc}. " + ("Continuing because you named it." if named else "Taking the next problem."), flush=True)
+        return named
+    except catalogue.Offline as exc:
+        catalogue.warn(exc)
+    return True
+
+
+def run(args, root=None):
+    root = checkout(root)
     ledger = script(root, "ledger")
     with closing(open_store(root / ".mitty/codex.sqlite3")) as db:
         records = ledger.load()
@@ -199,8 +226,14 @@ def dispatch(args, root, db, ledger, records):
         if args.no_budget and any((args.budget, args.problem_budget, args.daily_budget)):
             raise ValueError("--no-budget cannot be combined with token ceilings")
         invocation = Invocation(cap, args.daily_budget, args.problem_budget, no_budget=args.no_budget)
+    live_run = mode != "local" and not args.dry_run if command in ("hunt", "resume") else False
+    shared = catalogue.connect(root) if command == "hunt" or live_run else None
     if command == "hunt":
-        slugs = queue(root, db, records, args.match, args.limit, args.prefer_prepared)
+        skip = {}
+        if shared:
+            records.update(catalogue.adopt(shared, ledger, records, keep=not args.dry_run))
+            skip = taken(shared, ledger, records)
+        slugs = queue(root, db, records, args.match, args.limit, args.prefer_prepared, skip)
         if not slugs:
             print("No new eligible problems. Use mitty status for existing jobs.")
             return 0
@@ -246,6 +279,9 @@ def dispatch(args, root, db, ledger, records):
             plan = (f"turn limit {cap} across invocation, ceiling {ceiling}"
                     + (f", publication minimum {minimum}" if minimum else "") if live else "0 model calls")
             print(f"{slug} | {command} | {mode} | {plan} | 0 tokens spent")
+            continue
+        key = ledger.source_key(rec) if rec else None
+        if shared and live_run and not reserve(shared, slug, key, named=command != "hunt"):
             continue
         hints = ""
         report = None
@@ -297,6 +333,11 @@ def dispatch(args, root, db, ledger, records):
             raise
         finally:
             ledger.status()
+        if shared and live_run and outcome in catalogue.SETTLED:
+            try:
+                shared.release(slug, outcome, key)
+            except catalogue.Offline as exc:
+                catalogue.warn(exc)
         if mode == "economical":
             if outcome == "UNVERIFIED":
                 print(f"Draft only. Use mitty verify {slug} to start independent review.")

@@ -12,7 +12,7 @@ Register it and run the free local checks with `mitty attack - --slug <slug> --m
 
 Run `py scripts/ledger.py reuse <slug>`. If it adopts an earlier verdict, tell the user and stop.
 
-Otherwise send a `lit-checker`, first as a standard-tier triage that can only reject, then on the heavy tier for novelty if the problem survives. Save both in `lit_check.md`. Solved or unclear problems stop here with a citation and a plain explanation.
+Otherwise read any existing `lit_check.md` in full. If it holds a recent heavy pass, check only what changed since. If not, send a `lit-checker`, first as a standard-tier triage that can only reject, then on the heavy tier for novelty if the problem survives. Save both in `lit_check.md`. Solved or unclear problems stop here with a citation and a plain explanation.
 
 Then send a `prober` with the statement and the literature report. It writes `probe.md`. Apply its verdict with the table in `ORCHESTRATOR.md` section 3.
 

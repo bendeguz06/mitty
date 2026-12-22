@@ -188,12 +188,22 @@ def test_default_priority_ignores_prepared_demos(tmp_path):
     sourced = {"slug": "sourced", "N": 1, "T": 1,
                "scout_record": {"source": "arXiv", "statement": "a numerical inequality"}}
     assert local.priority(tmp_path, demo) == 1
-    assert local.priority(tmp_path, sourced) == 1.1
+    assert local.priority(tmp_path, sourced) == 1
     assert local.priority(tmp_path, demo, prefer_prepared=True) == 2
     records = {r["slug"]: dict(r, status="OPEN") for r in (demo, sourced)}
     db = budget.open_store(tmp_path / "codex.sqlite3")
-    assert workflow.queue(tmp_path, db, records, "", 2) == ["sourced", "demo"]
+    assert workflow.queue(tmp_path, db, records, "", 2) == ["demo", "sourced"]
     assert workflow.queue(tmp_path, db, records, "", 2, prefer_prepared=True) == ["demo", "sourced"]
+
+
+def test_priority_is_cubic_in_notability(tmp_path):
+    famous = {"slug": "famous", "N": 4, "T": 0.05}
+    footnote = {"slug": "footnote", "N": 1, "T": 0.9}
+    assert local.priority(tmp_path, famous) == 3.2
+    assert local.priority(tmp_path, footnote) == 0.9
+    records = {r["slug"]: dict(r, status="OPEN") for r in (famous, footnote)}
+    db = budget.open_store(tmp_path / "codex.sqlite3")
+    assert workflow.queue(tmp_path, db, records, "", 2) == ["famous", "footnote"]
 
 
 def test_missing_sympy_is_reported_clearly(monkeypatch):

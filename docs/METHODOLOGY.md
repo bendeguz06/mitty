@@ -60,7 +60,7 @@ results it produces or checks a certificate instead.
 ## Pipeline
 
 ```
- sources ──> scout ──> lit-checker ──> score N×T ──> queue
+ sources ──> scout ──> lit-checker ──> score N³×T ─> queue
                                                       │
                  ┌────────────────────────────────────┘
                  v

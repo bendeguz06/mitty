@@ -37,17 +37,19 @@ All files are in `problems/<slug>/`. The controller keeps its own reports in `pr
 
 Sources, roughly in order: erdosproblems.com, open questions in recent arXiv papers and surveys, Ben Green's list, the Kourovka and Dniester notebooks, Open Problem Garden, workshop lists, highly voted unanswered MathOverflow questions, and Wikipedia's lists. In physics, look for inequalities and conjectures that the paper supports only numerically.
 
+Labs running in parallel share problems, claims and source coverage through the [catalogue](docs/CATALOGUE.md). Read it before scouting, sweep only sources it lists as missing or due, and claim a shared problem before working on it. If there is no catalogue yet, continue with the local ledger.
+
 Exclude machine-generated conjectures nobody has studied, homework, and statements that cannot be pinned down.
 
 - **Notability N (1–5):** 5 famous or prize of at least $500, 4 named and cited in surveys, 3 on a curated list with literature, 2 from one well-cited paper, 1 obscure.
 - **Tractability T (0–1):** the honest chance that a strong effort with proof and computation settles it. Start from the probe's estimate. Finite obstructions, a plausible counterexample search, recent near misses and short clean statements raise it.
-- **Priority is N × T.** A famous problem with T near 0 gets one short look.
+- **Priority is N³ × T.** Notability dominates: an N = 4 problem at T = 0.05 (priority 3.2) outranks an N = 1 footnote at T = 0.9 (0.9), and N = 5 at T = 0.03 (3.75) outranks N = 2 at T = 0.4 (3.2). Small preprint checks are still worth doing between harder problems, but they no longer fill the queue.
 
 ## 3. Literature check and probe
 
 Run `scripts/ledger.py reuse <slug>` first. It adopts a recent cited negative verdict for the same `source_key`.
 
-1. **Triage** on the standard tier. It may only reject, with a citation.
+1. **Triage** on the standard tier. It may only reject, with a citation. It reads any `lit_check.md` already in `problems/<slug>/` in full and runs `scripts/github_search.py`. A public claim of the exact result, even unrefereed, stops the problem as `AMBIGUOUS`.
 2. **Novelty** on the heavy tier, for problems that survive. It alone can set `OPEN`. It traces forward citations and runs `scripts/github_search.py`, because AI-assisted and formal results often appear there first.
 3. **Probe** on the heavy tier. One verbal attempt without web or code, about 50,000 tokens at most.
 

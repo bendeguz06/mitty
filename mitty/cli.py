@@ -10,7 +10,7 @@ from pathlib import Path
 from .lab import create_lab
 from .providers import PROVIDERS
 from .runner import run
-from . import bootstrap, research_cli, session, workflow
+from . import bootstrap, catalogue, research_cli, session, workflow
 
 
 def dispatch():
@@ -21,6 +21,7 @@ def dispatch():
     workflow.configure(commands)
     research_cli.configure(commands)
     bootstrap.configure(commands)
+    catalogue.configure(commands)
     commands.add_parser("init").add_argument("sheet", type=Path)
     add = commands.add_parser("add-agent")
     add.add_argument("name")
@@ -40,6 +41,9 @@ def dispatch():
         return session.run(args)
     if args.command in workflow.COMMANDS:
         return workflow.run(args)
+    if args.command == "catalogue":
+        root = workflow.checkout()
+        return catalogue.run(args, root, workflow.script(root, "ledger"))
     if args.command == "setup":
         return bootstrap.run(args)
     if args.command == "research":

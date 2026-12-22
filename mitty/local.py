@@ -18,15 +18,17 @@ def terms(text):
         "frac", "left", "right", "arxiv", "https", "over", "sqrt", "math", "then", "where", "case"}
 
 
+def score(n, t):
+    """Priority N^3 x T (ORCHESTRATOR section 2): notability dominates tractability."""
+    return (n or 0) ** 3 * (t or 0)
+
+
 def priority(root, record, prefer_prepared=False):
-    """N x T plus a small bonus for sourced numerical claims. Demo reductions only count on request."""
-    score = record.get("N", 0) * record.get("T", 0)
-    scout = record.get("scout_record", {})
+    """N^3 x T. Demo reductions only count on request."""
+    value = score(record.get("N"), record.get("T"))
     if prefer_prepared and (root / "examples/algebra" / (record["slug"] + ".json")).is_file():
-        score += 1
-    if scout.get("source") and re.search(r"numer|plot|inequal|analyt", str(scout.get("statement")), re.I):
-        score += .1
-    return round(score, 4)
+        value += 1
+    return round(value, 4)
 
 
 def related(root, records, slug, text):

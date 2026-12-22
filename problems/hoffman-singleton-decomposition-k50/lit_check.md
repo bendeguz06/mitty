@@ -74,3 +74,7 @@ VERDICT: OPEN (confidence med-high)
 - Open genuinely: the asymmetric case, and a 6-packing extending a packing other than S–M.
 - A spectral/representation-theoretic nonexistence proof of the 7-decomposition would be new; none is published.
 - Lower confidence because the WL2018 and Wilsch results are only in abstracts and Google Scholar was not accessible.
+
+# UPDATE 2026-12-22
+
+Six edge-disjoint copies are public: https://github.com/omar7550/math-open-problems/tree/main/hoffman-singleton-packings-k50 (2026-12-08, unrefereed, Lean certificate, credits unpublished work of M. Mačaj). Our triage agent checked one of its packings with its own script. The repository also claims that no 7-decomposition has a common automorphism of order 7 and leaves three symmetry types that permute the copies undecided. It quotes a 2020 abstract by Mačaj ruling out 7 copies with any common non-trivial automorphism (not opened by us). "5 is the best known" above is therefore out of date; whether 7 exist is open.

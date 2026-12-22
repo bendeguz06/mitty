@@ -1,0 +1,206 @@
+[
+ {
+  "slug": "conway-thrackle-conjecture",
+  "verdict": "STILL_OPEN_AS_FAR_AS_SEEN",
+  "citation": "arXiv:2612.06932 (2026-12-04; abstract opened): m <= floor((87n-90)/70), n>=6; builds on arXiv:2612.01414 (Filkovic, 2026-12-01): conjecture for n<=16 and m<=floor(5(n-1)/4). Unrefereed.",
+  "n": 5,
+  "t": 0.02,
+  "best_known": "Unrefereed, computer-assisted: floor((87n-90)/70) (2612.06932), improving 5/4 (2612.01414), 4/3 (2610.31589), 18/13 (2610.17508). Conjecture verified n<=16 with Lean-checked LRAT certificates.",
+  "first_step": "Not the full conjecture. Only a side target: n=17 verification or excluding one more subgraph by SAT. Filkovic's n=16 layer cost 383.7 core-hours and 524 GiB of streamed proof; all of it is one-machine scale but heavy.",
+  "why": "Statement is faithful (parent conjecture, max edges = n). The listed partial results are already stale: four bound improvements between Oct and Dec 2026, so the field is crowded. The full conjecture needs a structural idea; finite checks cannot settle it.",
+  "not_accessed": [
+   "TOPP p30 page (not attempted)",
+   "mathworld.wolfram.com (blocked)",
+   "Semantic Scholar forward citations"
+  ]
+ },
+ {
+  "slug": "lonely-runner-16",
+  "verdict": "SOLVED",
+  "citation": "Claimed, unrefereed: J. Allikvere, 'Sixteen lonely runners', Zenodo 10.5281/zenodo.23304361 (2026; NOT ACCESSED, seen as ref [2] of Silver); D. H. Silver, 'The lonely runner conjecture holds for up to twenty runners', github.com/silverdavi/lonely-runner lrc20/lonely_runner_up_to_twenty_runners.pdf (opened; Theorem 1.1, 1<=k<=19).",
+  "n": 2,
+  "t": 0.02,
+  "best_known": "Claimed up to 20 runners (k<=19). Kernel Lean only up to k<=9 (10 runners); k=10..19 rests on external prime-gate computations. arXiv:2609.02604 gives 14 and 15 runners.",
+  "first_step": "Drop the problem. At most, run the repo's verify.py as a consistency check (it does not rerun the prime gates). If a next case is wanted it is 21 runners (k=20), in an active race.",
+  "why": "The recorded 'first open case' is stale: 16 runners and beyond are claimed. The claims are not refereed and not fully formally checked, but any result here would not be new.",
+  "not_accessed": [
+   "zenodo.org (blocked)",
+   "en.wikipedia.org (blocked)"
+  ]
+ },
+ {
+  "slug": "bmp-halving-lines-h28",
+  "verdict": "STILL_OPEN_AS_FAR_AS_SEEN",
+  "citation": "Abrego, Cetina, Fernandez-Merchant, Leanos, Salazar, arXiv:1102.5065, Table 2 (opened): 63 <= h(28) <= 64, same interval for pseudoline version; exact for n<=27.",
+  "n": 2,
+  "t": 0.2,
+  "best_known": "63 <= h(28) <= 64 (also for allowable sequences/pseudolines). Exact h(n) for n<=27.",
+  "first_step": "SAT/exhaustive search for a pseudoline arrangement (signotope) on 28 points with 64 halving lines, forcing the tight <=k-edge vector (E<=12 = 314) and symmetry assumptions first. UNSAT without assumptions gives h(28)=63 and, by the identity, cr(K28)=7234.",
+  "why": "Statement precise; it is the next case of the h(n) table, so N=2 for the case (parent k-set problem is 4-5). No later resolution seen. The unrestricted UNSAT proof on 28 points is far beyond naive SAT and needs structural reduction; finding a 64 example is unlikely given past searches.",
+  "not_accessed": [
+   "oeis.org A076523 (blocked; search snippet only)",
+   "Semantic Scholar citations (429)"
+  ],
+  "orchestrator_note": "T set to 0.1, below the triage estimate of 0.2: specialists have left this gap open since 2011. Checked with the k-edge identity and known bounds: 7233 needs every bound tight, (<=k)-edge vector 3,9,18,30,45,63,84,108,135,167,205,249,314, and exactly 64 halving lines."
+ },
+ {
+  "slug": "bmp-rectilinear-crossing-number-k28",
+  "verdict": "STILL_OPEN_AS_FAR_AS_SEEN",
+  "citation": "Choi, Lidicky, Kim, Joo, arXiv:2612.20719 (2026-12-13; opened): table row n=28 lower 7233, upper 7234; OpenEvolve rediscovered 7234, AlphaEvolve did not improve it.",
+  "n": 3,
+  "t": 0.2,
+  "best_known": "cr(K28) in {7233,7234}; exact for n<=27 and n=30 (the latter from arXiv:1009.4736).",
+  "first_step": "Attack together with h(28). My exact check: E<=12 = 378 - h and the standard <=k-edge bounds for k<=11 give cr>=7233 when h=64 but cr>=7234 when h=63. So 7233 needs a 28-point set with exactly 64 halving lines and all bounds for k<=11 tight; refute that.",
+  "why": "Precise and faithful. Recent large AI search did not find 7233, so the likely answer is 7234 and needs a lower-bound proof. N=3 for this single value (parent constant problem is 4).",
+  "not_accessed": [
+   "oeis.org A014540 (blocked)",
+   "mathworld.wolfram.com (blocked)",
+   "Semantic Scholar citations (429)"
+  ],
+  "orchestrator_note": "T set to 0.1, below the triage estimate of 0.2: specialists have left this gap open since 2011. Checked with the k-edge identity and known bounds: 7233 needs every bound tight, (<=k)-edge vector 3,9,18,30,45,63,84,108,135,167,205,249,314, and exactly 64 halving lines."
+ },
+ {
+  "slug": "heesch-number-7",
+  "verdict": "STILL_OPEN_AS_FAR_AS_SEEN",
+  "citation": "arXiv:2610.24281 (2026-10-16; opened), introduction: 6 (Basic) is still the largest known finite Heesch number in the plane; polyform computations (Kaplan) reach only 4.",
+  "n": 3,
+  "t": 0.03,
+  "best_known": "Planar record 6 (Basic). Kaplan's exhaustive unmarked polyominoes/hexes/iamonds: max 4 per 2610.24281 (the scout's '5' is wrong for that range). E^3 unboundedness claimed in 2610.24281 (unrefereed); planar question untouched.",
+  "first_step": "Run heesch-sat on a targeted family not already enumerated (marked polyforms or other grids) and see whether anything reaches 5 or more before investing.",
+  "why": "Open in the plane. Recorded definition is loose (Heesch number is about coronas of a patch, not a tiling of the plane) and should say Euclidean plane, finite, and whether coronas must be simply connected. Extensive searches including public distributed challenges have not got near 7.",
+  "not_accessed": [
+   "cs.uwaterloo.ca (blocked)",
+   "mathworld.wolfram.com (blocked)",
+   "en.wikipedia.org (blocked)"
+  ]
+ },
+ {
+  "slug": "meir-moser-reciprocal-rectangles",
+  "verdict": "STILL_OPEN_AS_FAR_AS_SEEN",
+  "citation": "Y. Jiang, arXiv:2609.28791v1 (23 Sep 2026), abstract and introduction: full problem from n=1 'remains open'.",
+  "n": 4,
+  "t": 0.02,
+  "best_known": "First 1.35e11 rectangles packed into the unit square (Zhu-Joos arXiv:2211.10356). Unrefereed 2026 preprint with stated Lean 4 check (Lean code not inspected here): tails n>=m pack perfectly for m>=m0, sufficient m0=10^1000. Kislovskiy-Lerner-Senkevich arXiv:2412.17151: Slack-Pack, conditional and numerical only.",
+  "first_step": "Read the constants in 2609.28791 and estimate how far m0 can be lowered. Do this on paper before any packing computation.",
+  "why": "The statement is faithful to the full Meir-Moser perfect-packing problem. The scouts' route (make m0 explicit, then pack the prefix) is already at m0=10^1000 against a computed prefix of 1.35e11, so computation cannot bridge it. A solution needs a new structural invariant for the packing process.",
+  "not_accessed": [
+   "Semantic Scholar returned no citations for 2609.28791 (new paper); MathOverflow 34145 not opened"
+  ]
+ },
+ {
+  "slug": "unfair-01-polynomial-conjecture",
+  "verdict": "STILL_OPEN_AS_FAR_AS_SEEN",
+  "citation": "E. Hasanbegovic, arXiv:2611.14596v1 (10 Nov 2026) treats it as a conjecture; T. Nguyen Xuan et al., arXiv:2609.09215 (Sep 2026): 'Conjecture 1 is still open'.",
+  "n": 4,
+  "t": 0.01,
+  "best_known": "Verified for deg R <= 45 (D. K. Zhang, github.com/dzhang314/ZeroOnePolynomials, README opened; self-reported, unrefereed), well beyond the scouts' <=32. Hare arXiv:2307.07363: all candidate factors of degree <=15 excluded except 975 of 7,141,686 (4-hour cap per case on a multi-node cluster). Dvorsky arXiv:2608.19173: 1+ax^2+x^k excluded for k>=341 there, smaller k in a companion paper. Hare's epsilon-unfair conjecture is claimed proved (2609.09215), which is about near-counterexamples, not the conjecture.",
+  "first_step": "Only as a side target: attack a sample of Hare's 975 residual factors with exact LP/Groebner methods, after checking that Zhang's code or the 2026 papers have not removed them.",
+  "why": "Correct statement of the known conjecture. The scouts' 'extend verification to 40+' is already done (45), and each further degree costs exponentially more without settling the statement. Several groups were active in 2026.",
+  "not_accessed": [
+   "MathOverflow 339137 not opened; Green's list not opened; Zenodo items citing Hare (2026) not opened; Zhang code not run or audited"
+  ]
+ },
+ {
+  "slug": "earth-moon-biplanar-chromatic",
+  "verdict": "STILL_OPEN_AS_FAR_AS_SEEN",
+  "citation": "S. Szeider, arXiv:2609.28102v1 (23 Sep 2026), introduction and concluding remarks: max chromatic number still in {9,10,11,12}.",
+  "n": 4,
+  "t": 0.01,
+  "best_known": "Bounds 9..12. 2026 preprint with Lean-checked computation (74 CPU-hours of refutations): every biplanar graph with alpha<=2 is 9-colourable, so a 10-chromatic example needs alpha>=3. Same paper: C7[K4] (= C7 strong K4, 28 vertices) is NOT biplanar, because its 112 inter-clique edges are triangle-free and two triangle-free planar graphs on 28 vertices have at most 104. C5[4,4,4,4,3] is also reported not biplanar, and C5 blow-ups are claimed 9-colourable (Trivedi, Zenodo, Aug 2026, not opened).",
+  "first_step": "Do NOT test C7[K4]: it is ruled out. The only open entry is heuristic/SAT search for a 10-chromatic biplanar graph with alpha>=3, or the K4-free-complement question on 28 vertices (Gethner-Sulanke 1(b)), whose enumeration Szeider says may be infeasible.",
+  "why": "The recorded question asks for the exact maximum, which also needs an upper bound that no computation gives. Even improving the lower bound to 10 is a long shot (about 0.03) after decades of search. The scouts' concrete target is settled negatively.",
+  "not_accessed": [
+   "epoch.ai and en.wikipedia.org blocked by proxy (NOT ACCESSED); Open Problem Garden not opened; Zenodo (Trivedi, Szeider artifacts) not opened"
+  ]
+ },
+ {
+  "slug": "perfect-1-factorization-k64",
+  "verdict": "AMBIGUOUS",
+  "citation": "T. Maciosowski, arXiv:2610.20408 (14 Oct 2026): open orders up to 100 include 64, and its multiplier method 'says nothing about K64'. Cheng-Sgueglia arXiv:2607.09459: smallest open case n=64.",
+  "n": 3,
+  "t": 0.1,
+  "best_known": "The K64 case is open. K92 was settled in Oct 2026 using starters in Z91 invariant under an order-3 multiplier. In Z63 every element of order 3 is 1 mod 3, so the method does not apply. Asymptotic form of Kotzig proved in preprint 2607.09459.",
+  "first_step": "Search invariant 1-factorisations of K64 under other groups, e.g. Z31 with two fixed points plus an order-3 or order-5 multiplier, or non-cyclic groups of order 63 or 21. First reproduce the K56 or K92 construction to calibrate the search rate, and check the literature for groups already exhausted.",
+  "why": "The recorded statement is the full Kotzig conjecture while the slug and bracket mean the single case K64; it should be restated as 'K64 has a perfect 1-factorisation'. The N given is for that case (smallest open order, cited as such), not for Kotzig's conjecture (N 4). The T of 0.1 is for K64 only and is a judgement: experts have very likely tried the obvious groups, and T for the full conjecture is near 0.",
+  "not_accessed": [
+   "Wanless P1F data page (users.monash.edu.au) blocked by proxy (NOT ACCESSED); Pike K56 paper not opened"
+  ]
+ },
+ {
+  "slug": "edge-unfolding-polycubes",
+  "verdict": "STILL_OPEN_AS_FAR_AS_SEEN",
+  "citation": "Damian-Meijer arXiv:2407.01326v3 (rev. Jul 2025) calls it TOPP Problem 64 and proves only the orthogonally-convex-layers case; Demaine et al. arXiv:1907.08433v3: 'no counterexample is known'. No 2026 solution found by search.",
+  "n": 3,
+  "t": 0.05,
+  "best_known": "Orthogonally convex layers are edge-unfoldable (2407.01326). Some polycubes have no edge zipper unfolding (1907.08433). All polycubes with <=12 cubes reportedly edge-unfold (Demaine-Hearn-Ku-Uehara, CCCG 2019): seen in a search summary only, PDF NOT ACCESSED, so confirm before relying on it.",
+  "first_step": "SAT/backtracking unfolder over spanning trees; test hand-designed 'locking' polycubes of 15-60 cubes built from P44-like gadgets rather than enumerating all polycubes.",
+  "why": "The statement is precise and matches the named problem. A negative answer is finitely checkable, but proving that one candidate has no unfolding is an exponential search over cut trees, and nobody knows where a counterexample would be. A positive answer needs a general proof.",
+  "not_accessed": [
+   "topp.openproblem.net, scripts.mit.edu and dmtcs.episciences.org blocked by proxy (NOT ACCESSED)"
+  ]
+ },
+ {
+  "slug": "gyarfas-3-colour-6-chromatic-monochromatic-p3",
+  "verdict": "STILL_OPEN_AS_FAR_AS_SEEN",
+  "citation": "P. Garrison, arXiv:1508.01833 (k=3 the only open case); Aharoni et al., arXiv:1708.07369, Question 1.8 (triangle-factor subcase, 5<=chi_3<=6). Today's arXiv and web searches and the Semantic Scholar citation list of 1708.07369 showed no resolution.",
+  "n": 3,
+  "t": 0.08,
+  "best_known": "chi(G)<=6 always (repo derivation), so only chi=6 is in question. Repo run of 2026-11-27: no minimal counterexample on <=13 vertices; unions of three triangle factors tested (linear n<=15, general n<=12) are all 5-colourable.",
+  "first_step": "Resume the existing triangle-factor CEGAR at n=18 and 21 (linear first), with symmetry breaking; this is the cheapest untested route to a counterexample. CEGAR n=14 on the general case comes second (5 class-0 types; n=13 cost up to about 700 s per type on a loaded machine, and growth is steep).",
+  "why": "The statement is faithful (AimPL 1.04 as quoted in repo; here P_3 means 3 edges). It is the single remaining colour case, so N=3 holds. A yes answer needs a proof that would also settle Aharoni et al. Question 1.8, and small cases have already been searched.",
+  "not_accessed": [
+   "aimpl.org (did not resolve today; statement taken from the repo's 2026-11-27 check)"
+  ]
+ },
+ {
+  "slug": "kourovka-14-74-pyber-class-number-sylow-product",
+  "verdict": "STILL_OPEN_AS_FAR_AS_SEEN",
+  "citation": "Kourovka Notebook arXiv:1401.0300v52 (14 Dec 2026), 14.74 carries no solution mark or comment. Partial: Benesh-Van, arXiv:1607.06456 (unrefereed, all S_n and A_n, GAP-assisted).",
+  "n": 3,
+  "t": 0.05,
+  "best_known": "S_n and A_n (arXiv:1607.06456). Repo sweep: no counterexample among non-nilpotent SmallGroups of order <=383 and 82 simple groups of order <=5.5e6. No published proof for solvable groups.",
+  "first_step": "Finish the SmallGroups sweep to order 2000 (skipping 1024 and other huge orders) and test semidirect products/perfect groups with tight ratio; needs GAP. Repo compute/sg holds partial output that should be read first.",
+  "why": "Statement matches the Notebook text verbatim and N=3 (curated list, little literature). A proof must cover all solvable groups and all almost simple families, and a counterexample has not appeared in the small searches. The inequality is asymptotically tight on D_{3*2^(a+1)} (repo observation), so no slack argument is available.",
+  "not_accessed": [
+   "Ushakov 2005 full text (not obtained in the 2026-11-27 check; not retried)"
+  ]
+ },
+ {
+  "slug": "kourovka-20-49-lucchini-2-generated-exponent",
+  "verdict": "SOLVED",
+  "citation": "S. Li, H. Lv, 'On subgroups of the same exponent in finite groups', arXiv:2612.31947v1 (19 Dec 2026): negative answer. Theorem A: counterexamples of exponent 30q (q>=4 a 2-power); Theorem B: minimum exponent 120. UNREFEREED; authors declare ChatGPT help. Not yet marked in Kourovka Notebook arXiv:1401.0300v52 (14 Dec 2026).",
+  "n": 3,
+  "t": 0.0,
+  "best_known": "Disproved (claimed). Positive: Sylow subgroups of class <= p, and extensions of a product of non-abelian simple groups by a solvable group.",
+  "first_step": "Drop. If anything, check the exponent-120 example (normal Heisenberg 2-subgroup, G/Q = SL2(5)) in GAP as a referee exercise.",
+  "why": "A three-day-old preprint answers the exact recorded question in the negative. I read the abstract, introduction and theorem statements but did not verify the proof.",
+  "not_accessed": []
+ },
+ {
+  "slug": "kourovka-20-78-qian-codegree-element-order",
+  "verdict": "SOLVED",
+  "citation": "Yong Yang, 'Element orders and character codegrees of finite groups', arXiv:2609.06877v1 (6 Sep 2026), Theorem 1.1 proves the full conjecture. UNREFEREED; not yet marked in Kourovka Notebook arXiv:1401.0300v52 (14 Dec 2026).",
+  "n": 3,
+  "t": 0.0,
+  "best_known": "Full conjecture claimed (arXiv:2609.06877). Before it: solvable, almost simple, F(G)=1 (Akhlaghi-Pacifici-Sanus, arXiv:2306.08545).",
+  "first_step": "Drop. No new-result value unless a gap is found in Yang's quasisimple divisibility step (Sections 3-8).",
+  "why": "The preprint states and claims to prove exactly the recorded statement. I read its introduction, the start of the reduction and the conclusion, not the case analysis; I saw no retraction or published criticism.",
+  "not_accessed": []
+ },
+ {
+  "slug": "pierce-expansion-length",
+  "verdict": "PARTLY_SOLVED",
+  "citation": "Chase-Pandey, arXiv:2211.08374 (upper exponent 1/3-2/177; lower bound log n/log log n for all n). Further upper bound a^{(41301-3*sqrt(82849))/137480+eps}, about a^0.29414: github.com/jasondavies/pierce-length-bound, paper hexagonmath.org/2610.00588v1, Lean formalisation (repo README reports no sorry; unrefereed, not audited by me).",
+  "n": 3,
+  "t": 0.02,
+  "best_known": "Upper about a^0.29414 (claimed, Lean); lower c log a for infinitely many a (Erdos-Shallit). The O((log a)^2) question remains open.",
+  "first_step": "Exact DP/backtracking for max_b P(a,b) to large a, looking for a structured family beating c log a; low odds since heuristic predicts only log or log^2 growth.",
+  "why": "The recorded statement is an open-ended 'how big' question with a subjective 'significant improvement' prize ($200, below the N=5 threshold), so it is not a precise target. The upper bound was lowered substantially in 2026 and the field is crowded; determining the true order looks out of reach.",
+  "not_accessed": [
+   "MathOverflow q164129 (api.stackexchange.com refused by proxy; statement not re-checked)",
+   "api.github.com for jasondavies/pierce-length-bound (refused; public README read via raw.githubusercontent.com)",
+   "hexagonmath.org paper (not opened)",
+   "Palomar registry entry (not opened)"
+  ]
+ }
+]

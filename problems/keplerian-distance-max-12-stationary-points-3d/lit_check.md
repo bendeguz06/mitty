@@ -128,3 +128,9 @@ code/proof not audited; Goel's interval verifiers not re-run; Goel Thm A proof r
   certification and announced continuation), T = 0.15 (6D, degree-16 system; closing residual needs massive certified computation;
   a conceptual proof needs a new idea).
 - (b) circle-ellipse <= 10: N = 1 (already solved twice in 2026), T = 0.8 only as an audit/verification task of Goel Thm A, not as discovery.
+
+---
+
+# UPDATE 2026-12-22 (orchestrator, changes since the heavy pass of 2026-12-10)
+
+No resolution of part (a) found. One extended web search and GitHub repository searches ("confocal stationary points", "Gronchi conjecture", "Keplerian stationary points", "MOID ellipses twelve") return only Goel's repository, last pushed 2026-12-12, and an archive copy of it. What the 12 December push changed was not inspected. Issues, pull requests and Zenodo not searched. Own search (compute/report.md): no pair above 12. Verdict unchanged: (a) OPEN, crowded.

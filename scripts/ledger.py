@@ -200,11 +200,12 @@ def status():
         for r in sorted(todo,key=lambda r: (ORDER.index(r['status']),r['slug'])): out.append(f"- {r['slug']} ({r['status']})")
         out.append("")
     q=[r for r in recs.values() if r.get('status') in ('OPEN','IN_PROGRESS','UNVERIFIED')]
-    q.sort(key=lambda r: -(r.get('N',0)*r.get('T',0)))
-    out.append("## Active queue (priority = N×T)\n")
+    from mitty.local import score
+    q.sort(key=lambda r: (-score(r.get('N'),r.get('T')),r['slug']))
+    out.append("## Active queue (priority = N³×T)\n")
     out.append("| slug | status | N | T | prio | tokens | title | source |\n|---|---|---|---|---|---|---|---|")
     for r in q:
-        out.append(f"| {r['slug']} | {r['status']} | {r.get('N','')} | {r.get('T','')} | {round(r.get('N',0)*r.get('T',0),2)} | {sum(map(tokens,r.get('dispatches',[]))) or ''} | {r.get('title','')} | {r.get('source_short','')} |")
+        out.append(f"| {r['slug']} | {r['status']} | {r.get('N','')} | {r.get('T','')} | {round(score(r.get('N'),r.get('T')),2)} | {sum(map(tokens,r.get('dispatches',[]))) or ''} | {r.get('title','')} | {r.get('source_short','')} |")
     out.append("")
     if any(r.get('dispatches') for r in recs.values()):
         out.append("## Token use by role/model\n")
