@@ -1,4 +1,4 @@
-# STATUS — regenerated 2026-12-22T08:36+00:00
+# STATUS — regenerated 2026-12-22T10:13+00:00
 
 ## ⚠ QUESTIONS FOR THE HUMAN
 
@@ -37,12 +37,12 @@
 |---|---|---|---|---|---|---|---|
 | myers-perry-single-spin-thermo-volumetric-inequality | UNVERIFIED | 2 | 0.9 | 7.2 |  | Thermo-volumetric inequality for singly-rotating Myers-Perry black holes (Mann-Pourhassan-Dehghani 2026) | arXiv:2609.14108 (claim after eq. 50; Result 2) |
 | kerr-newman-polar-view-size-inequalities | UNVERIFIED | 2 | 0.6 | 4.8 | 1020272 | kerr-newman-polar-view-size-inequalities | arXiv paper; conjecture verified by numerical contour plots  |
-| keplerian-distance-max-12-stationary-points-3d | OPEN | 3 | 0.15 | 4.05 | 102211 | keplerian-distance-max-12-stationary-points-3d | Albouy-Cabral-Santos list, Problem 8 (math-ph) |
 | kerr-newman-hod-orbital-period-bound | UNVERIFIED | 2 | 0.5 | 4.0 |  | kerr-newman-hod-orbital-period-bound | arXiv paper; conjecture (Hod 2011) checked numerically for K |
 | kerr-newman-lyapunov-entropy-bound | UNVERIFIED | 2 | 0.5 | 4.0 |  | kerr-newman-lyapunov-entropy-bound | arXiv paper; proposed bound 'confirmed' (no proof given) for |
 | depolarizing-output-majorization | OPEN | 3 | 0.1 | 2.7 | 161773 | depolarizing-output-majorization | arXiv paper conjecture (quant-ph) |
 | refined-bmv-lower-bound | OPEN | 3 | 0.05 | 1.35 | 329071 | refined-bmv-lower-bound | arXiv paper (math.RA, quantum-stat-mech motivated) 'open' ca |
 | emd-black-hole-entropy-bound-z3 | UNVERIFIED | 1 | 0.85 | 0.85 | 1762949 | emd-black-hole-entropy-bound-Z3 | arXiv paper; explicit 2-variable inequality verified only by |
+| keplerian-distance-max-12-stationary-points-3d | OPEN | 3 | 0.03 | 0.81 | 217962 | keplerian-distance-max-12-stationary-points-3d | Albouy-Cabral-Santos list, Problem 8 (math-ph) |
 
 ## Token use by role/model
 
@@ -54,8 +54,8 @@
 | lit-checker | recheck | opus | 3 | 559689 | 0 | 0 |
 | verifier | fidelity | codex-default | 2 | 431735 | 0 | 0 |
 | formalizer | targets | opus | 2 | 349117 | 0 | 0 |
+| prober | probe | opus | 4 | 313049 | 0 | 0 |
 | lit-checker | novelty-global | opus | 2 | 253905 | 0 | 0 |
-| prober | probe | opus | 3 | 197298 | 0 | 0 |
 | solver | round1-A-roots-xy | opus | 1 | 146789 | 0 | 0 |
 | verifier | fidelity | opus | 2 | 138210 | 0 | 0 |
 | solver | round1-B-zchain | opus | 1 | 125699 | 0 | 0 |
@@ -83,7 +83,7 @@
 | solver | round1-A-aux | opus | 1 | 0 | 0 | 0 |
 | solver | round1-B-certificate | opus | 1 | 0 | 0 | 0 |
 | lit-checker | novelty-method | opus | 1 | 0 | 0 | 0 |
-| **total** | | | 87 | 8644158 | 0 | 0 |
+| **total** | | | 88 | 8759909 | 0 | 0 |
 
 ## Other (stalled / rejected / trivial / already solved / candidates / skipped)
 

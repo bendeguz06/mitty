@@ -49,7 +49,7 @@ Exclude machine-generated conjectures nobody has studied, homework, and statemen
 
 Run `scripts/ledger.py reuse <slug>` first. It adopts a recent cited negative verdict for the same `source_key`.
 
-1. **Triage** on the standard tier. It may only reject, with a citation.
+1. **Triage** on the standard tier. It may only reject, with a citation. It reads any `lit_check.md` already in `problems/<slug>/` in full and runs `scripts/github_search.py`. A public claim of the exact result, even unrefereed, stops the problem as `AMBIGUOUS`.
 2. **Novelty** on the heavy tier, for problems that survive. It alone can set `OPEN`. It traces forward citations and runs `scripts/github_search.py`, because AI-assisted and formal results often appear there first.
 3. **Probe** on the heavy tier. One verbal attempt without web or code, about 50,000 tokens at most.
 

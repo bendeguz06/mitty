@@ -2,20 +2,20 @@
 
 ## Focus
 
-Problem selection: K28 crossing number stopped at the literature check
+Gronchi problem: at most 12 stationary points for two confocal ellipses
 
 ## State
 
-cr(K28)=7234 is publicly claimed (unrefereed, Lean with native_decide), so no attack was started. The four-qubit depolarizing case is also claimed. Gronchi 12 stationary points is now the top checked problem.
+Still open and crowded. No pair above 12 found in 10.7M samples. Probe verdict HARD; kill tests removed three of its four directions. Recommend parking it.
 
 ## Evidence
 
-problems/bmp-rectilinear-crossing-number-k28/lit_check.md; discovery/triage/2026-12-22.json; ledger.jsonl
+problems/keplerian-distance-max-12-stationary-points-3d/{lit_check.md,probe.md,compute/report.md}
 
 ## Next action
 
-Choose: heavy literature check of the Gronchi problem, or independent audit of the K28 claim
+User decides: park Gronchi and triage the next batch of candidates under the new rule, or prove lemmas near degenerate faces
 
 ## Latest report
 
-[20261222T083607185826Z](history/20261222T083607185826Z.md)
+[20261222T101321201085Z](history/20261222T101321201085Z.md)
